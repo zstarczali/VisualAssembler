@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.2**
+**Version 2.9.3**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.3 Highlights](#version-293-highlights)
 - [Version 2.9.2 Highlights](#version-292-highlights)
 - [Version 2.9.1 Highlights](#version-291-highlights)
 - [Version 2.9.0 Highlights](#version-290-highlights)
@@ -166,6 +167,21 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.3 Highlights
+
+- **D71 and D81 in the Disk Editor** — besides D64, the D64 Editor now creates, opens, edits and runs 1571 (`.d71`) and 1581 (`.d81`) disk images; the Block Editor knows their geometry and BAM, and VICE starts with the matching drive.
+- **Open recent** — the File menu's **Open recent** lists the recently opened source files as well, below the projects; the Disk Editor's Files menu lists the recent disk images.
+- **Directory art editor** — edit the directory as `LOAD"$",8` lists it, character by character in the PETSCII font BESCII: disk name and ID, file names, art lines (DEL entries), block counts and types, with a PETSCII palette, drawing tools (pen, line, box, fill), line tools (duplicate, center, scroll), text paste and undo. A **PETSCII view** toggle shows the directory table in the same font.
+- **Sprite colour per frame** — Every frame of the Sprite Editor has its own sprite colour (`$D027+n`); pick it in the palette with the Sprite colour slot. The button next to it gives the current frame's colour to every frame. Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II. New, duplicated and pasted frames take the colour along.
+- **Colours in the .bin** — **Save .bin** writes each frame's colour into the unused 64th byte of the sprite (bits 0–3, bit 7 = multicolor), as SpritePad does, so the file stays the same size for `.incbin`. Loading it brings back the colours and the mode; an older file keeps the current colours.
+- **UltimateBasic export** — When the frames have different colours, the animation steps `$D027` with the sprite pointer.
+- **New sample: Sprite colours per frame** — Samples → Sprites: eight sprites play a pulsing disc, reading each frame's colour from the 64th byte and setting `$07F8+n` and `$D027+n` with every step. The same in UltimateBasic: **New → From template… → UltimateBasic → Sprite colours per frame** (sprdef per frame and a colour table, as the Sprite Editor's UltimateBasic export writes it).
+- **Welcome message** — The startup message shows again after an update.
+
+See [Sprite Editor](#sprite-editor).
 
 ---
 
@@ -713,6 +729,8 @@ At startup the **Start window** opens (also **Menu → Start window…**):
 - **Open a project** — a `.proj` of any language: VMA, ACME, R65, UltimateBasic or Oscar64.
 - **Open a C folder** — an Oscar64 source folder, also one with a build script.
 - **Continue without a project** — closes the window.
+
+**Menu → File → Open recent** lists the same projects and, under **Files**, the source files you opened one by one (Load .asm, Load .ub, Open in C mode); a file opens in the editor of its language. **Clear recent** empties both lists.
 
 With **Show at startup** switched off the window does not open; the app reopens the project that was open when you closed it instead.
 
@@ -1733,10 +1751,10 @@ The toolbar icon after the Table Generator opens the **D64 Editor** — a standa
 
 | Item | Action |
 |---|---|
-| **New D64…** | Pick a destination path and create a freshly formatted, empty disk image there. |
-| **Open D64…** | Pick an existing `.d64` file and load its directory. |
+| **New disk (D64 / D71 / D81)…** | Pick a destination path and create a freshly formatted, empty disk image there; the extension (`.d64`, `.d71`, `.d81`) decides the format, without one it is a D64. |
+| **Open disk…** | Pick an existing `.d64`, `.d71` or `.d81` file and load its directory. Below it, **Recent disks** lists the last ten opened, created or saved disk images. |
 | **Save As…** | Copy the currently open disk image to a new path and continue editing the copy. |
-| **Run in VICE** | Launch the currently open disk image directly in VICE (`-drive8type 1541`). |
+| **Run in VICE** | Launch the currently open disk image directly in VICE, with the matching drive (`-drive8type` 1541, 1571 for a D71, 1581 for a D81). |
 
 **Toolbar:**
 
@@ -1760,6 +1778,12 @@ The directory listing renders filenames in the same font and uppercase style as 
 **Save workflow:** every edit — add, extract, rename, delete, and Block Editor byte edits — is applied to a private working copy of the disk image, not your real file. The **Save** toolbar button (enabled once there are unsaved changes) writes the working copy back over the real `.d64`, making an automatic backup first; the header shows a **•** marker while changes are unsaved, and closing the editor or opening another disk with unsaved changes asks for confirmation instead of discarding them. **Save As…** (Files ▾ menu) writes the working copy to a new path and continues editing there.
 
 **Block editor:** the toolbar's grid icon switches to a raw track/sector view below the directory — a clickable block map colored by the BAM's free/used bitmap (with the BAM and directory chain marked separately), a per-byte hex grid for the selected 256-byte block, and Prev/Next sector navigation. Block edits go through the same working-copy/Save workflow as the directory actions above.
+
+**Disk formats:** D64 (1541, 35 or 40 tracks), D71 (1571, double-sided: 70 tracks, the second side's BAM on track 53) and D81 (1581: 80 tracks of 40 sectors, header 40/0, BAM 40/1–40/2, directory from 40/3). The Block Editor shows each with its own geometry and BAM.
+
+**Directory art:** the toolbar's directory icon opens the directory as `LOAD"$",8` lists it, on a C64 screen in the PETSCII font [BESCII](https://codeberg.org/Dmian/font-bescii) (CC0). Click a character and type (Shift + letter = graphics, or pick from the PETSCII palette; the **A♠ / Aa** button switches between the upper case / graphics and the lower / upper case set). Edit the disk name and ID in the reversed header, and every file name. **Add line** inserts an art line (a DEL entry of 0 blocks), **Delete line** removes a DEL line, the arrows reorder the lines; the side panel sets the selected line's block count, type, closed and locked flags. **Del** writes `$A0`: in a file name the first `$A0` becomes the closing quote, so the rest of the name shows after it. **Drawing tools:** Type (cursor), Pen (paints the brush character, right-click erases), Eraser, Pick character, Line, Box (a frame of PETSCII lines ┌ ┐ └ ┘ ─ │), Rounded box (╭ ╮ ╰ ╯) and Filled rectangle; the brush is the palette character picked last (shown next to the tools). Line tools: **Duplicate** (Ctrl+D), **Clear** (spaces), **Center**, **Scroll left / right**. **Ctrl+V** pastes text at the cursor, one directory line per text line, adding DEL lines as needed. **Write to disk** puts the directory into the working copy (more lines take free sectors of the directory track); **Save** in the Disk Editor then writes the file. Undo / redo: Ctrl+Z / Ctrl+Y.
+
+**PETSCII view:** the toolbar's **PETSCII view** toggle shows the file names of the directory table in the BESCII font, as their bytes are on the disk (c1541's own listing turns them into ASCII); the choice is remembered.
 
 > **Requirement:** like Export to D64, the D64 Editor requires VICE (`c1541`) configured in [Settings → Files and paths](#11-settings).
 
@@ -2020,12 +2044,13 @@ Pixel-level bitmap editor with both 320×200 hi-res and 160×200 multicolor mode
 | Mode | Mono / multicolor toggle. |
 | Tools | Pencil, fill, colour picker, line, rectangle, circle — plus flip horizontal, flip vertical, shift left/right/up/down (with optional wrap). Shape tools show a live preview while dragging; release to commit. |
 | Colour picker | Click a pixel to select its colour slot (sprite colour, MC1, MC2, background or overlay colour, on the edited layer); the editor then returns to the previous tool. **Alt+click** picks with any tool. |
+| Colours | Every frame has its own **sprite colour** (`$D027+n`); the button next to it gives the current frame's colour to every frame. MC1 / MC2 (`$D025` / `$D026`), the background and the overlay colour are shared, as on the VIC-II. New, duplicated and pasted frames take the colour along. |
 | Zoom | Slider from 3× to 40×, or Ctrl+wheel over the canvas. |
 | Undo / redo | Full undo/redo stack per frame. Ctrl/Cmd+Z / Ctrl/Cmd+Y or the toolbar buttons. |
 | Image import | Import a PNG or JPEG via Files → Import image. The importer maps each pixel to the nearest C64 palette colour and writes it into the current frame. |
 | Animation preview | Play / Stop with configurable speed. |
 | Export blocks | Inserts a RAWBYTES block at a 64-byte-aligned address for every frame, plus a sprite pointer setup. |
-| Save `.bin` | Writes 64 bytes per frame (raw sprite data without padding). |
+| Save `.bin` | Writes 64 bytes per sprite: 63 bytes of data, and in the 64th, as SpritePad does, the colour (bits 0–3) and the multicolor flag (bit 7); the overlay sprites carry the overlay colour. Loading a file with these bytes restores the colours and the mode; an older file without them keeps the current colours. Sample: **Sprite colours per frame** (`samples/sprite-colors-demo.asm`) reads the colour byte of every frame and sets `$07F8+n` and `$D027+n` with each animation step; the UltimateBasic template of the same name (`templates/ub-sprite-colors.ub`) does it with `sprdef` and a colour table. |
 | Selection | **Select / move**: drag a rectangle, then drag inside it to move the pixels (empty pixels are transparent); arrow keys move it by one pixel (two in multicolor), Delete clears it, Esc drops it. **Rotate 90°** (both directions) turns the selection, or the whole frame. The selection, flip, shift and rotate act on body and overlay together. |
 | Hi-res overlay | **Hi-res overlay** adds a second, single-colour hi-res sprite over every frame — the classic outline over a multicolor body. The **Layer** list picks the edited layer; the overlay is dimmed while the body is edited. On the C64 it is a separate sprite: give it a lower sprite number than the body. `.bin` and **Copy bytes** write the overlay sprites after the body's (`sprite_f1_ov_1`). |
 | Mirror all | Appends a horizontally mirrored copy of every frame (and its hitbox) — a walk cycle the other way in one click. |

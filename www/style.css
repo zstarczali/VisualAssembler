@@ -15,6 +15,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "BesciiMono";
+  src: url("assets/Bescii-Mono.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
   font-family: "C64EliteMono";
   src: url("assets/C64_Elite_Mono_v1.0-STYLE.ttf") format("truetype");
   font-display: swap;
@@ -10016,6 +10021,9 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 }
 .ed-file-menu button:hover { background: color-mix(in srgb, var(--secondary) 18%, transparent); }
 .ed-file-sep { height: 1px; background: var(--panel-border); margin: 4px 6px; }
+.de-recent[hidden] { display: none; }
+.de-recent-heading { padding: 6px 12px 2px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secondary); }
+.ed-file-menu .de-recent-item { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 18px; }
 
 /* ═══ Sprite Editor ════════════════════════════════════════ */
 .se-dialog {
@@ -10130,7 +10138,7 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 /* Right column */
 .se-right {
   width: 280px; flex-shrink: 0; border-left: 1px solid var(--panel-border);
-  background: var(--panel-strong); padding: 14px; overflow-y: auto;
+  background: var(--panel-strong); padding: 14px; overflow-y: auto; overflow-x: hidden;
   display: flex; flex-direction: column; gap: 10px;
 }
 .se-preview-wrap { display: flex; justify-content: center; }
@@ -10151,6 +10159,20 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .se-color-sw { width: 28px; height: 28px; border-radius: 2px; border: 1px solid var(--panel-border); flex-shrink: 0; }
 .se-color-name { font-family: inherit; font-size: 0.78rem; color: var(--secondary); }
 .se-color-slot--active .se-color-name { color: var(--primary); font-weight: 600; }
+.se-color-all {
+  margin-left: auto; height: 22px; min-height: 0; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--panel-border); border-radius: 2px;
+  background: var(--control-bg); color: var(--text); cursor: pointer;
+}
+.se-color-all:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.se-color-all:disabled { opacity: 0.4; cursor: default; }
+/* at the right edge of the side panel: the tooltip opens to the left and wraps */
+#sprite-editor-dialog .se-color-all[aria-label]::after {
+  left: auto; right: 0; width: max-content; max-width: 190px; white-space: normal; text-align: left;
+}
+.se-color-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .se-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
 .se-swatch { aspect-ratio: 1; border-radius: 2px; cursor: pointer; border: 2px solid transparent; box-sizing: border-box; transition: transform 0.1s; }
 .se-swatch:hover { transform: scale(1.12); }
@@ -10276,6 +10298,12 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .de-table tbody tr:hover { background: var(--surface-soft); }
 .de-table tbody tr.de-row--selected { background: color-mix(in srgb, var(--primary) 18%, transparent); }
 .de-table tbody tr.de-row--locked td { opacity: 0.7; }
+.de-table--petscii .de-name-cell { font-family: "BesciiMono", monospace; font-size: 16px; line-height: 16px; text-transform: none; letter-spacing: 0; }
+.de-pcell { display: inline-block; width: 16px; height: 16px; text-align: center; vertical-align: top; }
+/* the rows touch, so art lines join up as on the C64 */
+.de-table--petscii td { padding-top: 0; padding-bottom: 0; height: 16px; line-height: 16px; border-bottom: none; }
+.de-pcell--rev { background: var(--text); color: var(--panel); }
+.de-tool[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); }
 .de-rename-input {
   font-family: "C64Pro", monospace; font-size: 0.85rem; padding: 3px 6px; text-transform: uppercase;
   height: 24px; min-height: 0; border: 1px solid var(--primary); border-radius: 2px;
@@ -10393,6 +10421,62 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .dbe-tool--primary { color: var(--primary); }
 .dbe-tool--primary:hover { background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); }
 .dbe-body { flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.de-block-grid.de-block-grid--d81 { grid-template-columns: repeat(40, 9px); gap: 1px; }
+.de-block-grid--d81 .de-block-cell { width: 9px; height: 9px; }
+
+/* Directory art (dir-art-dialog): a C64 screen in the BESCII font, 16 px per character */
+.da-dialog { width: min(980px, 97vw); height: fit-content; max-height: 92vh; }
+.da-dialog .dbe-card { height: auto; max-height: 92vh; }
+.da-layout { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.da-screen-wrap { display: flex; flex-direction: column; gap: 8px; flex: 1 1 480px; min-width: 0; }
+.da-screen {
+  font-family: "BesciiMono", monospace; font-size: 16px; line-height: 16px;
+  background: var(--c64-blue, #40318d); color: var(--c64-light-blue, #7869c4);
+  border: 16px solid var(--c64-light-blue, #7869c4); padding: 8px 0;
+  height: calc(25 * 16px); max-height: calc(92vh - 200px); overflow: auto; outline: none;
+  font-variant-ligatures: none; font-kerning: none; white-space: nowrap;
+}
+.da-screen:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
+.da-line { height: 16px; display: block; }
+.da-line--current { background: color-mix(in srgb, var(--c64-light-blue, #7869c4) 14%, transparent); }
+.da-cell { display: inline-block; width: 16px; height: 16px; text-align: center; vertical-align: top; overflow: hidden; }
+.da-cell--edit { cursor: text; }
+.da-cell--rev { background: var(--c64-light-blue, #7869c4); color: var(--c64-blue, #40318d); }
+.da-cell--cursor { outline: 2px solid #fff; outline-offset: -1px; animation: da-blink 1s steps(1) infinite; }
+@keyframes da-blink { 50% { outline-color: transparent; } }
+.da-hint { margin: 0; font-size: 0.7rem; color: var(--secondary); }
+.da-side { display: flex; flex-direction: column; gap: 10px; flex: 0 0 300px; }
+.da-props { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: end; }
+.da-props--off { opacity: 0.45; }
+.da-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; color: var(--secondary); }
+.da-field input, .da-field select { height: 28px; min-height: 0; padding: 3px 6px; }
+.da-check { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--text); }
+.da-check input { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; box-shadow: none; flex: 0 0 auto; }
+.da-section-lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secondary); }
+.da-palette {
+  display: grid; grid-template-columns: repeat(16, 18px); gap: 1px;
+  background: var(--c64-blue, #40318d); padding: 6px; border-radius: 2px; width: max-content;
+  font-family: "BesciiMono", monospace; font-size: 16px; line-height: 16px;
+}
+.da-pal-cell {
+  width: 18px; height: 18px; min-height: 0; padding: 0; border: none; border-radius: 0;
+  background: transparent; color: var(--c64-light-blue, #7869c4); font: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: none;
+}
+.da-pal-cell:hover { outline: 1px solid #fff; }
+.dbe-tool.da-tool--active { background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); }
+.da-brush {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 4px;
+  font-family: "BesciiMono", monospace; font-size: 16px; line-height: 16px;
+  background: var(--c64-blue, #40318d); color: var(--c64-light-blue, #7869c4); border: 1px solid var(--panel-border);
+}
+.da-brush.da-cell--rev { background: var(--c64-light-blue, #7869c4); color: var(--c64-blue, #40318d); }
+.da-screen[data-tool="pen"], .da-screen[data-tool="eraser"], .da-screen[data-tool="line"],
+.da-screen[data-tool="rect"], .da-screen[data-tool="round"], .da-screen[data-tool="fill"] { cursor: crosshair; }
+.da-screen[data-tool="picker"] { cursor: copy; }
+.da-screen:not([data-tool="type"]) .da-cell--edit { cursor: inherit; }
+.da-charset-btn { width: auto; padding: 0 8px; font-family: "BesciiMono", monospace; font-size: 14px; }
+.da-status--ok { color: var(--primary); border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
 
 
 /* SID Editor */
@@ -14136,6 +14220,8 @@ html[data-theme="c64"] .va-studio { color: #ffffff; text-shadow: none; }
 .menu-recent-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-recent-empty { margin: 2px 4px; font-size: .76rem; color: var(--muted); }
 .menu-recent-sep { margin: 4px 2px; border: 0; border-top: 1px solid var(--panel-border); }
+.menu-recent-heading { margin: 6px 6px 2px; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.menu-recent-heading:first-child { margin-top: 2px; }
 .menu-recent-clear { color: var(--muted); }
 
 /* Block view: the Expert project panel as the workspace's first column (#block-project-btn) */

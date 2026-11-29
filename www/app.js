@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-291",
+  id: "va-293",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.1-ben",
+    eyebrow: "Újdonság a 2.9.3-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>MIDI a SID szerkesztőben</strong>: megjegyzi a MIDI eszközt, és legközelebb magától csatlakozik; jobb klikk egy tekerőn vagy a Play / Stop / Record / Undo gombon → <strong>MIDI tanítás</strong>, és a vezérlő tekerője, csúszkája, gombja vagy padja irányítja. A hozzárendelések a beállításokba mentődnek.</li><li><strong>MIDI fájlok</strong>: a dal exportálható <strong>.mid</strong> fájlba, és .mid fájl importálható dallá (sávválasztás, sorok ütemenként, hangszer sávonként).</li><li><strong>Beépített ACME</strong> az Oscar64 mellett, és ACME kapcsolók a Beállításokban (verbose, strict, típusellenőrzés, címke-behúzás). A <strong>Build info</strong> megmutatja a fordítót, a verzióját, a kapcsolókat, a PRG-t és a fordító kimenetét.</li><li><strong>Recent menü törlése</strong>, és a Blokkok gomb le van tiltva, ha a projekt csak Expert módú. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71 és D81, directory-kép</strong>: a lemezszerkesztő 1571-es és 1581-es lemezképet is kezel, és a directoryt PETSCII karakterenként szerkesztheted (BESCII font, art sorok, palettával).</li><li><strong>Sprite szín frame-enként</strong>: a Sprite szerkesztőben minden frame-nek saját sprite színe van; a Sprite szín melletti gomb az aktuális színt minden frame-re átadja. Az MC1 / MC2 és a háttér közös marad, mint a VIC-II-n.</li><li><strong>Színek a .bin-ben</strong>: a mentés a sprite 64. bájtjába írja a színt és a multicolor jelzőt (mint a SpritePad), a fájl mérete nem változik; betöltéskor visszajönnek.</li><li><strong>UltimateBasic export</strong>: eltérő frame-színeknél az animáció a <code>$D027</code>-et is lépteti.</li><li><strong>Új minta</strong>: Példák → Sprite-ok → <strong>Sprite színek frame-enként</strong>, és ugyanez UltimateBasic sablonként (Új → Sablonból…).</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.1",
+    eyebrow: "New in 2.9.3",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>MIDI in the SID Editor</strong>: the MIDI device is remembered and connected by itself next time; right-click a knob or the Play / Stop / Record / Undo buttons → <strong>MIDI Learn</strong>, and your controller's knobs, faders, buttons and pads drive them. The mappings are saved in the settings.</li><li><strong>MIDI files</strong>: export the song as a <strong>.mid</strong> file, and import a .mid file as a song (pick the tracks, rows per beat, an instrument per track).</li><li><strong>ACME built in</strong> next to Oscar64, and ACME switches in Settings (verbose, strict, type checks, label indent). <strong>Build info</strong> shows the compiler, its version, the switches, the PRG and the compiler's output.</li><li><strong>Clear the Recent menu</strong>, and the Blocks button is disabled when a project is Expert mode only. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71, D81 and directory art</strong>: the Disk Editor handles 1571 and 1581 disk images too, and the directory can be edited PETSCII character by character (BESCII font, art lines, with a palette).</li><li><strong>Sprite colour per frame</strong>: in the Sprite Editor every frame has its own sprite colour; the button next to Sprite colour gives the current colour to every frame. Multicolor 1 / 2 and the background stay shared, as on the VIC-II.</li><li><strong>Colours in the .bin</strong>: saving writes the colour and the multicolor flag into the 64th byte of each sprite (as SpritePad does), the file size stays the same; loading brings them back.</li><li><strong>UltimateBasic export</strong>: with different frame colours the animation steps <code>$D027</code> too.</li><li><strong>New sample</strong>: Samples → Sprites → <strong>Sprite colours per frame</strong>, and the same as an UltimateBasic template (New → From template…).</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.1",
+    eyebrow: "Novedad en la 2.9.3",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>MIDI en el editor SID</strong>: recuerda el dispositivo MIDI y se conecta solo la próxima vez; clic derecho en un mando o en los botones Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, y los mandos, faders, botones y pads de tu controlador los manejan. Las asignaciones se guardan en la configuración.</li><li><strong>Archivos MIDI</strong>: exporta la canción como archivo <strong>.mid</strong> e importa un archivo .mid como canción (elige las pistas, filas por pulso, un instrumento por pista).</li><li><strong>ACME integrado</strong> junto a Oscar64, y opciones de ACME en Configuración (verbose, strict, comprobación de tipos, sangría de etiquetas). <strong>Build info</strong> muestra el compilador, su versión, las opciones, el PRG y la salida del compilador.</li><li><strong>Borrar el menú Recientes</strong>, y el botón Bloques se desactiva cuando el proyecto es solo modo Experto. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71, D81 y arte del directorio</strong>: el editor de discos también maneja imágenes 1571 y 1581, y el directorio se edita carácter PETSCII a carácter (fuente BESCII, líneas de arte, con paleta).</li><li><strong>Color de sprite por fotograma</strong>: en el editor de sprites cada fotograma tiene su propio color; el botón junto a Color sprite aplica el color actual a todos los fotogramas. Multicolor 1 / 2 y el fondo siguen compartidos, como en el VIC-II.</li><li><strong>Colores en el .bin</strong>: al guardar, el color y el indicador multicolor van al byte 64 de cada sprite (como en SpritePad), el tamaño del archivo no cambia; al cargar se recuperan.</li><li><strong>Exportación a UltimateBasic</strong>: con colores distintos por fotograma, la animación también cambia <code>$D027</code>.</li><li><strong>Nuevo ejemplo</strong>: Ejemplos → Sprites → <strong>Colores de sprite por fotograma</strong>, y lo mismo como plantilla de UltimateBasic (Nuevo → Desde plantilla…).</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.1",
+    eyebrow: "Neu in 2.9.3",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>MIDI im SID-Editor</strong>: das MIDI-Gerät wird gemerkt und beim nächsten Mal automatisch verbunden; Rechtsklick auf einen Regler oder die Tasten Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, dann steuern Regler, Fader, Tasten und Pads deines Controllers sie. Die Zuordnungen werden in den Einstellungen gespeichert.</li><li><strong>MIDI-Dateien</strong>: den Song als <strong>.mid</strong>-Datei exportieren und eine .mid-Datei als Song importieren (Spuren wählen, Zeilen pro Schlag, ein Instrument pro Spur).</li><li><strong>ACME eingebaut</strong> neben Oscar64, und ACME-Schalter in den Einstellungen (verbose, strict, Typprüfung, Label-Einrückung). <strong>Build-Info</strong> zeigt Compiler, Version, Schalter, PRG und die Ausgabe des Compilers.</li><li><strong>Recent-Menü leeren</strong>, und die Blöcke-Taste ist gesperrt, wenn ein Projekt nur den Expert-Modus nutzt. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71, D81 und Directory-Art</strong>: der Disk-Editor kann auch 1571- und 1581-Images, und das Directory lässt sich Zeichen für Zeichen in PETSCII bearbeiten (Font BESCII, Art-Zeilen, mit Palette).</li><li><strong>Sprite-Farbe pro Frame</strong>: im Sprite-Editor hat jeder Frame seine eigene Sprite-Farbe; die Taste neben Sprite-Farbe überträgt die aktuelle Farbe auf alle Frames. Multicolor 1 / 2 und der Hintergrund bleiben gemeinsam, wie beim VIC-II.</li><li><strong>Farben in der .bin</strong>: beim Speichern kommen Farbe und Multicolor-Flag ins 64. Byte jedes Sprites (wie bei SpritePad), die Dateigröße bleibt gleich; beim Laden kommen sie zurück.</li><li><strong>UltimateBasic-Export</strong>: bei unterschiedlichen Frame-Farben schaltet die Animation auch <code>$D027</code> weiter.</li><li><strong>Neues Beispiel</strong>: Beispiele → Sprites → <strong>Sprite-Farben pro Frame</strong>, dasselbe als UltimateBasic-Vorlage (Neu → Aus Vorlage…).</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.1",
+    eyebrow: "Nieuw in 2.9.3",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>MIDI in de SID-editor</strong>: het MIDI-apparaat wordt onthouden en de volgende keer vanzelf verbonden; rechtsklik op een knop of op Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, en de knoppen, faders, toetsen en pads van je controller bedienen ze. De koppelingen worden in de instellingen bewaard.</li><li><strong>MIDI-bestanden</strong>: exporteer het nummer als <strong>.mid</strong>-bestand en importeer een .mid-bestand als nummer (kies de sporen, rijen per tel, een instrument per spoor).</li><li><strong>ACME ingebouwd</strong> naast Oscar64, en ACME-opties in Instellingen (verbose, strict, typecontrole, label-inspringing). <strong>Build-info</strong> toont de compiler, de versie, de opties, het PRG en de uitvoer van de compiler.</li><li><strong>Recent-menu wissen</strong>, en de knop Blokken is uitgeschakeld als een project alleen Expert-modus is. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71, D81 en directory-art</strong>: de schijfeditor kan ook 1571- en 1581-images aan, en de directory is per PETSCII-teken te bewerken (lettertype BESCII, art-regels, met palet).</li><li><strong>Spritekleur per frame</strong>: in de sprite-editor heeft elk frame een eigen spritekleur; de knop naast Hoofdkleur geeft de huidige kleur aan alle frames. Multicolor 1 / 2 en de achtergrond blijven gedeeld, zoals op de VIC-II.</li><li><strong>Kleuren in de .bin</strong>: bij opslaan gaan de kleur en de multicolor-vlag in de 64e byte van elke sprite (zoals SpritePad), de bestandsgrootte blijft gelijk; bij laden komen ze terug.</li><li><strong>UltimateBasic-export</strong>: met verschillende framekleuren schakelt de animatie ook <code>$D027</code>.</li><li><strong>Nieuw voorbeeld</strong>: Voorbeelden → Sprites → <strong>Spritekleuren per frame</strong>, en hetzelfde als UltimateBasic-sjabloon (Nieuw → Uit sjabloon…).</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.1",
+    eyebrow: "Nowość w 2.9.3",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>MIDI w edytorze SID</strong>: urządzenie MIDI jest zapamiętywane i następnym razem łączy się samo; kliknij prawym przyciskiem pokrętło lub przyciski Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, a pokrętła, suwaki, przyciski i pady kontrolera będą nimi sterować. Przypisania zapisują się w ustawieniach.</li><li><strong>Pliki MIDI</strong>: eksport utworu do pliku <strong>.mid</strong> i import pliku .mid jako utworu (wybór ścieżek, wierszy na uderzenie, instrument na ścieżkę).</li><li><strong>Wbudowany ACME</strong> obok Oscar64 i przełączniki ACME w Ustawieniach (verbose, strict, sprawdzanie typów, wcięcia etykiet). <strong>Build info</strong> pokazuje kompilator, jego wersję, przełączniki, PRG i wyjście kompilatora.</li><li><strong>Czyszczenie menu Ostatnie</strong>, a przycisk Bloki jest wyłączony, gdy projekt działa tylko w trybie Expert. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71, D81 i grafika katalogu</strong>: edytor dysków obsługuje też obrazy 1571 i 1581, a katalog można edytować znak po znaku w PETSCII (czcionka BESCII, wiersze grafiki, z paletą).</li><li><strong>Kolor sprite'a na klatkę</strong>: w edytorze sprite'ów każda klatka ma własny kolor; przycisk obok Kolor sprite'a przenosi bieżący kolor na wszystkie klatki. Multicolor 1 / 2 i tło pozostają wspólne, jak w VIC-II.</li><li><strong>Kolory w .bin</strong>: zapis umieszcza kolor i znacznik multicolor w 64. bajcie każdego sprite'a (jak SpritePad), rozmiar pliku się nie zmienia; wczytanie je przywraca.</li><li><strong>Eksport do UltimateBasic</strong>: przy różnych kolorach klatek animacja zmienia też <code>$D027</code>.</li><li><strong>Nowy przykład</strong>: Przykłady → Sprite'y → <strong>Kolory sprite'a na klatkę</strong>, oraz to samo jako szablon UltimateBasic (Nowy → Z szablonu…).</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.1",
+    eyebrow: "Novità nella 2.9.3",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>MIDI nell'editor SID</strong>: il dispositivo MIDI viene ricordato e la volta successiva si collega da solo; clic destro su una manopola o sui pulsanti Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, e manopole, fader, pulsanti e pad del controller li comandano. Le assegnazioni vengono salvate nelle impostazioni.</li><li><strong>File MIDI</strong>: esporta il brano come file <strong>.mid</strong> e importa un file .mid come brano (scelta delle tracce, righe per battito, uno strumento per traccia).</li><li><strong>ACME integrato</strong> accanto a Oscar64, e opzioni di ACME nelle Impostazioni (verbose, strict, controllo dei tipi, rientro delle etichette). <strong>Build info</strong> mostra il compilatore, la versione, le opzioni, il PRG e l'output del compilatore.</li><li><strong>Svuota il menu Recenti</strong>, e il pulsante Blocchi è disattivato quando un progetto è solo in modalità Expert. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>D71, D81 e directory art</strong>: l'editor dischi gestisce anche immagini 1571 e 1581, e la directory si modifica carattere PETSCII per carattere (font BESCII, righe di arte, con tavolozza).</li><li><strong>Colore sprite per frame</strong>: nell'editor sprite ogni frame ha il proprio colore; il pulsante accanto a Colore sprite applica il colore attuale a tutti i frame. Multicolore 1 / 2 e lo sfondo restano condivisi, come sul VIC-II.</li><li><strong>Colori nel .bin</strong>: il salvataggio scrive colore e flag multicolore nel 64° byte di ogni sprite (come SpritePad), la dimensione del file non cambia; al caricamento tornano.</li><li><strong>Esportazione UltimateBasic</strong>: con colori diversi per frame l'animazione cambia anche <code>$D027</code>.</li><li><strong>Nuovo esempio</strong>: Esempi → Sprite → <strong>Colori sprite per frame</strong>, e lo stesso come modello UltimateBasic (Nuovo → Da modello…).</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -2737,6 +2737,7 @@ function setupDraggableEditorDialogs() {
     ["memory-float-dialog", ".mem-float-hdr"],
     ["d64-editor-dialog", ".de-hdr"],
     ["d64-block-editor-dialog", ".dbe-hdr"],
+    ["dir-art-dialog", ".dbe-hdr"],
     ["project-snapshot-dialog", ".project-snapshot-hdr"],
     ["support-dialog", ".support-hdr"],
     ["tut-editor-dialog", ".te-hdr"],
@@ -4064,6 +4065,24 @@ function applyTranslations() {
     document.getElementById("de-gen-include")?.setAttribute("aria-label", t("d64EditorGenerateInclude"));
     setText("#de-drop-hint", t("d64EditorDropHint"));
     document.getElementById("de-blocks-toggle")?.setAttribute("aria-label", t("d64EditorBlocksToggle"));
+    document.getElementById("de-dirart")?.setAttribute("aria-label", t("dirArtOpen"));
+    document.getElementById("de-petscii")?.setAttribute("aria-label", t("d64EditorPetscii"));
+    setText("#da-title", t("dirArtTitle"));
+    [["da-undo", "dirArtUndo"], ["da-redo", "dirArtRedo"], ["da-add-line", "dirArtAddLine"], ["da-del-line", "dirArtDelLine"],
+      ["da-up", "dirArtUp"], ["da-down", "dirArtDown"], ["da-write", "dirArtWrite"],
+      ["da-tool-type", "dirArtToolType"], ["da-tool-pen", "dirArtToolPen"], ["da-tool-eraser", "dirArtToolEraser"],
+      ["da-tool-picker", "dirArtToolPicker"], ["da-tool-line", "dirArtToolLine"], ["da-tool-rect", "dirArtToolRect"],
+      ["da-tool-fill", "dirArtToolFill"], ["da-tool-round", "dirArtToolRound"], ["da-dup-line", "dirArtDupLine"], ["da-clear-line", "dirArtClearLine"],
+      ["da-center", "dirArtCenter"], ["da-rotl", "dirArtRotLeft"], ["da-rotr", "dirArtRotRight"]].forEach(function(p) {
+      document.getElementById(p[0])?.setAttribute("aria-label", t(p[1]));
+    });
+    document.getElementById("da-charset")?.setAttribute("aria-label", t(_da && _da.lower ? "dirArtCharsetLower" : "dirArtCharsetUpper"));
+    setText("#da-props-lbl", t("dirArtLineProps"));
+    setText("#da-blocks-lbl", t("dirArtBlocks"));
+    setText("#da-type-lbl", t("dirArtType"));
+    setText("#da-closed-lbl", t("dirArtClosed"));
+    setText("#da-locked-lbl", t("dirArtLocked"));
+    setText("#da-hint", t("dirArtHint"));
     setText(".dbe-title", t("d64BlockEditorTitle"));
     setText("#de-block-warning", t("d64BlockWarning"));
     setText("#de-block-legend-free", t("d64BlockLegendFree"));
@@ -4258,6 +4277,7 @@ function applyTranslations() {
   if (sampleOptions[37]) sampleOptions[37].textContent = t("sampleUltimateTurboDemo");
   if (sampleOptions[38]) sampleOptions[38].textContent = t("sampleUltimateBoxDemo");
   if (sampleOptions[39]) sampleOptions[39].textContent = t("sampleU64PaletteDemo");
+  if (sampleOptions[40]) sampleOptions[40].textContent = t("sampleSpriteColorsDemo");
 
   updateThemeToggleLabel();
   refreshCategoryOptions();
@@ -10113,6 +10133,7 @@ async function _ubOpen(addToProject = false) {
   if (!result || result.canceled) return;
   if (!result.ok) { _ubSetStatus(result.error || "Open failed", true); return; }
   const tab = _ubCreateFileTab(result.filePath || "", result.content || "");
+  _studioRememberFile(result.filePath);
   if (addToProject) {
     if (!_ubProjectData) _ubProjectData = { name: "New UltimateBasic project", files: [], startupFile: null, _projPath: null };
     _ubAddProjectFile(result.filePath || "");
@@ -11280,6 +11301,7 @@ async function _expertLoadAsm() {
     }
 
     const name = await _expertLoadAsmFromPath(res.filePath, res.content);
+    _studioRememberFile(res.filePath);
     _expertSetStatus(t("vasmLoadedStatus") + ": " + name, "ok");
   } catch (e) {
     _expertSetStatus(t("vasmLoadError") + ": " + String(e), "error");
@@ -17041,6 +17063,41 @@ function _studioForgetProject(path) {
   localStorage.setItem(_STUDIO_RECENT, JSON.stringify(_studioRecent().filter(p => _normFilePath(p.path) !== _normFilePath(path))));
 }
 
+// Recent source files (Menu → File → Open recent, below the projects): the files opened one by one
+// (Load .asm, Load .ub, the C Open button, an entry of this list), not the files of an opened project.
+// localStorage c64va-recent-files: [{path, name, kind}], kind = asm | ub | c (_studioEditorOf).
+const _STUDIO_RECENT_FILES = "c64va-recent-files";
+function _studioRecentFiles() {
+  try {
+    const list = JSON.parse(localStorage.getItem(_STUDIO_RECENT_FILES) || "[]");
+    return Array.isArray(list) ? list.filter(f => f && typeof f.path === "string") : [];
+  } catch (_) { return []; }
+}
+function _studioRememberFile(path) {
+  if (!path) return;
+  const kind = _studioEditorOf(path);
+  if (!kind) return;
+  const name = String(path).replace(/\\/g, "/").split("/").pop();
+  const list = _studioRecentFiles().filter(f => _normFilePath(f.path) !== _normFilePath(path));
+  list.unshift({ path, name, kind });
+  try { localStorage.setItem(_STUDIO_RECENT_FILES, JSON.stringify(list.slice(0, 12))); } catch (_) {}
+}
+function _studioForgetFile(path) {
+  try { localStorage.setItem(_STUDIO_RECENT_FILES, JSON.stringify(_studioRecentFiles().filter(f => _normFilePath(f.path) !== _normFilePath(path)))); } catch (_) {}
+}
+async function _studioOpenRecentFile(item) {
+  const read = item.kind === "c" ? null : await window.electronAPI?.readTextFile?.(item.path);
+  if (read && !read.ok) {
+    _studioForgetFile(item.path);
+    showViceToast?.(tf("cannotOpen", { error: read.error || item.path }), true);
+    return false;
+  }
+  const ok = await _studioOpenForeign(item.path, null);
+  if (ok) _studioRememberFile(item.path);
+  return ok;
+}
+globalThis._studioRememberFile = _studioRememberFile;
+
 function _studioProjectKind(proj) {
   if (proj?.app === "oscar64") return "c";
   if (_projIsUb(proj)) return "ub";
@@ -17748,7 +17805,7 @@ const _SAMPLE_CATEGORIES = [
   ["sampleCatBasics", ["basic-colors", "clear-screen", "label-border", "text-demo", "lowercase-text-demo", "name-input-demo", "10-print"]],
   ["sampleCatMacros", ["macro-demo", "macro-test", "macro-showcase", "loop-demo", "hello-loop-demo", "push-pull-demo", "if-else", "runtime-if-demo", "user-macro-demo"]],
   ["sampleCatGraphics", ["setpixel-demo", "bitmap-demo", "rand-lines-demo", "box", "scroll-text-demo", "map-copy-demo"]],
-  ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
+  ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "sprite-colors-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
   ["sampleCatFiles", ["incbin-demo", "loadfile-demo", "exo-multicolor-demo", "include-demo"]],
   ["sampleCatMusic", ["sid-demo", "sid-direct-demo"]],
   ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "u64-palette-demo"]]
@@ -23907,15 +23964,23 @@ function _studioRenderMenuRecent() {
   const host = document.getElementById("menu-recent-projects");
   if (!host) return;
   const list = _studioRecent().slice(0, 8);
+  const files = _studioRecentFiles().slice(0, 8);
   const badge = { asm: ["expert", "ASM"], acme: ["expert", "ACME"], ub: ["ub", "UB"], c: ["oscar", "C"], blk: ["block", "BLK"] };
   host.innerHTML = "";
-  if (!list.length) {
+  if (!list.length && !files.length) {
     const empty = document.createElement("p");
     empty.className = "menu-recent-empty";
     empty.textContent = t("startNoRecent");
     host.appendChild(empty);
     return;
   }
+  const heading = (key) => {
+    const h = document.createElement("p");
+    h.className = "menu-recent-heading";
+    h.textContent = t(key);
+    host.appendChild(h);
+  };
+  if (list.length && files.length) heading("menuRecentProjects");
   for (const item of list) {
     const [cls, text] = badge[item.kind] || badge.asm;
     const btn = document.createElement("button");
@@ -23931,7 +23996,23 @@ function _studioRenderMenuRecent() {
     });
     host.appendChild(btn);
   }
-  // Clear recent: empties the list (menu and start window); the menu then closes like after any entry.
+  if (files.length) heading("menuRecentFiles");
+  for (const item of files) {
+    const [cls, text] = badge[item.kind] || badge.asm;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "secondary menu-item-tooltip menu-recent-item";
+    btn.setAttribute("aria-label", item.path);
+    btn.setAttribute("role", "menuitem");
+    btn.innerHTML = `<span class="tab-lang tab-lang--${cls}" aria-hidden="true">${text}</span><span class="menu-recent-name">${_escHtml(item.name || item.path)}</span>`;
+    btn.addEventListener("click", async () => {
+      _studioRecentFlyout(false);
+      document.querySelector(".control-menu")?.removeAttribute("open");
+      await _studioOpenRecentFile(item);
+    });
+    host.appendChild(btn);
+  }
+  // Clear recent: empties the lists (menu and start window); the menu then closes like after any entry.
   const sep = document.createElement("hr");
   sep.className = "menu-recent-sep";
   host.appendChild(sep);
@@ -23942,6 +24023,7 @@ function _studioRenderMenuRecent() {
   clear.textContent = t("menuClearRecent");
   clear.addEventListener("click", () => {
     localStorage.removeItem(_STUDIO_RECENT);
+    localStorage.removeItem(_STUDIO_RECENT_FILES);
     _studioRecentFlyout(false);
     _studioRenderRecent();
   });
@@ -24929,7 +25011,12 @@ const _d64EdState = {
   blockBytes: null,     // whole disk image, cached while block mode is on
   blockTrack: 1,
   blockSector: 0,
-  blockFreeSet: null    // Set of "track:sector" strings free per the BAM
+  blockFreeSet: null,   // Set of "track:sector" strings free per the BAM
+  blockGeom: null,      // _diskGeom of the image (D64 / D71 / D81)
+  // PETSCII view of the directory table (#de-petscii, c64va-d64-petscii): the names come from the
+  // image's raw entries (rawDir = _dirArtRead), shown in the BESCII font; c1541's list is ASCII
+  petscii: false,
+  rawDir: null
 };
 
 function _d64EdSetError(msg) {
@@ -24957,6 +25044,7 @@ function _d64EdSetToolbarEnabled() {
   set("de-save-as", hasDisk);
   set("de-gen-include", hasDisk && _d64EdState.entries.length > 0);
   set("de-blocks-toggle", hasDisk);
+  set("de-dirart", hasDisk);
 }
 
 function _d64EdUpdateHeader() {
@@ -24989,7 +25077,9 @@ function _d64EdRenderEntries() {
     empty.textContent = hasDisk ? t("d64EditorEmptyDisk") : t("d64EditorEmpty");
   }
 
-  _d64EdState.entries.forEach(function(entry) {
+  const petsciiRows = _d64EdState.petscii && _d64EdState.rawDir && _d64EdState.rawDir.entries.length === _d64EdState.entries.length;
+  if (table) table.classList.toggle("de-table--petscii", !!petsciiRows);
+  _d64EdState.entries.forEach(function(entry, index) {
     const tr = document.createElement("tr");
     tr.dataset.name = entry.name;
     if (entry.locked) tr.classList.add("de-row--locked");
@@ -24997,8 +25087,13 @@ function _d64EdRenderEntries() {
     const tdBlocks = document.createElement("td");
     tdBlocks.textContent = String(entry.blocks);
     const tdName = document.createElement("td");
-    tdName.textContent = entry.name;
     tdName.className = "de-name-cell";
+    const raw = petsciiRows ? _d64EdState.rawDir.entries[index] : null;
+    if (raw) {
+      const name = raw.slice(5, 21);
+      const end = name.indexOf(0xA0);
+      tdName.innerHTML = _petsciiHtml(end < 0 ? name : name.slice(0, end));
+    } else tdName.textContent = entry.name;
     const tdType = document.createElement("td");
     tdType.textContent = entry.type;
     tr.appendChild(tdBlocks); tr.appendChild(tdName); tr.appendChild(tdType);
@@ -25029,6 +25124,13 @@ async function _d64EdReload() {
   _d64EdState.entries = Array.isArray(res.entries) ? res.entries : [];
   if (_d64EdState.selected && !_d64EdState.entries.some(function(e) { return e.name === _d64EdState.selected; })) {
     _d64EdState.selected = null;
+  }
+  _d64EdState.rawDir = null;
+  if (_d64EdState.petscii) {
+    try {
+      const raw = await window.electronAPI.readBinFile(_d64EdState.path);
+      if (raw && raw.ok && raw.bytes) _d64EdState.rawDir = _dirArtRead(Array.from(raw.bytes), _d64EdState.origPath || _d64EdState.path);
+    } catch (_) { /* the ASCII list stays */ }
   }
   _d64EdRenderEntries();
   // Keep the raw block cache honest if a directory-level op (add/delete/
@@ -25305,19 +25407,72 @@ async function _d64EdBackupDisk(path) {
   }
 }
 
+// Recent disk images of the Disk Editor (Files ▾ → below Open disk…): c64va-d64-recent, paths, newest first.
+const _D64_RECENT = "c64va-d64-recent";
+function _d64EdRecent() {
+  try {
+    const list = JSON.parse(localStorage.getItem(_D64_RECENT) || "[]");
+    return Array.isArray(list) ? list.filter(p => typeof p === "string") : [];
+  } catch (_) { return []; }
+}
+function _d64EdRemember(path, forget = false) {
+  if (!path) return;
+  const list = _d64EdRecent().filter(p => _normFilePath(p) !== _normFilePath(path));
+  if (!forget) list.unshift(path);
+  try { localStorage.setItem(_D64_RECENT, JSON.stringify(list.slice(0, 10))); } catch (_) {}
+}
+function _d64EdRenderRecent() {
+  const host = document.getElementById("de-recent");
+  if (!host) return;
+  const list = _d64EdRecent();
+  host.innerHTML = "";
+  host.hidden = !list.length;
+  if (!list.length) return;
+  const h = document.createElement("div");
+  h.className = "de-recent-heading";
+  h.textContent = t("d64EditorRecent");
+  host.appendChild(h);
+  list.forEach(function(path) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "de-recent-item";
+    b.textContent = path.split(/[\\/]/).pop();
+    b.setAttribute("aria-label", path);
+    b.addEventListener("click", function() {
+      host.closest(".ed-file-menu").hidden = true;
+      _d64EdOpenPath(path);
+    });
+    host.appendChild(b);
+  });
+  const sep = document.createElement("div");
+  sep.className = "ed-file-sep";
+  host.appendChild(sep);
+}
+
 async function _d64EdOpen() {
   if (_d64EdState.dirty && !await _showConfirm(t("d64EditorUnsavedConfirm"))) return;
-  const api = window.electronAPI;
-  const picked = await api.chooseD64Open(_d64ModeWorkingFolder());
+  const picked = await window.electronAPI.chooseD64Open(_d64ModeWorkingFolder());
   if (!picked || picked.canceled) return;
+  await _d64EdOpenPath(picked.filePath, true);
+}
+
+// Opens a disk image into a fresh working copy; asked = the unsaved question was already answered.
+async function _d64EdOpenPath(filePath, asked = false) {
+  if (!asked && _d64EdState.dirty && !await _showConfirm(t("d64EditorUnsavedConfirm"))) return;
+  const api = window.electronAPI;
+  const readRes = await api.readBinFile(filePath);
+  if (!readRes || !readRes.ok || !readRes.bytes) {
+    _d64EdSetError((readRes && readRes.error) || t("d64EditorLoadFailed"));
+    _d64EdRemember(filePath, true);
+    return;
+  }
   await _d64EdCleanupTemp();
-  const tempPath = _d64EdTempPathFor(picked.filePath);
-  const readRes = await api.readBinFile(picked.filePath);
-  if (!readRes || !readRes.ok || !readRes.bytes) { _d64EdSetError((readRes && readRes.error) || t("d64EditorLoadFailed")); return; }
+  const tempPath = _d64EdTempPathFor(filePath);
   const writeRes = await api.writeBinFile(tempPath, readRes.bytes);
   if (!writeRes || !writeRes.ok) { _d64EdSetError((writeRes && writeRes.error) || t("d64EditorLoadFailed")); return; }
+  _d64EdRemember(filePath);
   _d64EdState.path = tempPath;
-  _d64EdState.origPath = picked.filePath;
+  _d64EdState.origPath = filePath;
   _d64EdState.dirty = false;
   _d64EdState.selected = null;
   _d64EdState.addresses = {};
@@ -25334,7 +25489,8 @@ async function _d64EdNew() {
   const api = window.electronAPI;
   const picked = await api.chooseD64New(_d64ModeWorkingFolder());
   if (!picked || picked.canceled) return;
-  const stem = (picked.filePath.split(/[\\/]/).pop() || "disk").replace(/\.d64$/i, "");
+  if (!/\.d(64|71|81)$/i.test(picked.filePath)) picked.filePath += ".d64";
+  const stem = (picked.filePath.split(/[\\/]/).pop() || "disk").replace(/\.d(64|71|81)$/i, "");
   const res = await api.d64Format(picked.filePath, stem);
   if (!res || !res.ok) { _d64EdSetError((res && res.error) || t("d64EditorFormatFailed")); return; }
   await _d64EdCleanupTemp();
@@ -25347,6 +25503,7 @@ async function _d64EdNew() {
   if (readRes && readRes.ok && readRes.bytes) await api.writeBinFile(tempPath, readRes.bytes);
   _d64EdState.path = (readRes && readRes.ok) ? tempPath : picked.filePath;
   _d64EdState.origPath = picked.filePath;
+  _d64EdRemember(picked.filePath);
   _d64EdState.dirty = false;
   _d64EdState.selected = null;
   _d64EdState.addresses = {};
@@ -25368,6 +25525,7 @@ async function _d64EdSaveAs() {
   const res = await api.d64CopyAs(_d64EdState.path, picked.filePath);
   if (!res || !res.ok) { _d64EdSetError((res && res.error) || t("d64EditorSaveAsFailed")); return; }
   _d64EdState.origPath = picked.filePath;
+  _d64EdRemember(picked.filePath);
   _d64EdState.dirty = false;
   await _d64EdReload();
 }
@@ -25441,7 +25599,7 @@ async function _d64EdGenerateInclude() {
   const header = `; ${_d64EdState.diskName ? _d64EdState.diskName.toUpperCase() + " -- " : ""}${diskFile}\n; generated by C64 Visual Assembler D64 Editor\n`;
   const text = header + lines.join("\n") + "\n";
   const bytes = Array.from(new TextEncoder().encode(text));
-  const stem = diskFile.replace(/\.d64$/i, "");
+  const stem = diskFile.replace(/\.d(64|71|81)(\.editing\.tmp)?$/i, "");
   await _saveBinFile(bytes, stem + ".inc");
 }
 
@@ -25467,44 +25625,105 @@ const D64_TRACK_SECTORS = (() => {
   return counts;
 })();
 
-function _d64BlockTrackCount(byteLength) {
-  return byteLength >= 196608 ? 40 : 35; // 174848 = 35 tracks, 196608 = 40 tracks
+// ── D64 / D71 / D81 geometry ──
+// D71 = two 1541 sides (tracks 36-70 repeat the zones of 1-35; the second side's BAM bitmaps
+// live at 53/0, their free counts at 18/0 $DD+). D81 = 80 tracks x 40 sectors, header 40/0,
+// BAM 40/1 (tracks 1-40) and 40/2 (41-80), 6 bytes per track from $10, directory from 40/3.
+// The kind comes from the size (an "<image>.editing.tmp" copy has no telling extension).
+function _diskKindOf(byteLength, name = "") {
+  const ext = String(name).toLowerCase().replace(/\.editing\.tmp$/, "").match(/\.(d64|d71|d81)$/);
+  if (ext) return ext[1];
+  if (byteLength === 349696 || byteLength === 351062) return "d71";
+  if (byteLength === 819200 || byteLength === 822400) return "d81";
+  return "d64";
+}
+function _diskGeom(byteLength, name = "") {
+  const kind = _diskKindOf(byteLength, name);
+  if (kind === "d81") {
+    return { kind, tracks: 80, spt: () => 40, dirTrack: 40, header: [40, 0], firstDir: [40, 3],
+      nameOff: 0x04, idOff: 0x16, system: [[40, 0], [40, 1], [40, 2]] };
+  }
+  if (kind === "d71") {
+    return { kind, tracks: 70, spt: (t) => D64_TRACK_SECTORS[t > 35 ? t - 35 : t] || 0, dirTrack: 18, header: [18, 0],
+      firstDir: [18, 1], nameOff: 0x90, idOff: 0xA2, system: [[18, 0], [53, 0]] };
+  }
+  return { kind: "d64", tracks: byteLength >= 196608 ? 40 : 35, spt: (t) => D64_TRACK_SECTORS[t] || 0, dirTrack: 18,
+    header: [18, 0], firstDir: [18, 1], nameOff: 0x90, idOff: 0xA2, system: [[18, 0]] };
 }
 
-function _d64BlockOffset(track, sector) {
+function _d64BlockTrackCount(byteLength) {
+  return _diskGeom(byteLength).tracks; // D64: 174848 = 35 tracks, 196608 = 40; D71 70, D81 80
+}
+
+function _d64BlockOffset(track, sector, geom = null) {
   let offset = 0;
-  for (let t = 1; t < track; t++) offset += (D64_TRACK_SECTORS[t] || 0) * 256;
+  for (let t = 1; t < track; t++) offset += (geom ? geom.spt(t) : D64_TRACK_SECTORS[t] || 0) * 256;
   return offset + sector * 256;
 }
 
-// BAM (Block Availability Map) lives at track 18, sector 0. Per-track entry
-// is 4 bytes starting at offset 4: 1 free-count byte + a 3-byte (24-bit)
-// bitmap, bit N of that bitmap set = sector N is free.
-function _d64ParseBam(bytes) {
-  const bamOffset = _d64BlockOffset(18, 0);
+// Where the BAM keeps track t: { count: offset of the free count, map: offset of the bitmap }.
+// D64 / D71 side 1: 18/0, 4 bytes per track from offset 4 (count + 3 bitmap bytes);
+// D71 side 2: counts at 18/0 $DD+, bitmaps 3 bytes per track at 53/0; D81: 6 bytes per track.
+function _diskBamEntry(geom, t) {
+  if (geom.kind === "d81") {
+    const off = _d64BlockOffset(40, t <= 40 ? 1 : 2, geom) + 0x10 + ((t - 1) % 40) * 6;
+    return { count: off, map: off + 1 };
+  }
+  const bam = _d64BlockOffset(18, 0, geom);
+  if (geom.kind === "d71" && t > 35) return { count: bam + 0xDD + (t - 36), map: _d64BlockOffset(53, 0, geom) + (t - 36) * 3 };
+  return { count: bam + 4 + (t - 1) * 4, map: bam + 4 + (t - 1) * 4 + 1 };
+}
+
+// BAM (Block Availability Map): bit N of a track's bitmap set = sector N is free.
+function _d64ParseBam(bytes, geom = null) {
+  const g = geom || _diskGeom(bytes.length);
   const free = new Set();
-  for (let t = 1; t <= 35; t++) {
-    const entryOffset = bamOffset + 4 + (t - 1) * 4;
-    const bitmap = [bytes[entryOffset + 1] || 0, bytes[entryOffset + 2] || 0, bytes[entryOffset + 3] || 0];
-    const total = D64_TRACK_SECTORS[t] || 0;
+  const bamTracks = g.kind === "d64" ? Math.min(35, g.tracks) : g.tracks;
+  for (let t = 1; t <= bamTracks; t++) {
+    const { map } = _diskBamEntry(g, t);
+    const total = g.spt(t);
     for (let s = 0; s < total; s++) {
-      const byteIdx = (s / 8) | 0, bit = s % 8;
-      if ((bitmap[byteIdx] >> bit) & 1) free.add(t + ":" + s);
+      if (((bytes[map + (s >> 3)] || 0) >> (s & 7)) & 1) free.add(t + ":" + s);
     }
   }
   return free;
 }
 
+// Free blocks as the directory listing counts them: every track but the directory track
+// (and the D71's BAM track 53).
+function _diskBlocksFree(bytes, geom) {
+  let n = 0;
+  const bamTracks = geom.kind === "d64" ? Math.min(35, geom.tracks) : geom.tracks;
+  for (let t = 1; t <= bamTracks; t++) {
+    if (t === geom.dirTrack || (geom.kind === "d71" && t === 53)) continue;
+    n += bytes[_diskBamEntry(geom, t).count] || 0;
+  }
+  return n;
+}
+
+// Marks t/s used in the BAM (bit cleared, free count decremented).
+function _diskBamAllocate(bytes, geom, t, s) {
+  const e = _diskBamEntry(geom, t);
+  const i = e.map + (s >> 3), bit = 1 << (s & 7);
+  if (!(bytes[i] & bit)) return false;
+  bytes[i] &= ~bit;
+  if (bytes[e.count] > 0) bytes[e.count]--;
+  return true;
+}
+
 // Directory sectors are chained via a 2-byte link (next track, next sector)
-// at the start of each sector, starting at track 18 sector 1; a next-track
-// of 0 ends the chain. Track 18 sector 0 (the BAM itself) is added
-// separately by the caller — this only walks the entries.
-function _d64WalkDirectoryChain(bytes) {
+// at the start of each sector, from the first directory sector (18/1, D81 40/3);
+// a next-track of 0 ends the chain. Returns the "t:s" keys in chain order.
+function _d64WalkDirectoryChain(bytes, geom = null) {
+  const g = geom || _diskGeom(bytes.length);
   const chain = new Set();
-  let t = 18, s = 1, guard = 0;
+  let [t, s] = g.firstDir;
+  let guard = 0;
   while (t !== 0 && guard < 200) {
-    chain.add(t + ":" + s);
-    const off = _d64BlockOffset(t, s);
+    const key = t + ":" + s;
+    if (chain.has(key) || t > g.tracks || s >= g.spt(t)) break;
+    chain.add(key);
+    const off = _d64BlockOffset(t, s, g);
     const nt = bytes[off], ns = bytes[off + 1];
     if (nt === 0) break;
     t = nt; s = ns;
@@ -25638,8 +25857,9 @@ function _d64EdReadHexGrid() {
 }
 
 function _d64EdSystemBlockSet() {
-  const chain = _d64WalkDirectoryChain(_d64EdState.blockBytes);
-  chain.add("18:0");
+  const g = _d64EdState.blockGeom;
+  const chain = _d64WalkDirectoryChain(_d64EdState.blockBytes, g);
+  g.system.forEach(function(ts) { chain.add(ts[0] + ":" + ts[1]); });
   return chain;
 }
 
@@ -25649,8 +25869,9 @@ async function _d64EdLoadBlockImage() {
   const res = await window.electronAPI.readBinFile(_d64EdState.path);
   if (!res || !res.ok) { _d64EdSetError((res && res.error) || t("d64BlockReadFailed")); return; }
   _d64EdState.blockBytes = Array.from(res.bytes);
-  _d64EdState.blockFreeSet = _d64ParseBam(_d64EdState.blockBytes);
-  const trackCount = _d64BlockTrackCount(_d64EdState.blockBytes.length);
+  _d64EdState.blockGeom = _diskGeom(_d64EdState.blockBytes.length, _d64EdState.origPath || _d64EdState.path);
+  _d64EdState.blockFreeSet = _d64ParseBam(_d64EdState.blockBytes, _d64EdState.blockGeom);
+  const trackCount = _d64EdState.blockGeom.tracks;
   if (_d64EdState.blockTrack > trackCount) { _d64EdState.blockTrack = 1; _d64EdState.blockSector = 0; }
   _d64EdRenderBlockGrid();
   _d64EdSelectBlock(_d64EdState.blockTrack, _d64EdState.blockSector);
@@ -25660,10 +25881,12 @@ function _d64EdRenderBlockGrid() {
   const grid = document.getElementById("de-block-grid");
   if (!grid || !_d64EdState.blockBytes) return;
   grid.innerHTML = "";
-  const trackCount = _d64BlockTrackCount(_d64EdState.blockBytes.length);
+  const g = _d64EdState.blockGeom;
+  const trackCount = g.tracks;
+  grid.classList.toggle("de-block-grid--d81", g.kind === "d81");
   const systemSet = _d64EdSystemBlockSet();
   for (let t = 1; t <= trackCount; t++) {
-    const total = D64_TRACK_SECTORS[t] || 0;
+    const total = g.spt(t);
     for (let s = 0; s < total; s++) {
       const key = t + ":" + s;
       const btn = document.createElement("button");
@@ -25684,7 +25907,8 @@ function _d64EdSelectBlock(track, sector) {
   if (!_d64EdState.blockBytes) return;
   _d64EdState.blockTrack = track;
   _d64EdState.blockSector = sector;
-  const offset = _d64BlockOffset(track, sector);
+  const g = _d64EdState.blockGeom;
+  const offset = _d64BlockOffset(track, sector, g);
   const bytes = _d64EdState.blockBytes.slice(offset, offset + 256);
   _d64EdRenderHexGrid(bytes);
   const label = document.getElementById("de-block-label");
@@ -25692,9 +25916,9 @@ function _d64EdSelectBlock(track, sector) {
   const offsetLabel = document.getElementById("de-block-offset");
   if (offsetLabel) offsetLabel.textContent = "$" + offset.toString(16).toUpperCase().padStart(6, "0");
   document.querySelectorAll("#de-block-grid .de-block-cell--selected").forEach(el => el.classList.remove("de-block-cell--selected"));
-  const trackCount = _d64BlockTrackCount(_d64EdState.blockBytes.length);
+  const trackCount = g.tracks;
   let idx = 0;
-  for (let ti = 1; ti < track; ti++) idx += (D64_TRACK_SECTORS[ti] || 0);
+  for (let ti = 1; ti < track; ti++) idx += g.spt(ti);
   idx += sector;
   const cell = document.getElementById("de-block-grid")?.children[idx];
   if (cell && track <= trackCount) cell.classList.add("de-block-cell--selected");
@@ -25702,11 +25926,12 @@ function _d64EdSelectBlock(track, sector) {
 
 function _d64EdStepBlock(delta) {
   if (!_d64EdState.blockBytes) return;
-  const trackCount = _d64BlockTrackCount(_d64EdState.blockBytes.length);
+  const g = _d64EdState.blockGeom;
+  const trackCount = g.tracks;
   let t = _d64EdState.blockTrack, s = _d64EdState.blockSector + delta;
-  const total = D64_TRACK_SECTORS[t] || 0;
+  const total = g.spt(t);
   if (s >= total) { t = t < trackCount ? t + 1 : 1; s = 0; }
-  else if (s < 0) { t = t > 1 ? t - 1 : trackCount; s = (D64_TRACK_SECTORS[t] || 1) - 1; }
+  else if (s < 0) { t = t > 1 ? t - 1 : trackCount; s = (g.spt(t) || 1) - 1; }
   _d64EdSelectBlock(t, s);
 }
 
@@ -25715,7 +25940,7 @@ async function _d64EdWriteBlock() {
   const parsed = _d64EdReadHexGrid();
   if (!parsed) { _d64EdSetError(t("d64BlockInvalidHex")); return; }
   _d64EdSetError("");
-  const offset = _d64BlockOffset(_d64EdState.blockTrack, _d64EdState.blockSector);
+  const offset = _d64BlockOffset(_d64EdState.blockTrack, _d64EdState.blockSector, _d64EdState.blockGeom);
   for (let i = 0; i < 256; i++) _d64EdState.blockBytes[offset + i] = parsed[i];
   const res = await window.electronAPI.writeBinFile(_d64EdState.path, _d64EdState.blockBytes);
   if (!res || !res.ok) { _d64EdSetError((res && res.error) || t("d64BlockWriteFailed")); return; }
@@ -25723,7 +25948,7 @@ async function _d64EdWriteBlock() {
   // The write may have touched the BAM or the directory chain (that's the
   // whole point of block-level access) — re-derive both, and refresh the
   // directory table underneath so it doesn't show stale data next toggle.
-  _d64EdState.blockFreeSet = _d64ParseBam(_d64EdState.blockBytes);
+  _d64EdState.blockFreeSet = _d64ParseBam(_d64EdState.blockBytes, _d64EdState.blockGeom);
   _d64EdRenderBlockGrid();
   await _d64EdReload();
 }
@@ -25751,6 +25976,691 @@ function _d64EdCloseBlockEditor() {
   document.getElementById("d64-block-editor-dialog")?.close();
 }
 
+// ── Directory art (DirArt) ──────────────────────────────────────────────
+// The directory as LOAD"$",8 lists it, edited character by character in the PETSCII font
+// BESCII (CC0, codeberg.org/Dmian/font-bescii, www/assets/Bescii-Mono.woff2). Works on the raw
+// image (D64 / D71 / D81): header name + ID, and every non-empty directory entry (art lines are
+// usually DEL entries of 0 blocks). The tables map screen codes 0-127 of the upper/graphics and
+// the lower/upper set to the font (checked pixel by pixel against the C64 character ROM, the
+// gaps of the style64 PETSCII → Unicode table from Symbols for Legacy Computing); 128-255 are
+// the same glyphs reversed.
+// screen code 0-127 -> BESCII code point; 128-255 = the same glyph reversed.
+const _BESCII_UG = [
+  0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47,
+  0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F,
+  0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57,
+  0x58, 0x59, 0x5A, 0x5B, 0xA3, 0x5D, 0x2191, 0x2190,
+  0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27,
+  0x28, 0x29, 0x2A, 0x1FBAF, 0x2C, 0x2013, 0x1CE49, 0x2F,
+  0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37,
+  0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F,
+  0x2500, 0x2660, 0x2502, 0x2500, 0xE064, 0xE065, 0xE066, 0xE067,
+  0xE068, 0x256E, 0x2570, 0x256F, 0xE06C, 0x2572, 0x2571, 0xE069,
+  0xE070, 0x2022, 0xE072, 0x2665, 0xE074, 0x256D, 0x2573, 0x25E6,
+  0x2663, 0xE079, 0x2666, 0x253C, 0xE07C, 0x2502, 0x3C0, 0x25E5,
+  0xA0, 0x258C, 0x2584, 0x2594, 0x2581, 0x258E, 0x2592, 0x1FB87,
+  0xE0A8, 0x25E4, 0x1FB87, 0x251C, 0x2597, 0x2514, 0x2510, 0x2582,
+  0x250C, 0x2534, 0x252C, 0x2524, 0x258E, 0x258D, 0x1FB88, 0x1FB82,
+  0x1FB02, 0x2583, 0xE0BA, 0x2596, 0x259D, 0x2518, 0x2598, 0x259A,
+];
+const _BESCII_LU = [
+  0x40, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67,
+  0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6D, 0x6E, 0x6F,
+  0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77,
+  0x78, 0x79, 0x7A, 0x5B, 0xA3, 0x5D, 0x2191, 0x2190,
+  0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27,
+  0x28, 0x29, 0x2A, 0x1FBAF, 0x2C, 0x2013, 0x1CE49, 0x2F,
+  0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37,
+  0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F,
+  0x2500, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47,
+  0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F,
+  0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57,
+  0x58, 0x59, 0x5A, 0x253C, 0xE07C, 0x2502, 0x1FB96, 0xE17F,
+  0xA0, 0x258C, 0x2584, 0x2594, 0x2581, 0x258E, 0x2592, 0x1FB87,
+  0xE0A8, 0xE1A9, 0x1FB87, 0x251C, 0x2597, 0x2514, 0x2510, 0x2582,
+  0x250C, 0x2534, 0x252C, 0x2524, 0x258E, 0x258D, 0x1FB88, 0x1FB82,
+  0x1FB02, 0x2583, 0x2713, 0x2596, 0x259D, 0x2518, 0x2598, 0x259A,
+];
+
+// PETSCII → screen code; the control codes show as in quote mode: reversed (@, A … / shifted).
+function _petsciiToScreen(p) {
+  p &= 0xFF;
+  if (p < 0x20) return p | 0x80;
+  if (p < 0x40) return p;
+  if (p < 0x60) return p - 0x40;
+  if (p < 0x80) return p - 0x20;
+  if (p < 0xA0) return (p - 0x40) | 0x80;
+  if (p < 0xC0) return p - 0x40;
+  if (p < 0xFF) return p - 0x80;
+  return 0x5E;
+}
+// The printable PETSCII codes (what the palette offers): $20-$7F and $A0-$FF.
+function _petsciiPrintable() {
+  const out = [];
+  for (let p = 0x20; p < 0x80; p++) out.push(p);
+  for (let p = 0xA0; p < 0x100; p++) out.push(p);
+  return out;
+}
+// A typed key → PETSCII: letters are $41-$5A (with Shift $C1-$DA: graphics in the upper set),
+// digits and punctuation as in ASCII; null for keys with no PETSCII character.
+function _petsciiFromKey(key, shift) {
+  if (typeof key !== "string" || key.length !== 1) return null;
+  const c = key.toUpperCase().charCodeAt(0);
+  if (c >= 0x41 && c <= 0x5A) return shift ? c + 0x80 : c;
+  if (key === " ") return shift ? 0xA0 : 0x20;
+  if (key === "£") return 0x5C;
+  if (key === "^") return 0x5E;
+  if (key === "_") return 0xA4;
+  const a = key.charCodeAt(0);
+  if (a >= 0x20 && a <= 0x40) return a;
+  if (a === 0x5B || a === 0x5D) return a;
+  return null;
+}
+// One screen code as { ch, rev }: the font character and whether it is reversed.
+function _besciiChar(sc, lower) {
+  const table = lower ? _BESCII_LU : _BESCII_UG;
+  return { ch: String.fromCodePoint(table[sc & 0x7F]), rev: (sc & 0x80) !== 0 };
+}
+
+// PETSCII codes as BESCII spans (the D64 Editor's table in PETSCII view).
+function _petsciiHtml(codes, lower = false) {
+  return Array.from(codes).map(function(p) {
+    const g = _besciiChar(_petsciiToScreen(p), lower);
+    return `<span class="de-pcell${g.rev ? " de-pcell--rev" : ""}">${_escHtml(g.ch === " " ? "\u00A0" : g.ch)}</span>`;
+  }).join("");
+}
+
+const _DIRART_TYPES = ["DEL", "SEQ", "PRG", "USR", "REL", "CBM", "DIR"];
+
+// The directory of an image: { geom, name[16], id[5] (ID, $A0, DOS type), entries: [32-byte arrays] }.
+// Entry bytes as on the disk (0-1 = the link of the sector's first slot, ignored); empty slots
+// (type 0) are left out.
+function _dirArtRead(bytes, nameHint = "") {
+  const geom = _diskGeom(bytes.length, nameHint);
+  const hdr = _d64BlockOffset(geom.header[0], geom.header[1], geom);
+  const name = Array.from(bytes.slice(hdr + geom.nameOff, hdr + geom.nameOff + 16));
+  const id = Array.from(bytes.slice(hdr + geom.idOff, hdr + geom.idOff + 5));
+  const entries = [];
+  for (const key of _d64WalkDirectoryChain(bytes, geom)) {
+    const [t, s] = key.split(":").map(Number);
+    const off = _d64BlockOffset(t, s, geom);
+    for (let k = 0; k < 8; k++) {
+      const e = Array.from(bytes.slice(off + k * 32, off + k * 32 + 32));
+      if (e[2] !== 0) { e[0] = 0; e[1] = 0; entries.push(e); }
+    }
+  }
+  return { geom, name, id, entries };
+}
+
+// Writes the header and the entries back in order (slots 0-1 keep the chain links); extra
+// directory sectors come from the free sectors of the directory track (marked used in the BAM),
+// the slots after the last entry are cleared. Returns "" or an error key ("dirArtDirFull").
+function _dirArtWrite(bytes, model) {
+  const geom = model.geom;
+  const hdr = _d64BlockOffset(geom.header[0], geom.header[1], geom);
+  for (let i = 0; i < 16; i++) bytes[hdr + geom.nameOff + i] = model.name[i] & 0xFF;
+  for (let i = 0; i < 5; i++) bytes[hdr + geom.idOff + i] = model.id[i] & 0xFF;
+  const chain = Array.from(_d64WalkDirectoryChain(bytes, geom)).map((k) => k.split(":").map(Number));
+  const need = Math.max(1, Math.ceil(model.entries.length / 8));
+  if (need > chain.length) {
+    const free = _d64ParseBam(bytes, geom);
+    const used = new Set(chain.map((ts) => ts[0] + ":" + ts[1]));
+    const t = geom.dirTrack;
+    const candidates = [];
+    for (let s = 0; s < geom.spt(t); s++) if (free.has(t + ":" + s) && !used.has(t + ":" + s)) candidates.push(s);
+    if (chain.length + candidates.length < need) return "dirArtDirFull";
+    while (chain.length < need) {
+      const s = candidates.shift();
+      _diskBamAllocate(bytes, geom, t, s);
+      const last = chain[chain.length - 1];
+      const lastOff = _d64BlockOffset(last[0], last[1], geom);
+      bytes[lastOff] = t; bytes[lastOff + 1] = s;
+      const off = _d64BlockOffset(t, s, geom);
+      for (let i = 0; i < 256; i++) bytes[off + i] = 0;
+      bytes[off + 1] = 0xFF;
+      chain.push([t, s]);
+    }
+  }
+  chain.forEach(function(ts, ci) {
+    const off = _d64BlockOffset(ts[0], ts[1], geom);
+    for (let k = 0; k < 8; k++) {
+      const e = model.entries[ci * 8 + k];
+      for (let i = 2; i < 32; i++) bytes[off + k * 32 + i] = e ? e[i] & 0xFF : 0;
+    }
+  });
+  return "";
+}
+
+// A new art line: a closed DEL entry of 0 blocks, its name 16 spaces.
+function _dirArtNewEntry() {
+  const e = new Array(32).fill(0);
+  e[2] = 0x80;
+  for (let i = 0; i < 16; i++) e[5 + i] = 0x20;
+  return e;
+}
+
+// One listing line as PETSCII codes + where the editable name starts, as LOAD"$",8 prints it:
+// the block count padded to 5 columns, the name in quotes (the first $A0 becomes the closing
+// quote, the rest of the name follows it), " " or "*" (not closed), the type, "<" if locked.
+// Header: 0 "NAME" ID DOS, reversed, all 16 name characters inside the quotes.
+function _dirArtLine(model, idx) {
+  const ascii = (str) => Array.from(str, (c) => c.charCodeAt(0));
+  const nameCells = (name, header) => {
+    const cells = [0x22];
+    let quoted = false;
+    for (let i = 0; i < 16; i++) {
+      if (!header && !quoted && name[i] === 0xA0) { cells.push(0x22); quoted = true; }
+      else cells.push(name[i]);
+    }
+    cells.push(quoted ? 0x20 : 0x22);
+    return cells;
+  };
+  if (idx < 0) {
+    const codes = ascii("0 ").concat(nameCells(model.name, true), [0x20], model.id);
+    return { codes, nameAt: 3, reverseFrom: 2 };
+  }
+  const e = model.entries[idx];
+  const blocks = String(e[30] | (e[31] << 8));
+  const type = _DIRART_TYPES[e[2] & 0x07] || "???";
+  const codes = ascii(blocks.padEnd(5, " ")).concat(nameCells(e.slice(5, 21)),
+    [(e[2] & 0x80) ? 0x20 : 0x2A], ascii(type), (e[2] & 0x40) ? [0x3C] : []);
+  return { codes, nameAt: 6, reverseFrom: -1 };
+}
+
+// ── Directory art tools (pure, on the model) ──
+// The drawing area: the header name (line -1) and every entry's name, 16 columns each.
+function _dirArtNameOf(model, line) { return line < 0 ? model.name : model.entries[line].slice(5, 21); }
+function _dirArtSetName(model, line, name) {
+  if (line < 0) { for (let i = 0; i < 16; i++) model.name[i] = name[i]; }
+  else for (let i = 0; i < 16; i++) model.entries[line][5 + i] = name[i];
+}
+// The cells of a shape between two { line, pos } points: "line" (straight or diagonal steps with the
+// brush), "rect" (a frame of PETSCII box characters ┌ ┐ └ ┘ ─ │), "round" (the same with the rounded
+// corners ╭ ╮ ╰ ╯), "fill" (the brush everywhere).
+function _dirArtShape(kind, a, b, brush) {
+  const cells = [];
+  if (kind === "line") {
+    let x = a.pos, y = a.line;
+    const dx = Math.abs(b.pos - a.pos), dy = Math.abs(b.line - a.line);
+    const sx = a.pos < b.pos ? 1 : -1, sy = a.line < b.line ? 1 : -1;
+    let err = dx - dy;
+    for (let guard = 0; guard < 4096; guard++) {
+      cells.push({ line: y, pos: x, code: brush });
+      if (x === b.pos && y === b.line) break;
+      const e2 = 2 * err;
+      if (e2 > -dy) { err -= dy; x += sx; }
+      if (e2 < dx) { err += dx; y += sy; }
+    }
+    return cells;
+  }
+  const l0 = Math.min(a.line, b.line), l1 = Math.max(a.line, b.line);
+  const p0 = Math.min(a.pos, b.pos), p1 = Math.max(a.pos, b.pos);
+  for (let l = l0; l <= l1; l++) {
+    for (let p = p0; p <= p1; p++) {
+      if (kind === "fill") { cells.push({ line: l, pos: p, code: brush }); continue; }
+      const top = l === l0, bottom = l === l1, left = p === p0, right = p === p1;
+      const round = kind === "round";
+      let code = null;
+      if (top && left) code = round ? 0xD5 : 0xB0;
+      else if (top && right) code = round ? 0xC9 : 0xAE;
+      else if (bottom && left) code = round ? 0xCA : 0xAD;
+      else if (bottom && right) code = round ? 0xCB : 0xBD;
+      else if (top || bottom) code = 0xC0;
+      else if (left || right) code = 0xDD;
+      if (l0 === l1 && p0 !== p1) code = 0xC0;
+      if (p0 === p1 && l0 !== l1) code = 0xDD;
+      if (code != null) cells.push({ line: l, pos: p, code });
+    }
+  }
+  return cells;
+}
+function _dirArtApplyCells(model, cells) {
+  cells.forEach(function(c) {
+    if (c.pos < 0 || c.pos > 15 || c.line < -1 || c.line >= model.entries.length) return;
+    if (c.line < 0) model.name[c.pos] = c.code; else model.entries[c.line][5 + c.pos] = c.code;
+  });
+}
+// Blank = space or $A0 (shifted space, also the end of the name).
+function _dirArtBlank(c) { return c === 0x20 || c === 0xA0; }
+// The name's characters centered in 16 columns (spaces around).
+function _dirArtCenter(name) {
+  const c = (i) => (name[i] == null ? 0x20 : name[i]);
+  let s = 0, e = 15;
+  while (s <= 15 && _dirArtBlank(c(s))) s++;
+  while (e >= s && _dirArtBlank(c(e))) e--;
+  const out = new Array(16).fill(0x20);
+  if (s > e) return out;
+  const len = e - s + 1, at = Math.floor((16 - len) / 2);
+  for (let i = 0; i < len; i++) out[at + i] = c(s + i);
+  return out;
+}
+// The name scrolled one column left (-1) or right (+1), around.
+function _dirArtRotate(name, dir) {
+  const out = name.slice(0, 16);
+  if (dir < 0) out.push(out.shift()); else out.unshift(out.pop());
+  return out;
+}
+// Text → lines of PETSCII codes (16 at most each; letters upper case, unknown characters a space).
+function _dirArtTextLines(text) {
+  return String(text || "").replace(/\r\n?/g, "\n").replace(/\n+$/, "").split("\n").map(function(line) {
+    return Array.from(line).slice(0, 16).map(function(ch) {
+      const c = _petsciiFromKey(ch, false);
+      return c == null ? 0x20 : c;
+    });
+  });
+}
+
+// ── Directory art editor (dialog) ──
+// State: the model being edited, the cursor (line -1 = header; pos 0-15 = name, 16-20 = the
+// header's ID / DOS type), the character set shown, undo / redo snapshots.
+var _da = { model: null, freeBlocks: 0, line: -1, pos: 0, lower: false, undo: [], redo: [], dirty: false,
+  // drawing: tool (type | pen | eraser | picker | line | rect | fill), the brush (a PETSCII code),
+  // painting = pen / eraser held down, drag = a shape in progress { a, b, snap }
+  tool: "type", brush: 0xA6, painting: 0, drag: null };
+
+function _daSnapshot() {
+  const m = _da.model;
+  return JSON.stringify({ name: m.name, id: m.id, entries: m.entries });
+}
+function _daPush() {
+  _da.undo.push(_daSnapshot());
+  if (_da.undo.length > 200) _da.undo.shift();
+  _da.redo.length = 0;
+  _da.dirty = true;
+}
+function _daRestore(json) {
+  const v = JSON.parse(json);
+  Object.assign(_da.model, v);
+  if (_da.line >= _da.model.entries.length) _da.line = _da.model.entries.length - 1;
+  _da.dirty = true;
+  _daRender();
+}
+function _daUndo() { if (!_da.undo.length) return; _da.redo.push(_daSnapshot()); _daRestore(_da.undo.pop()); }
+function _daRedo() { if (!_da.redo.length) return; _da.undo.push(_daSnapshot()); _daRestore(_da.redo.pop()); }
+
+function _daMaxPos(line) { return line < 0 ? 20 : 15; }
+// The listing cell of an editable position (see _dirArtLine).
+function _daCellOf(line, pos) { return line < 0 ? (pos < 16 ? 3 + pos : 21 + pos - 16) : 6 + pos; }
+function _daGet(line, pos) {
+  const m = _da.model;
+  if (line < 0) return pos < 16 ? m.name[pos] : m.id[pos - 16];
+  return m.entries[line][5 + pos];
+}
+function _daSet(line, pos, code) {
+  const m = _da.model;
+  if (line < 0) { if (pos < 16) m.name[pos] = code; else m.id[pos - 16] = code; }
+  else m.entries[line][5 + pos] = code;
+}
+function _daType(code) {
+  if (!_da.model) return;
+  _daPush();
+  _daSet(_da.line, _da.pos, code);
+  _da.pos = Math.min(_daMaxPos(_da.line), _da.pos + 1);
+  _daRender();
+}
+function _daMove(dl, dp) {
+  const n = _da.model.entries.length;
+  let line = _da.line, pos = _da.pos + dp;
+  if (pos < 0) { if (line > -1) { line--; pos = _daMaxPos(line); } else pos = 0; }
+  else if (pos > _daMaxPos(line)) { if (line < n - 1) { line++; pos = 0; } else pos = _daMaxPos(line); }
+  line = Math.max(-1, Math.min(n - 1, line + dl));
+  _da.line = line;
+  _da.pos = Math.min(pos, _daMaxPos(line));
+  _daRender();
+}
+
+function _daCellHtml(code, extraClass) {
+  const sc = _petsciiToScreen(code);
+  const g = _besciiChar(sc, _da.lower);
+  const ch = g.ch === " " ? " " : g.ch;
+  return `<span class="da-cell${g.rev ? " da-cell--rev" : ""}${extraClass || ""}">${_escHtml(ch)}</span>`;
+}
+
+function _daRender() {
+  const screen = document.getElementById("da-screen");
+  if (!screen || !_da.model) return;
+  const m = _da.model;
+  const rows = [];
+  for (let line = -1; line < m.entries.length; line++) {
+    const l = _dirArtLine(m, line);
+    let html = "";
+    l.codes.forEach(function(code, i) {
+      const rev = l.reverseFrom >= 0 && i >= l.reverseFrom;
+      let pos = -1;
+      if (line < 0) { if (i >= 3 && i < 19) pos = i - 3; else if (i >= 21 && i < 26) pos = 16 + i - 21; }
+      else if (i >= 6 && i < 22) pos = i - 6;
+      const sc = _petsciiToScreen(code) ^ (rev ? 0x80 : 0);
+      const g = _besciiChar(sc, _da.lower);
+      const cls = "da-cell" + (g.rev ? " da-cell--rev" : "") + (pos >= 0 ? " da-cell--edit" : "") +
+        (line === _da.line && pos === _da.pos ? " da-cell--cursor" : "");
+      html += `<span class="${cls}"${pos >= 0 ? ` data-pos="${pos}"` : ""}>${_escHtml(g.ch === " " ? " " : g.ch)}</span>`;
+    });
+    rows.push(`<div class="da-line${line === _da.line ? " da-line--current" : ""}" data-line="${line}">${html}</div>`);
+  }
+  const free = String(_da.freeBlocks) + " BLOCKS FREE.";
+  rows.push(`<div class="da-line da-line--free">${Array.from(free, (c) => _daCellHtml(c.charCodeAt(0))).join("")}</div>`);
+  screen.innerHTML = rows.join("");
+  screen.classList.toggle("da-screen--lower", _da.lower);
+  screen.querySelector(".da-cell--cursor")?.scrollIntoView({ block: "nearest" });
+  _daRenderProps();
+  const set = function(id, on) { const el = document.getElementById(id); if (el) el.disabled = !on; };
+  const entry = _da.line >= 0 ? m.entries[_da.line] : null;
+  set("da-undo", _da.undo.length > 0);
+  set("da-redo", _da.redo.length > 0);
+  set("da-del-line", !!entry);
+  set("da-dup-line", !!entry);
+  set("da-up", _da.line > 0);
+  set("da-down", _da.line >= 0 && _da.line < m.entries.length - 1);
+  set("da-write", _da.dirty);
+  const label = document.getElementById("da-disk-label");
+  if (label) label.textContent = (document.getElementById("de-disk-label")?.textContent || "") + (_da.dirty ? " *" : "");
+}
+
+function _daRenderProps() {
+  const entry = _da.line >= 0 ? _da.model.entries[_da.line] : null;
+  // always shown (the palette below must not jump); the header line has no properties
+  const box = document.getElementById("da-props");
+  if (box) {
+    box.classList.toggle("da-props--off", !entry);
+    box.querySelectorAll("input, select").forEach(function(el) { el.disabled = !entry; });
+  }
+  if (!entry) {
+    ["da-blocks", "da-type"].forEach(function(id) { const el = document.getElementById(id); if (el) el.value = ""; });
+    ["da-closed", "da-locked"].forEach(function(id) { const el = document.getElementById(id); if (el) el.checked = false; });
+    return;
+  }
+  const blocks = document.getElementById("da-blocks");
+  if (blocks && document.activeElement !== blocks) blocks.value = String(entry[30] | (entry[31] << 8));
+  const type = document.getElementById("da-type");
+  if (type) type.value = String(entry[2] & 0x07);
+  const closed = document.getElementById("da-closed");
+  if (closed) closed.checked = (entry[2] & 0x80) !== 0;
+  const locked = document.getElementById("da-locked");
+  if (locked) locked.checked = (entry[2] & 0x40) !== 0;
+}
+
+function _daRenderPalette() {
+  const pal = document.getElementById("da-palette");
+  if (!pal) return;
+  pal.classList.toggle("da-screen--lower", _da.lower);
+  pal.innerHTML = _petsciiPrintable().map(function(p) {
+    const g = _besciiChar(_petsciiToScreen(p), _da.lower);
+    const hex = "$" + p.toString(16).toUpperCase().padStart(2, "0");
+    return `<button type="button" class="da-pal-cell${g.rev ? " da-cell--rev" : ""}" data-code="${p}" aria-label="${hex}">${_escHtml(g.ch === " " ? " " : g.ch)}</button>`;
+  }).join("");
+}
+
+function _daSetCharset(lower) {
+  _da.lower = !!lower;
+  const btn = document.getElementById("da-charset");
+  if (btn) {
+    btn.textContent = _da.lower ? "Aa" : "A♠";
+    btn.setAttribute("aria-label", t(_da.lower ? "dirArtCharsetLower" : "dirArtCharsetUpper"));
+  }
+  _daRenderPalette();
+  _daSetBrush(_da.brush);
+  _daRender();
+}
+
+async function _daOpen() {
+  if (!_d64EdState.path) return;
+  _d64EdSetError("");
+  const res = await window.electronAPI.readBinFile(_d64EdState.path);
+  if (!res || !res.ok || !res.bytes) { _d64EdSetError((res && res.error) || t("d64EditorLoadFailed")); return; }
+  const bytes = Array.from(res.bytes);
+  _da.model = _dirArtRead(bytes, _d64EdState.origPath || _d64EdState.path);
+  _da.freeBlocks = _diskBlocksFree(bytes, _da.model.geom);
+  _da.line = -1; _da.pos = 0; _da.undo = []; _da.redo = []; _da.dirty = false;
+  _daSetError("");
+  // filled here, not in setupDirArtEditor: it runs while the consts below it are still in their TDZ
+  const typeSel = document.getElementById("da-type");
+  if (typeSel && !typeSel.options.length) {
+    _DIRART_TYPES.forEach(function(name, i) { typeSel.add(new Option(name, String(i))); });
+  }
+  const dlg = document.getElementById("dir-art-dialog");
+  dlg?._applyPosition?.();
+  dlg?.showModal();
+  _daSetTool(_da.tool);
+  _daSetCharset(_da.lower);
+  document.getElementById("da-screen")?.focus();
+}
+
+function _daSetError(msg, ok) {
+  const el = document.getElementById("da-status");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.hidden = !msg;
+  el.classList.toggle("da-status--ok", !!ok);
+}
+
+async function _daWrite() {
+  if (!_da.model || !_d64EdState.path) return;
+  const api = window.electronAPI;
+  const res = await api.readBinFile(_d64EdState.path);
+  if (!res || !res.ok || !res.bytes) { _daSetError((res && res.error) || t("d64EditorLoadFailed")); return; }
+  const bytes = Array.from(res.bytes);
+  const err = _dirArtWrite(bytes, _da.model);
+  if (err) { _daSetError(t(err)); return; }
+  const w = await api.writeBinFile(_d64EdState.path, bytes);
+  if (!w || !w.ok) { _daSetError((w && w.error) || t("d64BlockWriteFailed")); return; }
+  _da.dirty = false;
+  _da.freeBlocks = _diskBlocksFree(bytes, _da.model.geom);
+  _d64EdState.dirty = true;
+  _daSetError(t("dirArtWritten"), true);
+  _daRender();
+  await _d64EdReload();
+}
+
+async function _daClose() {
+  if (_da.dirty && !await _showConfirm(t("dirArtDiscard"))) return;
+  _da.dirty = false;
+  document.getElementById("dir-art-dialog")?.close();
+}
+
+function _daLineOp(op) {
+  const m = _da.model;
+  if (!m) return;
+  const i = _da.line;
+  if (op === "add") {
+    _daPush();
+    m.entries.splice(i + 1, 0, _dirArtNewEntry());
+    _da.line = i + 1; _da.pos = 0;
+  } else if (op === "del") {
+    if (i < 0) return;
+    if ((m.entries[i][2] & 0x07) !== 0) { _daSetError(t("dirArtOnlyDel")); return; }
+    _daPush();
+    m.entries.splice(i, 1);
+    _da.line = Math.min(i, m.entries.length - 1);
+  } else if (op === "dup") {
+    if (i < 0) return;
+    _daPush();
+    m.entries.splice(i + 1, 0, m.entries[i].slice());
+    _da.line = i + 1;
+  } else if (op === "clear" || op === "center" || op === "rotl" || op === "rotr") {
+    _daPush();
+    const name = _dirArtNameOf(m, i);
+    _dirArtSetName(m, i, op === "clear" ? new Array(16).fill(0x20) : op === "center" ? _dirArtCenter(name) : _dirArtRotate(name, op === "rotl" ? -1 : 1));
+  } else if (op === "up" || op === "down") {
+    const j = op === "up" ? i - 1 : i + 1;
+    if (i < 0 || j < 0 || j >= m.entries.length) return;
+    _daPush();
+    const tmp = m.entries[i]; m.entries[i] = m.entries[j]; m.entries[j] = tmp;
+    _da.line = j;
+  }
+  _daSetError("");
+  _daRender();
+}
+
+function _daSetEntryProp(fn) {
+  const e = _da.line >= 0 ? _da.model.entries[_da.line] : null;
+  if (!e) return;
+  _daPush();
+  fn(e);
+  _daRender();
+}
+
+function _daSetTool(tool) {
+  _da.tool = tool;
+  document.querySelectorAll("#dir-art-dialog [data-datool]").forEach(function(b) {
+    b.classList.toggle("da-tool--active", b.dataset.datool === tool);
+  });
+  const screen = document.getElementById("da-screen");
+  if (screen) screen.dataset.tool = tool;
+}
+function _daSetBrush(code) {
+  _da.brush = code & 0xFF;
+  const el = document.getElementById("da-brush");
+  if (el) {
+    const g = _besciiChar(_petsciiToScreen(_da.brush), _da.lower);
+    el.textContent = g.ch === " " ? "\u00A0" : g.ch;
+    el.classList.toggle("da-cell--rev", g.rev);
+    el.setAttribute("aria-label", t("dirArtBrush") + " $" + _da.brush.toString(16).toUpperCase().padStart(2, "0"));
+  }
+}
+// The editable cell under a mouse event: { line, pos } or null.
+function _daCellAt(e) {
+  const cell = e.target.closest && e.target.closest(".da-cell[data-pos]");
+  const lineEl = cell && cell.closest(".da-line[data-line]");
+  return cell && lineEl ? { line: parseInt(lineEl.dataset.line, 10), pos: parseInt(cell.dataset.pos, 10) } : null;
+}
+function _daPaint(at, code) {
+  if (!at || _daGet(at.line, at.pos) === code) return;
+  _daSet(at.line, at.pos, code);
+  _da.line = at.line; _da.pos = at.pos;
+  _daRender();
+}
+function _daShapeTo(at) {
+  const d = _da.drag;
+  if (!d || !at || at.pos > 15) return;
+  d.b = at;
+  Object.assign(_da.model, JSON.parse(d.snap));
+  _dirArtApplyCells(_da.model, _dirArtShape(_da.tool, d.a, d.b, _da.brush));
+  _da.line = at.line; _da.pos = at.pos;
+  _daRender();
+}
+// Text from the clipboard at the cursor: one directory line per text line, new DEL lines as needed.
+function _daPaste(text) {
+  const lines = _dirArtTextLines(text);
+  if (!_da.model || !lines.length) return;
+  _daPush();
+  const m = _da.model;
+  const col = Math.min(_da.pos, 15);
+  lines.forEach(function(codes, k) {
+    const line = _da.line + k;
+    while (line >= m.entries.length) m.entries.push(_dirArtNewEntry());
+    codes.forEach(function(c, j) { if (col + j <= 15) _daSet(line, col + j, c); });
+  });
+  _da.line = _da.line + lines.length - 1;
+  _daRender();
+}
+
+function setupDirArtEditor() {
+  const dlg = document.getElementById("dir-art-dialog");
+  if (!dlg) return;
+  document.getElementById("de-dirart")?.addEventListener("click", _daOpen);
+  document.getElementById("da-close")?.addEventListener("click", _daClose);
+  dlg.addEventListener("cancel", function(e) { e.preventDefault(); _daClose(); });
+  document.getElementById("da-undo")?.addEventListener("click", _daUndo);
+  document.getElementById("da-redo")?.addEventListener("click", _daRedo);
+  document.getElementById("da-add-line")?.addEventListener("click", function() { _daLineOp("add"); });
+  document.getElementById("da-del-line")?.addEventListener("click", function() { _daLineOp("del"); });
+  document.getElementById("da-up")?.addEventListener("click", function() { _daLineOp("up"); });
+  document.getElementById("da-down")?.addEventListener("click", function() { _daLineOp("down"); });
+  document.getElementById("da-charset")?.addEventListener("click", function() { _daSetCharset(!_da.lower); });
+  dlg.querySelectorAll("[data-datool]").forEach(function(b) {
+    b.addEventListener("click", function() { _daSetTool(b.dataset.datool); });
+  });
+  [["da-dup-line", "dup"], ["da-clear-line", "clear"], ["da-center", "center"], ["da-rotl", "rotl"], ["da-rotr", "rotr"]].forEach(function(p) {
+    document.getElementById(p[0])?.addEventListener("click", function() { _daLineOp(p[1]); });
+  });
+  document.getElementById("da-write")?.addEventListener("click", _daWrite);
+  document.getElementById("da-blocks")?.addEventListener("change", function(e) {
+    const n = Math.max(0, Math.min(65535, parseInt(e.target.value, 10) || 0));
+    _daSetEntryProp(function(en) { en[30] = n & 0xFF; en[31] = n >> 8; });
+  });
+  document.getElementById("da-type")?.addEventListener("change", function(e) {
+    const v = parseInt(e.target.value, 10) & 0x07;
+    _daSetEntryProp(function(en) { en[2] = (en[2] & 0xF8) | v; });
+  });
+  document.getElementById("da-closed")?.addEventListener("change", function(e) {
+    _daSetEntryProp(function(en) { en[2] = e.target.checked ? en[2] | 0x80 : en[2] & 0x7F; });
+  });
+  document.getElementById("da-locked")?.addEventListener("change", function(e) {
+    _daSetEntryProp(function(en) { en[2] = e.target.checked ? en[2] | 0x40 : en[2] & 0xBF; });
+  });
+  const screen = document.getElementById("da-screen");
+  screen?.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+  screen?.addEventListener("mousedown", function(e) {
+    const lineEl = e.target.closest(".da-line[data-line]");
+    if (!lineEl) return;
+    e.preventDefault();
+    screen.focus();
+    const at = _daCellAt(e);
+    const tool = e.button === 2 && (_da.tool === "pen" || _da.tool === "eraser") ? "eraser" : _da.tool;
+    if (tool === "type" || !at) {
+      _da.line = parseInt(lineEl.dataset.line, 10);
+      _da.pos = at ? at.pos : Math.min(_da.pos, _daMaxPos(_da.line));
+      _daRender();
+      return;
+    }
+    if (tool === "picker") { _daSetBrush(_daGet(at.line, at.pos)); _daSetTool("pen"); return; }
+    if (tool === "pen" || tool === "eraser") {
+      _daPush();
+      _da.painting = tool === "eraser" ? 0x20 : _da.brush;
+      _daPaint(at, _da.painting);
+      return;
+    }
+    if (at.pos > 15) return;
+    _daPush();
+    _da.drag = { a: at, b: at, snap: _daSnapshot() };
+    _daShapeTo(at);
+  });
+  screen?.addEventListener("mousemove", function(e) {
+    if (!_da.painting && !_da.drag) return;
+    const at = _daCellAt(e);
+    if (_da.painting) _daPaint(at, _da.painting);
+    else if (at && (at.line !== _da.drag.b.line || at.pos !== _da.drag.b.pos)) _daShapeTo(at);
+  });
+  window.addEventListener("mouseup", function() { _da.painting = 0; _da.drag = null; });
+  document.getElementById("da-palette")?.addEventListener("mousedown", function(e) {
+    const b = e.target.closest(".da-pal-cell");
+    if (!b) return;
+    e.preventDefault();
+    const code = parseInt(b.dataset.code, 10);
+    _daSetBrush(code);
+    if (_da.tool === "type") _daType(code);
+    else if (_da.tool === "picker" || _da.tool === "eraser") _daSetTool("pen");
+    screen?.focus();
+  });
+  screen?.addEventListener("keydown", function(e) {
+    if (!_da.model) return;
+    const k = e.key;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+      if (k.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) _daRedo(); else _daUndo(); }
+      else if (k.toLowerCase() === "y") { e.preventDefault(); _daRedo(); }
+      else if (k.toLowerCase() === "d") { e.preventDefault(); _daLineOp("dup"); }
+      else if (k.toLowerCase() === "v") {
+        e.preventDefault();
+        Promise.resolve(_editorReadClipboard()).then(_daPaste).catch(function() {});
+      }
+      return;
+    }
+    const moves = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+    if (moves[k]) { e.preventDefault(); _daMove(moves[k][0], moves[k][1]); return; }
+    if (k === "Home") { e.preventDefault(); _da.pos = 0; _daRender(); return; }
+    if (k === "End") { e.preventDefault(); _da.pos = _daMaxPos(_da.line); _daRender(); return; }
+    if (k === "Enter") { e.preventDefault(); _daLineOp("add"); return; }
+    if (k === "Backspace") {
+      e.preventDefault();
+      if (_da.pos > 0) { _daPush(); _da.pos--; _daSet(_da.line, _da.pos, 0x20); _daRender(); }
+      return;
+    }
+    if (k === "Delete") { e.preventDefault(); _daPush(); _daSet(_da.line, _da.pos, 0xA0); _daRender(); return; }
+    const code = _petsciiFromKey(k, e.shiftKey);
+    if (code != null) { e.preventDefault(); _daType(code); }
+  });
+}
+
 function setupD64Editor() {
   const dialog = document.getElementById("d64-editor-dialog");
   document.getElementById("d64-editor-btn")?.addEventListener("click", function() {
@@ -25767,6 +26677,8 @@ function setupD64Editor() {
 
   document.getElementById("de-new")?.addEventListener("click", _d64EdNew);
   document.getElementById("de-open")?.addEventListener("click", _d64EdOpen);
+  // the recent list is filled when the Files menu opens (before _setupFileMenus' own click handler)
+  dialog?.querySelector(".ed-file-btn")?.addEventListener("click", _d64EdRenderRecent);
   document.getElementById("de-save")?.addEventListener("click", _d64EdSave);
   document.getElementById("de-save-as")?.addEventListener("click", _d64EdSaveAs);
   document.getElementById("de-run-vice")?.addEventListener("click", _d64EdRunVice);
@@ -25812,7 +26724,18 @@ function setupD64Editor() {
     });
   }
 
+  try { _d64EdState.petscii = localStorage.getItem("c64va-d64-petscii") === "1"; } catch (_) {}
+  const petsciiBtn = document.getElementById("de-petscii");
+  petsciiBtn?.setAttribute("aria-pressed", String(_d64EdState.petscii));
+  petsciiBtn?.addEventListener("click", function() {
+    _d64EdState.petscii = !_d64EdState.petscii;
+    petsciiBtn.setAttribute("aria-pressed", String(_d64EdState.petscii));
+    try { localStorage.setItem("c64va-d64-petscii", _d64EdState.petscii ? "1" : "0"); } catch (_) {}
+    if (_d64EdState.path) _d64EdReload(); else _d64EdRenderEntries();
+  });
+
   _d64EdRenderEntries();
+  setupDirArtEditor();
 }
 
 // ── D64 Export Dialog ─────────────────────────────────────────────────
@@ -38422,6 +39345,11 @@ function loadSelectedSample() {
     return;
   }
 
+  if (sampleSelect.value === "sprite-colors-demo") {
+    loadSampleFromFile("sprite-colors-demo");
+    return;
+  }
+
   if (sampleSelect.value === "incbin-demo") {
     loadIncBinDemo();
     return;
@@ -47880,6 +48808,9 @@ let _spGrid = true;
 let _spZoom = 13;
 let _spSlot = "sprite";
 let _spCol = { sprite: 1, bg: 6, mc1: 0, mc2: 11, ov: 0 };
+// Sprite colour ($D027+n) per frame, parallel to _spFrames; _spCol.sprite is the colour of new frames.
+// Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II.
+let _spFrameCol = [1];
 let _spWrap = false;
 let _spTool = "pencil";
 let _spPrevTool = "pencil";  // the picker returns to this tool
@@ -47917,10 +48848,23 @@ function _spSlotVal(slot) {
   if (_spMulti) return slot === "mc1" ? 1 : slot === "mc2" ? 3 : 2;
   return 1;
 }
-function _spBaseColor(v) {
+function _spFrameColSync() {
+  while (_spFrameCol.length < _spFrames.length) _spFrameCol.push(_spCol.sprite);
+  _spFrameCol.length = _spFrames.length;
+}
+function _spSprCol(i = _spFrame) {
+  const c = _spFrameCol[i];
+  return c == null ? _spCol.sprite : c & 15;
+}
+function _spSetSprCol(c, all = false) {
+  _spFrameColSync();
+  if (all) _spFrameCol.fill(c); else _spFrameCol[_spFrame] = c;
+  _spCol.sprite = c;
+}
+function _spBaseColor(v, i = _spFrame) {
   if (v === 0) return _spCol.bg;
-  if (!_spMulti) return _spCol.sprite;
-  return v === 1 ? _spCol.mc1 : v === 3 ? _spCol.mc2 : _spCol.sprite;
+  if (!_spMulti) return _spSprCol(i);
+  return v === 1 ? _spCol.mc1 : v === 3 ? _spCol.mc2 : _spSprCol(i);
 }
 function _spPenColor(v) {
   if (_spOnOv()) return v ? _spCol.ov : _spCol.bg;
@@ -47932,7 +48876,21 @@ function _spEachLayer(i, fn) {
   if (_spOverlay) fn(_spOv[i]);
 }
 
+// The Sprite colour row follows the current frame: its swatch, the frame number in its name
+// (only with more frames) and the "All" button (off with a single frame).
+function _spSyncSprColRow() {
+  const row = document.querySelector('#se-colors .se-color-slot[data-slot="sprite"]');
+  if (!row) return;
+  const sw = row.querySelector(".se-color-sw");
+  if (sw) sw.style.background = _CE_COLORS[_spSprCol()];
+  const nm = row.querySelector(".se-color-name");
+  if (nm) nm.textContent = t("seSpriteColor") + (_spFrames.length > 1 ? " · " + (_spFrame + 1) : "");
+  const all = row.querySelector(".se-color-all");
+  if (all) all.disabled = _spFrames.length < 2;
+}
 function _spRender() {
+  _spFrameColSync();
+  _spSyncSprColRow();
   const W = _SP_W * _spZoom, H = _SP_H * _spZoom;
   if (_spCanvas.width !== W) { _spCanvas.width = W; _spCanvas.height = H; }
   const z = _spZoom;
@@ -47950,7 +48908,7 @@ function _spRender() {
       for (let x = 0; x < _SP_W; x++) {
         const i = y*_SP_W+x, v = prev[i];
         if (prevOv && prevOv[i]) { _spCtx.fillStyle = _CE_COLORS[_spCol.ov]; _spCtx.fillRect(x*z, y*z, z, z); }
-        else if (v !== 0) { _spCtx.fillStyle = _CE_COLORS[_spBaseColor(v)]; _spCtx.fillRect(x*z, y*z, z, z); }
+        else if (v !== 0) { _spCtx.fillStyle = _CE_COLORS[_spBaseColor(v, pi)]; _spCtx.fillRect(x*z, y*z, z, z); }
       }
     _spCtx.globalAlpha = 1;
   }
@@ -47999,7 +48957,7 @@ function _spDrawFrameTo(ctx, i, cw, ch, ex = 1, ey = 1) {
   for (let y = 0; y < _SP_H; y++)
     for (let x = 0; x < _SP_W; x++) {
       const v = frame[y*_SP_W+x];
-      const c = ov && ov[y*_SP_W+x] ? _spCol.ov : v !== 0 ? _spBaseColor(v) : -1;
+      const c = ov && ov[y*_SP_W+x] ? _spCol.ov : v !== 0 ? _spBaseColor(v, i) : -1;
       if (c >= 0) { ctx.fillStyle = _CE_COLORS[c]; ctx.fillRect(Math.floor(ox + x*zx), Math.floor(oy + y*zy), Math.ceil(zx), Math.ceil(zy)); }
     }
 }
@@ -48044,19 +49002,38 @@ function _spBuildColors() {
   slots.forEach(function(s) {
     const row = document.createElement("div");
     row.className = "se-color-slot" + (s[0] === _spSlot ? " se-color-slot--active" : "");
-    const sw = document.createElement("div"); sw.className = "se-color-sw"; sw.style.background = _CE_COLORS[_spCol[s[0]]];
+    row.dataset.slot = s[0];
+    const sw = document.createElement("div"); sw.className = "se-color-sw";
+    sw.style.background = _CE_COLORS[s[0] === "sprite" ? _spSprCol() : _spCol[s[0]]];
     const nm = document.createElement("div"); nm.className = "se-color-name"; nm.textContent = s[1];
     row.appendChild(sw); row.appendChild(nm);
+    if (s[0] === "sprite") {
+      // the colour of the current frame to every frame
+      const all = document.createElement("button");
+      all.type = "button"; all.className = "se-color-all"; all.id = "se-color-all";
+      all.setAttribute("aria-label", t("seColorAllFrames"));
+      all.textContent = t("seColorAllShort");
+      all.addEventListener("click", function(e) {
+        e.stopPropagation();
+        _spPushUndo(); _spSetSprCol(_spSprCol(), true); _spRender();
+      });
+      row.appendChild(all);
+    }
     row.addEventListener("click", function() { _spSlot = s[0]; _spBuildColors(); });
     wrap.appendChild(row);
   });
+  if (_spFrames) _spSyncSprColRow();
 }
 function _spBuildPalette() {
   const wrap = document.getElementById("se-palette"); if (!wrap || wrap.children.length) return;
   _CE_COLORS.forEach(function(hex, i) {
     const sw = document.createElement("div");
     sw.className = "se-swatch"; sw.style.background = hex; sw.title = "Color " + i;
-    sw.addEventListener("click", function() { _spPushUndo(); _spCol[_spSlot] = i; _spBuildColors(); _spRender(); });
+    sw.addEventListener("click", function() {
+      _spPushUndo();
+      if (_spSlot === "sprite") _spSetSprCol(i); else _spCol[_spSlot] = i;
+      _spBuildColors(); _spRender();
+    });
     wrap.appendChild(sw);
   });
 }
@@ -48081,7 +49058,8 @@ function _spFrameBytes(frame, pc = 0, pr = 0, multi = _spMulti) {
   return out;
 }
 // Every sprite of frame i, left to right then top to bottom, 64 bytes each;
-// with the overlay on, its hi-res sprites follow the body's.
+// with the overlay on, its hi-res sprites follow the body's. The unused 64th byte
+// carries the colour as SpritePad does: bits 0-3 = sprite colour, bit 7 = multicolor.
 function _spFrameAllBytes(i) {
   const parts = _spCols * _spRows;
   const out = new Uint8Array(parts * 64 * (_spOverlay ? 2 : 1));
@@ -48089,7 +49067,11 @@ function _spFrameAllBytes(i) {
     for (let pc = 0; pc < _spCols; pc++) {
       const k = pr * _spCols + pc;
       out.set(_spFrameBytes(_spFrames[i], pc, pr), k * 64);
-      if (_spOverlay) out.set(_spFrameBytes(_spOv[i], pc, pr, false), (parts + k) * 64);
+      out[k * 64 + 63] = _spSprCol(i) | (_spMulti ? 0x80 : 0);
+      if (_spOverlay) {
+        out.set(_spFrameBytes(_spOv[i], pc, pr, false), (parts + k) * 64);
+        out[(parts + k) * 64 + 63] = _spCol.ov & 15;
+      }
     }
   return out;
 }
@@ -48168,6 +49150,8 @@ function _spExportUb(frames = _spFrames, opts = {}) {
   const list = (frames || []).slice(0, 8);
   if (!list.length) return "";
   const n = list.length;
+  const fcol = list.map((_, k) => (opts.frameCol && opts.frameCol[k] != null ? opts.frameCol[k] : col.sprite) & 15);
+  const colorAnim = n > 1 && fcol.some((c) => c !== fcol[0]);
   const lines = [
     "# Sprite Editor - " + n + " frame" + (n > 1 ? "s" : "") + (multi ? ", multicolor" : "") + " (sprite 0)",
   ];
@@ -48185,16 +49169,21 @@ function _spExportUb(frames = _spFrames, opts = {}) {
     // kiírva, nem ciklusban: a UB a peek(konstans + byte változó) összeget 8 biten számolja
     lines.push("var anim = array(" + n + ")");
     for (let k = 0; k < n; k++) lines.push("anim[" + k + "] = peek($" + (0x07F8 + k).toString(16).toUpperCase().padStart(4, "0") + ")");
+    if (colorAnim) {
+      lines.push("var acol = array(" + n + ")");
+      for (let k = 0; k < n; k++) lines.push("acol[" + k + "] = " + fcol[k]);
+    }
     lines.push("var frame = 0", "var tick = 0");
   }
-  lines.push("sprite 0, 172, 140", "sprite color 0, " + col.sprite);
+  lines.push("sprite 0, 172, 140", "sprite color 0, " + fcol[0]);
   if (multi) lines.push("poke $D01C, 1", "poke $D025, " + col.mc1, "poke $D026, " + col.mc2);
   if (expX) lines.push("poke $D01D, 1");
   if (expY) lines.push("poke $D017, 1");
   lines.push("sprite on 0");
   if (n > 1) {
     lines.push("", "loop", "  wait raster 255", "  tick = tick + 1", "  if tick >= ANIM_SPEED then", "    tick = 0",
-      "    frame = frame + 1", "    if frame >= " + n + " then frame = 0 end", "    poke $07F8, anim[frame]", "  end", "end");
+      "    frame = frame + 1", "    if frame >= " + n + " then frame = 0 end", "    poke $07F8, anim[frame]",
+      ...(colorAnim ? ["    poke $D027, acol[frame]"] : []), "  end", "end");
   }
   return lines.join("\n");
 }
@@ -48211,7 +49200,7 @@ function _spHexCSV() {
   // metasprite: one labelled block per sprite with its X / Y offset in screen pixels
   // (multicolor sprites are 24 screen pixels wide too; double them with $D01D / $D017)
   const n = _spFrame + 1;
-  let out = "; " + (_spCols > 1 || _spRows > 1 ? "metasprite " + _spCols + "x" + _spRows + ", " : "") + "frame " + n +
+  let out = "; " + (_spCols > 1 || _spRows > 1 ? "metasprite " + _spCols + "x" + _spRows + ", " : "") + "frame " + n + ", color " + _spSprCol() +
     " (sprites left to right, top to bottom)" + (_spOverlay ? "; _ov = hi-res overlay, give it a lower sprite number than the body" : "") + "\n";
   const layers = _spOverlay ? [[body, "", _spMulti], [_spOv[_spFrame], "_ov", false]] : [[body, "", _spMulti]];
   layers.forEach(function(layer) {
@@ -48431,9 +49420,10 @@ function _spHitInfo() {
 
 // Append a horizontally mirrored copy of every frame (a walk cycle the other way).
 function _spMirrorAnim() {
-  _spHitSync();
+  _spHitSync(); _spFrameColSync();
   const n = _spFrames.length;
   for (let i = 0; i < n; i++) {
+    _spFrameCol.push(_spFrameCol[i]);
     const b = _spFrames[i].slice(0), o = _spOv[i].slice(0);
     _spFlipArrH(b); _spFlipArrH(o);
     _spFrames.push(b); _spOv.push(o);
@@ -48501,7 +49491,7 @@ function _spSheetConvert(src, o) {
     ctx.drawImage(src, c.x, c.y, c.w, c.h, 0, 0, lw, lh);
     return ctx.getImageData(0, 0, lw, lh).data;
   });
-  const col = Object.assign({}, _spCol);
+  const col = Object.assign({}, _spCol, { sprite: _spSprCol() });
   if (o.colors === "auto" && datas.length) {
     const all = new Uint8ClampedArray(datas.length * lw * lh * 4);
     datas.forEach(function(d, i) { all.set(d, i * d.length); });
@@ -48558,6 +49548,7 @@ function _spSnapshot() {
     multi: _spMulti,
     cols: _spCols, rows: _spRows,
     col: Object.assign({}, _spCol),
+    frameCol: _spFrameCol.slice(0),
     frames: _spFrames.map(function(frame) { return frame.slice(0); }),
     overlay: _spOverlay, layer: _spLayer,
     ov: _spOv.map(function(frame) { return frame.slice(0); }),
@@ -48577,6 +49568,8 @@ function _spRestore(snapshot) {
   _spOverlay = !!snapshot.overlay;
   _spLayer = _spOverlay && snapshot.layer === "ov" ? "ov" : "base";
   _spCol = Object.assign({ ov: 0 }, snapshot.col);
+  _spFrameCol = Array.isArray(snapshot.frameCol) ? snapshot.frameCol.slice(0) : [];
+  _spFrameColSync();
   _spHit = (snapshot.hit || []).map(function(h) { return h ? Object.assign({}, h) : null; });
   _spSel = null; _spFloat = null; _spSelDrag = null; _spHitDrag = null;
   _spFixSlot();
@@ -48637,6 +49630,7 @@ function _spInit() {
   _spInited = true;
   _spFrames = [_spNewFrame()];
   _spOv = [_spNewFrame()];
+  _spFrameCol = [_spCol.sprite];
   _spCanvas = document.getElementById("se-canvas");
   _spCtx = _spCanvas.getContext("2d");
   _spBuildColors();
@@ -48816,7 +49810,7 @@ function setupSpriteEditor() {
 
   onClick("se-copy-data", function() { navigator.clipboard.writeText(_spHexCSV()).catch(function(){}); });
   onClick("se-export-ub", function() {
-    _ubInsertOrCopy(_spExportUb(_spFrames, { partial: _spCols > 1 || _spRows > 1 || _spOverlay }));
+    _ubInsertOrCopy(_spExportUb(_spFrames, { partial: _spCols > 1 || _spRows > 1 || _spOverlay, frameCol: _spFrames.map(function(_, i) { return _spSprCol(i); }) }));
   });
   onClick("se-copy-hitbox", function() { navigator.clipboard.writeText(_spHitboxAsm()).catch(function(){}); });
   onClick("se-rotr", function(){ _spPushUndo(); _spRotate(true); _spRender(); });
@@ -48838,20 +49832,22 @@ function setupSpriteEditor() {
   onChange("se-pingpong", function(e){ _spPingPong = e.target.checked; });
   onChange("se-onion", function(e){ _spOnion = e.target.checked; _spRender(); });
   onInput("se-fps", function(e){ _spFps = parseInt(e.target.value,10); const v=document.getElementById("se-fps-val"); if(v)v.textContent=_spFps; if(_spPlay){_spStop();_spTogglePlay();} });
-  onClick("se-add", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spHit.splice(_spFrame+1,0,null); _spFrames.splice(_spFrame+1,0,_spNewFrame()); _spOv.splice(_spFrame+1,0,_spNewFrame()); _spFrame++; _spRender(); });
-  onClick("se-dup", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spHit.splice(_spFrame+1,0,_spHit[_spFrame] ? Object.assign({}, _spHit[_spFrame]) : null); _spFrames.splice(_spFrame+1,0,_spFrames[_spFrame].slice(0)); _spOv.splice(_spFrame+1,0,_spOv[_spFrame].slice(0)); _spFrame++; _spRender(); });
+  onClick("se-add", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spFrameColSync(); _spHit.splice(_spFrame+1,0,null); _spFrameCol.splice(_spFrame+1,0,_spSprCol()); _spFrames.splice(_spFrame+1,0,_spNewFrame()); _spOv.splice(_spFrame+1,0,_spNewFrame()); _spFrame++; _spRender(); });
+  onClick("se-dup", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spFrameColSync(); _spHit.splice(_spFrame+1,0,_spHit[_spFrame] ? Object.assign({}, _spHit[_spFrame]) : null); _spFrameCol.splice(_spFrame+1,0,_spSprCol()); _spFrames.splice(_spFrame+1,0,_spFrames[_spFrame].slice(0)); _spOv.splice(_spFrame+1,0,_spOv[_spFrame].slice(0)); _spFrame++; _spRender(); });
   // the whole frame: body and overlay
-  onClick("se-fcopy", function(){ _spClip = { base: _spFrames[_spFrame].slice(0), ov: _spOv[_spFrame].slice(0) }; });
+  onClick("se-fcopy", function(){ _spClip = { base: _spFrames[_spFrame].slice(0), ov: _spOv[_spFrame].slice(0), col: _spSprCol() }; });
   onClick("se-fpaste", function(){
     if (!_spClip || _spClip.base.length !== _spFrames[_spFrame].length) return;
-    _spPushUndo(); _spFrames[_spFrame].set(_spClip.base); _spOv[_spFrame].set(_spClip.ov); _spRender();
+    _spPushUndo(); _spFrames[_spFrame].set(_spClip.base); _spOv[_spFrame].set(_spClip.ov);
+    if (_spClip.col != null) { _spFrameColSync(); _spFrameCol[_spFrame] = _spClip.col; }
+    _spRender();
   });
   onChange("se-layout", function(e){
     const m = /^(\d)x(\d)$/.exec(e.target.value);
     if (m) _spSetLayout(Number(m[1]), Number(m[2]));
   });
   canvas.addEventListener("contextmenu", _spShowCtxMenu);
-  onClick("se-fdel", function(){ _spPushUndo(); _spStop(); if(_spFrames.length<=1){ _spFrames[0].fill(0); _spOv[0].fill(0); } else { _spHitSync(); _spHit.splice(_spFrame,1); _spFrames.splice(_spFrame,1); _spOv.splice(_spFrame,1); if(_spFrame>=_spFrames.length)_spFrame=_spFrames.length-1; } _spRender(); });
+  onClick("se-fdel", function(){ _spPushUndo(); _spStop(); if(_spFrames.length<=1){ _spFrames[0].fill(0); _spOv[0].fill(0); } else { _spHitSync(); _spFrameColSync(); _spHit.splice(_spFrame,1); _spFrameCol.splice(_spFrame,1); _spFrames.splice(_spFrame,1); _spOv.splice(_spFrame,1); if(_spFrame>=_spFrames.length)_spFrame=_spFrames.length-1; } _spRender(); });
 
   const imageIn = document.createElement("input"); imageIn.type = "file"; imageIn.accept = "image/png,image/jpeg,.png,.jpg,.jpeg"; imageIn.hidden = true;
   dialog.appendChild(imageIn);
@@ -48922,10 +49918,10 @@ function _spSheetRender() {
     sh.result.frames.slice(0, 48).forEach(function(fr) {
       const c = document.createElement("canvas");
       c.width = 48; c.height = 42; c.className = "se-frame-thumb";
-      const keep = { f: _spFrames, o: _spOv, ov: _spOverlay };
-      _spFrames = [fr]; _spOverlay = false;
+      const keep = { f: _spFrames, o: _spOv, ov: _spOverlay, fc: _spFrameCol };
+      _spFrames = [fr]; _spOverlay = false; _spFrameCol = [sh.result.col.sprite];
       _spDrawFrameTo(c.getContext("2d"), 0, 48, 42);
-      _spFrames = keep.f; _spOv = keep.o; _spOverlay = keep.ov;
+      _spFrames = keep.f; _spOv = keep.o; _spOverlay = keep.ov; _spFrameCol = keep.fc;
       strip.appendChild(c);
     });
     _spCol = saved;
@@ -48956,10 +49952,11 @@ function _spSheetApply() {
   const frames = sh.result.frames;
   if (sh.opts.replace) {
     _spFrames = frames; _spOv = frames.map(function() { return _spNewFrame(); }); _spHit = []; _spFrame = 0;
+    _spFrameCol = frames.map(function() { return sh.result.col.sprite; });
   } else {
-    _spHitSync();
+    _spHitSync(); _spFrameColSync();
     _spFrame = _spFrames.length;
-    frames.forEach(function(fr) { _spFrames.push(fr); _spOv.push(_spNewFrame()); _spHit.push(null); });
+    frames.forEach(function(fr) { _spFrames.push(fr); _spOv.push(_spNewFrame()); _spHit.push(null); _spFrameCol.push(sh.result.col.sprite); });
   }
   _spCol = sh.result.col;
   if (_spLayer === "ov") { _spLayer = "base"; _spFixSlot(); _spSyncLayerUi(); }
@@ -49009,12 +50006,32 @@ function _spImportBin(src) {
     }
     return fr;
   };
-  _spFrames = []; _spOv = []; _spHit = [];
+  // a 64th byte other than 0 anywhere = a file with colours (VA 2.9.3+ / SpritePad): the colour and
+  // the multicolor flag of each frame come from its first sprite; without them the current colours stay
+  const tagged = _spBinColorTagged(src);
+  if (tagged) {
+    const multi = (src[63] & 0x80) !== 0;
+    if (multi !== _spMulti) {
+      _spMulti = multi;
+      const multiEl = document.getElementById("se-multicolor");
+      if (multiEl) multiEl.checked = _spMulti;
+      _spFixSlot();
+    }
+    if (_spOverlay && src.length >= parts * 64 + 64) _spCol.ov = src[parts * 64 + 63] & 15;
+  }
+  const keepCol = _spSprCol();
+  _spFrames = []; _spOv = []; _spHit = []; _spFrameCol = [];
   for (let f = 0; f < count; f++) {
     _spFrames.push(decode(_spNewFrame(), f * per, _spMulti));
     _spOv.push(_spOverlay ? decode(_spNewFrame(), f * per + parts, false) : _spNewFrame());
+    _spFrameCol.push(tagged ? (src[f * per * 64 + 63] || 0) & 15 : keepCol);
   }
-  _spFrame = 0; _spRender();
+  _spCol.sprite = _spFrameCol[0];
+  _spFrame = 0; _spBuildColors(); _spRender();
+}
+function _spBinColorTagged(src) {
+  for (let o = 63; o < src.length; o += 64) if (src[o]) return true;
+  return false;
 }
 let _spPalRGB = null;
 function _spPal() {
@@ -49105,6 +50122,7 @@ function _spImportImage(img) {
     }
   }
   _spFrames[_spFrame] = fr;
+  _spSetSprCol(_spCol.sprite);
   if (_spLayer === "ov") { _spLayer = "base"; _spFixSlot(); _spSyncLayerUi(); }
   _spBuildColors();
   _spRender();

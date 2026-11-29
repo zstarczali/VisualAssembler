@@ -40,3 +40,15 @@ test("at most 8 frames", () => {
   assert.equal((out.match(/^sprdef \d$/gm) || []).length, 8);
   assert.match(out, /only the first 8 frames/);
 });
+
+test("frames of different colours step $D027 with the animation", () => {
+  const out = load()([new Uint8Array(64), new Uint8Array(64)], { ...opts, frameCol: [7, 2] });
+  assert.match(out, /var acol = array\(2\)\nacol\[0\] = 7\nacol\[1\] = 2/);
+  assert.match(out, /sprite color 0, 7\n/);
+  assert.match(out, /poke \$07F8, anim\[frame\]\n    poke \$D027, acol\[frame\]/);
+});
+
+test("frames of one colour export no colour table", () => {
+  const out = load()([new Uint8Array(64), new Uint8Array(64)], { ...opts, frameCol: [7, 7] });
+  assert.doesNotMatch(out, /acol/);
+});

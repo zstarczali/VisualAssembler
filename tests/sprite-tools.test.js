@@ -18,7 +18,7 @@ function fn(name) {
 
 const FNS = ["_spOnOv", "_spLM", "_spCur", "_spNewFrame", "_spGet", "_spSet", "_spFloodFill", "_spLayers",
   "_spSelActive", "_spSelNorm", "_spLift", "_spStamp", "_spMoveSel", "_spClearSel", "_spRotate", "_spHitSync",
-  "_spBounds", "_spHitboxAsm", "_spMirrorAnim", "_spFlipArrH", "_spSheetCells"];
+  "_spBounds", "_spHitboxAsm", "_spMirrorAnim", "_spFrameColSync", "_spFlipArrH", "_spSheetCells"];
 
 // Sprite editor state + the tool functions, DOM-free.
 function load({ multi = false, overlay = false } = {}) {
@@ -26,6 +26,7 @@ function load({ multi = false, overlay = false } = {}) {
     const _SP_PW = 24, _SP_PH = 21;
     let _SP_W = 24, _SP_H = 21, _spMulti = ${multi}, _spOverlay = ${overlay}, _spLayer = "base", _spFrame = 0;
     let _spFrames = [], _spOv = [], _spHit = [], _spSel = null, _spFloat = null;
+    let _spCol = { sprite: 1 }, _spFrameCol = [];
     ${FNS.map(fn).join("\n")}
     _spFrames = [_spNewFrame()]; _spOv = [_spNewFrame()];
     return {

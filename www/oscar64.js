@@ -2430,7 +2430,7 @@ function setupOscar64() {
   _oscEl("osc-new-btn")?.addEventListener("click", () => (_osc.root ? _oscCreateFile() : _oscNewFile("")));
   _oscEl("osc-open-btn")?.addEventListener("click", async () => {
     const pick = await window.electronAPI?.oscarChooseFile?.(_osc.root, false, "");
-    if (pick && !pick.canceled) _oscOpenPath(pick.path);
+    if (pick && !pick.canceled && await _oscOpenPath(pick.path)) globalThis._studioRememberFile?.(pick.path);
   });
   _oscEl("osc-save-btn")?.addEventListener("click", () => _oscSaveFile());
   _oscEl("osc-save-as-btn")?.addEventListener("click", () => _oscSaveFile(_osc.current, true));

@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=2.9.2">
+  <link rel="stylesheet" href="style.css?v=2.9.3">
 </head>
 
 <body>
@@ -122,6 +122,7 @@
                     <option value="ultimate-turbo-demo">Ultimate turbó demo (64 sprite)</option>
                     <option value="ultimate-box-demo">Ultimate turbó kocka</option>
                     <option value="u64-palette-demo">Ultimate 64 paletta demo</option>
+                    <option value="sprite-colors-demo">Sprite színek frame-enként</option>
                   </select>
                 </label>
                 <button id="load-sample" class="secondary" type="button">Példák…</button>
@@ -1615,14 +1616,15 @@ PRINTABLE CHARACTERS
         <div class="ed-file">
           <button class="ed-file-btn" type="button">Files ▾</button>
           <div class="ed-file-menu" hidden>
-            <button id="de-new" type="button">New D64…</button>
-            <button id="de-open" type="button">Open D64…</button>
+            <button id="de-new" type="button">New disk (D64 / D71 / D81)…</button>
+            <button id="de-open" type="button">Open disk…</button>
+            <div id="de-recent" class="de-recent" hidden></div>
             <button id="de-save-as" type="button">Save As…</button>
             <div class="ed-file-sep"></div>
             <button id="de-run-vice" type="button">Run in VICE</button>
           </div>
         </div>
-        <span class="de-title">D64 EDITOR</span>
+        <span class="de-title">D64 / D71 / D81 EDITOR</span>
         <span id="de-disk-label" class="de-disk-label">No disk open</span>
         <button id="de-close" class="de-xbtn" type="button" aria-label="Close">×</button>
       </div>
@@ -1662,6 +1664,12 @@ PRINTABLE CHARACTERS
         <div class="de-tool-group">
           <button class="de-tool" id="de-blocks-toggle" type="button" aria-label="Block editor" aria-pressed="false">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="1.8" width="4.6" height="4.6" rx="0.6"/><rect x="9.6" y="1.8" width="4.6" height="4.6" rx="0.6"/><rect x="1.8" y="9.6" width="4.6" height="4.6" rx="0.6"/><rect x="9.6" y="9.6" width="4.6" height="4.6" rx="0.6"/></svg>
+          </button>
+          <button class="de-tool" id="de-petscii" type="button" aria-label="PETSCII view" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1"/><path d="M4.5 10.5 6.5 5.5l2 5M5.2 9h2.6"/><path d="M10 5.5h2.5v2.5H10zM10 8h2.5v2.5"/></svg>
+          </button>
+          <button class="de-tool" id="de-dirart" type="button" aria-label="Directory art">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="2" width="12.4" height="12" rx="1"/><path d="M4 5h2M7.5 5h4.5M4 8h2M7.5 8l1.5 1.5L10.5 8l1.5 1.5M4 11h2M7.5 11h4.5"/></svg>
           </button>
         </div>
         <span id="de-free-label" class="de-free-label"></span>
@@ -1777,6 +1785,88 @@ PRINTABLE CHARACTERS
     </div>
   </dialog>
 
+  <!-- Directory art: the directory as LOAD"$",8 lists it, edited character by character in the
+       BESCII PETSCII font (setupDirArtEditor, _da*). Opened from the D64 Editor toolbar. -->
+  <dialog id="dir-art-dialog" class="dbe-dialog da-dialog">
+    <div class="dbe-card">
+      <div class="dbe-hdr">
+        <span class="dbe-title" id="da-title">DIRECTORY ART</span>
+        <span id="da-disk-label" class="dbe-disk-label"></span>
+        <button id="da-close" class="de-xbtn" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="dbe-toolbar">
+        <div class="dbe-tool-group">
+          <button class="dbe-tool" id="da-undo" type="button" aria-label="Undo">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 2.5 6 5 8.5"/><path d="M2.5 6h7a4 4 0 0 1 0 8H7"/></svg>
+          </button>
+          <button class="dbe-tool" id="da-redo" type="button" aria-label="Redo">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 13.5 6 11 8.5"/><path d="M13.5 6h-7a4 4 0 0 0 0 8H9"/></svg>
+          </button>
+        </div>
+        <div class="dbe-tool-group">
+          <button class="dbe-tool da-tool--active" data-datool="type" id="da-tool-type" type="button" aria-label="Type"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h6M8 3v10M6 13h4"/></svg></button>
+          <button class="dbe-tool" data-datool="pen" id="da-tool-pen" type="button" aria-label="Pen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2L5.2 12.8 2.5 13.5l.7-2.7z"/></svg></button>
+          <button class="dbe-tool" data-datool="eraser" id="da-tool-eraser" type="button" aria-label="Eraser"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.5h7.5M2.8 9.6l6-6a1.4 1.4 0 0 1 2 0l2.2 2.2a1.4 1.4 0 0 1 0 2l-5.6 5.7H6.1L2.8 11.6a1.4 1.4 0 0 1 0-2z"/></svg></button>
+          <button class="dbe-tool" data-datool="picker" id="da-tool-picker" type="button" aria-label="Pick character"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 2.8l3 3-1.6 1.6-3-3zM9.4 5.6 3.3 11.7 2.5 13.5l1.8-.8 6.1-6.1"/></svg></button>
+          <button class="dbe-tool" data-datool="line" id="da-tool-line" type="button" aria-label="Line"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3"/></svg></button>
+          <button class="dbe-tool" data-datool="rect" id="da-tool-rect" type="button" aria-label="Box (PETSCII frame)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9"/></svg></button>
+          <button class="dbe-tool" data-datool="round" id="da-tool-round" type="button" aria-label="Rounded box (PETSCII frame)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="3"/></svg></button>
+          <button class="dbe-tool" data-datool="fill" id="da-tool-fill" type="button" aria-label="Filled rectangle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" fill="currentColor" fill-opacity="0.45"/></svg></button>
+          <span id="da-brush" class="da-brush" aria-label="Brush"></span>
+        </div>
+        <div class="dbe-tool-group">
+          <button class="dbe-tool" id="da-add-line" type="button" aria-label="Add line">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M2.5 7h6M11.5 9v5M9 11.5h5"/></svg>
+          </button>
+          <button class="dbe-tool" id="da-del-line" type="button" aria-label="Delete line">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M2.5 7h6M9.5 11.5h4.5"/></svg>
+          </button>
+          <button class="dbe-tool" id="da-up" type="button" aria-label="Move line up">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg>
+          </button>
+          <button class="dbe-tool" id="da-down" type="button" aria-label="Move line down">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </button>
+        </div>
+        <div class="dbe-tool-group">
+          <button class="dbe-tool" id="da-dup-line" type="button" aria-label="Duplicate line"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="8" height="5" rx="0.5"/><rect x="5.5" y="8.5" width="8" height="5" rx="0.5"/></svg></button>
+          <button class="dbe-tool" id="da-clear-line" type="button" aria-label="Clear line"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="11" height="6" rx="0.5"/><path d="M6 6.8l4 2.4M10 6.8l-4 2.4"/></svg></button>
+          <button class="dbe-tool" id="da-center" type="button" aria-label="Center line"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M5 8h6M2.5 12h11"/></svg></button>
+          <button class="dbe-tool" id="da-rotl" type="button" aria-label="Scroll line left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M6.5 4.5 3 8l3.5 3.5"/></svg></button>
+          <button class="dbe-tool" id="da-rotr" type="button" aria-label="Scroll line right"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg></button>
+        </div>
+        <div class="dbe-tool-group">
+          <button class="dbe-tool da-charset-btn" id="da-charset" type="button" aria-label="Upper case / graphics">A♠</button>
+        </div>
+        <div class="dbe-tool-group">
+          <button class="dbe-tool dbe-tool--primary" id="da-write" type="button" aria-label="Write to disk" disabled>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 12 13 4"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dbe-body da-body">
+        <div id="da-status" class="de-error" hidden></div>
+        <div class="da-layout">
+          <div class="da-screen-wrap">
+            <div id="da-screen" class="da-screen" tabindex="0"></div>
+            <p id="da-hint" class="da-hint">Click a character, then type. Shift + letter = graphics. Arrows move, Enter adds a line, Del = $A0 (ends the name), Backspace clears.</p>
+          </div>
+          <div class="da-side">
+            <div class="da-section-lbl" id="da-props-lbl">Selected line</div>
+            <div id="da-props" class="da-props">
+              <label class="da-field"><span id="da-blocks-lbl">Blocks</span><input id="da-blocks" type="number" min="0" max="65535"></label>
+              <label class="da-field"><span id="da-type-lbl">Type</span><select id="da-type"></select></label>
+              <label class="da-check"><input id="da-closed" type="checkbox"> <span id="da-closed-lbl">Closed</span></label>
+              <label class="da-check"><input id="da-locked" type="checkbox"> <span id="da-locked-lbl">Locked</span></label>
+            </div>
+            <div class="da-section-lbl" id="da-palette-lbl">PETSCII</div>
+            <div id="da-palette" class="da-palette"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="customer-message-dialog" class="customer-message-dialog" aria-labelledby="customer-message-title">
     <div class="customer-message-card">
       <div class="customer-message-eyebrow" id="customer-message-eyebrow"></div>
@@ -1844,7 +1934,34 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v2.9.2</p>
+      <p class="whats-new-version">v2.9.3</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>D71 and D81 in the Disk Editor:</strong> besides D64, the D64 Editor creates, opens, edits and runs 1571 (<code>.d71</code>) and 1581 (<code>.d81</code>) disk images; the Block Editor knows their geometry and BAM, and VICE starts with the matching drive.
+        </li>
+        <li>
+          <strong>Open recent:</strong> the File menu's Open recent lists the recently opened source files as well, below the projects; the Disk Editor's Files menu lists the recent disk images.
+        </li>
+        <li>
+          <strong>Directory art editor:</strong> edit the directory as <code>LOAD"$",8</code> lists it, character by character in the PETSCII font BESCII: disk name and ID, file names, art lines (DEL entries), block counts and types, with a PETSCII palette, drawing tools (pen, line, box, fill), line tools (duplicate, center, scroll), text paste and undo. A <strong>PETSCII view</strong> toggle shows the directory table in the same font.
+        </li>
+        <li>
+          <strong>Sprite colour per frame:</strong> every frame of the Sprite Editor has its own sprite colour (<code>$D027+n</code>); pick it in the palette with the Sprite colour slot. The button next to it gives the current frame's colour to every frame. Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II. New, duplicated and pasted frames take the colour along.
+        </li>
+        <li>
+          <strong>Colours in the .bin:</strong> <strong>Save .bin</strong> writes each frame's colour into the unused 64th byte of the sprite (bits 0–3, bit 7 = multicolor), as SpritePad does, so the file stays the same size for <code>.incbin</code>. Loading it brings back the colours and the mode; an older file keeps the current colours.
+        </li>
+        <li>
+          <strong>UltimateBasic export:</strong> when the frames have different colours, the animation steps <code>$D027</code> with the sprite pointer.
+        </li>
+        <li>
+          <strong>New sample: Sprite colours per frame:</strong> Samples → Sprites: eight sprites play a pulsing disc, reading each frame's colour from the 64th byte and setting <code>$07F8+n</code> and <code>$D027+n</code> with every step. The same in UltimateBasic: <strong>New → From template… → UltimateBasic → Sprite colours per frame</strong>.
+        </li>
+        <li>
+          <strong>Welcome message:</strong> the startup message shows again after an update.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v2.9.2</p>
       <ul class="whats-new-list">
         <li>
           <strong>SID Player subtunes from the start:</strong> a tune with several subtunes starts from its first subtune when you pick it again (in the playlist, with Next / Previous, or as an HVSC result), also when its subtunes had played on or the file names a later start song.
@@ -1896,15 +2013,6 @@ PRINTABLE CHARACTERS
         </li>
         <li>
           <strong>Memory map in its own window</strong> (Tools → Machine), new templates (Hello World for VMA and ACME, 16- and 64-sprite multiplexers in C and UltimateBasic) and <strong>UltimateBasic 1.6.8</strong> (<code>sprite multicolor</code>, clear errors instead of a crash).
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.8.6</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>Detailed wave table steps:</strong> a step of the SID Editor's wave / arpeggio table can have its own length, pulse width and filter (cutoff, resonance, mode, routed voices), under the <strong>…</strong> button of the step, and a table can have 64 steps. The exported 6502 player plays them. Files with such steps need 2.8.6 or later.
-        </li>
-        <li>
-          <strong>Speech in .sid import:</strong> speech and other sounds that step the waveform, pulse width and filter from frame to frame (GoatTracker tables) come in as such steps, so they sound like the original. GoatTracker's hard restart is recognized too.
         </li>
       </ul>
       <button id="whats-new-close" class="primary" type="button">OK</button>
@@ -4644,11 +4752,11 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=2.9.2"></script>
-  <script src="i18n.js?v=2.9.2"></script>
-  <script src="tutorial-data.js?v=2.9.2"></script>
-  <script src="app.js?v=2.9.2"></script>
-  <script src="oscar64.js?v=2.9.2"></script>
+  <script src="tauri-bridge.js?v=2.9.3"></script>
+  <script src="i18n.js?v=2.9.3"></script>
+  <script src="tutorial-data.js?v=2.9.3"></script>
+  <script src="app.js?v=2.9.3"></script>
+  <script src="oscar64.js?v=2.9.3"></script>
 
 </body>
 
