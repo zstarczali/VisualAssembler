@@ -2428,6 +2428,40 @@
   "error": null
  },
  {
+  "id": "samples-sprite-colors-demo",
+  "caseId": "samples-sprite-colors-demo",
+  "kind": "text",
+  "file": "samples/sprite-colors-demo.asm",
+  "baseDir": "samples",
+  "basicStub": true,
+  "ok": true,
+  "size": 6657,
+  "sha256": "33c975e63175f2e0066f216d000293b2a242f4c7e8afa42365b70a62973304a0",
+  "debug": {
+   "sym": "df9010f9d6a4e1866e7c6ef9cef2097bccf4d6cc027f32a2e4da9a60a89db947",
+   "vs": "c97736e03684eb81146cdd69dc40f141f000c918e93ca9a0315b8c0d36495c34",
+   "dbg": "4092c5ed75b8378b8c389401c36189705ff013ac34a7c7a8aeb3450628344d4d"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-sprite-colors-demo@nostub",
+  "caseId": "samples-sprite-colors-demo",
+  "kind": "text",
+  "file": "samples/sprite-colors-demo.asm",
+  "baseDir": "samples",
+  "basicStub": false,
+  "ok": true,
+  "size": 6657,
+  "sha256": "a60520c4627e2e43e86237f9bc11ae08552e45ded43a41e1a9c691004e75d154",
+  "debug": {
+   "sym": "8f063df5cc61d155e7c08159714b1ee8ae20c3ab5d3704d382355d865dce1fcd",
+   "vs": "104df5df93de4b49b4dc8cbb3f6faf7a28a4e8835037a1144269e7bc621ef50a",
+   "dbg": "ccfa7b2ea4b99fc6b37b9840d110f705d428819e79fc8b479361e0e1bc693702"
+  },
+  "error": null
+ },
+ {
   "id": "samples-sprite-demo-blocks",
   "caseId": "samples-sprite-demo-blocks",
   "kind": "blocks",
@@ -2662,6 +2696,74 @@
    "sym": "ad358902c87bbdaa830cbc3e0312531c20f8d1108bed25238a10129bc1439e5d",
    "vs": "c417f2febd3c3bc362dc59c400d68e649514ba82938c49edf6fae2a3a7b18bd7",
    "dbg": "16b4ed8af2d13a0a845b91996cfcac941fc2bb1a6b8ec1b6f3c291562e367329"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-ultimate-raster-sprites-demo",
+  "caseId": "samples-ultimate-raster-sprites-demo",
+  "kind": "text",
+  "file": "samples/ultimate-raster-sprites-demo.asm",
+  "baseDir": "samples",
+  "basicStub": true,
+  "ok": true,
+  "size": 6273,
+  "sha256": "217b069f9a74047678ab8d22ea0761200067450c8ec93719649e2103bce27893",
+  "debug": {
+   "sym": "ae21680df2fa4de5246fc7c4eedc2da883d6a8e77fb0dc7a56a036c2a95f5faa",
+   "vs": "782419ce5f7ec0697225063fe0ce697db07cb891e6815bce2961a4cf23777985",
+   "dbg": "ecf7bacabe67d043c610a9cd2669a7e3c9c067c59e23bdeefae2d5bf72f063c6"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-ultimate-raster-sprites-demo@nostub",
+  "caseId": "samples-ultimate-raster-sprites-demo",
+  "kind": "text",
+  "file": "samples/ultimate-raster-sprites-demo.asm",
+  "baseDir": "samples",
+  "basicStub": false,
+  "ok": true,
+  "size": 6273,
+  "sha256": "e2dbf44005b393b46e517c7860f848938d493605f0a1166a2b5f8d1b260d985a",
+  "debug": {
+   "sym": "64ffd75e63c6951d0a414a69b6cb52a23e66e2e16b62d1568dc899ea690e4bc8",
+   "vs": "58abcc5c88a2dfd2125d8754909c70c9ccb4e844868a7b39206f121a8ddb10b6",
+   "dbg": "ed3d3d5394e95c673887f7e0b77ba45d751183caa8c7327319ba5a5c1171a569"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-ultimate-softsprite-demo",
+  "caseId": "samples-ultimate-softsprite-demo",
+  "kind": "text",
+  "file": "samples/ultimate-softsprite-demo.asm",
+  "baseDir": "samples",
+  "basicStub": true,
+  "ok": true,
+  "size": 5902,
+  "sha256": "d32e25f4f19ad9e4f5e0af807c6b42c2f2c547c9cb0eba28a5eda209754ec112",
+  "debug": {
+   "sym": "3e26e9b73cb7e2a1bd8f5bf12551c17f0f130d1d2aaf86acc02fa4da2e805c76",
+   "vs": "044b92bc3dbc50a22eae19a8ecc99aba0bac953bc0b513c27aedbcce020f5591",
+   "dbg": "b97af16da15d3062e03e6db17049f906e0f11552d26676dc7c5754ab245a4639"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-ultimate-softsprite-demo@nostub",
+  "caseId": "samples-ultimate-softsprite-demo",
+  "kind": "text",
+  "file": "samples/ultimate-softsprite-demo.asm",
+  "baseDir": "samples",
+  "basicStub": false,
+  "ok": true,
+  "size": 5890,
+  "sha256": "541d7acff511b9d4af7a58cc0440c4f753fe8f809634e8e23fabaa0f5150eb96",
+  "debug": {
+   "sym": "da4907142cdb1fea779a7606b8b5408afbf9beb24199bbae15da3c57ce3fa38a",
+   "vs": "206be67e67d6cad248c8d608a3bc23a9401ea4a61440da74057f23607248b5cc",
+   "dbg": "7c191f4268d711c141717deb9340378dc2d59fe7b9ce2aa0669fa32124e3e286"
   },
   "error": null
  },
@@ -4906,6 +5008,40 @@
    "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "dbg": "dd0a274e11a4b388bf6dd3ce124b7137855de2e91ae568a2e5bc423a91f1e0b6"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-TURBO_CHECK",
+  "caseId": "macro-TURBO_CHECK",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": true,
+  "ok": true,
+  "size": 2133,
+  "sha256": "64f7f44eb4a8e57a44ae29e50d796ff6ce373c31d2f55f7fb9f1820ec3fcaff8",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "26c6090d153ae305d70d9c55463f036ed7056018ed6fd0c71fc007976f98b9ea"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-TURBO_CHECK@nostub",
+  "caseId": "macro-TURBO_CHECK",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": false,
+  "ok": true,
+  "size": 86,
+  "sha256": "c2cbb993f0f72c5808aaffbd54e3c001f31b86fb48830790a8fd64c735f75d45",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "26c6090d153ae305d70d9c55463f036ed7056018ed6fd0c71fc007976f98b9ea"
   },
   "error": null
  },

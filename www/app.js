@@ -266,6 +266,7 @@ const mnemonicLibrary = {
     { mnemonic: "U64_PALETTE", description: "Palettafajl (.vpl, .gpl, .act) betoltese az Ultimate 64 / C64U video-palettajaba a Command Interface-en at ($DF1C-$DF1F). Firmware 3.15+ es bekapcsolt Command Interface kell, kulonben nem csinal semmit. 109 byte.", modes: ["implied"], isIncBinMacro: true, incBinU64Pal: true },
     { mnemonic: "U64_PALETTE_COLOR", description: "Az Ultimate 64 / C64U paletta egy szinenek beallitasa: index 0-15 es 24 bites $RRGGBB ertek (Command Interface). 65 byte.", modes: ["implied"], isUciPaletteColorMacro: true },
     { mnemonic: "U64_PALETTE_RESET", description: "Az Ultimate 64 / C64U menujeben beallitott paletta visszaallitasa (Command Interface). 61 byte.", modes: ["implied"], isUciPaletteResetMacro: true },
+    { mnemonic: "TURBO_CHECK", description: "Ultimate 64 / C64U turbo ellenorzese: be vannak-e kapcsolva a turboregiszterek ($D031 visszaolvasas), es a TURBO_SET-tel beallitott sebesseg tenyleg fut-e mar (a firmware inditas utan kb. 1 mp-ig 1 MHz-en tartja a CPU-t; legfeljebb ~5 mp-et var). A=1, Z=0 → megy (BNE), A=0, Z=1 → nincs (BEQ). A, X, Y valtozik. 83 byte.", modes: ["implied"], isTurboCheckMacro: true },
     { mnemonic: "SUPERCPU_DETECT", description: "CMD SuperCPU jelenletenek ellenorzese: LDA $D0B8 / CMP #$FF. Z=0 → SuperCPU jelen (BNE-vel ugri), Z=1 → nincs (BEQ-vel ugri). 5 byte.", modes: ["implied"], isSuperCpuDetectMacro: true },
     { mnemonic: "TURBO_ENABLE", description: "CMD SuperCPU turbo be/ki: BE → LDA #$00 / STA $D07A, KI → LDA #$00 / STA $D07B. 5 byte.", modes: ["implied"], isTurboEnableMacro: true },
     { mnemonic: "DEFINE", description: "Szimbolum definialasa felteteles forditashoz. Ha jelen van, az IF blokkban levo feltetelek kivalutalodnak.", modes: ["implied"], isDefineMacro: true },
@@ -1122,6 +1123,7 @@ const mnemonicExpertHints = {
   U64_PALETTE: `.u64_palette "colodore.vpl"`,
   U64_PALETTE_COLOR: ".u64_palette_color 6, $3050C0",
   U64_PALETTE_RESET: ".u64_palette_reset",
+  TURBO_CHECK: ".turbo_check",
   SUPERCPU_DETECT: ".supercpu_detect",
   TURBO_ENABLE: mnemonicSyntax("turbo_enable", "on"),
   ORG: "* = $C000",
@@ -4278,6 +4280,8 @@ function applyTranslations() {
   if (sampleOptions[38]) sampleOptions[38].textContent = t("sampleUltimateBoxDemo");
   if (sampleOptions[39]) sampleOptions[39].textContent = t("sampleU64PaletteDemo");
   if (sampleOptions[40]) sampleOptions[40].textContent = t("sampleSpriteColorsDemo");
+  if (sampleOptions[41]) sampleOptions[41].textContent = t("sampleUltimateSoftSpriteDemo");
+  if (sampleOptions[42]) sampleOptions[42].textContent = t("sampleUltimateRasterSpritesDemo");
 
   updateThemeToggleLabel();
   refreshCategoryOptions();
@@ -6253,6 +6257,17 @@ function _createBlockFromPalette(item) {
     };
   }
 
+  if (item.isTurboCheckMacro) {
+    return {
+      id: crypto.randomUUID(),
+      category: categorySelect.value,
+      mnemonic: item.mnemonic,
+      operand: "", rawOperand: "", description: item.description,
+      addressingMode: "implied", base: "hex", validationError: "",
+      collapsed: true, isTurboCheckMacro: true
+    };
+  }
+
   if (item.isSuperCpuDetectMacro) {
     return {
       id: crypto.randomUUID(),
@@ -7338,6 +7353,7 @@ if (block.isSpriteInitMacro)return `.sprite_init ${block.spriteNum || 0}, ${bloc
 if (block.isSpritePosMacro) return `.sprite_pos ${block.spriteNum || 0}, ${block.spriteX || 152}, ${block.spriteY || 100}`;
   if (block.isWaitRasterMacro)return `.wait_raster $${(block.rasterLine || "FF").toUpperCase()}`;
   if (block.isTurboSetMacro) return `.turbo_set ${block.turboSpeed || "7"},${block.turboBadline || "0"}`;
+  if (block.isTurboCheckMacro) return `.turbo_check`;
   if (block.isSuperCpuDetectMacro) return `.supercpu_detect`;
   if (block.isTurboEnableMacro)    return `.turbo_enable ${block.turboEnableMode || "on"}`;
   if (block.isJoystickMacro && _joyIsVarMode(block)) return `.joystick ${block.joyPort || 2}, ${String(block.joyVarX || "").trim()}, ${String(block.joyVarY || "").trim()}${String(block.joyVarFire || "").trim() ? ", " + block.joyVarFire.trim() : ""}`;
@@ -10766,7 +10782,7 @@ const _DIRECTIVE_TO_MNEM = {
   sprite_init:"SPRITE_INIT", sprite_pos:"SPRITE_POS", wait_raster:"WAIT_RASTER", delay:"DELAY", wait:"DELAY",
   joystick:"JOYSTICK", mouse:"MOUSE", sprite_col:"SPRITE_COL", turbo_set:"TURBO_SET",
   map_copy:"MAP_COPY", map_copy16x16:"MAP_COPY16X16", sprite_anim:"SPRITE_ANIM", score_bcd:"SCORE_BCD",
-  supercpu_detect:"SUPERCPU_DETECT", turbo_enable:"TURBO_ENABLE",
+  supercpu_detect:"SUPERCPU_DETECT", turbo_enable:"TURBO_ENABLE", turbo_check:"TURBO_CHECK",
   reu_check:"REU_CHECK", reu_stash:"REU_STASH", reu_fetch:"REU_FETCH", reu_swap:"REU_SWAP",
   define:"DEFINE", if:"IF", else:"ELSE", endif:"ENDIF", const:"CONST", "var":"VAR", org:"ORG", end:"END", charset:"CHARSET", assert:"ASSERT",
   region:"REGION", endregion:"ENDREGION",
@@ -10846,6 +10862,7 @@ const _AC_DIRECTIVE_DESC = {
   ".wait_raster":"wait raster line", ".delay":"frame delay", ".wait":"frame delay", ".joystick":"joystick macro", ".mouse":"1351 mouse macro", ".sprite_col":"sprite collision",
   ".turbo_set":"U64 turbo speed",
   ".u64_palette":"U64 palette from a file", ".u64_palette_color":"set one U64 palette colour", ".u64_palette_reset":"restore the U64 palette",
+  ".turbo_check":"U64 turbo running?",
   ".supercpu_detect":"detect SuperCPU",
   ".turbo_enable":"SuperCPU turbo on/off",
   ".reu_check":"detect REU", ".reu_stash":"C64→REU DMA", ".reu_fetch":"REU→C64 DMA", ".reu_swap":"C64↔REU DMA",
@@ -12364,7 +12381,7 @@ function _expertHighlightLine(raw) {
   if (!code.trim()) return esc(code) + commentHtml;
 
   // Token regex (order matters)
-  const TOKEN_RE = /("(?:[^"\\]|\\.)*")|(\*\s*=)|(\.(?:text|string|rawtext|rawbytes|data|byte|word|fill|align|assert|loop|next|for|endf|push|pull|endif|endregion|region|macro|endm|endw|repeat|until|while|memcpy|memset|print|print_char|print_hex|clear_screen|wait_key|delay|wait|set_border|set_bg|irq_setup|sid_player|sprite_init|sprite_pos|wait_raster|joystick|mouse|sprite_col|map_copy16x16|map_copy|sprite_anim|score_bcd|define|else|if|const|end|var|incbin|koala|include|sid|petscii|charset|table|loadfile|invoke|call|rand|exodecrunch|reu_check|reu_stash|reu_fetch|reu_swap|turbo_set|turbo_enable|supercpu_detect|u64_palette_color|u64_palette_reset|u64_palette|chardef|box_hit|level_row|level)\b)|(#?\$[0-9A-Fa-f]+|#\d+\b)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_]*\s*:)|([A-Za-z_][A-Za-z0-9_]*)|(\{[A-Za-z_][A-Za-z0-9_]*\})|(:[A-Za-z_][A-Za-z0-9_]*)/gi;
+  const TOKEN_RE = /("(?:[^"\\]|\\.)*")|(\*\s*=)|(\.(?:text|string|rawtext|rawbytes|data|byte|word|fill|align|assert|loop|next|for|endf|push|pull|endif|endregion|region|macro|endm|endw|repeat|until|while|memcpy|memset|print|print_char|print_hex|clear_screen|wait_key|delay|wait|set_border|set_bg|irq_setup|sid_player|sprite_init|sprite_pos|wait_raster|joystick|mouse|sprite_col|map_copy16x16|map_copy|sprite_anim|score_bcd|define|else|if|const|end|var|incbin|koala|include|sid|petscii|charset|table|loadfile|invoke|call|rand|exodecrunch|reu_check|reu_stash|reu_fetch|reu_swap|turbo_set|turbo_enable|turbo_check|supercpu_detect|u64_palette_color|u64_palette_reset|u64_palette|chardef|box_hit|level_row|level)\b)|(#?\$[0-9A-Fa-f]+|#\d+\b)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_]*\s*:)|([A-Za-z_][A-Za-z0-9_]*)|(\{[A-Za-z_][A-Za-z0-9_]*\})|(:[A-Za-z_][A-Za-z0-9_]*)/gi;
 
   let result = "";
   let lastIdx = 0;
@@ -13633,7 +13650,7 @@ function _blockDrawMinimap() {
                b.isMacroInvoke || b.isSpriteInitMacro || b.isSpritePosMacro || b.isWaitRasterMacro ||
                b.isJoystickMacro || b.isMouseMacro || b.isLoadFileMacro || b.isReuCheckMacro ||
                b.isReuStashMacro || b.isReuFetchMacro || b.isReuSwapMacro || b.isTurboSetMacro ||
-               b.isTurboEnableMacro || b.isSuperCpuDetectMacro || b.isSpriteColMacro ||
+               b.isTurboEnableMacro || b.isSuperCpuDetectMacro || b.isTurboCheckMacro || b.isSpriteColMacro ||
                b.isUciPaletteColorMacro || b.isUciPaletteResetMacro) {
       color = cMacro;
     } else {
@@ -14385,6 +14402,13 @@ function parseExpertText(text) {
     const turboM = line.match(/^\.turbo_set\s+([A-Za-z_][A-Za-z0-9_]*|\d{1,2})\s*,\s*([A-Za-z_][A-Za-z0-9_]*|[01])\s*$/i);
     if (turboM) {
       blocks.push({ id: crypto.randomUUID(), category: "Makrok", mnemonic: "TURBO_SET", operand: "", rawOperand: "", description: "", addressingMode: "implied", base: "hex", validationError: "", collapsed: true, isTurboSetMacro: true, turboSpeed: turboM[1], turboBadline: turboM[2] });
+      if (commentText) blocks.push(_importMakeComment(commentText));
+      continue;
+    }
+
+    // .turbo_check
+    if (/^\.turbo_check\s*$/i.test(line)) {
+      blocks.push({ id: crypto.randomUUID(), category: "Makrok", mnemonic: "TURBO_CHECK", operand: "", rawOperand: "", description: "", addressingMode: "implied", base: "hex", validationError: "", collapsed: true, isTurboCheckMacro: true });
       if (commentText) blocks.push(_importMakeComment(commentText));
       continue;
     }
@@ -17808,7 +17832,7 @@ const _SAMPLE_CATEGORIES = [
   ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "sprite-colors-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
   ["sampleCatFiles", ["incbin-demo", "loadfile-demo", "exo-multicolor-demo", "include-demo"]],
   ["sampleCatMusic", ["sid-demo", "sid-direct-demo"]],
-  ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "u64-palette-demo"]]
+  ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "ultimate-softsprite-demo", "ultimate-raster-sprites-demo", "u64-palette-demo"]]
 ];
 let _sampleDlgSelected = "";
 
@@ -35443,6 +35467,10 @@ function getCollapsedOperandText(block) {
     return `$D031 = spd${spd} ${badlineLabel}`;
   }
 
+  if (block.isTurboCheckMacro) {
+    return t("turboCheckPreview");
+  }
+
   if (block.isSuperCpuDetectMacro) {
     return t("d0b8VsFf");
   }
@@ -36904,7 +36932,7 @@ function renderProgram(virtualScroll = false) {
           if (!dropdown.contains(e.target) && e.target !== delayField) closeDelayDropdown();
         }, { capture: true });
       }
-    } else if (block.isSuperCpuDetectMacro) {
+    } else if (block.isSuperCpuDetectMacro || block.isTurboCheckMacro) {
       inlineField.hidden = true;
     } else if (block.isTurboEnableMacro) {
       inlineField.hidden = true;
@@ -39347,6 +39375,16 @@ function loadSelectedSample() {
 
   if (sampleSelect.value === "sprite-colors-demo") {
     loadSampleFromFile("sprite-colors-demo");
+    return;
+  }
+
+  if (sampleSelect.value === "ultimate-softsprite-demo") {
+    loadSampleFromFile("ultimate-softsprite-demo");
+    return;
+  }
+
+  if (sampleSelect.value === "ultimate-raster-sprites-demo") {
+    loadSampleFromFile("ultimate-raster-sprites-demo");
     return;
   }
 
