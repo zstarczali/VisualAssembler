@@ -1,0 +1,287 @@
+# @name Sprite colours per frame
+# @name.hu Sprite színek frame-enként
+# @category Graphics
+# @category.hu Grafika
+# @desc Eight frames of a pulsing disc, every frame with its own sprite colour, the way the Sprite Editor exports them (Files → Export to UltimateBasic): sprdef per frame, a colour table, and each step sets the pointer ($07F8+n) and the colour ($D027+n) of the eight sprites.
+# @desc.hu Egy pulzáló korong nyolc frame-je, mindegyik saját sprite színnel, ahogy a Sprite szerkesztő exportálja (Files → Export to UltimateBasic): frame-enként egy sprdef, egy színtábla, és minden lépés a nyolc sprite pointerét ($07F8+n) és színét ($D027+n) állítja.
+# @order 60
+
+# {{PROJECT}}
+# In the Sprite Editor every frame has its own sprite colour ($D027+n);
+# multicolor 1 / 2 and the background are shared by all sprites.
+# The .bin keeps that colour in the 64th byte of each sprite; in BASIC
+# the colours go into a table, one entry per frame (acol below).
+# Each sprite shows a frame one ahead of the previous sprite.
+
+sprdef 0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,24,0
+  0,126,0
+  0,126,0
+  0,126,0
+  0,126,0
+  0,126,0
+  0,24,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+end
+
+sprdef 1
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,60,0
+  0,126,0
+  0,255,0
+  1,255,128
+  1,255,128
+  1,255,128
+  1,255,128
+  1,255,128
+  0,255,0
+  0,126,0
+  0,60,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+end
+
+sprdef 2
+  0,0,0
+  0,0,0
+  0,0,0
+  0,60,0
+  0,255,0
+  1,255,128
+  3,255,192
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  3,255,192
+  1,255,128
+  0,255,0
+  0,60,0
+  0,0,0
+  0,0,0
+  0,0,0
+end
+
+sprdef 3
+  0,0,0
+  0,60,0
+  1,255,128
+  3,255,192
+  7,255,224
+  15,255,240
+  15,255,240
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  15,255,240
+  15,255,240
+  7,255,224
+  3,255,192
+  1,255,128
+  0,60,0
+  0,0,0
+end
+
+sprdef 4
+  0,60,0
+  1,255,128
+  3,255,192
+  15,255,240
+  15,255,240
+  31,255,248
+  31,255,248
+  63,255,252
+  63,255,252
+  63,255,252
+  63,255,252
+  63,255,252
+  63,255,252
+  63,255,252
+  31,255,248
+  31,255,248
+  15,255,240
+  15,255,240
+  3,255,192
+  1,255,128
+  0,60,0
+end
+
+sprdef 5
+  0,0,0
+  0,60,0
+  1,255,128
+  3,255,192
+  7,255,224
+  15,255,240
+  15,255,240
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  31,255,248
+  15,255,240
+  15,255,240
+  7,255,224
+  3,255,192
+  1,255,128
+  0,60,0
+  0,0,0
+end
+
+sprdef 6
+  0,0,0
+  0,0,0
+  0,0,0
+  0,60,0
+  0,255,0
+  1,255,128
+  3,255,192
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  7,255,224
+  3,255,192
+  1,255,128
+  0,255,0
+  0,60,0
+  0,0,0
+  0,0,0
+  0,0,0
+end
+
+sprdef 7
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,60,0
+  0,126,0
+  0,255,0
+  1,255,128
+  1,255,128
+  1,255,128
+  1,255,128
+  1,255,128
+  0,255,0
+  0,126,0
+  0,60,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+  0,0,0
+end
+
+const ANIM_RATE = 5          # raster frames per animation step
+
+# the pointers sprdef set at $07F8+k (written out: one constant address per line)
+var anim = array(8)
+anim[0] = peek($07F8)
+anim[1] = peek($07F9)
+anim[2] = peek($07FA)
+anim[3] = peek($07FB)
+anim[4] = peek($07FC)
+anim[5] = peek($07FD)
+anim[6] = peek($07FE)
+anim[7] = peek($07FF)
+
+# the sprite colour of every frame
+var acol = array(8)
+data acol: 2, 8, 7, 13, 5, 14, 6, 4
+
+var t = 0
+var tick = 0
+var f = 0
+
+color border 0
+color bg 0
+cls
+print at 2, 1, "SPRITE EDITOR: COLOUR PER FRAME"
+print at 2, 3, "EVERY FRAME HAS ITS OWN SPRITE COLOUR,"
+print at 2, 4, "MC1, MC2 AND THE BACKGROUND ARE SHARED"
+print at 2, 20, "POINTER $07F8+N AND COLOUR $D027+N"
+print at 2, 21, "CHANGE WITH EVERY FRAME"
+
+sprite 0, 36, 140
+sprite 1, 64, 140
+sprite 2, 92, 140
+sprite 3, 120, 140
+sprite 4, 148, 140
+sprite 5, 176, 140
+sprite 6, 204, 140
+sprite 7, 232, 140
+sprite on 0
+sprite on 1
+sprite on 2
+sprite on 3
+sprite on 4
+sprite on 5
+sprite on 6
+sprite on 7
+
+loop
+  wait raster 250
+  wait raster 10
+  tick = tick + 1
+  if tick >= ANIM_RATE then
+    tick = 0
+    t = t + 1
+    f = (t + 0) and 7
+    poke $07F8, anim[f]
+    sprite color 0, acol[f]
+    f = (t + 1) and 7
+    poke $07F9, anim[f]
+    sprite color 1, acol[f]
+    f = (t + 2) and 7
+    poke $07FA, anim[f]
+    sprite color 2, acol[f]
+    f = (t + 3) and 7
+    poke $07FB, anim[f]
+    sprite color 3, acol[f]
+    f = (t + 4) and 7
+    poke $07FC, anim[f]
+    sprite color 4, acol[f]
+    f = (t + 5) and 7
+    poke $07FD, anim[f]
+    sprite color 5, acol[f]
+    f = (t + 6) and 7
+    poke $07FE, anim[f]
+    sprite color 6, acol[f]
+    f = (t + 7) and 7
+    poke $07FF, anim[f]
+    sprite color 7, acol[f]
+  end
+end

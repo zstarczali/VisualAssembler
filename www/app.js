@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-292",
+  id: "va-293",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.2-ben",
+    eyebrow: "Újdonság a 2.9.3-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>SID Player alzenék</strong>: a listából, az Előző / Következő gombbal vagy HVSC-találatként újra választott dal az <strong>1. alzenétől</strong> indul; az automatikus léptetés és a folytatás megtartja az aktuálisat.</li><li><strong>Első / Utolsó alzene</strong> gomb az alzene-számláló mellett, és az alzene-gombok egy még induló dalt is újraindítanak.</li><li><strong>Kattanásmentes indulás</strong> a VA SID Core-ral is, és számváltáskor az előző dal rövid elhalkulással ér véget, nem vágódik el.</li><li>Nagyobb logó az indítóképernyőn.</li></ul>`,
+    body: `<ul><li><strong>Sprite szín frame-enként</strong>: a Sprite szerkesztőben minden frame-nek saját sprite színe van; a Sprite szín melletti gomb az aktuális színt minden frame-re átadja. Az MC1 / MC2 és a háttér közös marad, mint a VIC-II-n.</li><li><strong>Színek a .bin-ben</strong>: a mentés a sprite 64. bájtjába írja a színt és a multicolor jelzőt (mint a SpritePad), a fájl mérete nem változik; betöltéskor visszajönnek.</li><li><strong>UltimateBasic export</strong>: eltérő frame-színeknél az animáció a <code>$D027</code>-et is lépteti.</li><li><strong>Új minta</strong>: Példák → Sprite-ok → <strong>Sprite színek frame-enként</strong>, és ugyanez UltimateBasic sablonként (Új → Sablonból…).</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.2",
+    eyebrow: "New in 2.9.3",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>SID Player subtunes</strong>: a tune picked again from the list, with Previous / Next or as an HVSC result starts from <strong>subtune 1</strong>; automatic stepping and resuming keep the current one.</li><li><strong>First / Last subtune</strong> buttons next to the subtune counter, and the subtune buttons now also restart a tune that is still starting.</li><li><strong>No click at the first note</strong> with VA SID Core too, and when the tune changes, the previous one fades out briefly instead of being cut off.</li><li>Larger logo on the splash screen.</li></ul>`,
+    body: `<ul><li><strong>Sprite colour per frame</strong>: in the Sprite Editor every frame has its own sprite colour; the button next to Sprite colour gives the current colour to every frame. Multicolor 1 / 2 and the background stay shared, as on the VIC-II.</li><li><strong>Colours in the .bin</strong>: saving writes the colour and the multicolor flag into the 64th byte of each sprite (as SpritePad does), the file size stays the same; loading brings them back.</li><li><strong>UltimateBasic export</strong>: with different frame colours the animation steps <code>$D027</code> too.</li><li><strong>New sample</strong>: Samples → Sprites → <strong>Sprite colours per frame</strong>, and the same as an UltimateBasic template (New → From template…).</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.2",
+    eyebrow: "Novedad en la 2.9.3",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Subcanciones en el SID Player</strong>: una canción elegida de nuevo desde la lista, con Anterior / Siguiente o como resultado de HVSC empieza en la <strong>subcanción 1</strong>; el avance automático y la reanudación mantienen la actual.</li><li>Botones <strong>Primera / Última subcanción</strong> junto al contador, y los botones de subcanción también reinician una canción que aún está arrancando.</li><li><strong>Sin chasquido en la primera nota</strong> también con VA SID Core, y al cambiar de canción la anterior se desvanece brevemente en lugar de cortarse.</li><li>Logotipo más grande en la pantalla de inicio.</li></ul>`,
+    body: `<ul><li><strong>Color de sprite por fotograma</strong>: en el editor de sprites cada fotograma tiene su propio color; el botón junto a Color sprite aplica el color actual a todos los fotogramas. Multicolor 1 / 2 y el fondo siguen compartidos, como en el VIC-II.</li><li><strong>Colores en el .bin</strong>: al guardar, el color y el indicador multicolor van al byte 64 de cada sprite (como en SpritePad), el tamaño del archivo no cambia; al cargar se recuperan.</li><li><strong>Exportación a UltimateBasic</strong>: con colores distintos por fotograma, la animación también cambia <code>$D027</code>.</li><li><strong>Nuevo ejemplo</strong>: Ejemplos → Sprites → <strong>Colores de sprite por fotograma</strong>, y lo mismo como plantilla de UltimateBasic (Nuevo → Desde plantilla…).</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.2",
+    eyebrow: "Neu in 2.9.3",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Subtunes im SID Player</strong>: ein erneut gewählter Song (aus der Liste, mit Zurück / Weiter oder als HVSC-Treffer) startet bei <strong>Subtune 1</strong>; automatisches Weiterschalten und Fortsetzen behalten den aktuellen.</li><li>Tasten <strong>Erster / Letzter Subtune</strong> neben dem Zähler, und die Subtune-Tasten starten auch einen noch startenden Song neu.</li><li><strong>Kein Knacken beim ersten Ton</strong> auch mit VA SID Core, und beim Songwechsel wird der vorige kurz ausgeblendet statt abgeschnitten.</li><li>Größeres Logo auf dem Startbildschirm.</li></ul>`,
+    body: `<ul><li><strong>Sprite-Farbe pro Frame</strong>: im Sprite-Editor hat jeder Frame seine eigene Sprite-Farbe; die Taste neben Sprite-Farbe überträgt die aktuelle Farbe auf alle Frames. Multicolor 1 / 2 und der Hintergrund bleiben gemeinsam, wie beim VIC-II.</li><li><strong>Farben in der .bin</strong>: beim Speichern kommen Farbe und Multicolor-Flag ins 64. Byte jedes Sprites (wie bei SpritePad), die Dateigröße bleibt gleich; beim Laden kommen sie zurück.</li><li><strong>UltimateBasic-Export</strong>: bei unterschiedlichen Frame-Farben schaltet die Animation auch <code>$D027</code> weiter.</li><li><strong>Neues Beispiel</strong>: Beispiele → Sprites → <strong>Sprite-Farben pro Frame</strong>, dasselbe als UltimateBasic-Vorlage (Neu → Aus Vorlage…).</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.2",
+    eyebrow: "Nieuw in 2.9.3",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Subtunes in de SID Player</strong>: een opnieuw gekozen nummer (uit de lijst, met Vorige / Volgende of als HVSC-resultaat) begint bij <strong>subtune 1</strong>; automatisch doorschakelen en hervatten houden de huidige.</li><li>Knoppen <strong>Eerste / Laatste subtune</strong> naast de teller, en de subtune-knoppen herstarten ook een nummer dat nog aan het starten is.</li><li><strong>Geen klik bij de eerste noot</strong>, ook met VA SID Core, en bij het wisselen van nummer vervaagt het vorige kort in plaats van af te breken.</li><li>Groter logo op het opstartscherm.</li></ul>`,
+    body: `<ul><li><strong>Spritekleur per frame</strong>: in de sprite-editor heeft elk frame een eigen spritekleur; de knop naast Hoofdkleur geeft de huidige kleur aan alle frames. Multicolor 1 / 2 en de achtergrond blijven gedeeld, zoals op de VIC-II.</li><li><strong>Kleuren in de .bin</strong>: bij opslaan gaan de kleur en de multicolor-vlag in de 64e byte van elke sprite (zoals SpritePad), de bestandsgrootte blijft gelijk; bij laden komen ze terug.</li><li><strong>UltimateBasic-export</strong>: met verschillende framekleuren schakelt de animatie ook <code>$D027</code>.</li><li><strong>Nieuw voorbeeld</strong>: Voorbeelden → Sprites → <strong>Spritekleuren per frame</strong>, en hetzelfde als UltimateBasic-sjabloon (Nieuw → Uit sjabloon…).</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.2",
+    eyebrow: "Nowość w 2.9.3",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Podutwory w SID Player</strong>: utwór wybrany ponownie (z listy, przyciskiem Poprzedni / Następny lub jako wynik HVSC) zaczyna się od <strong>podutworu 1</strong>; automatyczne przełączanie i wznawianie zachowują bieżący.</li><li>Przyciski <strong>Pierwszy / Ostatni podutwór</strong> obok licznika, a przyciski podutworów restartują też utwór, który dopiero się uruchamia.</li><li><strong>Bez trzasku przy pierwszej nucie</strong> także z VA SID Core, a przy zmianie utworu poprzedni krótko się wycisza zamiast urwać.</li><li>Większe logo na ekranie startowym.</li></ul>`,
+    body: `<ul><li><strong>Kolor sprite'a na klatkę</strong>: w edytorze sprite'ów każda klatka ma własny kolor; przycisk obok Kolor sprite'a przenosi bieżący kolor na wszystkie klatki. Multicolor 1 / 2 i tło pozostają wspólne, jak w VIC-II.</li><li><strong>Kolory w .bin</strong>: zapis umieszcza kolor i znacznik multicolor w 64. bajcie każdego sprite'a (jak SpritePad), rozmiar pliku się nie zmienia; wczytanie je przywraca.</li><li><strong>Eksport do UltimateBasic</strong>: przy różnych kolorach klatek animacja zmienia też <code>$D027</code>.</li><li><strong>Nowy przykład</strong>: Przykłady → Sprite'y → <strong>Kolory sprite'a na klatkę</strong>, oraz to samo jako szablon UltimateBasic (Nowy → Z szablonu…).</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.2",
+    eyebrow: "Novità nella 2.9.3",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Sottobrani nel SID Player</strong>: un brano scelto di nuovo (dalla lista, con Precedente / Successivo o come risultato HVSC) parte dal <strong>sottobrano 1</strong>; l'avanzamento automatico e la ripresa mantengono quello attuale.</li><li>Pulsanti <strong>Primo / Ultimo sottobrano</strong> accanto al contatore, e i pulsanti dei sottobrani riavviano anche un brano che sta ancora partendo.</li><li><strong>Nessun clic sulla prima nota</strong> anche con VA SID Core, e al cambio di brano il precedente sfuma brevemente invece di interrompersi.</li><li>Logo più grande nella schermata iniziale.</li></ul>`,
+    body: `<ul><li><strong>Colore sprite per frame</strong>: nell'editor sprite ogni frame ha il proprio colore; il pulsante accanto a Colore sprite applica il colore attuale a tutti i frame. Multicolore 1 / 2 e lo sfondo restano condivisi, come sul VIC-II.</li><li><strong>Colori nel .bin</strong>: il salvataggio scrive colore e flag multicolore nel 64° byte di ogni sprite (come SpritePad), la dimensione del file non cambia; al caricamento tornano.</li><li><strong>Esportazione UltimateBasic</strong>: con colori diversi per frame l'animazione cambia anche <code>$D027</code>.</li><li><strong>Nuovo esempio</strong>: Esempi → Sprite → <strong>Colori sprite per frame</strong>, e lo stesso come modello UltimateBasic (Nuovo → Da modello…).</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -49072,7 +49072,7 @@ function _spImportBin(src) {
     }
     return fr;
   };
-  // a 64th byte other than 0 anywhere = a file with colours (VA 2.9.2+ / SpritePad): the colour and
+  // a 64th byte other than 0 anywhere = a file with colours (VA 2.9.3+ / SpritePad): the colour and
   // the multicolor flag of each frame come from its first sprite; without them the current colours stay
   const tagged = _spBinColorTagged(src);
   if (tagged) {
