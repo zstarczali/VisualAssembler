@@ -47954,10 +47954,21 @@ function _spEachLayer(i, fn) {
   if (_spOverlay) fn(_spOv[i]);
 }
 
+// The Sprite colour row follows the current frame: its swatch, the frame number in its name
+// (only with more frames) and the "All" button (off with a single frame).
+function _spSyncSprColRow() {
+  const row = document.querySelector('#se-colors .se-color-slot[data-slot="sprite"]');
+  if (!row) return;
+  const sw = row.querySelector(".se-color-sw");
+  if (sw) sw.style.background = _CE_COLORS[_spSprCol()];
+  const nm = row.querySelector(".se-color-name");
+  if (nm) nm.textContent = t("seSpriteColor") + (_spFrames.length > 1 ? " · " + (_spFrame + 1) : "");
+  const all = row.querySelector(".se-color-all");
+  if (all) all.disabled = _spFrames.length < 2;
+}
 function _spRender() {
   _spFrameColSync();
-  const sw = document.querySelector('#se-colors .se-color-slot[data-slot="sprite"] .se-color-sw');
-  if (sw) sw.style.background = _CE_COLORS[_spSprCol()];
+  _spSyncSprColRow();
   const W = _SP_W * _spZoom, H = _SP_H * _spZoom;
   if (_spCanvas.width !== W) { _spCanvas.width = W; _spCanvas.height = H; }
   const z = _spZoom;
@@ -48079,7 +48090,7 @@ function _spBuildColors() {
       const all = document.createElement("button");
       all.type = "button"; all.className = "se-color-all"; all.id = "se-color-all";
       all.setAttribute("aria-label", t("seColorAllFrames"));
-      all.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4.5" width="5" height="7"/><rect x="9.5" y="4.5" width="5" height="7"/><path d="M6.5 8h3"/></svg>';
+      all.textContent = t("seColorAllShort");
       all.addEventListener("click", function(e) {
         e.stopPropagation();
         _spPushUndo(); _spSetSprCol(_spSprCol(), true); _spRender();
@@ -48089,6 +48100,7 @@ function _spBuildColors() {
     row.addEventListener("click", function() { _spSlot = s[0]; _spBuildColors(); });
     wrap.appendChild(row);
   });
+  if (_spFrames) _spSyncSprColRow();
 }
 function _spBuildPalette() {
   const wrap = document.getElementById("se-palette"); if (!wrap || wrap.children.length) return;

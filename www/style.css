@@ -10130,7 +10130,7 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 /* Right column */
 .se-right {
   width: 280px; flex-shrink: 0; border-left: 1px solid var(--panel-border);
-  background: var(--panel-strong); padding: 14px; overflow-y: auto;
+  background: var(--panel-strong); padding: 14px; overflow-y: auto; overflow-x: hidden;
   display: flex; flex-direction: column; gap: 10px;
 }
 .se-preview-wrap { display: flex; justify-content: center; }
@@ -10152,12 +10152,19 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .se-color-name { font-family: inherit; font-size: 0.78rem; color: var(--secondary); }
 .se-color-slot--active .se-color-name { color: var(--primary); font-weight: 600; }
 .se-color-all {
-  margin-left: auto; width: 24px; height: 22px; min-height: 0; padding: 0;
+  margin-left: auto; height: 22px; min-height: 0; padding: 0 8px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: none; border-radius: 2px; background: transparent; color: var(--secondary); cursor: pointer;
+  font: inherit; font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--panel-border); border-radius: 2px;
+  background: var(--control-bg); color: var(--text); cursor: pointer;
 }
-.se-color-all svg { display: block; }
-.se-color-all:hover { background: color-mix(in srgb, var(--secondary) 18%, transparent); color: var(--text); }
+.se-color-all:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.se-color-all:disabled { opacity: 0.4; cursor: default; }
+/* at the right edge of the side panel: the tooltip opens to the left and wraps */
+#sprite-editor-dialog .se-color-all[aria-label]::after {
+  left: auto; right: 0; width: max-content; max-width: 190px; white-space: normal; text-align: left;
+}
+.se-color-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .se-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
 .se-swatch { aspect-ratio: 1; border-radius: 2px; cursor: pointer; border: 2px solid transparent; box-sizing: border-box; transition: transform 0.1s; }
 .se-swatch:hover { transform: scale(1.12); }
