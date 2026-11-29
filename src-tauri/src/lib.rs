@@ -3314,7 +3314,7 @@ async fn choose_d64_open(app: AppHandle, directory: Option<String>) -> serde_jso
     let mut dialog = app
         .dialog()
         .file()
-        .add_filter("Commodore 64 disk image", &["d64"])
+        .add_filter("Commodore disk image (D64, D71, D81)", &["d64", "d71", "d81"])
         .add_filter("All files", &["*"]);
     if let Some(folder) = working_folder {
         dialog = dialog.set_directory(folder);
@@ -3331,7 +3331,9 @@ async fn choose_d64_new(app: AppHandle, directory: Option<String>) -> serde_json
     let mut dialog = app
         .dialog()
         .file()
-        .add_filter("Commodore 64 disk image", &["d64"])
+        .add_filter("1541 disk image (D64)", &["d64"])
+        .add_filter("1571 disk image (D71)", &["d71"])
+        .add_filter("1581 disk image (D81)", &["d81"])
         .add_filter("All files", &["*"]);
     if let Some(folder) = working_folder {
         dialog = dialog.set_directory(folder);
@@ -3339,6 +3341,37 @@ async fn choose_d64_new(app: AppHandle, directory: Option<String>) -> serde_json
     match dialog.blocking_save_file() {
         Some(path) => serde_json::json!({ "canceled": false, "filePath": path.to_string() }),
         None => serde_json::json!({ "canceled": true }),
+    }
+}
+
+/// The disk image kind of a path: "d64", "d71" or "d81". The D64 Editor works on
+/// "<image>.editing.tmp" copies, so that suffix is skipped; without a known extension the
+/// file size decides (D71 = 1366 blocks, D81 = 3200 blocks, with or without error bytes).
+fn disk_image_kind(path: &str) -> &'static str {
+    let lower = path.to_lowercase();
+    let name = lower.strip_suffix(".editing.tmp").unwrap_or(&lower);
+    if name.ends_with(".d71") {
+        return "d71";
+    }
+    if name.ends_with(".d81") {
+        return "d81";
+    }
+    if name.ends_with(".d64") {
+        return "d64";
+    }
+    match fs::metadata(path).map(|m| m.len()).unwrap_or(0) {
+        349_696 | 351_062 => "d71",
+        819_200 | 822_400 => "d81",
+        _ => "d64",
+    }
+}
+
+/// The VICE drive type for a disk image kind (`-drive8type`).
+fn disk_image_drive_type(kind: &str) -> &'static str {
+    match kind {
+        "d71" => "1571",
+        "d81" => "1581",
+        _ => "1541",
     }
 }
 
@@ -3350,12 +3383,13 @@ async fn d64_format(app: AppHandle, path: String, disk_name: String) -> serde_js
     };
     let name = sanitize_disk_name(&disk_name, 16);
     let format_arg = format!("{},01", name);
+    let kind = disk_image_kind(&path);
     match run_c1541_cmd(
         &c1541_path,
-        &["-format".into(), format_arg, "d64".into(), path.clone()],
+        &["-format".into(), format_arg, kind.into(), path.clone()],
     ) {
         Ok(out) if out.status.success() => {
-            serde_json::json!({ "ok": true, "filePath": path, "diskName": name })
+            serde_json::json!({ "ok": true, "filePath": path, "diskName": name, "kind": kind })
         }
         Ok(out) => c1541_err(&out),
         Err(e) => serde_json::json!({ "ok": false, "error": e }),
@@ -3564,6 +3598,7 @@ async fn d64_run(app: AppHandle, path: String) -> serde_json::Value {
     if vice_path.is_empty() {
         return serde_json::json!({ "ok": false, "error": "VICE eleresi utja nincs beallitva." });
     }
+    let drive_type = disk_image_drive_type(disk_image_kind(&path));
 
     let launch_result = if cfg!(target_os = "macos") {
         let binary = if vice_path.ends_with(".app") {
@@ -3592,6 +3627,8 @@ async fn d64_run(app: AppHandle, path: String) -> serde_json::Value {
         }
         Command::new("bash")
             .arg(&binary)
+            .arg("-drive8type")
+            .arg(drive_type)
             .arg(&path)
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::null())
@@ -3601,7 +3638,7 @@ async fn d64_run(app: AppHandle, path: String) -> serde_json::Value {
     } else {
         #[cfg(target_os = "windows")]
         {
-            windows_spawn_detached(&vice_path, &[path.clone()])
+            windows_spawn_detached(&vice_path, &["-drive8type".to_string(), drive_type.to_string(), path.clone()])
         }
         #[cfg(not(target_os = "windows"))]
         {
@@ -3618,7 +3655,7 @@ async fn d64_run(app: AppHandle, path: String) -> serde_json::Value {
                 }
             }
             cmd.arg("-drive8type")
-                .arg("1541")
+                .arg(drive_type)
                 .arg(&path)
                 .stdin(std::process::Stdio::null())
                 .stdout(std::process::Stdio::null())
@@ -5176,6 +5213,22 @@ mod tests {
         assert!(!dir.join("main.asm").exists());
         assert!(!dir.exists());
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn disk_image_kind_from_extension_and_size() {
+        assert_eq!(disk_image_kind("game.D71"), "d71");
+        assert_eq!(disk_image_kind("/x/art.d81.editing.tmp"), "d81");
+        assert_eq!(disk_image_kind("disk.d64"), "d64");
+        assert_eq!(disk_image_drive_type("d71"), "1571");
+        assert_eq!(disk_image_drive_type("d81"), "1581");
+        assert_eq!(disk_image_drive_type("d64"), "1541");
+        let dir = unique_temp_dir("c64va-disk-kind");
+        fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("noext.img");
+        fs::write(&p, vec![0u8; 819_200]).unwrap();
+        assert_eq!(disk_image_kind(&p.to_string_lossy()), "d81");
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]

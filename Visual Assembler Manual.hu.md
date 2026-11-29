@@ -174,6 +174,9 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## A 2.9.3 verzió újdonságai
 
+- **D71 és D81 a lemezszerkesztőben** — a D64 mellett 1571-es (`.d71`) és 1581-es (`.d81`) lemezképet is létrehoz, megnyit, szerkeszt és futtat; a Block Editor ismeri a geometriájukat és a BAM-jukat, a VICE a hozzájuk illő meghajtóval indul.
+- **Legutóbbiak** — a Fájl menü **Legutóbbiak megnyitása** listája a projektek alatt a nemrég megnyitott forrásfájlokat is mutatja; a lemezszerkesztő Files menüje a legutóbbi lemezképeket.
+- **Directory-kép szerkesztő** — a directory úgy, ahogy a `LOAD"$",8` listázza, karakterenként szerkesztve a BESCII PETSCII-fonttal: lemeznév és ID, fájlnevek, art sorok (DEL bejegyzések), blokkszám és típus, PETSCII palettával, rajzeszközökkel (toll, vonal, keret, kitöltés), sorműveletekkel (duplikálás, középre, görgetés), szövegbeillesztéssel és visszavonással. A **PETSCII nézet** kapcsoló a directory-táblázatot is ezzel a fonttal mutatja.
 - **Sprite szín frame-enként** — A Sprite szerkesztő minden frame-jének saját sprite színe van (`$D027+n`); a Sprite szín helyen a palettából választható. A mellette lévő gomb az aktuális frame színét minden frame-re átadja. Az MC1 / MC2, a háttér és az overlay szín közös marad, mint a VIC-II-n. Az új, duplikált és beillesztett frame viszi a színt.
 - **Színek a .bin-ben** — A **Save .bin** a sprite nem használt 64. bájtjába írja a frame színét (0–3. bit, 7. bit = multicolor), ahogy a SpritePad, így a fájl mérete nem változik az `.incbin`-hez. Betöltéskor visszajönnek a színek és a mód; a régebbi fájl a jelenlegi színeket kapja.
 - **UltimateBasic export** — Ha a frame-ek színe eltér, az animáció a sprite pointerrel együtt a `$D027`-et is lépteti.
@@ -722,6 +725,8 @@ Induláskor megnyílik az **Induló ablak** (a **Menü → Induló ablak…** is
 - **Folytatás projekt nélkül** — bezárja az ablakot.
 
 Ha a **Megjelenítés induláskor** ki van kapcsolva, az ablak nem nyílik meg; helyette az a projekt nyílik meg újra, amely a bezáráskor nyitva volt.
+
+A **Menü → Fájl → Legutóbbiak megnyitása** ugyanezeket a projekteket mutatja, a **Fájlok** alatt pedig az egyenként megnyitott forrásfájlokat (Load .asm, Load .ub, Megnyitás C módban); a fájl a nyelvének szerkesztőjében nyílik. A **Lista törlése** mindkét listát üríti.
 
 ### Új, Eszközök és Verziókezelés menü
 
@@ -1732,10 +1737,10 @@ A Table Generator utáni eszköztár-ikon nyitja meg a **D64 Editort** — egy �
 
 | Menüpont | Művelet |
 |---|---|
-| **New D64…** | Célelérési út kiválasztása, majd egy frissen formázott, üres lemezkép létrehozása ott. |
-| **Open D64…** | Meglévő `.d64` fájl kiválasztása és a directory betöltése. |
+| **Új lemez (D64 / D71 / D81)…** | Célelérési út kiválasztása, majd egy frissen formázott, üres lemezkép létrehozása ott; a kiterjesztés (`.d64`, `.d71`, `.d81`) dönti el a formátumot, kiterjesztés nélkül D64. |
+| **Lemez megnyitása…** | Meglévő `.d64`, `.d71` vagy `.d81` fájl kiválasztása és a directory betöltése. Alatta a **Legutóbbi lemezek**: az utolsó tíz megnyitott, létrehozott vagy mentett lemezkép. |
 | **Save As…** | A jelenleg nyitott lemezkép másolása egy új útvonalra, és a szerkesztés folytatása a másolaton. |
-| **Run in VICE** | A jelenleg nyitott lemezkép közvetlen indítása VICE-ban (`-drive8type 1541`). |
+| **Run in VICE** | A jelenleg nyitott lemezkép közvetlen indítása VICE-ban, a hozzá illő meghajtóval (`-drive8type` 1541, D71-nél 1571, D81-nél 1581). |
 
 **Eszköztár:**
 
@@ -1759,6 +1764,12 @@ A directory lista ugyanazzal a fonttal és nagybetűs stílussal jelenik meg, mi
 **Mentési munkafolyamat:** minden szerkesztés — hozzáadás, kimentés, átnevezés, törlés, és a Block Editor byte-szintű szerkesztései — egy privát munkapéldányon történik, nem a valódi fájlodon. A **Save** eszköztár-gomb (csak mentetlen módosítás esetén aktív) visszaírja a munkapéldányt a valódi `.d64`-re, előtte automatikus biztonsági másolatot készítve; a fejléc **•** jelzést mutat, amíg van mentetlen módosítás, és a szerkesztő bezárása vagy másik lemez megnyitása mentetlen módosításokkal megerősítést kér ahelyett, hogy csendben eldobná őket. A **Save As…** (Files ▾ menü) a munkapéldányt egy új útvonalra írja, és ott folytatja a szerkesztést.
 
 **Block Editor:** az eszköztár rács-ikonja egy nyers track/sector nézetre vált a directory alatt — kattintható blokktérkép a BAM szabad/foglalt bitmapje szerint színezve (a BAM-ot és a directory láncot külön jelölve), byte-onkénti hex grid a kiválasztott 256 byte-os blokkhoz, valamint előző/következő szektor navigáció. A block-szintű szerkesztések ugyanazon a munkapéldány/Save munkafolyamaton mennek át, mint a fenti directory-műveletek.
+
+**Lemezformátumok:** D64 (1541, 35 vagy 40 sáv), D71 (1571, kétoldalas: 70 sáv, a második oldal BAM-ja az 53. sávon) és D81 (1581: 80 sáv × 40 szektor, fejléc 40/0, BAM 40/1–40/2, directory 40/3-tól). A Block Editor mindegyiket a saját geometriájával és BAM-jával mutatja.
+
+**Directory-kép:** az eszköztár directory-ikonja a directoryt úgy nyitja meg, ahogy a `LOAD"$",8` listázza, C64-es képernyőn, a [BESCII](https://codeberg.org/Dmian/font-bescii) PETSCII-fonttal (CC0). Kattints egy karakterre és gépelj (Shift + betű = grafika, vagy válassz a PETSCII palettáról; az **A♠ / Aa** gomb a nagybetű / grafika és a kisbetű / nagybetű készlet között vált). Az inverz fejlécben a lemez neve és ID-ja, a sorokban minden fájlnév szerkeszthető. A **Sor beszúrása** egy art sort ad (0 blokkos DEL bejegyzés), a **Sor törlése** DEL sort töröl, a nyilak átrendezik a sorokat; az oldalsáv a kijelölt sor blokkszámát, típusát, lezárt és védett jelzőjét állítja. A **Del** `$A0`-t ír: fájlnévben az első `$A0` lesz a záró idézőjel, a név többi része utána látszik. **Rajzeszközök:** Gépelés (kurzor), Toll (az ecset karakterével fest, jobb klikk radíroz), Radír, Karakter felvétele, Vonal, Keret (PETSCII vonalakból: ┌ ┐ └ ┘ ─ │), Lekerekített keret (╭ ╮ ╰ ╯) és Kitöltött téglalap; az ecset a palettáról utoljára választott karakter (az eszközök mellett látszik). Sorműveletek: **Duplikálás** (Ctrl+D), **Törlés** (szóközök), **Középre**, **Görgetés balra / jobbra**. A **Ctrl+V** szöveget illeszt be a kurzorhoz, szövegsoronként egy directory sort, szükség esetén új DEL sorokkal. Az **Írás a lemezre** a munkapéldányba írja a directoryt (több sorhoz a directory sávjának szabad szektorait foglalja); a lemezszerkesztő **Save** gombja menti a fájlba. Visszavonás / újra: Ctrl+Z / Ctrl+Y.
+
+**PETSCII nézet:** az eszköztár **PETSCII nézet** kapcsolója a directory-táblázat fájlneveit a BESCII fonttal mutatja, úgy, ahogy a bájtjaik a lemezen vannak (a c1541 saját listája ASCII-ra alakítja őket); a választást megjegyzi.
 
 > **Követelmény:** az Export to D64-hez hasonlóan a D64 Editor is megköveteli a VICE (`c1541`) beállítását a [Beállítások → Fájlok és útvonalak](#11-beállítások) alatt.
 

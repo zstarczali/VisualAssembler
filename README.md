@@ -36,6 +36,9 @@ Visual Assembler is free and open source (MIT for original project code; see [th
 
 ## What's New in v2.9.3
 
+- **D71 and D81 in the Disk Editor** — besides D64, the D64 Editor now creates, opens, edits and runs 1571 (`.d71`) and 1581 (`.d81`) disk images; the Block Editor knows their geometry and BAM, and VICE starts with the matching drive.
+- **Open recent** — the File menu's **Open recent** lists the recently opened source files as well, below the projects; the Disk Editor's Files menu lists the recent disk images.
+- **Directory art editor** — edit the directory as `LOAD"$",8` lists it, character by character in the PETSCII font BESCII: disk name and ID, file names, art lines (DEL entries), block counts and types, with a PETSCII palette, drawing tools (pen, line, box, fill), line tools (duplicate, center, scroll), text paste and undo. A **PETSCII view** toggle shows the directory table in the same font.
 - **Sprite colour per frame** — Every frame of the Sprite Editor has its own sprite colour (`$D027+n`); pick it in the palette with the Sprite colour slot. The button next to it gives the current frame's colour to every frame. Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II. New, duplicated and pasted frames take the colour along.
 - **Colours in the .bin** — **Save .bin** writes each frame's colour into the unused 64th byte of the sprite (bits 0–3, bit 7 = multicolor), as SpritePad does, so the file stays the same size for `.incbin`. Loading it brings back the colours and the mode; an older file keeps the current colours.
 - **UltimateBasic export** — When the frames have different colours, the animation steps `$D027` with the sprite pointer.

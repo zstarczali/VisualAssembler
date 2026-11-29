@@ -39,6 +39,10 @@ source. A compiler chosen in Settings replaces the bundled one.
 
 ## Fonts
 
+- **BESCII Mono**, by Dmian (codeberg.org/Dmian), CC0 1.0 Universal (public domain dedication):
+  https://codeberg.org/Dmian/font-bescii. File `www/assets/Bescii-Mono.woff2`, unmodified.
+  Used for the PETSCII characters of the Disk Editor's directory art editor.
+
 - **Pacifico**, Copyright 2018 The Pacifico Project Authors, SIL Open Font License 1.1:
   https://github.com/googlefonts/Pacifico. File `www/assets/Pacifico-Regular.ttf`,
   unmodified; license text in `www/assets/Pacifico-OFL.txt`. Used for the

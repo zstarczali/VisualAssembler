@@ -30,10 +30,13 @@ function extractConstBlock(name) {
 }
 
 function loadD64Sandbox() {
-  const context = { Set, Array, Math, String, parseInt };
+  const context = { Set, Array, Math, String, Number, parseInt };
   vm.createContext(context);
   vm.runInContext(`
     ${extractConstBlock("D64_TRACK_SECTORS")}
+    ${extractFunctionSource("_diskKindOf")}
+    ${extractFunctionSource("_diskGeom")}
+    ${extractFunctionSource("_diskBamEntry")}
     ${extractFunctionSource("_d64BlockTrackCount")}
     ${extractFunctionSource("_d64BlockOffset")}
     ${extractFunctionSource("_d64ParseBam")}

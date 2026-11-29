@@ -55,3 +55,7 @@ __pycache__/
 # Bundled tools (scripts/build-tools.mjs)
 /tools/*
 !/tools/README.md
+
+# editor swap files
+*.swp
+*.swo
