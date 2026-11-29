@@ -135,7 +135,7 @@ tartalmaz. Itt a kategorikus áttekintés:
 | **Sprite/grafika** | `SPRITE_INIT`, `SPRITE_POS`, `WAIT_RASTER`, `SPRITE_COL` | Sprite cím **64-byte alignmenten** + sprite data **pontosan 64 byte** |
 | **Bemenet** | `JOYSTICK`, `MOUSE` | CIA1 port olvasás + sprite mozgatás; `.joystick port, vx, vy[, fire]` változós mód (−1/0/+1, `joyVarX/Y/Fire`, `_joyVarBytes`), port 3 = mindkét port (`tests/joystick-macro.test.js`) |
 | **Ultimate 64** | `U64_PALETTE`, `U64_PALETTE_COLOR`, `U64_PALETTE_RESET` | Ultimate Command Interface (`$DF1C-$DF1F`, firmware 3.15+): paletta fájlból (INCBIN-variáns `incBinU64Pal`), egy szín, reset; `_u64UciBytes`, nincs interfész → átugorja magát; Rust `src/u64pal.rs` |
-| **REU/SuperCPU** | `REU_CHECK`, `REU_STASH/FETCH/SWAP`, `TURBO_SET`, `TURBO_ENABLE`, `SUPERCPU_DETECT` | DMA + turbo regiszterek |
+| **REU/SuperCPU** | `REU_CHECK`, `REU_STASH/FETCH/SWAP`, `TURBO_SET`, `TURBO_CHECK`, `TURBO_ENABLE`, `SUPERCPU_DETECT` | DMA + turbo regiszterek; `.turbo_check` (`isTurboCheckMacro`, VMA 2.6.1, 83 byte; a sebességet I/O nélküli ciklussal méri, mert turbóval minden I/O-elérés az 1 MHz-es buszra vár): U64 turbóregiszterek + a `$D031` sebessége tényleg fut-e (a firmware indítás után ~1 mp-ig 1 MHz-en tart), A=1/Z=0 igen, `BEQ` = nincs (`tests/turbo-check-macro.test.js`) |
 | **Stack** | `PUSH`, `PULL` | A/X/Y regiszter mentés (PULL fordított sorrendben!) |
 | **Org** | `ORG` | `* = $C000` — több ORG egy programban OK |
 | **Assert** | `.assert` (`ASSERT`, `isAssertMacro`) | `.assert <expr>[, "üzenet"]`; 0 byte; fordítási időben `_evalAsmExpr`-rel, hamis → `assertFailed` hiba |
@@ -413,7 +413,7 @@ A VMA fordító Rust portja **külön repóban** van: **https://github.com/zstar
 [VMA-RUST-PLAN.md](VMA-RUST-PLAN.md).
 
 - **Függőség:** `src-tauri/Cargo.toml` → `vma = { git = "https://github.com/zstarczali/VMA.git", rev = "<sha>" }`
-  (commit SHA-ra kötve; jelenleg VMA 2.4.0 = `6d8b0b1`, a `development` ág commitja). VMA-módosítás után ott commit + push a
+  (commit SHA-ra kötve; jelenleg VMA 2.6.1 (még nincs commitolva), a `development` ág commitja). VMA-módosítás után ott commit + push a
   main-be, majd a VA-ban a `rev` cseréje + `cargo update -p vma`. Egyszerre fejlesztéshez ideiglenesen
   `[patch."https://github.com/zstarczali/VMA.git"] vma = { path = "../../VMA" }` (ezt ne commitold).
 - **Egyetlen fordító: a Rust VMA.** A JS fordító (layout, `compileBlock`, `assembleProgramToPrg`, motorválasztó

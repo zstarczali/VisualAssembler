@@ -14129,7 +14129,6 @@ body.oscar-mode.ub-mode .workspace { grid-template-columns: 1fr; gap: 14px; }
   white-space: nowrap;
   user-select: none;
 }
-html[data-theme="c64"] .va-studio { color: #ffffff; text-shadow: none; }
 /* splash: under the logo's "COMMODORE 64" line */
 /* no room taken: the loader and the lines under it stay where they were */
 .splash-panel .splash-studio { position: relative; top: -71px; height: 0; margin: 0 0 -10px; overflow: visible; pointer-events: none; font-size: 1.7rem; color: #ffb347; }
