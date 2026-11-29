@@ -10151,6 +10151,13 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .se-color-sw { width: 28px; height: 28px; border-radius: 2px; border: 1px solid var(--panel-border); flex-shrink: 0; }
 .se-color-name { font-family: inherit; font-size: 0.78rem; color: var(--secondary); }
 .se-color-slot--active .se-color-name { color: var(--primary); font-weight: 600; }
+.se-color-all {
+  margin-left: auto; width: 24px; height: 22px; min-height: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 2px; background: transparent; color: var(--secondary); cursor: pointer;
+}
+.se-color-all svg { display: block; }
+.se-color-all:hover { background: color-mix(in srgb, var(--secondary) 18%, transparent); color: var(--text); }
 .se-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
 .se-swatch { aspect-ratio: 1; border-radius: 2px; cursor: pointer; border: 2px solid transparent; box-sizing: border-box; transition: transform 0.1s; }
 .se-swatch:hover { transform: scale(1.12); }

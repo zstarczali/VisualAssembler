@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.2**
+**Verzió: 2.9.3**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 2.9.3 verzió újdonságai](#a-293-verzió-újdonságai)
 - [A 2.9.2 verzió újdonságai](#a-292-verzió-újdonságai)
 - [A 2.9.1 verzió újdonságai](#a-291-verzió-újdonságai)
 - [A 2.9.0 verzió újdonságai](#a-290-verzió-újdonságai)
@@ -168,6 +169,18 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.3 verzió újdonságai
+
+- **Sprite szín frame-enként** — A Sprite szerkesztő minden frame-jének saját sprite színe van (`$D027+n`); a Sprite szín helyen a palettából választható. A mellette lévő gomb az aktuális frame színét minden frame-re átadja. Az MC1 / MC2, a háttér és az overlay szín közös marad, mint a VIC-II-n. Az új, duplikált és beillesztett frame viszi a színt.
+- **Színek a .bin-ben** — A **Save .bin** a sprite nem használt 64. bájtjába írja a frame színét (0–3. bit, 7. bit = multicolor), ahogy a SpritePad, így a fájl mérete nem változik az `.incbin`-hez. Betöltéskor visszajönnek a színek és a mód; a régebbi fájl a jelenlegi színeket kapja.
+- **UltimateBasic export** — Ha a frame-ek színe eltér, az animáció a sprite pointerrel együtt a `$D027`-et is lépteti.
+- **Új minta: Sprite színek frame-enként** — Példák → Sprite-ok: nyolc sprite egy pulzáló korongot játszik, minden frame színét a 64. bájtból olvassa, és lépésenként a `$07F8+n`-t és a `$D027+n`-t állítja.
+- **Üdvözlő üzenet** — Frissítés után újra megjelenik az indulási üzenet.
+
+Lásd: [Sprite Editor](#sprite-editor).
 
 ---
 
@@ -2008,12 +2021,13 @@ Pixel-szintű bitmap szerkesztő 320×200 hi-res és 160×200 multicolor módokk
 | Mode | Mono / multicolor kapcsoló. |
 | Eszközök | Ceruza, kitöltés, színválasztó, vonal, téglalap, kör — plusz vízszintes tükrözés, függőleges tükrözés, balra/jobbra/fel/le tolás (opcionális körbefordulással). A shape eszközök élő előnézetet mutatnak húzás közben; elengedésre véglegesít. |
 | Színválasztó | A kattintott pixel színhelyét választja ki (sprite szín, MC1, MC2, háttér vagy overlay szín, a szerkesztett rétegen); utána a szerkesztő visszavált az előző eszközre. **Alt+kattintás** bármelyik eszközzel. |
+| Színek | Minden frame-nek saját **sprite színe** van (`$D027+n`); a mellette lévő gomb az aktuális frame színét minden frame-re átadja. Az MC1 / MC2 (`$D025` / `$D026`), a háttér és az overlay szín közös, mint a VIC-II-n. Az új, duplikált és beillesztett frame viszi a színt. |
 | Zoom | Csúszka 3×-tól 40×-ig, vagy Ctrl+görgő a vásznon. |
 | Undo / redo | Teljes undo/redo verem frame-enként. Ctrl/Cmd+Z / Ctrl/Cmd+Y vagy az eszköztár gombjai. |
 | Kép importja | PNG vagy JPEG importja a Files → Import image menüvel. Az importáló minden pixelt a legközelebbi C64 palettaszínre képez, és az aktuális frame-be írja. |
 | Animáció előnézet | Play / Stop konfigurálható sebességgel. |
 | Export blokkok | Egy RAWBYTES blokkot szúr be 64 byte-ra igazított címre minden frame-hez, plusz egy sprite pointer beállítást. |
-| Save `.bin` | Frame-enként 64 byte-ot ír (nyers sprite adat kitöltés nélkül). |
+| Save `.bin` | Spritonként 64 byte-ot ír: 63 byte adat, a 64.-ben pedig a SpritePad szokása szerint a szín (0–3. bit) és a multicolor jelző (7. bit); a hires réteg sprite-jai az overlay színt viszik. Ilyen fájl betöltése visszaállítja a színeket és a módot, a régebbi, ilyen bájt nélküli fájl a jelenlegi színeket hagyja. Minta: **Sprite színek frame-enként** (`samples/sprite-colors-demo.asm`): kiolvassa minden frame színbájtját, és animációs lépésenként a `$07F8+n`-t és a `$D027+n`-t állítja. |
 | Kijelölés | **Kijelölés / mozgatás**: húzz ki egy téglalapot, majd belül húzva mozgasd a pixeleket (az üres pixelek átlátszók); a nyilak egy pixellel (multicolorban kettővel) mozgatják, a Delete törli, az Esc elengedi. A **Forgatás 90°** (mindkét irányba) a kijelölést vagy a teljes frame-et fordítja. A kijelölés, tükrözés, tolás és forgatás a testre és a hires rétegre együtt hat. |
 | Hires réteg | A **Hires réteg** minden frame fölé egy második, egyszínű hires sprite-ot tesz — a klasszikus körvonal a multicolor test fölött. A **Réteg** lista választja a szerkesztett réteget; a test szerkesztésekor a réteg halványan látszik. A C64-en külön sprite: kapjon kisebb sorszámot, mint a test. A `.bin` és a **Copy bytes** a test sprite-jai után írja (`sprite_f1_ov_1`). |
 | Tükrözött animáció | Minden frame-ről (és hitboxáról) vízszintesen tükrözött másolatot fűz a végére — egy kattintással a másik irányú járásciklus. |

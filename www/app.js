@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-291",
+  id: "va-292",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.1-ben",
+    eyebrow: "Újdonság a 2.9.2-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>MIDI a SID szerkesztőben</strong>: megjegyzi a MIDI eszközt, és legközelebb magától csatlakozik; jobb klikk egy tekerőn vagy a Play / Stop / Record / Undo gombon → <strong>MIDI tanítás</strong>, és a vezérlő tekerője, csúszkája, gombja vagy padja irányítja. A hozzárendelések a beállításokba mentődnek.</li><li><strong>MIDI fájlok</strong>: a dal exportálható <strong>.mid</strong> fájlba, és .mid fájl importálható dallá (sávválasztás, sorok ütemenként, hangszer sávonként).</li><li><strong>Beépített ACME</strong> az Oscar64 mellett, és ACME kapcsolók a Beállításokban (verbose, strict, típusellenőrzés, címke-behúzás). A <strong>Build info</strong> megmutatja a fordítót, a verzióját, a kapcsolókat, a PRG-t és a fordító kimenetét.</li><li><strong>Recent menü törlése</strong>, és a Blokkok gomb le van tiltva, ha a projekt csak Expert módú. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>SID Player alzenék</strong>: a listából, az Előző / Következő gombbal vagy HVSC-találatként újra választott dal az <strong>1. alzenétől</strong> indul; az automatikus léptetés és a folytatás megtartja az aktuálisat.</li><li><strong>Első / Utolsó alzene</strong> gomb az alzene-számláló mellett, és az alzene-gombok egy még induló dalt is újraindítanak.</li><li><strong>Kattanásmentes indulás</strong> a VA SID Core-ral is, és számváltáskor az előző dal rövid elhalkulással ér véget, nem vágódik el.</li><li>Nagyobb logó az indítóképernyőn.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.1",
+    eyebrow: "New in 2.9.2",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>MIDI in the SID Editor</strong>: the MIDI device is remembered and connected by itself next time; right-click a knob or the Play / Stop / Record / Undo buttons → <strong>MIDI Learn</strong>, and your controller's knobs, faders, buttons and pads drive them. The mappings are saved in the settings.</li><li><strong>MIDI files</strong>: export the song as a <strong>.mid</strong> file, and import a .mid file as a song (pick the tracks, rows per beat, an instrument per track).</li><li><strong>ACME built in</strong> next to Oscar64, and ACME switches in Settings (verbose, strict, type checks, label indent). <strong>Build info</strong> shows the compiler, its version, the switches, the PRG and the compiler's output.</li><li><strong>Clear the Recent menu</strong>, and the Blocks button is disabled when a project is Expert mode only. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>SID Player subtunes</strong>: a tune picked again from the list, with Previous / Next or as an HVSC result starts from <strong>subtune 1</strong>; automatic stepping and resuming keep the current one.</li><li><strong>First / Last subtune</strong> buttons next to the subtune counter, and the subtune buttons now also restart a tune that is still starting.</li><li><strong>No click at the first note</strong> with VA SID Core too, and when the tune changes, the previous one fades out briefly instead of being cut off.</li><li>Larger logo on the splash screen.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.1",
+    eyebrow: "Novedad en la 2.9.2",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>MIDI en el editor SID</strong>: recuerda el dispositivo MIDI y se conecta solo la próxima vez; clic derecho en un mando o en los botones Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, y los mandos, faders, botones y pads de tu controlador los manejan. Las asignaciones se guardan en la configuración.</li><li><strong>Archivos MIDI</strong>: exporta la canción como archivo <strong>.mid</strong> e importa un archivo .mid como canción (elige las pistas, filas por pulso, un instrumento por pista).</li><li><strong>ACME integrado</strong> junto a Oscar64, y opciones de ACME en Configuración (verbose, strict, comprobación de tipos, sangría de etiquetas). <strong>Build info</strong> muestra el compilador, su versión, las opciones, el PRG y la salida del compilador.</li><li><strong>Borrar el menú Recientes</strong>, y el botón Bloques se desactiva cuando el proyecto es solo modo Experto. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>Subcanciones en el SID Player</strong>: una canción elegida de nuevo desde la lista, con Anterior / Siguiente o como resultado de HVSC empieza en la <strong>subcanción 1</strong>; el avance automático y la reanudación mantienen la actual.</li><li>Botones <strong>Primera / Última subcanción</strong> junto al contador, y los botones de subcanción también reinician una canción que aún está arrancando.</li><li><strong>Sin chasquido en la primera nota</strong> también con VA SID Core, y al cambiar de canción la anterior se desvanece brevemente en lugar de cortarse.</li><li>Logotipo más grande en la pantalla de inicio.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.1",
+    eyebrow: "Neu in 2.9.2",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>MIDI im SID-Editor</strong>: das MIDI-Gerät wird gemerkt und beim nächsten Mal automatisch verbunden; Rechtsklick auf einen Regler oder die Tasten Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, dann steuern Regler, Fader, Tasten und Pads deines Controllers sie. Die Zuordnungen werden in den Einstellungen gespeichert.</li><li><strong>MIDI-Dateien</strong>: den Song als <strong>.mid</strong>-Datei exportieren und eine .mid-Datei als Song importieren (Spuren wählen, Zeilen pro Schlag, ein Instrument pro Spur).</li><li><strong>ACME eingebaut</strong> neben Oscar64, und ACME-Schalter in den Einstellungen (verbose, strict, Typprüfung, Label-Einrückung). <strong>Build-Info</strong> zeigt Compiler, Version, Schalter, PRG und die Ausgabe des Compilers.</li><li><strong>Recent-Menü leeren</strong>, und die Blöcke-Taste ist gesperrt, wenn ein Projekt nur den Expert-Modus nutzt. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>Subtunes im SID Player</strong>: ein erneut gewählter Song (aus der Liste, mit Zurück / Weiter oder als HVSC-Treffer) startet bei <strong>Subtune 1</strong>; automatisches Weiterschalten und Fortsetzen behalten den aktuellen.</li><li>Tasten <strong>Erster / Letzter Subtune</strong> neben dem Zähler, und die Subtune-Tasten starten auch einen noch startenden Song neu.</li><li><strong>Kein Knacken beim ersten Ton</strong> auch mit VA SID Core, und beim Songwechsel wird der vorige kurz ausgeblendet statt abgeschnitten.</li><li>Größeres Logo auf dem Startbildschirm.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.1",
+    eyebrow: "Nieuw in 2.9.2",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>MIDI in de SID-editor</strong>: het MIDI-apparaat wordt onthouden en de volgende keer vanzelf verbonden; rechtsklik op een knop of op Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, en de knoppen, faders, toetsen en pads van je controller bedienen ze. De koppelingen worden in de instellingen bewaard.</li><li><strong>MIDI-bestanden</strong>: exporteer het nummer als <strong>.mid</strong>-bestand en importeer een .mid-bestand als nummer (kies de sporen, rijen per tel, een instrument per spoor).</li><li><strong>ACME ingebouwd</strong> naast Oscar64, en ACME-opties in Instellingen (verbose, strict, typecontrole, label-inspringing). <strong>Build-info</strong> toont de compiler, de versie, de opties, het PRG en de uitvoer van de compiler.</li><li><strong>Recent-menu wissen</strong>, en de knop Blokken is uitgeschakeld als een project alleen Expert-modus is. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>Subtunes in de SID Player</strong>: een opnieuw gekozen nummer (uit de lijst, met Vorige / Volgende of als HVSC-resultaat) begint bij <strong>subtune 1</strong>; automatisch doorschakelen en hervatten houden de huidige.</li><li>Knoppen <strong>Eerste / Laatste subtune</strong> naast de teller, en de subtune-knoppen herstarten ook een nummer dat nog aan het starten is.</li><li><strong>Geen klik bij de eerste noot</strong>, ook met VA SID Core, en bij het wisselen van nummer vervaagt het vorige kort in plaats van af te breken.</li><li>Groter logo op het opstartscherm.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.1",
+    eyebrow: "Nowość w 2.9.2",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>MIDI w edytorze SID</strong>: urządzenie MIDI jest zapamiętywane i następnym razem łączy się samo; kliknij prawym przyciskiem pokrętło lub przyciski Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, a pokrętła, suwaki, przyciski i pady kontrolera będą nimi sterować. Przypisania zapisują się w ustawieniach.</li><li><strong>Pliki MIDI</strong>: eksport utworu do pliku <strong>.mid</strong> i import pliku .mid jako utworu (wybór ścieżek, wierszy na uderzenie, instrument na ścieżkę).</li><li><strong>Wbudowany ACME</strong> obok Oscar64 i przełączniki ACME w Ustawieniach (verbose, strict, sprawdzanie typów, wcięcia etykiet). <strong>Build info</strong> pokazuje kompilator, jego wersję, przełączniki, PRG i wyjście kompilatora.</li><li><strong>Czyszczenie menu Ostatnie</strong>, a przycisk Bloki jest wyłączony, gdy projekt działa tylko w trybie Expert. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>Podutwory w SID Player</strong>: utwór wybrany ponownie (z listy, przyciskiem Poprzedni / Następny lub jako wynik HVSC) zaczyna się od <strong>podutworu 1</strong>; automatyczne przełączanie i wznawianie zachowują bieżący.</li><li>Przyciski <strong>Pierwszy / Ostatni podutwór</strong> obok licznika, a przyciski podutworów restartują też utwór, który dopiero się uruchamia.</li><li><strong>Bez trzasku przy pierwszej nucie</strong> także z VA SID Core, a przy zmianie utworu poprzedni krótko się wycisza zamiast urwać.</li><li>Większe logo na ekranie startowym.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.1",
+    eyebrow: "Novità nella 2.9.2",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>MIDI nell'editor SID</strong>: il dispositivo MIDI viene ricordato e la volta successiva si collega da solo; clic destro su una manopola o sui pulsanti Play / Stop / Record / Undo → <strong>MIDI Learn</strong>, e manopole, fader, pulsanti e pad del controller li comandano. Le assegnazioni vengono salvate nelle impostazioni.</li><li><strong>File MIDI</strong>: esporta il brano come file <strong>.mid</strong> e importa un file .mid come brano (scelta delle tracce, righe per battito, uno strumento per traccia).</li><li><strong>ACME integrato</strong> accanto a Oscar64, e opzioni di ACME nelle Impostazioni (verbose, strict, controllo dei tipi, rientro delle etichette). <strong>Build info</strong> mostra il compilatore, la versione, le opzioni, il PRG e l'output del compilatore.</li><li><strong>Svuota il menu Recenti</strong>, e il pulsante Blocchi è disattivato quando un progetto è solo in modalità Expert. <strong>UltimateBasic 1.6.9</strong> (<code>let</code>).</li></ul>`,
+    body: `<ul><li><strong>Sottobrani nel SID Player</strong>: un brano scelto di nuovo (dalla lista, con Precedente / Successivo o come risultato HVSC) parte dal <strong>sottobrano 1</strong>; l'avanzamento automatico e la ripresa mantengono quello attuale.</li><li>Pulsanti <strong>Primo / Ultimo sottobrano</strong> accanto al contatore, e i pulsanti dei sottobrani riavviano anche un brano che sta ancora partendo.</li><li><strong>Nessun clic sulla prima nota</strong> anche con VA SID Core, e al cambio di brano il precedente sfuma brevemente invece di interrompersi.</li><li>Logo più grande nella schermata iniziale.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -4258,6 +4258,7 @@ function applyTranslations() {
   if (sampleOptions[37]) sampleOptions[37].textContent = t("sampleUltimateTurboDemo");
   if (sampleOptions[38]) sampleOptions[38].textContent = t("sampleUltimateBoxDemo");
   if (sampleOptions[39]) sampleOptions[39].textContent = t("sampleU64PaletteDemo");
+  if (sampleOptions[40]) sampleOptions[40].textContent = t("sampleSpriteColorsDemo");
 
   updateThemeToggleLabel();
   refreshCategoryOptions();
@@ -17748,7 +17749,7 @@ const _SAMPLE_CATEGORIES = [
   ["sampleCatBasics", ["basic-colors", "clear-screen", "label-border", "text-demo", "lowercase-text-demo", "name-input-demo", "10-print"]],
   ["sampleCatMacros", ["macro-demo", "macro-test", "macro-showcase", "loop-demo", "hello-loop-demo", "push-pull-demo", "if-else", "runtime-if-demo", "user-macro-demo"]],
   ["sampleCatGraphics", ["setpixel-demo", "bitmap-demo", "rand-lines-demo", "box", "scroll-text-demo", "map-copy-demo"]],
-  ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
+  ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "sprite-colors-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
   ["sampleCatFiles", ["incbin-demo", "loadfile-demo", "exo-multicolor-demo", "include-demo"]],
   ["sampleCatMusic", ["sid-demo", "sid-direct-demo"]],
   ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "u64-palette-demo"]]
@@ -38422,6 +38423,11 @@ function loadSelectedSample() {
     return;
   }
 
+  if (sampleSelect.value === "sprite-colors-demo") {
+    loadSampleFromFile("sprite-colors-demo");
+    return;
+  }
+
   if (sampleSelect.value === "incbin-demo") {
     loadIncBinDemo();
     return;
@@ -47880,6 +47886,9 @@ let _spGrid = true;
 let _spZoom = 13;
 let _spSlot = "sprite";
 let _spCol = { sprite: 1, bg: 6, mc1: 0, mc2: 11, ov: 0 };
+// Sprite colour ($D027+n) per frame, parallel to _spFrames; _spCol.sprite is the colour of new frames.
+// Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II.
+let _spFrameCol = [1];
 let _spWrap = false;
 let _spTool = "pencil";
 let _spPrevTool = "pencil";  // the picker returns to this tool
@@ -47917,10 +47926,23 @@ function _spSlotVal(slot) {
   if (_spMulti) return slot === "mc1" ? 1 : slot === "mc2" ? 3 : 2;
   return 1;
 }
-function _spBaseColor(v) {
+function _spFrameColSync() {
+  while (_spFrameCol.length < _spFrames.length) _spFrameCol.push(_spCol.sprite);
+  _spFrameCol.length = _spFrames.length;
+}
+function _spSprCol(i = _spFrame) {
+  const c = _spFrameCol[i];
+  return c == null ? _spCol.sprite : c & 15;
+}
+function _spSetSprCol(c, all = false) {
+  _spFrameColSync();
+  if (all) _spFrameCol.fill(c); else _spFrameCol[_spFrame] = c;
+  _spCol.sprite = c;
+}
+function _spBaseColor(v, i = _spFrame) {
   if (v === 0) return _spCol.bg;
-  if (!_spMulti) return _spCol.sprite;
-  return v === 1 ? _spCol.mc1 : v === 3 ? _spCol.mc2 : _spCol.sprite;
+  if (!_spMulti) return _spSprCol(i);
+  return v === 1 ? _spCol.mc1 : v === 3 ? _spCol.mc2 : _spSprCol(i);
 }
 function _spPenColor(v) {
   if (_spOnOv()) return v ? _spCol.ov : _spCol.bg;
@@ -47933,6 +47955,9 @@ function _spEachLayer(i, fn) {
 }
 
 function _spRender() {
+  _spFrameColSync();
+  const sw = document.querySelector('#se-colors .se-color-slot[data-slot="sprite"] .se-color-sw');
+  if (sw) sw.style.background = _CE_COLORS[_spSprCol()];
   const W = _SP_W * _spZoom, H = _SP_H * _spZoom;
   if (_spCanvas.width !== W) { _spCanvas.width = W; _spCanvas.height = H; }
   const z = _spZoom;
@@ -47950,7 +47975,7 @@ function _spRender() {
       for (let x = 0; x < _SP_W; x++) {
         const i = y*_SP_W+x, v = prev[i];
         if (prevOv && prevOv[i]) { _spCtx.fillStyle = _CE_COLORS[_spCol.ov]; _spCtx.fillRect(x*z, y*z, z, z); }
-        else if (v !== 0) { _spCtx.fillStyle = _CE_COLORS[_spBaseColor(v)]; _spCtx.fillRect(x*z, y*z, z, z); }
+        else if (v !== 0) { _spCtx.fillStyle = _CE_COLORS[_spBaseColor(v, pi)]; _spCtx.fillRect(x*z, y*z, z, z); }
       }
     _spCtx.globalAlpha = 1;
   }
@@ -47999,7 +48024,7 @@ function _spDrawFrameTo(ctx, i, cw, ch, ex = 1, ey = 1) {
   for (let y = 0; y < _SP_H; y++)
     for (let x = 0; x < _SP_W; x++) {
       const v = frame[y*_SP_W+x];
-      const c = ov && ov[y*_SP_W+x] ? _spCol.ov : v !== 0 ? _spBaseColor(v) : -1;
+      const c = ov && ov[y*_SP_W+x] ? _spCol.ov : v !== 0 ? _spBaseColor(v, i) : -1;
       if (c >= 0) { ctx.fillStyle = _CE_COLORS[c]; ctx.fillRect(Math.floor(ox + x*zx), Math.floor(oy + y*zy), Math.ceil(zx), Math.ceil(zy)); }
     }
 }
@@ -48044,9 +48069,23 @@ function _spBuildColors() {
   slots.forEach(function(s) {
     const row = document.createElement("div");
     row.className = "se-color-slot" + (s[0] === _spSlot ? " se-color-slot--active" : "");
-    const sw = document.createElement("div"); sw.className = "se-color-sw"; sw.style.background = _CE_COLORS[_spCol[s[0]]];
+    row.dataset.slot = s[0];
+    const sw = document.createElement("div"); sw.className = "se-color-sw";
+    sw.style.background = _CE_COLORS[s[0] === "sprite" ? _spSprCol() : _spCol[s[0]]];
     const nm = document.createElement("div"); nm.className = "se-color-name"; nm.textContent = s[1];
     row.appendChild(sw); row.appendChild(nm);
+    if (s[0] === "sprite") {
+      // the colour of the current frame to every frame
+      const all = document.createElement("button");
+      all.type = "button"; all.className = "se-color-all"; all.id = "se-color-all";
+      all.setAttribute("aria-label", t("seColorAllFrames"));
+      all.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4.5" width="5" height="7"/><rect x="9.5" y="4.5" width="5" height="7"/><path d="M6.5 8h3"/></svg>';
+      all.addEventListener("click", function(e) {
+        e.stopPropagation();
+        _spPushUndo(); _spSetSprCol(_spSprCol(), true); _spRender();
+      });
+      row.appendChild(all);
+    }
     row.addEventListener("click", function() { _spSlot = s[0]; _spBuildColors(); });
     wrap.appendChild(row);
   });
@@ -48056,7 +48095,11 @@ function _spBuildPalette() {
   _CE_COLORS.forEach(function(hex, i) {
     const sw = document.createElement("div");
     sw.className = "se-swatch"; sw.style.background = hex; sw.title = "Color " + i;
-    sw.addEventListener("click", function() { _spPushUndo(); _spCol[_spSlot] = i; _spBuildColors(); _spRender(); });
+    sw.addEventListener("click", function() {
+      _spPushUndo();
+      if (_spSlot === "sprite") _spSetSprCol(i); else _spCol[_spSlot] = i;
+      _spBuildColors(); _spRender();
+    });
     wrap.appendChild(sw);
   });
 }
@@ -48081,7 +48124,8 @@ function _spFrameBytes(frame, pc = 0, pr = 0, multi = _spMulti) {
   return out;
 }
 // Every sprite of frame i, left to right then top to bottom, 64 bytes each;
-// with the overlay on, its hi-res sprites follow the body's.
+// with the overlay on, its hi-res sprites follow the body's. The unused 64th byte
+// carries the colour as SpritePad does: bits 0-3 = sprite colour, bit 7 = multicolor.
 function _spFrameAllBytes(i) {
   const parts = _spCols * _spRows;
   const out = new Uint8Array(parts * 64 * (_spOverlay ? 2 : 1));
@@ -48089,7 +48133,11 @@ function _spFrameAllBytes(i) {
     for (let pc = 0; pc < _spCols; pc++) {
       const k = pr * _spCols + pc;
       out.set(_spFrameBytes(_spFrames[i], pc, pr), k * 64);
-      if (_spOverlay) out.set(_spFrameBytes(_spOv[i], pc, pr, false), (parts + k) * 64);
+      out[k * 64 + 63] = _spSprCol(i) | (_spMulti ? 0x80 : 0);
+      if (_spOverlay) {
+        out.set(_spFrameBytes(_spOv[i], pc, pr, false), (parts + k) * 64);
+        out[(parts + k) * 64 + 63] = _spCol.ov & 15;
+      }
     }
   return out;
 }
@@ -48168,6 +48216,8 @@ function _spExportUb(frames = _spFrames, opts = {}) {
   const list = (frames || []).slice(0, 8);
   if (!list.length) return "";
   const n = list.length;
+  const fcol = list.map((_, k) => (opts.frameCol && opts.frameCol[k] != null ? opts.frameCol[k] : col.sprite) & 15);
+  const colorAnim = n > 1 && fcol.some((c) => c !== fcol[0]);
   const lines = [
     "# Sprite Editor - " + n + " frame" + (n > 1 ? "s" : "") + (multi ? ", multicolor" : "") + " (sprite 0)",
   ];
@@ -48185,16 +48235,21 @@ function _spExportUb(frames = _spFrames, opts = {}) {
     // kiírva, nem ciklusban: a UB a peek(konstans + byte változó) összeget 8 biten számolja
     lines.push("var anim = array(" + n + ")");
     for (let k = 0; k < n; k++) lines.push("anim[" + k + "] = peek($" + (0x07F8 + k).toString(16).toUpperCase().padStart(4, "0") + ")");
+    if (colorAnim) {
+      lines.push("var acol = array(" + n + ")");
+      for (let k = 0; k < n; k++) lines.push("acol[" + k + "] = " + fcol[k]);
+    }
     lines.push("var frame = 0", "var tick = 0");
   }
-  lines.push("sprite 0, 172, 140", "sprite color 0, " + col.sprite);
+  lines.push("sprite 0, 172, 140", "sprite color 0, " + fcol[0]);
   if (multi) lines.push("poke $D01C, 1", "poke $D025, " + col.mc1, "poke $D026, " + col.mc2);
   if (expX) lines.push("poke $D01D, 1");
   if (expY) lines.push("poke $D017, 1");
   lines.push("sprite on 0");
   if (n > 1) {
     lines.push("", "loop", "  wait raster 255", "  tick = tick + 1", "  if tick >= ANIM_SPEED then", "    tick = 0",
-      "    frame = frame + 1", "    if frame >= " + n + " then frame = 0 end", "    poke $07F8, anim[frame]", "  end", "end");
+      "    frame = frame + 1", "    if frame >= " + n + " then frame = 0 end", "    poke $07F8, anim[frame]",
+      ...(colorAnim ? ["    poke $D027, acol[frame]"] : []), "  end", "end");
   }
   return lines.join("\n");
 }
@@ -48211,7 +48266,7 @@ function _spHexCSV() {
   // metasprite: one labelled block per sprite with its X / Y offset in screen pixels
   // (multicolor sprites are 24 screen pixels wide too; double them with $D01D / $D017)
   const n = _spFrame + 1;
-  let out = "; " + (_spCols > 1 || _spRows > 1 ? "metasprite " + _spCols + "x" + _spRows + ", " : "") + "frame " + n +
+  let out = "; " + (_spCols > 1 || _spRows > 1 ? "metasprite " + _spCols + "x" + _spRows + ", " : "") + "frame " + n + ", color " + _spSprCol() +
     " (sprites left to right, top to bottom)" + (_spOverlay ? "; _ov = hi-res overlay, give it a lower sprite number than the body" : "") + "\n";
   const layers = _spOverlay ? [[body, "", _spMulti], [_spOv[_spFrame], "_ov", false]] : [[body, "", _spMulti]];
   layers.forEach(function(layer) {
@@ -48431,9 +48486,10 @@ function _spHitInfo() {
 
 // Append a horizontally mirrored copy of every frame (a walk cycle the other way).
 function _spMirrorAnim() {
-  _spHitSync();
+  _spHitSync(); _spFrameColSync();
   const n = _spFrames.length;
   for (let i = 0; i < n; i++) {
+    _spFrameCol.push(_spFrameCol[i]);
     const b = _spFrames[i].slice(0), o = _spOv[i].slice(0);
     _spFlipArrH(b); _spFlipArrH(o);
     _spFrames.push(b); _spOv.push(o);
@@ -48501,7 +48557,7 @@ function _spSheetConvert(src, o) {
     ctx.drawImage(src, c.x, c.y, c.w, c.h, 0, 0, lw, lh);
     return ctx.getImageData(0, 0, lw, lh).data;
   });
-  const col = Object.assign({}, _spCol);
+  const col = Object.assign({}, _spCol, { sprite: _spSprCol() });
   if (o.colors === "auto" && datas.length) {
     const all = new Uint8ClampedArray(datas.length * lw * lh * 4);
     datas.forEach(function(d, i) { all.set(d, i * d.length); });
@@ -48558,6 +48614,7 @@ function _spSnapshot() {
     multi: _spMulti,
     cols: _spCols, rows: _spRows,
     col: Object.assign({}, _spCol),
+    frameCol: _spFrameCol.slice(0),
     frames: _spFrames.map(function(frame) { return frame.slice(0); }),
     overlay: _spOverlay, layer: _spLayer,
     ov: _spOv.map(function(frame) { return frame.slice(0); }),
@@ -48577,6 +48634,8 @@ function _spRestore(snapshot) {
   _spOverlay = !!snapshot.overlay;
   _spLayer = _spOverlay && snapshot.layer === "ov" ? "ov" : "base";
   _spCol = Object.assign({ ov: 0 }, snapshot.col);
+  _spFrameCol = Array.isArray(snapshot.frameCol) ? snapshot.frameCol.slice(0) : [];
+  _spFrameColSync();
   _spHit = (snapshot.hit || []).map(function(h) { return h ? Object.assign({}, h) : null; });
   _spSel = null; _spFloat = null; _spSelDrag = null; _spHitDrag = null;
   _spFixSlot();
@@ -48637,6 +48696,7 @@ function _spInit() {
   _spInited = true;
   _spFrames = [_spNewFrame()];
   _spOv = [_spNewFrame()];
+  _spFrameCol = [_spCol.sprite];
   _spCanvas = document.getElementById("se-canvas");
   _spCtx = _spCanvas.getContext("2d");
   _spBuildColors();
@@ -48816,7 +48876,7 @@ function setupSpriteEditor() {
 
   onClick("se-copy-data", function() { navigator.clipboard.writeText(_spHexCSV()).catch(function(){}); });
   onClick("se-export-ub", function() {
-    _ubInsertOrCopy(_spExportUb(_spFrames, { partial: _spCols > 1 || _spRows > 1 || _spOverlay }));
+    _ubInsertOrCopy(_spExportUb(_spFrames, { partial: _spCols > 1 || _spRows > 1 || _spOverlay, frameCol: _spFrames.map(function(_, i) { return _spSprCol(i); }) }));
   });
   onClick("se-copy-hitbox", function() { navigator.clipboard.writeText(_spHitboxAsm()).catch(function(){}); });
   onClick("se-rotr", function(){ _spPushUndo(); _spRotate(true); _spRender(); });
@@ -48838,20 +48898,22 @@ function setupSpriteEditor() {
   onChange("se-pingpong", function(e){ _spPingPong = e.target.checked; });
   onChange("se-onion", function(e){ _spOnion = e.target.checked; _spRender(); });
   onInput("se-fps", function(e){ _spFps = parseInt(e.target.value,10); const v=document.getElementById("se-fps-val"); if(v)v.textContent=_spFps; if(_spPlay){_spStop();_spTogglePlay();} });
-  onClick("se-add", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spHit.splice(_spFrame+1,0,null); _spFrames.splice(_spFrame+1,0,_spNewFrame()); _spOv.splice(_spFrame+1,0,_spNewFrame()); _spFrame++; _spRender(); });
-  onClick("se-dup", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spHit.splice(_spFrame+1,0,_spHit[_spFrame] ? Object.assign({}, _spHit[_spFrame]) : null); _spFrames.splice(_spFrame+1,0,_spFrames[_spFrame].slice(0)); _spOv.splice(_spFrame+1,0,_spOv[_spFrame].slice(0)); _spFrame++; _spRender(); });
+  onClick("se-add", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spFrameColSync(); _spHit.splice(_spFrame+1,0,null); _spFrameCol.splice(_spFrame+1,0,_spSprCol()); _spFrames.splice(_spFrame+1,0,_spNewFrame()); _spOv.splice(_spFrame+1,0,_spNewFrame()); _spFrame++; _spRender(); });
+  onClick("se-dup", function(){ _spPushUndo(); _spStop(); _spHitSync(); _spFrameColSync(); _spHit.splice(_spFrame+1,0,_spHit[_spFrame] ? Object.assign({}, _spHit[_spFrame]) : null); _spFrameCol.splice(_spFrame+1,0,_spSprCol()); _spFrames.splice(_spFrame+1,0,_spFrames[_spFrame].slice(0)); _spOv.splice(_spFrame+1,0,_spOv[_spFrame].slice(0)); _spFrame++; _spRender(); });
   // the whole frame: body and overlay
-  onClick("se-fcopy", function(){ _spClip = { base: _spFrames[_spFrame].slice(0), ov: _spOv[_spFrame].slice(0) }; });
+  onClick("se-fcopy", function(){ _spClip = { base: _spFrames[_spFrame].slice(0), ov: _spOv[_spFrame].slice(0), col: _spSprCol() }; });
   onClick("se-fpaste", function(){
     if (!_spClip || _spClip.base.length !== _spFrames[_spFrame].length) return;
-    _spPushUndo(); _spFrames[_spFrame].set(_spClip.base); _spOv[_spFrame].set(_spClip.ov); _spRender();
+    _spPushUndo(); _spFrames[_spFrame].set(_spClip.base); _spOv[_spFrame].set(_spClip.ov);
+    if (_spClip.col != null) { _spFrameColSync(); _spFrameCol[_spFrame] = _spClip.col; }
+    _spRender();
   });
   onChange("se-layout", function(e){
     const m = /^(\d)x(\d)$/.exec(e.target.value);
     if (m) _spSetLayout(Number(m[1]), Number(m[2]));
   });
   canvas.addEventListener("contextmenu", _spShowCtxMenu);
-  onClick("se-fdel", function(){ _spPushUndo(); _spStop(); if(_spFrames.length<=1){ _spFrames[0].fill(0); _spOv[0].fill(0); } else { _spHitSync(); _spHit.splice(_spFrame,1); _spFrames.splice(_spFrame,1); _spOv.splice(_spFrame,1); if(_spFrame>=_spFrames.length)_spFrame=_spFrames.length-1; } _spRender(); });
+  onClick("se-fdel", function(){ _spPushUndo(); _spStop(); if(_spFrames.length<=1){ _spFrames[0].fill(0); _spOv[0].fill(0); } else { _spHitSync(); _spFrameColSync(); _spHit.splice(_spFrame,1); _spFrameCol.splice(_spFrame,1); _spFrames.splice(_spFrame,1); _spOv.splice(_spFrame,1); if(_spFrame>=_spFrames.length)_spFrame=_spFrames.length-1; } _spRender(); });
 
   const imageIn = document.createElement("input"); imageIn.type = "file"; imageIn.accept = "image/png,image/jpeg,.png,.jpg,.jpeg"; imageIn.hidden = true;
   dialog.appendChild(imageIn);
@@ -48922,10 +48984,10 @@ function _spSheetRender() {
     sh.result.frames.slice(0, 48).forEach(function(fr) {
       const c = document.createElement("canvas");
       c.width = 48; c.height = 42; c.className = "se-frame-thumb";
-      const keep = { f: _spFrames, o: _spOv, ov: _spOverlay };
-      _spFrames = [fr]; _spOverlay = false;
+      const keep = { f: _spFrames, o: _spOv, ov: _spOverlay, fc: _spFrameCol };
+      _spFrames = [fr]; _spOverlay = false; _spFrameCol = [sh.result.col.sprite];
       _spDrawFrameTo(c.getContext("2d"), 0, 48, 42);
-      _spFrames = keep.f; _spOv = keep.o; _spOverlay = keep.ov;
+      _spFrames = keep.f; _spOv = keep.o; _spOverlay = keep.ov; _spFrameCol = keep.fc;
       strip.appendChild(c);
     });
     _spCol = saved;
@@ -48956,10 +49018,11 @@ function _spSheetApply() {
   const frames = sh.result.frames;
   if (sh.opts.replace) {
     _spFrames = frames; _spOv = frames.map(function() { return _spNewFrame(); }); _spHit = []; _spFrame = 0;
+    _spFrameCol = frames.map(function() { return sh.result.col.sprite; });
   } else {
-    _spHitSync();
+    _spHitSync(); _spFrameColSync();
     _spFrame = _spFrames.length;
-    frames.forEach(function(fr) { _spFrames.push(fr); _spOv.push(_spNewFrame()); _spHit.push(null); });
+    frames.forEach(function(fr) { _spFrames.push(fr); _spOv.push(_spNewFrame()); _spHit.push(null); _spFrameCol.push(sh.result.col.sprite); });
   }
   _spCol = sh.result.col;
   if (_spLayer === "ov") { _spLayer = "base"; _spFixSlot(); _spSyncLayerUi(); }
@@ -49009,12 +49072,32 @@ function _spImportBin(src) {
     }
     return fr;
   };
-  _spFrames = []; _spOv = []; _spHit = [];
+  // a 64th byte other than 0 anywhere = a file with colours (VA 2.9.2+ / SpritePad): the colour and
+  // the multicolor flag of each frame come from its first sprite; without them the current colours stay
+  const tagged = _spBinColorTagged(src);
+  if (tagged) {
+    const multi = (src[63] & 0x80) !== 0;
+    if (multi !== _spMulti) {
+      _spMulti = multi;
+      const multiEl = document.getElementById("se-multicolor");
+      if (multiEl) multiEl.checked = _spMulti;
+      _spFixSlot();
+    }
+    if (_spOverlay && src.length >= parts * 64 + 64) _spCol.ov = src[parts * 64 + 63] & 15;
+  }
+  const keepCol = _spSprCol();
+  _spFrames = []; _spOv = []; _spHit = []; _spFrameCol = [];
   for (let f = 0; f < count; f++) {
     _spFrames.push(decode(_spNewFrame(), f * per, _spMulti));
     _spOv.push(_spOverlay ? decode(_spNewFrame(), f * per + parts, false) : _spNewFrame());
+    _spFrameCol.push(tagged ? (src[f * per * 64 + 63] || 0) & 15 : keepCol);
   }
-  _spFrame = 0; _spRender();
+  _spCol.sprite = _spFrameCol[0];
+  _spFrame = 0; _spBuildColors(); _spRender();
+}
+function _spBinColorTagged(src) {
+  for (let o = 63; o < src.length; o += 64) if (src[o]) return true;
+  return false;
 }
 let _spPalRGB = null;
 function _spPal() {
@@ -49105,6 +49188,7 @@ function _spImportImage(img) {
     }
   }
   _spFrames[_spFrame] = fr;
+  _spSetSprCol(_spCol.sprite);
   if (_spLayer === "ov") { _spLayer = "base"; _spFixSlot(); _spSyncLayerUi(); }
   _spBuildColors();
   _spRender();

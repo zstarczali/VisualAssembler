@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.2**
+**Version 2.9.3**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.3 Highlights](#version-293-highlights)
 - [Version 2.9.2 Highlights](#version-292-highlights)
 - [Version 2.9.1 Highlights](#version-291-highlights)
 - [Version 2.9.0 Highlights](#version-290-highlights)
@@ -166,6 +167,18 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.3 Highlights
+
+- **Sprite colour per frame** — Every frame of the Sprite Editor has its own sprite colour (`$D027+n`); pick it in the palette with the Sprite colour slot. The button next to it gives the current frame's colour to every frame. Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II. New, duplicated and pasted frames take the colour along.
+- **Colours in the .bin** — **Save .bin** writes each frame's colour into the unused 64th byte of the sprite (bits 0–3, bit 7 = multicolor), as SpritePad does, so the file stays the same size for `.incbin`. Loading it brings back the colours and the mode; an older file keeps the current colours.
+- **UltimateBasic export** — When the frames have different colours, the animation steps `$D027` with the sprite pointer.
+- **New sample: Sprite colours per frame** — Samples → Sprites: eight sprites play a pulsing disc, reading each frame's colour from the 64th byte and setting `$07F8+n` and `$D027+n` with every step.
+- **Welcome message** — The startup message shows again after an update.
+
+See [Sprite Editor](#sprite-editor).
 
 ---
 
@@ -2020,12 +2033,13 @@ Pixel-level bitmap editor with both 320×200 hi-res and 160×200 multicolor mode
 | Mode | Mono / multicolor toggle. |
 | Tools | Pencil, fill, colour picker, line, rectangle, circle — plus flip horizontal, flip vertical, shift left/right/up/down (with optional wrap). Shape tools show a live preview while dragging; release to commit. |
 | Colour picker | Click a pixel to select its colour slot (sprite colour, MC1, MC2, background or overlay colour, on the edited layer); the editor then returns to the previous tool. **Alt+click** picks with any tool. |
+| Colours | Every frame has its own **sprite colour** (`$D027+n`); the button next to it gives the current frame's colour to every frame. MC1 / MC2 (`$D025` / `$D026`), the background and the overlay colour are shared, as on the VIC-II. New, duplicated and pasted frames take the colour along. |
 | Zoom | Slider from 3× to 40×, or Ctrl+wheel over the canvas. |
 | Undo / redo | Full undo/redo stack per frame. Ctrl/Cmd+Z / Ctrl/Cmd+Y or the toolbar buttons. |
 | Image import | Import a PNG or JPEG via Files → Import image. The importer maps each pixel to the nearest C64 palette colour and writes it into the current frame. |
 | Animation preview | Play / Stop with configurable speed. |
 | Export blocks | Inserts a RAWBYTES block at a 64-byte-aligned address for every frame, plus a sprite pointer setup. |
-| Save `.bin` | Writes 64 bytes per frame (raw sprite data without padding). |
+| Save `.bin` | Writes 64 bytes per sprite: 63 bytes of data, and in the 64th, as SpritePad does, the colour (bits 0–3) and the multicolor flag (bit 7); the overlay sprites carry the overlay colour. Loading a file with these bytes restores the colours and the mode; an older file without them keeps the current colours. Sample: **Sprite colours per frame** (`samples/sprite-colors-demo.asm`) reads the colour byte of every frame and sets `$07F8+n` and `$D027+n` with each animation step. |
 | Selection | **Select / move**: drag a rectangle, then drag inside it to move the pixels (empty pixels are transparent); arrow keys move it by one pixel (two in multicolor), Delete clears it, Esc drops it. **Rotate 90°** (both directions) turns the selection, or the whole frame. The selection, flip, shift and rotate act on body and overlay together. |
 | Hi-res overlay | **Hi-res overlay** adds a second, single-colour hi-res sprite over every frame — the classic outline over a multicolor body. The **Layer** list picks the edited layer; the overlay is dimmed while the body is edited. On the C64 it is a separate sprite: give it a lower sprite number than the body. `.bin` and **Copy bytes** write the overlay sprites after the body's (`sprite_f1_ov_1`). |
 | Mirror all | Appends a horizontally mirrored copy of every frame (and its hitbox) — a walk cycle the other way in one click. |
