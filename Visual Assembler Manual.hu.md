@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.3**
+**Verzió: 2.9.4**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 2.9.4 verzió újdonságai](#a-294-verzió-újdonságai)
 - [A 2.9.3 verzió újdonságai](#a-293-verzió-újdonságai)
 - [A 2.9.2 verzió újdonságai](#a-292-verzió-újdonságai)
 - [A 2.9.1 verzió újdonságai](#a-291-verzió-újdonságai)
@@ -169,6 +170,17 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.4 verzió újdonságai
+
+- **TURBO_CHECK makró** — A `.turbo_check` az Ultimate 64 / C64 Ultimate turbóját ellenőrzi: be vannak-e kapcsolva a turbó-regiszterek (a `$D031` visszaolvasható), és fut-e már a `.turbo_set`-tel beállított sebesség (indítás után a firmware kb. egy másodpercig 1 MHz-en tartja a CPU-t; legfeljebb ~5 mp-et vár). A=1, Z=0 → fut (`BNE`), A=0, Z=1 → nem (`BEQ`); 83 bájt. A palettában, az Expert szerkesztőben és a blokk-előnézetben. Lásd: [TURBO_CHECK](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.hu.md#turbo_check).
+- **Új minta: Ultimate szoftveres sprite-ok (100 golyó)** — Példák → IRQ és hardver: legfeljebb 100 multicolor golyó, nem VIC sprite-ként, hanem dupla pufferelt multicolor bitmapbe rajzolva. Cellánként két színhely, így két különböző színű golyó ütközés nélkül osztozik egy cellán; a golyók alatti bájtok pontosan visszaállnak. 40 MHz-en indul; **+ / −** = 10 golyóval több / kevesebb, **SPACE** = következő sebesség (1–64 MHz), az alsó sor MHz-et, képkocka/mp-et és golyószámot mutat.
+- **Új minta: Ultimate raszteres sprite-színek** — Példák → IRQ és hardver: 8 hardveres sprite, golyónként kettő (multicolor test hires körvonal alatt), és az IRQ minden raszter sorban újraírja mind a 4 színt színátmenet-táblákból: egy golyóban akár 12 szín, a képernyőn mind a 16. 8 MHz-en fut a `.turbo_set`-tel.
+- **Sprite szerkesztő színsora** — A Sprite szín mintája, a címkéjében a frame száma és a **Mind** gomb az aktuális frame-et követi; a **Mind** szöveges gomb, egyetlen frame-nél tiltott.
+
+Lásd: [C64 Ultimate / 1541 Ultimate](#c64-ultimate--1541-ultimate).
 
 ---
 
@@ -1906,7 +1918,7 @@ Lefordított PRG-ket futtass közvetlenül valódi hardveren a helyi hálózaton
 
 **Hardver nélkül:** az osztott run menü **Ultimate emulátor** pontja az [UE2-C64U-Emulator](https://github.com/Jondalar/UE2-C64U-Emulator) emulátoron futtat, amely a változatlan Ultimate firmware-t futtatja a számítógépeden. Külön kell telepíteni (lásd [Az Ultimate emulátor telepítése lépésről lépésre](#az-ultimate-emulátor-telepítése-lépésről-lépésre)), majd a **Beállítások → Integrációk → Ultimate emulátor (UE2)** alatt három dolgot kell megadni: az `ue2emu` programot, egy firmware-t (`.ue2`, `.elf` vagy `.app`, nincs mellékelve) és a ROM-mappát (egy [1541ultimate](https://github.com/GideonZ/1541ultimate) klón `roms/` mappája). A mappából csak a `chars.bin` kötelező (2048 bájt, a menü betűkészlete), a Commodore firmware a saját C64 ROM-jaival bootol. Az első futtatás a `.ue2`-t egy flash-képbe telepíti, firmware-enként külön, az app konfigurációs mappájában, és minden indítás bekapcsolja a firmware webszolgáltatását, amely a Commodore firmware-ben alapból ki van kapcsolva. Az emulátor az első futtatáskor indul, és nyitva marad a következőkhöz; a REST API-ja a `127.0.0.1` címen, a **REST port**on figyel (alapból 8064). Az appal együtt vagy az **Emulátor leállítása** gombbal zárul. Ugyanebben a menüben a **D64 az Ultimate emulátoron** D64-et csomagol (ehhez a VICE `c1541`-e kell), az A meghajtóra csatolja, és futtatja az első programot. Amíg e két futtatási mód egyike van kiválasztva, a **VICE Monitor** ablak (hot reload, élő változók, profiler) a VICE helyett az emulátorhoz kapcsolódik. Ezekben a módokban a **Debug** az emulátor debuggerét nyitja meg: regiszterek, disassembly, memória és töréspontok külön ablakban, a kép az emulátor ablakában. A program az első elért töréspontnál áll meg, töréspont nélkül az első utasításánál; a szerkesztő sora követi a CPU-t, az F5, F10, F11 és Shift+F11 akkor is működik, ha a szerkesztőben van a fókusz. Engedélyezett megszakításoknál egy timer IRQ a lépést a KERNAL-ba viheti, mint a VICE monitorában. A VA az emulátor flash-képében a **Turbo Control**-t is a turbó-regiszterekre állítja, így a program a `$D031`-gyel állíthatja a CPU sebességét (reset után `$00`, azaz 1 MHz).
 
-Minta: **Ultimate turbó demo (64 sprite)** (`samples/ultimate-turbo-demo.asm`) — a sebesség 3 másodpercenként vált 1 és 64 MHz között; 1 MHz-en golyók tűnnek el és csökken a képkockaszám, 4 MHz-től mind a 64 sprite 50 fps-sel fut. Csak bekapcsolt turbó-regiszterű Ultimate-en fut, máshol ezt írja ki. Az **Ultimate turbó kocka** (`samples/ultimate-box-demo.asm`) ugyanezt teszi a box minta kockájával: minél gyorsabb a CPU, annál gyorsabban forog a kocka (1 MHz-en 5, 16 MHz-től 50 képkocka másodpercenként). Az **Ultimate 64 paletta demó** (`samples/u64-palette-demo.asm`) az 1, 2, 3 és 0 billentyűkre a videó-palettát váltja (lásd: [U64_PALETTE](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.hu.md#u64_palette--u64_palette_color--u64_palette_reset)); a menüben bekapcsolt Command Interface kell hozzá.
+Minta: **Ultimate turbó demo (64 sprite)** (`samples/ultimate-turbo-demo.asm`) — a sebesség 3 másodpercenként vált 1 és 64 MHz között; 1 MHz-en golyók tűnnek el és csökken a képkockaszám, 4 MHz-től mind a 64 sprite 50 fps-sel fut. Csak bekapcsolt turbó-regiszterű Ultimate-en fut, máshol ezt írja ki. Az **Ultimate turbó kocka** (`samples/ultimate-box-demo.asm`) ugyanezt teszi a box minta kockájával: minél gyorsabb a CPU, annál gyorsabban forog a kocka (1 MHz-en 5, 16 MHz-től 50 képkocka másodpercenként). Az **Ultimate 64 paletta demó** (`samples/u64-palette-demo.asm`) az 1, 2, 3 és 0 billentyűkre a videó-palettát váltja (lásd: [U64_PALETTE](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.hu.md#u64_palette--u64_palette_color--u64_palette_reset)); a menüben bekapcsolt Command Interface kell hozzá. Az **Ultimate szoftveres sprite-ok (100 golyó)** (`samples/ultimate-softsprite-demo.asm`) legfeljebb 100 multicolor golyót rajzol dupla pufferelt bitmapbe 40 MHz-en (**+ / −** golyók, **SPACE** sebesség); az **Ultimate raszteres sprite-színek** (`samples/ultimate-raster-sprites-demo.asm`) 8 MHz-en minden raszter sorban újraírja a 4 sprite-színt, golyónként akár 12 színnel. Mindkettő a [`.turbo_check`](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.hu.md#turbo_check)-kel ellenőrzi a turbót, nélküle csak kiírja, mit kell bekapcsolni.
 
 > **Tipp:** nem kell USB kábel vagy driver — a REST API be van építve az Ultimate firmware-be. A számítógépednek és az eszköznek ugyanazon a helyi hálózaton kell lennie.
 

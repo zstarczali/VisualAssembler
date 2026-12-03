@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.3**
+**Version 2.9.4**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.4 Highlights](#version-294-highlights)
 - [Version 2.9.3 Highlights](#version-293-highlights)
 - [Version 2.9.2 Highlights](#version-292-highlights)
 - [Version 2.9.1 Highlights](#version-291-highlights)
@@ -167,6 +168,17 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.4 Highlights
+
+- **TURBO_CHECK macro** — `.turbo_check` checks the turbo of an Ultimate 64 / C64 Ultimate: are the turbo registers on (`$D031` reads back), and does the speed set with `.turbo_set` really run yet (after a start the firmware keeps the CPU at 1 MHz for about a second; it waits ~5 s at most). A=1, Z=0 → running (`BNE`), A=0, Z=1 → no (`BEQ`); 83 bytes. In the palette, the Expert editor and the block preview. See [TURBO_CHECK](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check).
+- **New sample: Ultimate software sprites (100 balls)** — Samples → IRQ & hardware: up to 100 multicolor balls drawn into a double-buffered multicolor bitmap, not VIC sprites. Two colour slots per cell, so two balls of different colours share a cell without a clash; the bytes under the balls are restored exactly. Starts at 40 MHz; **+ / −** = 10 balls more / less, **SPACE** = next speed (1–64 MHz), the bottom line shows MHz, frames per second and balls.
+- **New sample: Ultimate raster sprite colours** — Samples → IRQ & hardware: 8 hardware sprites, two per ball (a multicolor body under a hires outline), and the IRQ rewrites all 4 colours on every raster line from colour ramps: up to 12 colours in one ball, all 16 on the screen. Runs at 8 MHz through `.turbo_set`.
+- **Sprite Editor colour row** — The Sprite colour swatch, the frame number in its label and the **All** button follow the current frame; **All** is a text button, disabled with a single frame.
+
+See [C64 Ultimate / 1541 Ultimate](#c64-ultimate--1541-ultimate).
 
 ---
 
@@ -1918,7 +1930,7 @@ Run assembled PRGs directly on real hardware over the local network using the Ul
 
 **Without hardware:** select **Ultimate emulator** from the split run menu to run on [UE2-C64U-Emulator](https://github.com/Jondalar/UE2-C64U-Emulator), which runs the unmodified Ultimate firmware on your computer. Install it separately (see [Installing the Ultimate emulator, step by step](#installing-the-ultimate-emulator-step-by-step)), then set three things in **Settings → Integrations → Ultimate emulator (UE2)**: the `ue2emu` program, a firmware (`.ue2`, `.elf` or `.app`, not included) and the ROM folder (`roms/` of a [1541ultimate](https://github.com/GideonZ/1541ultimate) checkout). Only `chars.bin` (2048 bytes, the menu font) is required from that folder; the Commodore firmware boots on its own C64 ROMs. The first run installs a `.ue2` into a flash image kept per firmware in the app's config folder, and every start turns on the firmware's web service, which the Commodore firmware ships disabled. The emulator starts on the first run and stays open for the next ones; its REST API listens on `127.0.0.1` at the **REST port** (default 8064). It closes with the app or with **Stop emulator**. **D64 on Ultimate emulator** in the same menu packages a D64 (this needs VICE's `c1541`), mounts it on drive A and runs the first program. While one of these two run modes is selected, the **VICE Monitor** window (hot reload, live watch, profiler) connects to the emulator instead of VICE. **Debug** in these run modes opens the emulator debugger: registers, disassembly, memory and breakpoints in a window of their own, the picture in the emulator's window. The program stops at the first breakpoint it reaches, or at its first instruction if there are none; the editor line follows the CPU, and F5, F10, F11 and Shift+F11 work with the focus in the editor too. A timer IRQ can take a step into the KERNAL, as in VICE's monitor, when interrupts are on. VA also sets **Turbo Control** to the turbo registers in the emulator's flash, so a program can change the CPU speed through `$D031` (it reads `$00`, 1 MHz, after a reset).
 
-Sample: **Ultimate turbo demo (64 sprites)** (`samples/ultimate-turbo-demo.asm`) — the speed changes every 3 seconds from 1 to 64 MHz; at 1 MHz balls go missing and the frame rate drops, from 4 MHz all 64 sprites run at 50 fps. It runs only on an Ultimate with the turbo registers on; anywhere else it says so. **Ultimate turbo cube** (`samples/ultimate-box-demo.asm`) does the same with the cube of the box sample: the faster the CPU, the faster the cube turns (5 frames a second at 1 MHz, 50 from 16 MHz). **Ultimate 64 palette demo** (`samples/u64-palette-demo.asm`) switches the video palette with the keys 1, 2, 3 and 0 (see [U64_PALETTE](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#u64_palette--u64_palette_color--u64_palette_reset)); it needs the Command Interface enabled in the menu.
+Sample: **Ultimate turbo demo (64 sprites)** (`samples/ultimate-turbo-demo.asm`) — the speed changes every 3 seconds from 1 to 64 MHz; at 1 MHz balls go missing and the frame rate drops, from 4 MHz all 64 sprites run at 50 fps. It runs only on an Ultimate with the turbo registers on; anywhere else it says so. **Ultimate turbo cube** (`samples/ultimate-box-demo.asm`) does the same with the cube of the box sample: the faster the CPU, the faster the cube turns (5 frames a second at 1 MHz, 50 from 16 MHz). **Ultimate 64 palette demo** (`samples/u64-palette-demo.asm`) switches the video palette with the keys 1, 2, 3 and 0 (see [U64_PALETTE](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#u64_palette--u64_palette_color--u64_palette_reset)); it needs the Command Interface enabled in the menu. **Ultimate software sprites (100 balls)** (`samples/ultimate-softsprite-demo.asm`) draws up to 100 multicolor balls into a double-buffered bitmap at 40 MHz (**+ / −** balls, **SPACE** speed); **Ultimate raster sprite colours** (`samples/ultimate-raster-sprites-demo.asm`) rewrites 4 sprite colours on every raster line at 8 MHz, up to 12 colours per ball. Both check the turbo with [`.turbo_check`](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check) and, without it, only say what to turn on.
 
 > **Tip:** No USB cable or driver needed — the REST API is built into the Ultimate firmware. Your computer and the device must be on the same local network.
 

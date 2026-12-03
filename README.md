@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v2.9.3-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v2.9.4-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,16 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v2.9.3**
+**Current version: v2.9.4**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v2.9.4
+
+- **TURBO_CHECK macro** — `.turbo_check` checks the turbo of an Ultimate 64 / C64 Ultimate: are the turbo registers on (`$D031` reads back), and does the speed set with `.turbo_set` really run yet (after a start the firmware keeps the CPU at 1 MHz for about a second; it waits ~5 s at most). A=1, Z=0 → running (`BNE`), A=0, Z=1 → no (`BEQ`); 83 bytes. In the palette, the Expert editor and the block preview. See [TURBO_CHECK](https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check).
+- **New sample: Ultimate software sprites (100 balls)** — Samples → IRQ & hardware: up to 100 multicolor balls drawn into a double-buffered multicolor bitmap, not VIC sprites. Two colour slots per cell, so two balls of different colours share a cell without a clash; the bytes under the balls are restored exactly. Starts at 40 MHz; **+ / −** = 10 balls more / less, **SPACE** = next speed (1–64 MHz), the bottom line shows MHz, frames per second and balls.
+- **New sample: Ultimate raster sprite colours** — Samples → IRQ & hardware: 8 hardware sprites, two per ball (a multicolor body under a hires outline), and the IRQ rewrites all 4 colours on every raster line from colour ramps: up to 12 colours in one ball, all 16 on the screen. Runs at 8 MHz through `.turbo_set`.
+- **Sprite Editor colour row** — The Sprite colour swatch, the frame number in its label and the **All** button follow the current frame; **All** is a text button, disabled with a single frame.
 
 ## What's New in v2.9.3
 
