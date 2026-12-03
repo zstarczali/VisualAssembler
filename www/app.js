@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-293",
+  id: "va-294",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.3-ban",
+    eyebrow: "Újdonság a 2.9.4-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>D71 és D81, directory-kép</strong>: a lemezszerkesztő 1571-es és 1581-es lemezképet is kezel, és a directoryt PETSCII karakterenként szerkesztheted (BESCII font, art sorok, palettával).</li><li><strong>Sprite szín frame-enként</strong>: a Sprite szerkesztőben minden frame-nek saját sprite színe van; a Sprite szín melletti gomb az aktuális színt minden frame-re átadja. Az MC1 / MC2 és a háttér közös marad, mint a VIC-II-n.</li><li><strong>Színek a .bin-ben</strong>: a mentés a sprite 64. bájtjába írja a színt és a multicolor jelzőt (mint a SpritePad), a fájl mérete nem változik; betöltéskor visszajönnek.</li><li><strong>UltimateBasic export</strong>: eltérő frame-színeknél az animáció a <code>$D027</code>-et is lépteti.</li><li><strong>Új minta</strong>: Példák → Sprite-ok → <strong>Sprite színek frame-enként</strong>, és ugyanez UltimateBasic sablonként (Új → Sablonból…).</li></ul>`,
+    body: `<ul><li><strong>TURBO_CHECK makró</strong>: a <code>.turbo_check</code> megnézi, be van-e kapcsolva az Ultimate turbója, és fut-e már a <code>.turbo_set</code> sebessége (A=1 / <code>BNE</code> igen, <code>BEQ</code> nem).</li><li><strong>Ultimate szoftveres sprite-ok</strong>: új minta: akár 100 multicolor golyó dupla pufferelt bitmapben, 40 MHz-en; <strong>+ / −</strong> golyók, <strong>SPACE</strong> sebesség.</li><li><strong>Ultimate raszteres sprite-színek</strong>: új minta: 8 hardveres sprite, soronként újraírt 4 színnel, golyónként akár 12 szín, 8 MHz-en.</li><li><strong>Sprite szerkesztő</strong>: a színsor és a <strong>Mind</strong> gomb az aktuális frame-et követi.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.3",
+    eyebrow: "New in 2.9.4",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>D71, D81 and directory art</strong>: the Disk Editor handles 1571 and 1581 disk images too, and the directory can be edited PETSCII character by character (BESCII font, art lines, with a palette).</li><li><strong>Sprite colour per frame</strong>: in the Sprite Editor every frame has its own sprite colour; the button next to Sprite colour gives the current colour to every frame. Multicolor 1 / 2 and the background stay shared, as on the VIC-II.</li><li><strong>Colours in the .bin</strong>: saving writes the colour and the multicolor flag into the 64th byte of each sprite (as SpritePad does), the file size stays the same; loading brings them back.</li><li><strong>UltimateBasic export</strong>: with different frame colours the animation steps <code>$D027</code> too.</li><li><strong>New sample</strong>: Samples → Sprites → <strong>Sprite colours per frame</strong>, and the same as an UltimateBasic template (New → From template…).</li></ul>`,
+    body: `<ul><li><strong>TURBO_CHECK macro</strong>: <code>.turbo_check</code> checks that the Ultimate turbo is on and the <code>.turbo_set</code> speed really runs (A=1 / <code>BNE</code> yes, <code>BEQ</code> no).</li><li><strong>Ultimate software sprites</strong>: new sample: up to 100 multicolor balls in a double-buffered bitmap at 40 MHz; <strong>+ / −</strong> balls, <strong>SPACE</strong> speed.</li><li><strong>Ultimate raster sprite colours</strong>: new sample: 8 hardware sprites with 4 colours rewritten on every line, up to 12 colours per ball, at 8 MHz.</li><li><strong>Sprite Editor</strong>: the colour row and the <strong>All</strong> button follow the current frame.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.3",
+    eyebrow: "Novedad en la 2.9.4",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>D71, D81 y arte del directorio</strong>: el editor de discos también maneja imágenes 1571 y 1581, y el directorio se edita carácter PETSCII a carácter (fuente BESCII, líneas de arte, con paleta).</li><li><strong>Color de sprite por fotograma</strong>: en el editor de sprites cada fotograma tiene su propio color; el botón junto a Color sprite aplica el color actual a todos los fotogramas. Multicolor 1 / 2 y el fondo siguen compartidos, como en el VIC-II.</li><li><strong>Colores en el .bin</strong>: al guardar, el color y el indicador multicolor van al byte 64 de cada sprite (como en SpritePad), el tamaño del archivo no cambia; al cargar se recuperan.</li><li><strong>Exportación a UltimateBasic</strong>: con colores distintos por fotograma, la animación también cambia <code>$D027</code>.</li><li><strong>Nuevo ejemplo</strong>: Ejemplos → Sprites → <strong>Colores de sprite por fotograma</strong>, y lo mismo como plantilla de UltimateBasic (Nuevo → Desde plantilla…).</li></ul>`,
+    body: `<ul><li><strong>Macro TURBO_CHECK</strong>: <code>.turbo_check</code> comprueba que el turbo del Ultimate está activo y que la velocidad de <code>.turbo_set</code> ya funciona (A=1 / <code>BNE</code> sí, <code>BEQ</code> no).</li><li><strong>Sprites por software de Ultimate</strong>: nuevo ejemplo: hasta 100 bolas multicolor en un bitmap con doble búfer a 40 MHz; <strong>+ / −</strong> bolas, <strong>ESPACIO</strong> velocidad.</li><li><strong>Colores de sprite por raster de Ultimate</strong>: nuevo ejemplo: 8 sprites de hardware con 4 colores reescritos en cada línea, hasta 12 colores por bola, a 8 MHz.</li><li><strong>Editor de sprites</strong>: la fila de color y el botón <strong>Todos</strong> siguen al fotograma actual.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.3",
+    eyebrow: "Neu in 2.9.4",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>D71, D81 und Directory-Art</strong>: der Disk-Editor kann auch 1571- und 1581-Images, und das Directory lässt sich Zeichen für Zeichen in PETSCII bearbeiten (Font BESCII, Art-Zeilen, mit Palette).</li><li><strong>Sprite-Farbe pro Frame</strong>: im Sprite-Editor hat jeder Frame seine eigene Sprite-Farbe; die Taste neben Sprite-Farbe überträgt die aktuelle Farbe auf alle Frames. Multicolor 1 / 2 und der Hintergrund bleiben gemeinsam, wie beim VIC-II.</li><li><strong>Farben in der .bin</strong>: beim Speichern kommen Farbe und Multicolor-Flag ins 64. Byte jedes Sprites (wie bei SpritePad), die Dateigröße bleibt gleich; beim Laden kommen sie zurück.</li><li><strong>UltimateBasic-Export</strong>: bei unterschiedlichen Frame-Farben schaltet die Animation auch <code>$D027</code> weiter.</li><li><strong>Neues Beispiel</strong>: Beispiele → Sprites → <strong>Sprite-Farben pro Frame</strong>, dasselbe als UltimateBasic-Vorlage (Neu → Aus Vorlage…).</li></ul>`,
+    body: `<ul><li><strong>TURBO_CHECK-Makro</strong>: <code>.turbo_check</code> prüft, ob der Ultimate-Turbo an ist und die <code>.turbo_set</code>-Geschwindigkeit schon läuft (A=1 / <code>BNE</code> ja, <code>BEQ</code> nein).</li><li><strong>Ultimate-Software-Sprites</strong>: neues Beispiel: bis zu 100 Multicolor-Bälle in einer doppelt gepufferten Bitmap mit 40 MHz; <strong>+ / −</strong> Bälle, <strong>LEERTASTE</strong> Tempo.</li><li><strong>Ultimate-Raster-Spritefarben</strong>: neues Beispiel: 8 Hardware-Sprites, 4 Farben in jeder Zeile neu gesetzt, bis zu 12 Farben pro Ball, mit 8 MHz.</li><li><strong>Sprite-Editor</strong>: die Farbzeile und die Taste <strong>Alle</strong> folgen dem aktuellen Frame.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.3",
+    eyebrow: "Nieuw in 2.9.4",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>D71, D81 en directory-art</strong>: de schijfeditor kan ook 1571- en 1581-images aan, en de directory is per PETSCII-teken te bewerken (lettertype BESCII, art-regels, met palet).</li><li><strong>Spritekleur per frame</strong>: in de sprite-editor heeft elk frame een eigen spritekleur; de knop naast Hoofdkleur geeft de huidige kleur aan alle frames. Multicolor 1 / 2 en de achtergrond blijven gedeeld, zoals op de VIC-II.</li><li><strong>Kleuren in de .bin</strong>: bij opslaan gaan de kleur en de multicolor-vlag in de 64e byte van elke sprite (zoals SpritePad), de bestandsgrootte blijft gelijk; bij laden komen ze terug.</li><li><strong>UltimateBasic-export</strong>: met verschillende framekleuren schakelt de animatie ook <code>$D027</code>.</li><li><strong>Nieuw voorbeeld</strong>: Voorbeelden → Sprites → <strong>Spritekleuren per frame</strong>, en hetzelfde als UltimateBasic-sjabloon (Nieuw → Uit sjabloon…).</li></ul>`,
+    body: `<ul><li><strong>TURBO_CHECK-macro</strong>: <code>.turbo_check</code> controleert of de Ultimate-turbo aan staat en de <code>.turbo_set</code>-snelheid al draait (A=1 / <code>BNE</code> ja, <code>BEQ</code> nee).</li><li><strong>Ultimate-softwaresprites</strong>: nieuw voorbeeld: tot 100 multicolor-ballen in een dubbel gebufferde bitmap op 40 MHz; <strong>+ / −</strong> ballen, <strong>SPATIE</strong> snelheid.</li><li><strong>Ultimate-rasterspritekleuren</strong>: nieuw voorbeeld: 8 hardwaresprites met 4 kleuren die elke regel opnieuw worden gezet, tot 12 kleuren per bal, op 8 MHz.</li><li><strong>Sprite-editor</strong>: de kleurrij en de knop <strong>Alle</strong> volgen het huidige frame.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.3",
+    eyebrow: "Nowość w 2.9.4",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>D71, D81 i grafika katalogu</strong>: edytor dysków obsługuje też obrazy 1571 i 1581, a katalog można edytować znak po znaku w PETSCII (czcionka BESCII, wiersze grafiki, z paletą).</li><li><strong>Kolor sprite'a na klatkę</strong>: w edytorze sprite'ów każda klatka ma własny kolor; przycisk obok Kolor sprite'a przenosi bieżący kolor na wszystkie klatki. Multicolor 1 / 2 i tło pozostają wspólne, jak w VIC-II.</li><li><strong>Kolory w .bin</strong>: zapis umieszcza kolor i znacznik multicolor w 64. bajcie każdego sprite'a (jak SpritePad), rozmiar pliku się nie zmienia; wczytanie je przywraca.</li><li><strong>Eksport do UltimateBasic</strong>: przy różnych kolorach klatek animacja zmienia też <code>$D027</code>.</li><li><strong>Nowy przykład</strong>: Przykłady → Sprite'y → <strong>Kolory sprite'a na klatkę</strong>, oraz to samo jako szablon UltimateBasic (Nowy → Z szablonu…).</li></ul>`,
+    body: `<ul><li><strong>Makro TURBO_CHECK</strong>: <code>.turbo_check</code> sprawdza, czy turbo Ultimate jest włączone i czy prędkość z <code>.turbo_set</code> już działa (A=1 / <code>BNE</code> tak, <code>BEQ</code> nie).</li><li><strong>Programowe sprite'y Ultimate</strong>: nowy przykład: do 100 kulek multicolor w podwójnie buforowanej bitmapie przy 40 MHz; <strong>+ / −</strong> kulki, <strong>SPACJA</strong> prędkość.</li><li><strong>Kolory sprite'ów z rastra Ultimate</strong>: nowy przykład: 8 sprite'ów sprzętowych, 4 kolory zmieniane w każdej linii, do 12 kolorów na kulkę, przy 8 MHz.</li><li><strong>Edytor sprite'ów</strong>: wiersz koloru i przycisk <strong>Wszystkie</strong> podążają za bieżącą klatką.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.3",
+    eyebrow: "Novità nella 2.9.4",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>D71, D81 e directory art</strong>: l'editor dischi gestisce anche immagini 1571 e 1581, e la directory si modifica carattere PETSCII per carattere (font BESCII, righe di arte, con tavolozza).</li><li><strong>Colore sprite per frame</strong>: nell'editor sprite ogni frame ha il proprio colore; il pulsante accanto a Colore sprite applica il colore attuale a tutti i frame. Multicolore 1 / 2 e lo sfondo restano condivisi, come sul VIC-II.</li><li><strong>Colori nel .bin</strong>: il salvataggio scrive colore e flag multicolore nel 64° byte di ogni sprite (come SpritePad), la dimensione del file non cambia; al caricamento tornano.</li><li><strong>Esportazione UltimateBasic</strong>: con colori diversi per frame l'animazione cambia anche <code>$D027</code>.</li><li><strong>Nuovo esempio</strong>: Esempi → Sprite → <strong>Colori sprite per frame</strong>, e lo stesso come modello UltimateBasic (Nuovo → Da modello…).</li></ul>`,
+    body: `<ul><li><strong>Macro TURBO_CHECK</strong>: <code>.turbo_check</code> verifica che il turbo dell'Ultimate sia attivo e che la velocità di <code>.turbo_set</code> sia già in funzione (A=1 / <code>BNE</code> sì, <code>BEQ</code> no).</li><li><strong>Sprite software Ultimate</strong>: nuovo esempio: fino a 100 palline multicolore in una bitmap a doppio buffer a 40 MHz; <strong>+ / −</strong> palline, <strong>SPAZIO</strong> velocità.</li><li><strong>Colori sprite raster Ultimate</strong>: nuovo esempio: 8 sprite hardware con 4 colori riscritti a ogni riga, fino a 12 colori per pallina, a 8 MHz.</li><li><strong>Editor sprite</strong>: la riga dei colori e il pulsante <strong>Tutti</strong> seguono il frame corrente.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }

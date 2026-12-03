@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=2.9.3">
+  <link rel="stylesheet" href="style.css?v=2.9.4">
 </head>
 
 <body>
@@ -1936,7 +1936,22 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v2.9.3</p>
+      <p class="whats-new-version">v2.9.4</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>TURBO_CHECK macro:</strong> <code>.turbo_check</code> checks the turbo of an Ultimate 64 / C64 Ultimate: are the turbo registers on (<code>$D031</code> reads back), and does the speed set with <code>.turbo_set</code> really run yet (after a start the firmware keeps the CPU at 1 MHz for about a second; it waits ~5 s at most). A=1, Z=0 → running (<code>BNE</code>), A=0, Z=1 → no (<code>BEQ</code>); 83 bytes. In the palette, the Expert editor and the block preview. See <a href="https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check">TURBO_CHECK</a>.
+        </li>
+        <li>
+          <strong>New sample: Ultimate software sprites (100 balls):</strong> Samples → IRQ & hardware: up to 100 multicolor balls drawn into a double-buffered multicolor bitmap, not VIC sprites. Two colour slots per cell, so two balls of different colours share a cell without a clash; the bytes under the balls are restored exactly. Starts at 40 MHz; <strong>+ / −</strong> = 10 balls more / less, <strong>SPACE</strong> = next speed (1–64 MHz), the bottom line shows MHz, frames per second and balls.
+        </li>
+        <li>
+          <strong>New sample: Ultimate raster sprite colours:</strong> Samples → IRQ & hardware: 8 hardware sprites, two per ball (a multicolor body under a hires outline), and the IRQ rewrites all 4 colours on every raster line from colour ramps: up to 12 colours in one ball, all 16 on the screen. Runs at 8 MHz through <code>.turbo_set</code>.
+        </li>
+        <li>
+          <strong>Sprite Editor colour row:</strong> the Sprite colour swatch, the frame number in its label and the <strong>All</strong> button follow the current frame; <strong>All</strong> is a text button, disabled with a single frame.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v2.9.3</p>
       <ul class="whats-new-list">
         <li>
           <strong>D71 and D81 in the Disk Editor:</strong> besides D64, the D64 Editor creates, opens, edits and runs 1571 (<code>.d71</code>) and 1581 (<code>.d81</code>) disk images; the Block Editor knows their geometry and BAM, and VICE starts with the matching drive.
@@ -4754,11 +4769,11 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=2.9.3"></script>
-  <script src="i18n.js?v=2.9.3"></script>
-  <script src="tutorial-data.js?v=2.9.3"></script>
-  <script src="app.js?v=2.9.3"></script>
-  <script src="oscar64.js?v=2.9.3"></script>
+  <script src="tauri-bridge.js?v=2.9.4"></script>
+  <script src="i18n.js?v=2.9.4"></script>
+  <script src="tutorial-data.js?v=2.9.4"></script>
+  <script src="app.js?v=2.9.4"></script>
+  <script src="oscar64.js?v=2.9.4"></script>
 
 </body>
 

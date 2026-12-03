@@ -1,6 +1,7 @@
 # macOS Installation Guide
-Version 2.9.3
+Version 2.9.4
 
+2.9.4: new TURBO_CHECK macro (is the Ultimate turbo on and does the TURBO_SET speed run yet); new Ultimate samples - software sprites (up to 100 multicolor balls in a double-buffered bitmap) and raster sprite colours (4 colours rewritten on every line, 12 colours per ball); the Sprite Editor colour row follows the current frame.
 2.9.3: Disk Editor - D71 and D81 images, directory art editor (PETSCII font BESCII); Sprite Editor - every frame has its own sprite colour, saved in the .bin (the 64th byte of each sprite, as SpritePad does), and stepped by the UltimateBasic export; new sample Sprite colours per frame (assembly sample and UltimateBasic template); the welcome message shows again after an update.
 2.9.2: SID Player - a tune picked again starts from its first subtune, First / Last subtune buttons, subtune buttons work while a tune starts; no click at the start with VA SID Core; larger splash logo.
 2.9.1: SID Editor MIDI - remembered device, MIDI Learn for knobs and buttons, .mid import / export; ACME built in with switches in Settings; Build info shows the build; UltimateBasic 1.6.9.
@@ -152,7 +153,7 @@ Both `sfx sys` (Run/Build with Exomizer toggle) and `mem` mode (per-file EXO in 
 
 ---
 
-**Version:** 2.9.3 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 2.9.4 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
 
 ## Building from source: macOS app icon
 
