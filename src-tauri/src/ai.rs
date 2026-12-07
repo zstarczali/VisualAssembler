@@ -251,6 +251,75 @@ pub async fn ai_generate_image(app: AppHandle, prompt: String, quality: Option<S
     Ok(json!({ "png": png, "model": model, "revisedPrompt": v["data"][0]["revised_prompt"] }))
 }
 
+// ── chat history: one JSON file per conversation in <app config>/ai-chats ──────
+
+fn chats_dir(app: &AppHandle) -> Result<std::path::PathBuf, String> {
+    use tauri::Manager;
+    app.path().app_config_dir().map(|d| d.join("ai-chats")).map_err(|e| e.to_string())
+}
+
+fn chat_id_ok(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 64 && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+}
+
+/// The saved conversations, newest first: [{id, title, updated, count, usage}].
+#[tauri::command]
+pub fn ai_chat_list(app: AppHandle) -> Vec<Value> {
+    let Ok(dir) = chats_dir(&app) else { return Vec::new() };
+    let mut out: Vec<Value> = std::fs::read_dir(&dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|e| {
+            let path = e.path();
+            if path.extension().and_then(|x| x.to_str()) != Some("json") {
+                return None;
+            }
+            let v: Value = serde_json::from_str(&std::fs::read_to_string(&path).ok()?).ok()?;
+            Some(json!({
+                "id": path.file_stem()?.to_str()?,
+                "title": v["title"].as_str().unwrap_or(""),
+                "updated": v["updated"].as_u64().unwrap_or(0),
+                "count": v["messages"].as_array().map(|m| m.len()).unwrap_or(0),
+                "usage": v["usage"],
+            }))
+        })
+        .collect();
+    out.sort_by(|a, b| b["updated"].as_u64().cmp(&a["updated"].as_u64()));
+    out
+}
+
+#[tauri::command]
+pub fn ai_chat_load(app: AppHandle, id: String) -> Result<Value, String> {
+    if !chat_id_ok(&id) {
+        return Err("id".into());
+    }
+    let text = std::fs::read_to_string(chats_dir(&app)?.join(format!("{id}.json"))).map_err(|e| e.to_string())?;
+    serde_json::from_str(&text).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn ai_chat_save(app: AppHandle, id: String, chat: Value) -> Result<(), String> {
+    if !chat_id_ok(&id) {
+        return Err("id".into());
+    }
+    let dir = chats_dir(&app)?;
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    std::fs::write(dir.join(format!("{id}.json")), chat.to_string()).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub fn ai_chat_delete(app: AppHandle, id: String) -> Result<(), String> {
+    if !chat_id_ok(&id) {
+        return Err("id".into());
+    }
+    let path = chats_dir(&app)?.join(format!("{id}.json"));
+    if path.exists() {
+        std::fs::remove_file(path).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 // ── cancel ───────────────────────────────────────────────────────────────────
 
 static CANCELLED: Mutex<Option<HashSet<String>>> = Mutex::new(None);
@@ -825,7 +894,7 @@ mod tests {
     use super::*;
 
     fn turn(provider: &'static str, model: &str) -> Turn {
-        Turn { id: "t".into(), provider, model: model.into(), key: "k".into(), base: default_base(provider).into(), effort: "high".into() }
+        Turn { id: "t".into(), provider, model: model.into(), key: "k".into(), base: default_base(provider).into(), effort: "high".into(), max_out: 0 }
     }
 
     fn convo() -> Value {

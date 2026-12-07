@@ -88,7 +88,7 @@ test("the loop runs the model's tool calls and sends back their results", async 
   assert.equal(app.calls.length, 2);
   assert.equal(msgs.length, 4);
   assert.match(msgs[0].content[0].text, /^\[VA context — editor: expert; assembler: VMA; project: \/p\/game\/game\.proj/);
-  assert.equal(msgs[0].content[1].text, "why is the border black?");
+  assert.equal(msgs[0].content.at(-1).text, "why is the border black?");
   // the open tab is read from the editor, lines 2-3 numbered
   const results = msgs[2].content;
   assert.equal(results[0].tool_use_id, "t1");
@@ -453,4 +453,80 @@ test("a cut-off answer is continued automatically, up to the setting", async () 
   await app.run(`_aiSend()`);
   assert.equal(n, 1);
   assert.match(app.run("notices.join('|')"), /aiMaxTokens/);
+});
+
+test("each chat is saved with its own tokens; a new chat keeps the old one in the history", async () => {
+  const app = load(() => ({ ok: true, provider: "anthropic", stopReason: "end_turn", usage: { input: 10, output: 5 }, content: [{ type: "text", text: "hi" }], raw: {} }));
+  const files = {};
+  Object.assign(app.ctx.window.electronAPI, {
+    aiChatSave: async (id, chat) => { files[id] = JSON.parse(JSON.stringify(chat)); },
+    aiChatLoad: async (id) => files[id],
+    aiChatList: async () => Object.entries(files).map(([id, c]) => ({ id, title: c.title, updated: c.updated, count: c.messages.length, usage: c.usage })),
+    aiChatDelete: async (id) => { delete files[id]; },
+  });
+  app.ctx.document.getElementById = (id) => (id === "ai-input" ? { value: "draw a sprite", focus() {} } : null);
+  await app.run(`_aiSend()`);
+  await app.run(`_aiChatPersist()`);
+  const first = app.run("_ai.chatId");
+  assert.ok(first);
+  assert.equal(files[first].title, "draw a sprite");
+  assert.equal(files[first].usage.output, 5);
+  await app.run(`_aiNewChat()`);
+  assert.equal(app.run("_ai.chatId"), "");
+  assert.equal(app.run("_ai.usage.output"), 0);
+  assert.ok(files[first]);
+  await app.run(`_aiOpenChat(${JSON.stringify(first)})`);
+  assert.equal(app.run("_ai.chatId"), first);
+  assert.equal(app.run("_ai.usage.output"), 5);
+  assert.equal(app.run("_ai.messages.length"), files[first].messages.length);
+});
+
+test("lint: UltimateBasic compile errors + hints, C through the Oscar64 compiler", async () => {
+  const app = load(() => ({}));
+  app.ctx.disk["main.ub"] = "var x = 0\nprint y\n";
+  app.ctx.disk["src/main.c"] = "int main(void)\n{\n  foo();\n}\n";
+  app.ctx.disk["src/x.h"] = "int x;\n";
+  app.ctx.window.electronAPI.compileUltimateBasic = async (text, p) => ({ ok: false, errors: ["line 2: undeclared variable 'y'"] });
+  app.ctx.window.electronAPI.buildOscar64Prg = async (payload) => {
+    app.ctx.oscPayload = payload;
+    return { ok: false, sourceFile: "/tmp/va-osc/main.c", diagnostics: [
+      { file: "/tmp/va-osc/main.c", line: 3, column: 3, level: "error", code: 3001, message: "Unknown identifier 'foo'" },
+      { file: "/p/src/lib.h", line: 7, column: 1, level: "warning", code: 2000, message: "Unused" }] };
+  };
+  app.run(`_ubLint = (text, res) => [{ srcLine: 0, key: "ubLintUnused", values: { name: "x" } }]; var _ubExplicit = false;`);
+  const ub = await app.run(`_aiRunTool("lint", { path: "main.ub" })`);
+  assert.match(ub, /2 finding\(s\)/);
+  assert.match(ub, /error: line 2: undeclared variable 'y'/);
+  assert.match(ub, /line 1: ubLintUnused/);
+  const c = await app.run(`_aiRunTool("lint", { path: "src/main.c" })`);
+  assert.match(c, /line 3: error 3001: Unknown identifier 'foo'   \| foo\(\);/);
+  assert.match(c, /src\/lib\.h\(7\): warning 2000: Unused/);
+  assert.equal(app.ctx.oscPayload.source, app.ctx.disk["src/main.c"]);
+  assert.ok(app.ctx.oscPayload.includeDirs[0].endsWith("/src"));
+  assert.match(await app.run(`_aiRunTool("lint", { path: "src/x.h" })`), /through the \.c files/);
+});
+
+test("the system prompt says programs go into files and carries the UB / C essentials; no project → new_project", () => {
+  const app = load(() => ({}));
+  const sys = app.run("_aiSystemPrompt()");
+  assert.match(sys, /Programs go into files/);
+  assert.match(sys, /call new_project first/);
+  assert.match(sys, /irq_exit/);
+  assert.match(sys, /joy_poll\(0\)/);
+  app.run(`_aiOpenProject = () => null`);
+  assert.match(app.run("_aiContextLine()"), /project: none open/);
+});
+
+test("VA adds knowledge base matches to each request; a stub-only build is flagged", async () => {
+  const app = load(() => ({ ok: true, provider: "deepseek", stopReason: "end_turn", usage: {}, content: [{ type: "text", text: "ok" }], raw: {} }));
+  app.ctx.kbQueries = [];
+  app.ctx.window.electronAPI.aiKbSearch = async (q, n) => { app.ctx.kbQueries.push(q); return [{ path: "languages/ultimatebasic/MANUAL.md", line: 1258, title: "Ultimate Basic", snippet: "### Sprites\nsprite 0, x, y" }]; };
+  app.run(`_aiOpenProject = () => ({ path: "/p/game.proj", kind: "ub" })`);
+  app.ctx.document.getElementById = (id) => (id === "ai-input" ? { value: "move a sprite", focus() {} } : null);
+  await app.run(`_aiSend()`);
+  assert.match(app.ctx.kbQueries[0], /^ultimatebasic move a sprite/);
+  const first = app.run("JSON.stringify(_ai.messages[0].content)");
+  assert.match(first, /languages\/ultimatebasic\/MANUAL\.md:1258/);
+  assert.match(first, /the language manual is languages\/ultimatebasic\/MANUAL\.md/);
+  assert.match(app.run(`_aiPrgSummary({ bytes: [1, 8, 11, 8, 10, 0, 158, 50, 48, 54, 49, 0, 0, 0] })`), /only the BASIC SYS stub/);
 });

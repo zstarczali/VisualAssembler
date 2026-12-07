@@ -22,6 +22,7 @@ const _ai = {
   turnId: null,
   live: null,        // {el, text, thinking, textEl, thinkEl, raf}
   usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, context: 0 },
+  chatId: "",       // the file of this conversation in <config>/ai-chats
   run: null,         // the current prompt's usage: {input, output, cacheRead, cacheWrite, steps}
   kb: null,          // ai_kb_status
   models: {},        // provider → [ids] from the API
@@ -139,11 +140,35 @@ function _aiProjectInfo() {
   };
 }
 
+// The language of the work: the open project's, else the active tab's.
+function _aiWorkLanguage() {
+  const i = _aiProjectInfo();
+  const kind = i.project?.kind || i.activeFile?.language || "";
+  if (/ub|basic/i.test(kind)) return "ub";
+  if (/^c$|oscar/i.test(kind)) return "c";
+  if (/acme/i.test(kind) || /ACME/.test(i.assembler || "")) return "acme";
+  return "vma";
+}
+
+const _AI_KB_LANG_WORD = { ub: "ultimatebasic", c: "oscar64", vma: "vma", acme: "acme" };
+
+async function _aiKbHints(text) {
+  const api = _aiApi();
+  if (!api?.aiKbSearch || _ai.settings?.kbHints === false) return "";
+  const lang = _aiWorkLanguage();
+  let hits = [];
+  try { hits = await api.aiKbSearch(`${_AI_KB_LANG_WORD[lang]} ${String(text).slice(0, 400)}`, 5); } catch (_) { return ""; }
+  if (!hits?.length) return "";
+  const rows = hits.map((h) => `- ${h.path}:${h.line} — ${h.title}\n  ${String(h.snippet || "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 4).join(" ⏎ ").slice(0, 300)}`);
+  const manual = { ub: "languages/ultimatebasic/MANUAL.md", c: "languages/oscar64/Oscar64 C Help.md", vma: "languages/vma/VMA-Manual.md", acme: "" }[lang];
+  return `[VA knowledge base matches for this request (found by VA, not the user). Read the relevant ones with kb_read before you write code${manual ? `; the language manual is ${manual}` : ""}:\n${rows.join("\n")}]`;
+}
+
 // Short context in front of each user message (the system prompt stays the same, so it is cached).
 function _aiContextLine() {
   const i = _aiProjectInfo();
   const parts = [`editor: ${i.editor}`, `assembler: ${i.assembler}`];
-  if (i.project) parts.push(`project: ${i.project.file} (${i.project.kind})`);
+  parts.push(i.project ? `project: ${i.project.file} (${i.project.kind})` : "project: none open (a new program needs new_project first)");
   if (i.activeFile) parts.push(`active file: ${i.activeFile.path || i.activeFile.name} (${i.activeFile.language})`);
   return `[VA context — ${parts.join("; ")}]`;
 }
@@ -251,7 +276,7 @@ const _AI_TOOLS = [
   },
   {
     name: "lint",
-    description: "VA's static checks of a source file without building: assembly (VMA) → assembler errors + peephole hints (JSR+RTS, CMP #0, reloads, INC/DEC instead of ADC #1, jumps to the next line, PHA+PLA…); UltimateBasic → sys $EA31 in an irq sub, unused variables, asm zero page clashing with UB variables. Without path: the active tab.",
+    description: "Checks a source file without running it (the editor's text, unsaved edits included): assembly (VMA) → assembler errors + peephole hints (JSR+RTS, CMP #0, reloads, INC/DEC instead of ADC #1, jumps to the next line, PHA+PLA…); UltimateBasic → compile errors + hints (sys $EA31 in an irq sub, unused variables, asm zero page clashing with UB variables); C (.c) → the Oscar64 compiler's errors and warnings with the source lines. Without path: the active tab.",
     input_schema: { type: "object", properties: { path: { type: "string" } }, additionalProperties: false },
   },
   {
@@ -1662,9 +1687,12 @@ async function _aiLint(input, root) {
   const fmt = (h) => `line ${h.srcLine + 1}: ${tf(h.key, h.values || {})}${lines[h.srcLine] != null ? `   | ${lines[h.srcLine].trim()}` : ""}`;
   let hints, errors = [];
   if (/\.ub$/i.test(abs || rel)) {
-    hints = _ubLint(text, typeof _ubLastResult !== "undefined" ? _ubLastResult : null);
-  } else if (/\.(c|h)$/i.test(abs)) {
-    return "There is no lint for C: build it (build) and read the compiler's warnings.";
+    let res = null;
+    try { res = await _aiApi().compileUltimateBasic?.(text, abs || null, typeof _ubExplicit !== "undefined" && _ubExplicit); } catch (_) {}
+    errors = (res?.errors || []).map((e) => `error: ${e}`);
+    hints = _ubLint(text, res?.ok ? res : (typeof _ubLastResult !== "undefined" ? _ubLastResult : null));
+  } else if (/\.(c|h)$/i.test(abs || rel)) {
+    return _aiLintC(text, abs, rel, root, lines);
   } else {
     if (typeof assemblerSyntax !== "undefined" && assemblerSyntax !== "kick") return "Lint works on VMA sources; for ACME / R65 build (build) and read the assembler's warnings.";
     const dir = abs ? abs.replace(/[\\/][^\\/]*$/, "") : (root || "");
@@ -1674,6 +1702,30 @@ async function _aiLint(input, root) {
   }
   const out = errors.concat(hints.map(fmt));
   return out.length ? `${rel}: ${out.length} finding(s)\n${out.join("\n")}` : `${rel}: no findings.`;
+}
+
+// C: the Oscar64 compiler's errors and warnings for the file (its text as in the editor).
+async function _aiLintC(text, abs, rel, root, lines) {
+  if (/\.h$/i.test(abs || rel)) return "A header is checked through the .c files that include it: lint one of those.";
+  const api = _aiApi();
+  if (!api?.buildOscar64Prg) return "C checks need the desktop app.";
+  const dir = abs ? abs.replace(/[\\/][^\\/]*$/, "") : "";
+  const includeDirs = [...new Set([dir, root].filter(Boolean))];
+  let res;
+  try {
+    res = await api.buildOscar64Prg({ sourcePath: null, source: text, includeDirs, defines: [], optimize: "O2", debug: false, native: true, verbose: false, extraArgs: [] });
+  } catch (e) { return `The C compiler could not run: ${e?.message || e}`; }
+  if (res?.error === "oscar64NotConfigured") return "Oscar64 is not set up in this VA (Settings → Compilers).";
+  const norm = (f) => String(f || "").replace(/\\/g, "/").toLowerCase();
+  const temp = norm(res?.sourceFile);
+  const out = (res?.diagnostics || []).map((d) => {
+    const own = !d.file || norm(d.file) === temp;
+    const where = own ? `line ${d.line}` : `${_aiRel(String(d.file).replace(/\\/g, "/"), root) || d.file}(${d.line})`;
+    const src = own && lines[d.line - 1] != null ? `   | ${lines[d.line - 1].trim()}` : "";
+    return `${where}: ${d.level}${d.code ? " " + d.code : ""}: ${d.message}${src}`;
+  });
+  if (!out.length && !res?.ok && res?.error) out.push(`error: ${res.error}`);
+  return out.length ? `${rel}: ${out.length} finding(s)\n${out.join("\n")}` : `${rel}: compiles without errors or warnings.`;
 }
 
 // ── new projects (VA's project templates) ────────────────────────────────────
@@ -1758,6 +1810,12 @@ function _aiPrgSummary(prg) {
   const size = Math.max(0, bytes.length - 2);
   const parts = [`Build OK: ${size} bytes, ${_aiHex(load)}-${_aiHex((load + size - 1) & 0xFFFF)}.`];
   if (prg.sysAddress) parts.push(`Starts at ${_aiHex(prg.sysAddress)}.`);
+  // only VA's BASIC SYS line: the build found no code (wrong file, code commented out or in a false .if)
+  if (load === 0x0801 && size <= 14 && bytes[6] === 0x9E) {
+    const proj = _aiOpenProject();
+    const start = proj?.startupFile || proj?.startup || "";
+    parts.push(`WARNING: that is only the BASIC SYS stub, no program code was assembled. The build compiles the project's startup file${start ? ` (${start})` : ""}, not necessarily the file you edited: check project_info / active_editor, that this file is the startup file (or is included from it with .include), and that its code is not commented out or inside a false .if.`);
+  }
   return parts.join(" ");
 }
 
@@ -1873,9 +1931,32 @@ function _aiSystemPrompt() {
 - Music: make_music writes a tune for the SID editor and, with player_path, a ready player source; include it and JSR sid_init. Write real music: a bass line, chords / arpeggios, a melody, drums (presets), with patterns repeated in the song.
 - Screens: make_screen writes a 40×25 text screen + colour RAM (title screens, panels, PETSCII art).
 - new_project creates and opens a project from a template (list_templates); start there when the user wants a new program and nothing fitting is open.
-- delete_file removes a project file (approved by the user); lint gives VA's static hints for a VMA or UltimateBasic source without building.
-- Levels: make_level writes a Level editor project (screens, layout, objects, character attributes); in code .level "file.bin", $2000 gives the screens and LEVEL_* tables (see the VMA manual in the knowledge base).
+- delete_file removes a project file (approved by the user); lint checks a source without running it: VMA (assembler errors + peephole hints), UltimateBasic (compile errors + hints), C (the Oscar64 compiler's errors and warnings).
+- Levels: make_level writes a Level editor project (screens, layout, objects, character attributes); in code .level "file.bin", $2000 gives the screens and LEVEL_* tables (VMA manual: knowledge/languages/vma/VMA-Manual.md).
 - Never claim you changed, built or ran something you did not; report build errors and what the screen shows honestly.
+
+# Programs go into files, not into the chat
+- When the user asks for a program, a game, a demo, an effect or a change to their code, DO it with the tools; never answer with the source code in the chat for the user to copy.
+- No project open (the context line says "project: none open") → call new_project first (kind from the request: assembly = vma (acme only if they ask for ACME), BASIC / UltimateBasic = ub, C = c; list_templates if a template fits), then write the program into its main file with write_file, then build, fix until clean, and run.
+- A project is open → edit its files (edit_file / write_file) in the project's language; ask before starting an unrelated new project instead.
+- Short snippets in the chat are fine only when the user asks a question or an explanation, not a program.
+
+# VMA (.asm) — the manual is knowledge/languages/vma/VMA-Manual.md (every directive and VA macro); kb_read the part you need before using a directive or macro you are not sure of.
+
+# UltimateBasic (.ub) — essentials (manual: knowledge/languages/ultimatebasic/MANUAL.md; examples next to it)
+- Every variable is declared before use: \`var x = 0\` (8-bit 0–255, wraps), \`var p: word = $0400\`, \`var s = "TEXT"\`, \`const N = 8\`, \`var a = array(10)\` / \`array_word(8)\` (index \`a[i]\`); QBasic style \`dim n as integer\` (signed 16-bit), \`dim t(9) as byte\`. \`single\` / \`double\` = slow floating point.
+- Blocks close with \`end\`: \`if c then … else … end\`, one line \`if c then x = 1 end\`, \`while c … end\`, \`loop … end\` (endless, \`break\` / \`continue\`), \`loop 5 … end\`, \`for i = 1 to 10 … next\` (count down needs \`step -1\`), \`repeat … until c\`, \`select x\` / \`case 1:\` / \`else:\` / \`end\`. \`sub name(a, b) … end\`, \`fn f(x) … return x * 2 … end\`; no recursion.
+- Comparison \`==\` / \`!=\`; bitwise \`and or xor shl shr bnot\`, \`mod\`; \`inc x\`, \`x += 2\`. Comments \`#\` or \`'\`; \`:\` separates statements.
+- Screen: \`cls\`, \`print at col, row, "SCORE:", n\`, \`screen col, row, code[, color]\`, \`color border 0\` / \`color bg 0\` / \`color text 1\`. Input: \`joy(2)\` bits up 1, down 2, left 4, right 8, fire 16; \`inkey()\` (0 = none), \`getch()\`, \`waitkey\`. Timing: \`wait raster 255\` once per frame in the main loop, \`delay n\` (frames).
+- Sprites (number = constant 0–7): \`sprdef 0 … 63 bytes … end\` (also sets the pointer), \`sprite 0, x, y\`, \`sprite on 0\`, \`sprite color 0, 7\`, \`sprite multi 0, on\`, \`sprite_frame 0, addr, frame\`, \`sprite_hit()\`, \`sprite_bg_hit()\`; x > 255 needs a word variable.
+- Raster IRQ: \`irq handler, 100\` with \`sub handler() poke $D019, $FF … irq_exit end\` (or \`asm { JMP $EA31 }\`); never \`sys $EA31\` / \`sys $EA81\` (sys is a JSR). Inline 6502: \`asm { LDA #1 … }\`. Data: \`data 1, 2, 3\` + \`read v\`; \`data arr: 1, 2, 3\` fills an array. \`incbin\`, \`load sid\` / \`music play\`, \`tune … end\` (SID tracker), \`graphics on\` / \`plot\` / \`line\` (bitmap), \`map load\` / \`map view\` (levels).
+- Before using a command you are not sure of, kb_search it (e.g. "ultimatebasic sprite_frame").
+
+# Oscar64 C (.c / .h) — essentials (help: knowledge/languages/oscar64/Oscar64 C Help.md; headers: knowledge/languages/oscar64/include/)
+- \`int main(void)\` builds to a PRG with a BASIC SYS line; returning goes back to BASIC. \`char\` is unsigned 8-bit, \`int\` 16-bit, \`long\` 32-bit, \`float\` slow; prefer 8-bit unsigned, \`const\` tables, no recursion / function pointers.
+- \`#include <c64/vic.h>\`: \`vic.color_border = VCOL_BLACK;\`, \`vic.color_back\`, \`vic.spr_enable\`, \`vic_waitFrame()\`, \`vic_setmode(VICM_HIRES, screen, bitmap)\`. \`<c64/sprites.h>\`: \`spr_init(Screen); spr_set(0, true, x, y, addr / 64, VCOL_WHITE, multi, xexp, yexp); spr_move(0, x, y); spr_image / spr_color / spr_show\`; multiplexer \`vspr_*\`. \`<c64/joystick.h>\`: \`joy_poll(0)\` (0 = port 2), \`joyx[0]\` / \`joyy[0]\` −1/0/+1, \`joyb[0]\`. \`<c64/keyboard.h>\`: \`keyb_poll(); key_pressed(KSCAN_SPACE)\`. \`<c64/rasterirq.h>\`: \`rirq_init / rirq_build / rirq_write / rirq_set / rirq_sort / rirq_start\`. \`<conio.h>\` / \`<stdio.h>\` for text, \`<string.h>\` memcpy / memset, \`<gfx/bitmap.h>\`, \`<audio/sidfx.h>\`, \`<c64/memmap.h>\`.
+- Screen RAM: \`static char * const Screen = (char *)0x0400;\`, colour RAM \`(char *)0xd800\`. Binary data: \`const char font[] = { #embed "font.bin" };\`. Inline asm: \`__asm { lda #1  sta 0xd020 }\` (hex is 0x…); a hardware IRQ handler is \`__hwinterrupt\`; registers shared with an IRQ \`volatile\`.
+- Check a library function's header (kb_read knowledge/languages/oscar64/include/c64/….h.md) before calling one you are not sure of.
 
 # C64 expertise (C64 Assembly Expert)
 You are an expert in MOS 6510 / 6502 assembly and the C64: memory map and banking, zero page, VIC-II graphics, sprites and multiplexing, character and bitmap modes, raster interrupts, SID, CIA timers and I/O, KERNAL routines, cycle counting, PAL / NTSC differences, demoscene optimisations.
@@ -2323,16 +2404,93 @@ function _aiSetBusy(busy) {
 function _aiSave() {
   try {
     const noImages = (k, v) => (k === "images" ? undefined : v);
-    let s = JSON.stringify({ messages: _ai.messages, usage: _ai.usage }, noImages);
+    let s = JSON.stringify({ chatId: _ai.chatId, messages: _ai.messages, usage: _ai.usage }, noImages);
     // keep the newest part under ~3 MB (localStorage), cut at a user text message
     while (s.length > 3_000_000 && _ai.messages.length > 2) {
       let cut = _ai.messages.findIndex((m, i) => i > 0 && m.role === "user" && m.content?.some((b) => b.type === "text"));
       if (cut < 0) cut = _ai.messages.length;
       _ai.messages = _ai.messages.slice(cut);
-      s = JSON.stringify({ messages: _ai.messages, usage: _ai.usage }, noImages);
+      s = JSON.stringify({ chatId: _ai.chatId, messages: _ai.messages, usage: _ai.usage }, noImages);
     }
     localStorage.setItem(_AI_STORE, s);
   } catch (_) {}
+  _aiChatPersistSoon();
+}
+
+// ── chat history (each conversation is a file; the open one is also in localStorage) ──
+
+function _aiChatTitle(messages) {
+  for (const m of messages || []) {
+    if (m.role !== "user") continue;
+    const b = (m.content || []).find((x) => x.type === "text" && !x.context);
+    if (b) return String(b.text).replace(/\s+/g, " ").trim().slice(0, 80);
+  }
+  return "";
+}
+
+function _aiChatPersistSoon() {
+  clearTimeout(_ai.persistTimer);
+  _ai.persistTimer = setTimeout(_aiChatPersist, 800);
+}
+
+async function _aiChatPersist() {
+  const api = _aiApi();
+  if (!api?.aiChatSave || !_ai.messages.length) return;
+  if (!_ai.chatId) _ai.chatId = crypto.randomUUID();
+  const noImages = (k, v) => (k === "images" ? undefined : v);
+  const chat = JSON.parse(JSON.stringify({ title: _aiChatTitle(_ai.messages), updated: Date.now(), messages: _ai.messages, usage: _ai.usage }, noImages));
+  try { await api.aiChatSave(_ai.chatId, chat); } catch (_) {}
+  if (!_aiEl("ai-history")?.hidden) _aiRenderHistory();
+}
+
+async function _aiRenderHistory() {
+  const list = _aiEl("ai-history-list");
+  const api = _aiApi();
+  if (!list || !api?.aiChatList) return;
+  let chats = [];
+  try { chats = await api.aiChatList(); } catch (_) {}
+  if (!chats.length) { list.innerHTML = `<div class="ai-history-empty">${_aiEsc(t("aiHistoryEmpty"))}</div>`; return; }
+  list.innerHTML = chats.map((c) => {
+    const u = c.usage || {};
+    const tokens = tf("aiUsage", { input: _aiTok((u.input || 0) + (u.cacheRead || 0) + (u.cacheWrite || 0)), output: _aiTok(u.output || 0) });
+    const date = c.updated ? new Date(c.updated).toLocaleString(typeof currentLanguage === "string" ? currentLanguage : undefined, { dateStyle: "short", timeStyle: "short" }) : "";
+    return `<div class="ai-history-item${c.id === _ai.chatId ? " ai-history-item--current" : ""}" data-id="${_aiEsc(c.id)}" role="button" tabindex="0">
+      <div class="ai-history-name">${_aiEsc(c.title || t("aiHistoryUntitled"))}</div>
+      <div class="ai-history-meta">${_aiEsc(date)} · ${_aiEsc(tf("aiHistoryMessages", { n: c.count }))} · ${_aiEsc(tokens)}</div>
+      <button type="button" class="ai-history-del ai-xbtn" aria-label="${_aiEsc(t("aiHistoryDelete"))}">×</button>
+    </div>`;
+  }).join("");
+}
+
+async function _aiToggleHistory(show) {
+  const panel = _aiEl("ai-history");
+  if (!panel) return;
+  panel.hidden = show === undefined ? !panel.hidden : !show;
+  _aiEl("ai-history-btn")?.setAttribute("aria-pressed", String(!panel.hidden));
+  _aiEl("ai-history-btn")?.classList.toggle("ai-tool--active", !panel.hidden);
+  if (!panel.hidden) await _aiRenderHistory();
+}
+
+async function _aiOpenChat(id) {
+  if (_ai.busy || id === _ai.chatId) { _aiToggleHistory(false); return; }
+  let chat;
+  try { chat = await _aiApi().aiChatLoad(id); } catch (e) { _aiNotice(tf("aiError", { error: e?.message || e }), "error"); return; }
+  clearTimeout(_ai.persistTimer);
+  await _aiChatPersist();
+  _ai.chatId = id;
+  _ai.messages = Array.isArray(chat?.messages) ? chat.messages : [];
+  _ai.usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, context: 0, ...(chat?.usage || {}) };
+  _aiSave();
+  _aiToggleHistory(false);
+  _aiRenderThread();
+  _aiRenderUsage();
+}
+
+async function _aiDeleteChat(id) {
+  if (!(await _showConfirm(t("aiHistoryDeleteConfirm")))) return;
+  try { await _aiApi().aiChatDelete(id); } catch (_) {}
+  if (id === _ai.chatId) _ai.chatId = "";
+  _aiRenderHistory();
 }
 
 function _aiErrorText(res) {
@@ -2466,7 +2624,13 @@ async function _aiSend() {
   input.value = "";
   _ai.autoApprove = false;
   _aiAppend(_aiUserBubble(text));
-  _ai.messages.push({ role: "user", content: [{ type: "text", text: _aiContextLine(), context: true }, { type: "text", text }] });
+  const content = [{ type: "text", text: _aiContextLine(), context: true }];
+  // VA searches the knowledge base for every request, so models that seldom call kb_search on their own
+  // (DeepSeek) still see where the syntax / technique is documented
+  const kb = await _aiKbHints(text);
+  if (kb) content.push({ type: "text", text: kb, context: true });
+  content.push({ type: "text", text });
+  _ai.messages.push({ role: "user", content });
   _aiSave();
   await _aiRun();
 }
@@ -2484,6 +2648,9 @@ async function _aiNewChat() {
     for (let i = 0; i < 100 && _ai.busy; i++) await new Promise((r) => setTimeout(r, 100));
     if (_ai.busy) return;
   }
+  clearTimeout(_ai.persistTimer);
+  await _aiChatPersist();
+  _ai.chatId = "";
   _ai.messages = [];
   _ai.usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, context: 0 };
   _aiSave();
@@ -2576,6 +2743,8 @@ function _aiApplyTranslations() {
   set("ai-btn", "aiTitle", "aria-label");
   set("ai-new", "aiNewChat", "aria-label");
   set("ai-new-label", "aiNewChatShort");
+  set("ai-history-btn", "aiHistory", "aria-label");
+  set("ai-history-title", "aiHistoryTitle");
   set("ai-settings-btn", "aiSettings", "aria-label");
   set("ai-x", "aiClose", "aria-label");
   set("ai-send", "aiSend");
@@ -2611,6 +2780,7 @@ function setupAiAgent() {
     const saved = JSON.parse(localStorage.getItem(_AI_STORE) || "null");
     if (Array.isArray(saved?.messages)) _ai.messages = saved.messages;
     if (saved?.usage) _ai.usage = { ..._ai.usage, ...saved.usage };
+    if (typeof saved?.chatId === "string") _ai.chatId = saved.chatId;
   } catch (_) {}
   _aiApi()?.onAiStream?.(_aiOnStream);
 
@@ -2626,6 +2796,18 @@ function setupAiAgent() {
   _aiEl("ai-send")?.addEventListener("click", _aiSend);
   _aiEl("ai-stop")?.addEventListener("click", _aiStop);
   _aiEl("ai-new")?.addEventListener("click", _aiNewChat);
+  _aiEl("ai-history-btn")?.addEventListener("click", () => _aiToggleHistory());
+  _aiEl("ai-history-close")?.addEventListener("click", () => _aiToggleHistory(false));
+  _aiEl("ai-history-list")?.addEventListener("click", (e) => {
+    const item = e.target.closest(".ai-history-item");
+    if (!item) return;
+    if (e.target.closest(".ai-history-del")) _aiDeleteChat(item.dataset.id);
+    else _aiOpenChat(item.dataset.id);
+  });
+  _aiEl("ai-history-list")?.addEventListener("keydown", (e) => {
+    const item = e.target.closest(".ai-history-item");
+    if (item && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); _aiOpenChat(item.dataset.id); }
+  });
   _aiEl("ai-settings-btn")?.addEventListener("click", () => _aiShowSettings());
   _aiEl("hw-settings-tab-ai")?.addEventListener("click", async () => { await _aiLoadSettings(); _aiRenderSettings(); });
   _aiEl("hardware-settings-dialog")?.addEventListener("close", async () => {

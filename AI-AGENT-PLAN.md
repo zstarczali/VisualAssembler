@@ -141,6 +141,33 @@ Beállítások → AI `#ai-image-model`; 1536×1024, quality low / medium / high
 szerkesztő palettájával) → `_aiBitmapFromPix` (Koala .koa / hires .bin); a konvertált kép a tool-eredményben is visszamegy
 a modellnek, `keep_png` = az eredeti kép mentése. A generálás a jóváhagyás előtt történik (fizetős), ezért a leírás csak kérésre engedi.
 
+**Beállítások, haladás, előzmények (2026-12-07):** kulcsonként Ellenőrzés gomb (`_aiCheckKey`, `ai_list_models` a beírt kulccsal),
+modell-comboboxok (`_aiModelOptions`, a chat fejlécében `#ai-model` is select; képmodell `kind: "image"`). Token-számláló:
+`_ai.usage` beszélgetésenként (be / cache / ki / kontextus, `_aiRenderUsage`), futásonként `.ai-turn-usage` sor. Haladás:
+`#ai-status` fázis (dolgozik / gondolkodik / válaszol / eszközhívás készül) · lépés n/max · eltelt idő · kapott karakterek
+(`_aiRenderProgress`, 500 ms), pörgő jel + futó csík. Kimeneti korlát: Beállítások → AI `#ai-max-output` (config `ai.maxOutput`,
+0 = automatikus: Anthropic 64000 / 32000, DeepSeek 32768 (reasoner 65536), ha a modell 400-zal elutasítja, 8192-vel újra és
+megjegyzi: `deepseek_max_tokens`), `#ai-auto-continue` (`ai.autoContinue`, alapból 3): `max_tokens` leállásnál rejtett
+(`context: true`) „folytasd” üzenettel megy tovább (`aiContinuing`). Új chat gomb felirattal (futás közben is: előbb leállít).
+Előzmények: minden beszélgetés `<app config>/ai-chats/<id>.json` (`ai_chat_list` / `_load` / `_save` / `_delete`,
+`_aiChatPersist` 800 ms-mal a `_aiSave` után), `#ai-history-btn` → `#ai-history` lista (cím = az első kérdés, dátum,
+üzenetszám, a chat saját tokenjei), kattintás = betöltés a saját számlálójával, × = törlés. Az ablak helye
+`c64va-ai-window` (`_aiWinApply` / `_aiWinSave`, a húzás végén), mérete `c64va-ai-size`, nyitottsága `c64va-ai-open`
+(induláskor a modális dialógusok után nyílik újra).
+
+**UltimateBasic és Oscar64 C (2026-12-07):** a `scripts/build-knowledge.mjs` a `knowledge/languages/` alá másolja a UB
+kézikönyvet (`MANUAL.md`, a `Cargo.toml`-ban rögzített commitból: cargo checkout vagy klón, `--ub` / `UB_DIR`), a UB
+példákat és a `templates/*.ub`-t, az `Oscar64 C Help.md`-t, a `tools/oscar64/include` C64-es fejléceit és a
+`templates/*.c`-t (forrás → `.md` kódblokkal), és egy szakaszt fűz az indexhez. A rendszerprompt (statikus, cache-elhető):
+„Programs go into files” (programot nem a chatbe; projekt nélkül előbb `new_project`, a kontextussor `project: none open`),
+UB és Oscar64 C puska. Lint: UB = a fordító hibái (`compileUltimateBasic`) + `_ubLint`; C = `_aiLintC` (`buildOscar64Prg`
+a szerkesztő szövegével, a diagnosztika a forrássorokkal; `.h` → a `.c`-n át). A VMA kézikönyv is bekerül (`languages/vma/VMA-Manual.md`,
+a `vma` git-függőség commitjából, `--vma` / `VMA_DIR`) a `templates/*.asm`-mel. Automatikus tudásbázis-találatok
+(`_aiKbHints`): minden kérésnél a VA maga keres (`aiKbSearch`, a munka nyelvének szavával: `_aiWorkLanguage`), az 5
+találat (útvonal:sor, cím, rövid kivonat) + a nyelv kézikönyve rejtett blokkban a kérés elé kerül, így a ritkán kereső
+modellek (DeepSeek) is látják. Csak-stub build (`$0801`, ≤ 14 bájt, SYS token): a build-üzenet figyelmeztet, hogy nem
+fordult kód (rossz fájl / kikommentezve / hamis `.if`). A chat ablak háttere tömör (`--bg` + `--panel-bg` réteg).
+
 ## Fázisok
 
 1. **Alap** — Rust adapterek + `ai_chat` stream, beállítások, chat panel, olvasó + KB eszközök (csak kérdez-felel).
