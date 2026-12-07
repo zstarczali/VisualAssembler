@@ -15,6 +15,8 @@ use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_dialog::{MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_opener::OpenerExt;
 
+mod ai;
+mod ai_kb;
 mod debugger;
 mod hvsc;
 mod midi_permission;
@@ -5882,6 +5884,25 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            ai::ai_get_settings,
+            ai::ai_set_settings,
+            ai::ai_set_key,
+            ai::ai_list_models,
+            ai::ai_generate_image,
+            ai::ai_chat,
+            ai::ai_cancel,
+            ai_kb::ai_kb_status,
+            ai_kb::ai_kb_index,
+            ai_kb::ai_kb_search,
+            ai_kb::ai_kb_read,
+            ai_kb::ai_fs_list,
+            ai_kb::ai_fs_read,
+            ai_kb::ai_fs_search,
+            ai_kb::ai_fs_get,
+            ai_kb::ai_fs_write,
+            ai_kb::ai_fs_bin_get,
+            ai_kb::ai_fs_bin_write,
+            ai_kb::ai_fs_delete,
             get_app_version,
             vice_mon_write,
             vice_mon_read,

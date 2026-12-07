@@ -37,6 +37,18 @@ source. A compiler chosen in Settings replaces the bundled one.
   https://sourceforge.net/projects/acme-crossass, SVN `trunk` revision 517, built
   unmodified from source by `scripts/build-tools.mjs`.
 
+## AI assistant knowledge base
+
+The installers ship the text part of the [C64 Assembly Expert](https://github.com/zstarczali/C64AssemblyExpert)
+knowledge base in the `knowledge/` resource folder (`scripts/build-knowledge.mjs`; the exact commit is in
+`knowledge/VERSION`), which the AI assistant searches. It contains:
+
+- the pages of the [Codebase64 wiki](https://codebase.c64.org/), downloaded as DokuWiki source
+  (`sources/codebase64/pages/`). They stay under the wiki's own license (Creative Commons
+  Attribution-NonCommercial-ShareAlike), credit to the Codebase64 authors;
+- notes and summaries written for the knowledge base about C64 / 6502 reference books and sites
+  (`sources/pdfs/*.notes.md`, `sources/urls/`); the books themselves are not included.
+
 ## Fonts
 
 - **BESCII Mono**, by Dmian (codeberg.org/Dmian), CC0 1.0 Universal (public domain dedication):

@@ -2745,7 +2745,8 @@ function setupDraggableEditorDialogs() {
     ["tut-editor-dialog", ".te-hdr"],
     ["sid-viz-dialog", ".sid-viz-hdr"],
     ["channel-monitor", ".channel-monitor-header"],
-    ["project-settings-dialog", ".ps-hdr"]
+    ["project-settings-dialog", ".ps-hdr"],
+    ["ai-dialog", ".ai-hdr"]
   ];
   dialogs.forEach(function(entry) {
     const dialogId = entry[0];
@@ -3644,6 +3645,7 @@ function handleLanguageChange() {
 
 function applyTranslations() {
   queueMicrotask(() => globalThis._oscApplyTranslations?.());
+  queueMicrotask(() => globalThis._aiApplyTranslations?.());
   document.title = currentLanguage === "hu" ? "C64 Block Assembler" : "C64 Visual Assembler";
   const setText = (selector, value) => {
     const node = document.querySelector(selector);
@@ -17707,38 +17709,38 @@ async function _openTemplateDialog(kind = "") {
   setTimeout(() => { nameInput?.focus(); nameInput?.select(); }, 0);
 }
 
-async function _templateCreateProject() {
+// From the dialog, or (the AI assistant) with a template + paths and an onError(text) callback.
+// Returns true when the project was created and opened.
+async function _templateCreateProject(tpl = _templateSelected(), paths = _templateFormPaths(), opts = {}) {
   const api = window.electronAPI;
-  const tpl = _templateSelected();
-  const paths = _templateFormPaths();
-  if (!tpl || !paths || !api?.createTemplateProject) return;
+  const fail = (text) => { (opts.onError || _templateUpdateTarget)(text); return false; };
+  const shown = (p) => (opts.onError ? p : _templateDisplayPath(p));
+  if (!tpl || !paths || !api?.createTemplateProject) return false;
 
   // Early check so the open tabs are not closed for nothing; the backend
   // re-checks with create-new semantics when it writes.
   for (const path of [paths.projPath, paths.mainPath]) {
     if ((await api.readTextFile?.(path))?.ok) {
-      _templateUpdateTarget(tf("templateExists", { path: _templateDisplayPath(paths.dir) }));
-      return;
+      return fail(tf("templateExists", { path: shown(paths.dir) }));
     }
   }
   // one project at a time: the open one closes
-  if (!await _studioCloseAll()) return;
+  if (!await _studioCloseAll()) return opts.onError ? fail(t("aiProjectNotClosed")) : false;
 
   if (tpl.kind === "c") {
     const proj = JSON.stringify({ app: "oscar64", name: paths.name, startupFile: "main.c", defines: [], includeDirs: [] }, null, 2) + "\n";
     const cres = await api.createTemplateProject(paths.projPath, proj, paths.mainPath, tpl.body.replaceAll("{{PROJECT}}", paths.name));
     if (!cres?.ok) {
-      _templateUpdateTarget(cres?.exists
-        ? tf("templateExists", { path: _templateDisplayPath(paths.dir) })
-        : `${t("templateWriteError")}: ${cres?.error || _templateDisplayPath(paths.dir)}`);
-      return;
+      return fail(cres?.exists
+        ? tf("templateExists", { path: shown(paths.dir) })
+        : `${t("templateWriteError")}: ${cres?.error || shown(paths.dir)}`);
     }
-    localStorage.setItem("templateProjectLocation", document.getElementById("template-location")?.value.trim() || "");
+    if (!opts.onError) localStorage.setItem("templateProjectLocation", document.getElementById("template-location")?.value.trim() || "");
     document.getElementById("template-dialog")?.close();
     await _oscOpenProject(paths.dir);
     _oscEnter();
     _studioRememberProject(paths.dir, paths.name, "c");
-    return;
+    return true;
   }
 
   const isUb = tpl.kind === "ub";
@@ -17749,12 +17751,11 @@ async function _templateCreateProject() {
   // Both files are written in one backend call that rolls back on failure.
   const res = await api.createTemplateProject(paths.projPath, payload, paths.mainPath, tpl.body.replaceAll("{{PROJECT}}", paths.name));
   if (!res?.ok) {
-    _templateUpdateTarget(res?.exists
-      ? tf("templateExists", { path: _templateDisplayPath(paths.dir) })
-      : `${t("templateWriteError")}: ${res?.error || _templateDisplayPath(paths.dir)}`);
-    return;
+    return fail(res?.exists
+      ? tf("templateExists", { path: shown(paths.dir) })
+      : `${t("templateWriteError")}: ${res?.error || shown(paths.dir)}`);
   }
-  localStorage.setItem("templateProjectLocation", document.getElementById("template-location")?.value.trim() || "");
+  if (!opts.onError) localStorage.setItem("templateProjectLocation", document.getElementById("template-location")?.value.trim() || "");
   document.getElementById("template-dialog")?.close();
   _studioRememberProject(paths.projPath, paths.name, isUb ? "ub" : tpl.kind);
 
@@ -17785,7 +17786,7 @@ async function _templateCreateProject() {
     }
     _ubRenderProjectFiles();
     _ubSetStatus(`${t("templateCreated")}: ${paths.name}`);
-    return;
+    return true;
   }
 
   if (ultimateBasicMode) {
@@ -17822,6 +17823,7 @@ async function _templateCreateProject() {
   if (!_expertProjectVisible) expertProjectBtn?.click();
   else _expertRenderProjectTree();
   _expertSetStatus(`${t("templateCreated")}: ${paths.name}`, "ok");
+  return true;
 }
 
 // ── Példaprogram-választó dialógus (a rejtett #sample-select az adatforrás) ──
@@ -17962,7 +17964,7 @@ document.getElementById("template-dialog-close")?.addEventListener("click", () =
 document.getElementById("template-cancel")?.addEventListener("click", () => {
   document.getElementById("template-dialog")?.close();
 });
-document.getElementById("template-create")?.addEventListener("click", _templateCreateProject);
+document.getElementById("template-create")?.addEventListener("click", () => _templateCreateProject());
 document.querySelectorAll("#template-kinds .template-kind").forEach(btn => {
   btn.addEventListener("click", () => {
     if (btn.dataset.templateKind === _templateKind) return;
@@ -49098,6 +49100,13 @@ function _spFrameBytes(frame, pc = 0, pr = 0, multi = _spMulti) {
 // Every sprite of frame i, left to right then top to bottom, 64 bytes each;
 // with the overlay on, its hi-res sprites follow the body's. The unused 64th byte
 // carries the colour as SpritePad does: bits 0-3 = sprite colour, bit 7 = multicolor.
+// Save .bin: every frame (the "all frames" checkbox is gone; reading it saved only the current one).
+function _spBinBytes() {
+  const per = _spCols * _spRows * 64 * (_spOverlay ? 2 : 1);
+  const out = new Uint8Array(_spFrames.length * per);
+  _spFrames.forEach(function(_, i){ out.set(_spFrameAllBytes(i), i * per); });
+  return out;
+}
 function _spFrameAllBytes(i) {
   const parts = _spCols * _spRows;
   const out = new Uint8Array(parts * 64 * (_spOverlay ? 2 : 1));
@@ -49147,7 +49156,7 @@ function _spExportText() {
   const fmtEl = document.getElementById("se-export-fmt");
   const fmt = fmtEl ? fmtEl.value : "hex";
   const allEl = document.getElementById("se-export-all");
-  const all = allEl && allEl.checked;
+  const all = !allEl || allEl.checked;
   const frames = all ? _spFrames : [_spFrames[_spFrame]];
   let out = "", line = 1000;
   frames.forEach(function(fr, fi) {
@@ -49904,15 +49913,7 @@ function setupSpriteEditor() {
     reader.onload = function(){ _spImportBin(new Uint8Array(reader.result)); };
     reader.readAsArrayBuffer(file); e.target.value = "";
   });
-  onClick("se-save-bin", function(){
-    const allEl = document.getElementById("se-export-all");
-    const all = allEl && allEl.checked;
-    const frames = all ? _spFrames.map(function(_, i) { return i; }) : [_spFrame];
-    const per = _spCols * _spRows * 64 * (_spOverlay ? 2 : 1);
-    const out = new Uint8Array(frames.length * per);
-    frames.forEach(function(fi, i){ out.set(_spFrameAllBytes(fi), i*per); });
-    _saveBinFile(out, "sprite.bin");
-  });
+  onClick("se-save-bin", function(){ _saveBinFile(_spBinBytes(), "sprite.bin"); });
 }
 
 function _spSheetOptsFromUi() {

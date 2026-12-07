@@ -152,6 +152,10 @@ jobs:
       - name: Build bundled tools
         run: node scripts/build-tools.mjs --target ${{ matrix.target }}
 
+      # the C64 Assembly Expert knowledge base of the AI assistant, bundled as the knowledge/ resource
+      - name: Bundle AI knowledge base
+        run: node scripts/build-knowledge.mjs
+
       - name: Build Tauri app
         run: npx tauri build --target ${{ matrix.target }}
         env:

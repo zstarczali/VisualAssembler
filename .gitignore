@@ -56,6 +56,10 @@ __pycache__/
 /tools/*
 !/tools/README.md
 
+# AI knowledge base (scripts/build-knowledge.mjs)
+/knowledge/*
+!/knowledge/README.md
+
 # editor swap files
 *.swp
 *.swo
