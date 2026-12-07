@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=2.9.4">
+  <link rel="stylesheet" href="style.css?v=2.9.5">
 </head>
 
 <body>
@@ -274,6 +274,9 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="15" height="15" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="6" r="1.6"/><path d="M4.5 5.1v5.8M11.5 7.6c0 2.4-2.4 2.9-5.6 4" stroke-linecap="round"/></svg>
             <span id="git-btn-label">Versioning</span>
             <svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="ai-btn" class="main-tb-btn main-tb-icon-btn" type="button" aria-label="AI assistant" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M7 1.8l1.2 3 3 1.2-3 1.2L7 10.2 5.8 7.2l-3-1.2 3-1.2z"/><path d="M12.2 9.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/><path d="M3.8 11.5l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/></svg>
           </button>
           <button id="vice-btn" class="main-tb-btn main-tb-icon-btn" type="button" aria-label="Built-in C64" aria-pressed="false">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><rect x="1" y="5" width="14" height="7" rx="1.5"/><path d="M3.5 8h1M6 8h1M8.5 8h1M11 8h1.5M4.5 10h7"/><path d="M4 5l1-2h6l1 2"/></svg>
@@ -1553,6 +1556,45 @@ PRINTABLE CHARACTERS
     </div>
   </dialog>
 
+  <dialog id="ai-dialog" class="ai-dialog" aria-labelledby="ai-title">
+    <div class="ai-card">
+      <div class="ai-hdr">
+        <span id="ai-title" class="ai-title">AI assistant</span>
+        <select id="ai-provider" class="ai-select" aria-label="Provider"></select>
+        <select id="ai-model" class="ai-select ai-model" aria-label="Model"></select>
+        <span id="ai-usage" class="ai-usage"></span>
+        <button id="ai-new" class="ai-tool ai-tool--text" type="button" aria-label="New conversation">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>
+          <span id="ai-new-label">New chat</span>
+        </button>
+        <button id="ai-history-btn" class="ai-tool" type="button" aria-label="Chat history" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.3 2.5v2.4h2.4"/><path d="M8 5v3.2l2.2 1.4"/></svg>
+        </button>
+        <button id="ai-settings-btn" class="ai-tool" type="button" aria-label="Settings">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>
+        </button>
+        <button id="ai-x" class="ai-xbtn" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="ai-viewer" class="ai-viewer" hidden>
+        <div class="ai-viewer-hdr"><span id="ai-viewer-title"></span><button id="ai-viewer-close" class="ai-xbtn" type="button" aria-label="Close">×</button></div>
+        <pre id="ai-viewer-body" class="ai-viewer-body"></pre>
+      </div>
+      <div id="ai-history" class="ai-history" hidden>
+        <div class="ai-history-hdr"><span id="ai-history-title">Earlier chats</span><button id="ai-history-close" class="ai-xbtn" type="button" aria-label="Close">×</button></div>
+        <div id="ai-history-list" class="ai-history-list"></div>
+      </div>
+      <div id="ai-thread" class="ai-thread" aria-live="polite"></div>
+      <div class="ai-input-row">
+        <div class="ai-input-wrap"><svg class="ai-ring" aria-hidden="true"><rect class="ai-ring-glow" pathLength="100"/><rect class="ai-ring-head" pathLength="100"/></svg><textarea id="ai-input" class="ai-input" rows="3" spellcheck="true" writingsuggestions="false"></textarea></div>
+        <div class="ai-input-btns">
+          <button id="ai-stop" class="ai-icon-btn ai-icon-btn--stop" type="button" aria-label="Stop" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg></button>
+          <button id="ai-send" class="primary ai-icon-btn ai-icon-btn--send" type="button" aria-label="Send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l12-6-4 12-2.5-4.5z"/><path d="M7.5 9.5L14 2"/></svg></button>
+        </div>
+      </div>
+      <div id="ai-status" class="ai-status" role="status"></div>
+    </div>
+  </dialog>
+
   <dialog id="update-dialog" class="app-confirm-dialog update-dialog">
     <div class="app-confirm-card">
       <h2 class="compile-error-title" id="update-title">Check for Update</h2>
@@ -1936,7 +1978,25 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v2.9.4</p>
+      <p class="whats-new-version">v2.9.5</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>AI assistant:</strong> a chat window (the sparkle button on the toolbar) that works in VA with your own API key (Anthropic Claude, OpenAI or DeepSeek): it creates projects, reads and writes your files (every change is a diff you accept or reject, and can revert), builds, runs the program in the built-in C64 and looks at the screen, and makes sprites, charsets, bitmaps, screens, levels and SID tunes. Keys, models and limits are in Settings → AI.
+        </li>
+        <li>
+          <strong>Knows VA's languages:</strong> VMA, ACME, UltimateBasic and Oscar64 C, from the bundled C64 Assembly Expert knowledge base and the language manuals; VA adds the best matches to every request, and <code>lint</code> checks VMA, ACME, UltimateBasic and C sources.
+        </li>
+        <li>
+          <strong>Chats:</strong> saved and reopened from the history (clock button), each with its own token counter; progress round the input box, messages can be sent while it works, a copy button on every message.
+        </li>
+        <li>
+          <strong>Sprite Editor .bin:</strong> <strong>Save .bin</strong> saves every frame again (it saved only the current one).
+        </li>
+        <li>
+          <strong>Christmas theme:</strong> a pressed toolbar toggle is lit in its own colour instead of a white block.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v2.9.4</p>
       <ul class="whats-new-list">
         <li>
           <strong>TURBO_CHECK macro:</strong> <code>.turbo_check</code> checks the turbo of an Ultimate 64 / C64 Ultimate: are the turbo registers on (<code>$D031</code> reads back), and does the speed set with <code>.turbo_set</code> really run yet (after a start the firmware keeps the CPU at 1 MHz for about a second; it waits ~5 s at most). A=1, Z=0 → running (<code>BNE</code>), A=0, Z=1 → no (<code>BEQ</code>); 83 bytes. In the palette, the Expert editor and the block preview. See <a href="https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check">TURBO_CHECK</a>.
@@ -4429,6 +4489,7 @@ PRINTABLE CHARACTERS
         <button id="hw-settings-tab-sid" class="hw-settings-tab" type="button" role="tab" aria-selected="false" aria-controls="hw-settings-sid" tabindex="-1">SID</button>
         <button id="hw-settings-tab-compilers" class="hw-settings-tab" type="button" role="tab" aria-selected="false" aria-controls="hw-settings-compilers" tabindex="-1">Compilers</button>
         <button id="hw-settings-tab-integrations" class="hw-settings-tab" type="button" role="tab" aria-selected="false" aria-controls="hw-settings-integrations" tabindex="-1">Integrations</button>
+        <button id="hw-settings-tab-ai" class="hw-settings-tab" type="button" role="tab" aria-selected="false" aria-controls="hw-settings-ai" tabindex="-1">AI</button>
       </div>
       <div id="hw-settings-general" class="hw-settings-body" role="tabpanel" aria-labelledby="hw-settings-tab-general">
         <div class="hw-settings-col">
@@ -4679,6 +4740,40 @@ PRINTABLE CHARACTERS
           </section>
         </div>
       </div>
+      <div id="hw-settings-ai" class="hw-settings-body ai-settings" role="tabpanel" aria-labelledby="hw-settings-tab-ai" hidden>
+        <div class="hw-settings-col">
+          <section class="hw-settings-section">
+            <h3 class="hw-settings-section-label" id="ai-providers-label">Providers</h3>
+            <p id="ai-settings-note" class="menu-note"></p>
+            <div id="ai-settings-providers" class="ai-settings-providers"></div>
+          </section>
+        </div>
+        <div class="hw-settings-col">
+          <section class="hw-settings-section">
+            <h3 class="hw-settings-section-label" id="ai-agent-label">Agent</h3>
+            <label class="ai-field"><span id="ai-effort-label">Effort</span>
+              <select id="ai-effort" class="ai-select">
+                <option value="">default</option><option value="low">low</option><option value="medium">medium</option>
+                <option value="high" selected>high</option><option value="xhigh">xhigh</option><option value="max">max</option>
+              </select></label>
+            <label class="ai-field"><span id="ai-max-steps-label">Max steps</span>
+              <input id="ai-max-steps" type="number" min="1" max="200" value="25"></label>
+            <label class="ai-field"><span id="ai-max-output-label">Max output tokens per answer (0 = automatic)</span>
+              <input id="ai-max-output" type="number" min="0" max="200000" step="1024" value="0"></label>
+            <label class="ai-field"><span id="ai-auto-continue-label">Continue a cut-off answer automatically (times)</span>
+              <input id="ai-auto-continue" type="number" min="0" max="10" value="3"></label>
+            <label class="ai-field"><span id="ai-image-model-label">Image model (OpenAI)</span>
+              <select id="ai-image-model" class="ai-select"></select></label>
+            <p id="ai-image-note" class="ai-kb-status"></p>
+          </section>
+          <section class="hw-settings-section">
+            <h3 class="hw-settings-section-label" id="ai-kb-section-label">C64 Assembly Expert</h3>
+            <label class="ai-field"><span id="ai-kb-label">Knowledge base folder</span>
+              <input id="ai-kb-path" type="text" spellcheck="false" placeholder="(built-in)"></label>
+            <p id="ai-kb-status" class="ai-kb-status"></p>
+          </section>
+        </div>
+      </div>
       <div id="hw-settings-files" class="hw-settings-body" role="tabpanel" aria-labelledby="hw-settings-tab-files" hidden>
         <div class="hw-settings-col">
           <section class="hw-settings-section">
@@ -4769,11 +4864,12 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=2.9.4"></script>
-  <script src="i18n.js?v=2.9.4"></script>
-  <script src="tutorial-data.js?v=2.9.4"></script>
-  <script src="app.js?v=2.9.4"></script>
-  <script src="oscar64.js?v=2.9.4"></script>
+  <script src="tauri-bridge.js?v=2.9.5"></script>
+  <script src="i18n.js?v=2.9.5"></script>
+  <script src="tutorial-data.js?v=2.9.5"></script>
+  <script src="app.js?v=2.9.5"></script>
+  <script src="oscar64.js?v=2.9.5"></script>
+  <script src="ai-agent.js?v=2.9.5"></script>
 
 </body>
 

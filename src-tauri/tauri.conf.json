@@ -1,6 +1,6 @@
 {
   "productName": "C64 Visual Assembler",
-  "version": "2.9.4",
+  "version": "2.9.5",
   "identifier": "hu.zstarczali.c64visualassembler",
   "build": {
     "frontendDist": "../www",
@@ -49,7 +49,8 @@
       "../samples/": "samples/",
       "../templates/*": "templates/",
       "../docs/*": "docs/",
-      "../tools/": "tools/"
+      "../tools/": "tools/",
+      "../knowledge/": "knowledge/"
     },
     "macOS": {
       "signingIdentity": "-",

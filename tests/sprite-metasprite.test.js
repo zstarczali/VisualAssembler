@@ -31,6 +31,7 @@ function load(cols, rows, multi = false, overlay = false) {
     ${fn("_spApplyDims")}
     ${fn("_spFrameBytes")}
     ${fn("_spFrameAllBytes")}
+    ${fn("_spBinBytes")}
     ${fn("_spImportBin")}
     _spApplyDims(${cols}, ${rows});
     return {
@@ -45,6 +46,7 @@ function load(cols, rows, multi = false, overlay = false) {
       multi() { return _spMulti; },
       part: _spFrameBytes,
       load(bytes) { _spImportBin(bytes); return _spFrames; },
+      save(list, cols, current) { _spFrames = list; _spOv = list.map(() => this.frame()); _spFrameCol = cols.slice(0); _spFrame = current; return _spBinBytes(); },
       overlays() { return _spOv; }
     };
   `)();
@@ -139,4 +141,18 @@ test("the overlay sprites carry the overlay colour", () => {
   m.col().ov = 9;
   const bin = m.frames([m.frame()], [3]);
   assert.deepEqual([bin[63], bin[127]], [3, 9]);
+});
+
+test("Save .bin writes every frame, whichever is current, and Load brings them all back", () => {
+  const m = load(1, 1);
+  const a = m.frame(), b = m.frame();
+  a[0] = 1; b[23] = 1;
+  const bytes = m.save([a, b], [2, 5], 1);
+  assert.equal(bytes.length, 128);
+  assert.deepEqual([bytes[0], bytes[63], bytes[64 + 2], bytes[127]], [0x80, 2, 0x01, 5]);
+  const back = m.load(bytes);
+  assert.equal(back.length, 2);
+  assert.equal(back[0][0], 1);
+  assert.equal(back[1][23], 1);
+  assert.deepEqual(m.colors(), [2, 5]);
 });

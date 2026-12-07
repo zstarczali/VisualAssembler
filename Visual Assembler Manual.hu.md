@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.4**
+**Verzió: 2.9.5**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 2.9.5 verzió újdonságai](#a-295-verzió-újdonságai)
 - [A 2.9.4 verzió újdonságai](#a-294-verzió-újdonságai)
 - [A 2.9.3 verzió újdonságai](#a-293-verzió-újdonságai)
 - [A 2.9.2 verzió újdonságai](#a-292-verzió-újdonságai)
@@ -111,6 +112,12 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [A C szerkesztő eszközei](#a-c-szerkesztő-eszközei)
   - [C projektek, build szkriptek és indítófájl](#c-projektek-build-szkriptek-és-indítófájl)
   - [Fordítás, futtatás és nézetek](#fordítás-futtatás-és-nézetek)
+- [AI asszisztens](#ai-asszisztens)
+  - [Beállítás](#beállítás)
+  - [Csevegés](#csevegés)
+  - [Mire képes](#mire-képes)
+  - [Változások, jóváhagyás és visszavonás](#változások-jóváhagyás-és-visszavonás)
+  - [Előzmények, tokenek és korlátok](#előzmények-tokenek-és-korlátok)
 - [6. Expert mód](#6-expert-mód)
   - [Módváltás](#módváltás)
   - [Szerkesztő elrendezés](#szerkesztő-elrendezés)
@@ -170,6 +177,14 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.5 verzió újdonságai
+
+- **AI asszisztens** — chat ablak (a csillagos gomb az eszköztáron), amely a saját API-kulcsoddal (Anthropic Claude, OpenAI vagy DeepSeek) dolgozik a VA-ban: projektet hoz létre, olvassa és írja a fájljaidat (minden változás egy diff, amit elfogadsz vagy elvetsz, és visszavonhatsz), fordít, a beépített C64-en futtatja a programot és megnézi a képernyőt, valamint sprite-okat, karakterkészletet, bitmapet, képernyőt, pályát és SID zenét készít. A VMA-t, az ACME-t, az UltimateBasicet és az Oscar64 C-t a beépített C64 Assembly Expert tudásbázisból és a nyelvi kézikönyvekből ismeri. A chatek mentődnek és újra megnyithatók, mindegyik saját tokenszámlálóval. Lásd: [AI asszisztens](#ai-asszisztens).
+- **Sprite szerkesztő .bin** — a **Save .bin** ismét minden frame-et ment (csak az aktuálisat mentette, így a visszatöltött fájlban egy frame volt).
+- **Karácsonyi téma** — a bekapcsolt eszköztár-kapcsoló a saját színében világít, nem fehér doboz.
 
 ---
 
@@ -1335,6 +1350,46 @@ A **Build** (Ctrl+B) az Oscar64-gyel fordítja az indítófájlt (vagy a nyitott
 - **Map** — a fordító map fájljának szekciói és szimbólumai.
 
 A C program minden futtatási módban fut — VICE, D64, beépített C64, C64 Ultimate, Ultimate emulátor, Kung Fu Flash 2 —, és megjelenik a memóriatérképen. A **Debug** a forrásszintű debuggert indítja, lásd: [Forrásszintű hibakeresés](#forrásszintű-hibakeresés-c-és-ultimatebasic).
+
+## AI asszisztens
+
+Az AI asszisztens egy chat ablak, amely a Visual Assembleren belül dolgozik. Mondd meg, mit készítsen, vagy kérdezz a kódodról vagy a C64-ről: olvassa a projektet és a tudásbázist, a programot a projekt fájljaiba írja, lefordítja, a beépített C64-en futtatja és megnézi a képernyőt — és kijavítja, amit talál. **A saját API-kulcsoddal** dolgozik: a kérések a VA-ból közvetlenül a szolgáltatóhoz (Anthropic, OpenAI vagy DeepSeek) mennek, a költség a te fiókodon jelentkezik. Az asztali app kell hozzá.
+
+### Beállítás
+
+Nyisd meg a **Beállítások → AI** fület. A *Szolgáltatók és API-kulcsok* résznél illeszd be a használt szolgáltató kulcsát (a **Kulcs igénylése** megnyitja az oldalát), az **Ellenőrzés** kipróbálja, a **Kulcs mentése** a VA config fájljába menti. Utána a chat ablak fejlécében válaszd ki a szolgáltatót és a modellt. A fül *Ágens* része:
+
+- **Erőfeszítés (Claude)** — mennyit gondolkodjanak a Claude modellek válasz előtt.
+- **Max. eszközlépés promptonként** — egy kérés legfeljebb hány eszközhívást futtathat (alapból 25); ha eléri, egy üzenettel folytathatod.
+- **Max. kimeneti token válaszonként** — 0 = automatikus. A DeepSeek korlátját a VA magától kitalálja (és csökkenti, ha a modell a nagyobbat elutasítja).
+- **Elvágott válasz automatikus folytatása** — a kimeneti korlátba ütköző választ hányszor folytassa (alapból 3).
+- **Képmodell (OpenAI)** — a `generate_image` eszköz modellje; mindig az OpenAI kulcsot használja, és minden kép fizetős.
+- **Tudásbázis mappa** — üres = a beépített.
+
+### Csevegés
+
+Az ablakot az eszköztár csillagos gombja nyitja; megjegyzi a helyét, méretét és azt, hogy nyitva volt-e. Írj az alsó mezőbe: az **Enter** küld, a **Shift+Enter** új sort kezd. Amíg az asszisztens dolgozik, egy fénycsík fut körbe a mezőn, az állapotsor a fázist, a lépést, az időt és a beérkezett karaktereket mutatja; a piros négyzet **leállítja**. Munka közben is küldhetsz üzenetet: halványan jelenik meg, és a következő lépéssel jut el a modellhez.
+
+A modell gondolkodása minden válasz alatt kinyitható (a legújabb sorokat követi). Minden eszközhívás egy kártya, amely kinyitva a bemenetét és az eredményét mutatja; a beépített C64 képernyőképei a chatben látszanak. Minden üzenetnek van **másolás** gombja (a válasz Markdownként másolódik).
+
+Mondd egyszerűen, mit szeretnél — „villogjon a keret, ha lenyomom a tüzet”, „írj egy scrollert UltimateBasicben”, „miért nem látszik a sprite-om?”. Ha nincs nyitott projekt, az asszisztens előbb létrehoz egyet (az **Új projekt** rákérdez, mielőtt a nyitottat bezárja).
+
+### Mire képes
+
+- **Projekt és fájlok** — a nyitott projekt, az aktív szerkesztő, fájlok listázása / olvasása / keresése, projekt sablonból, fájlok írása és szerkesztése, törlés.
+- **Fordítás és próba** — `lint` (VMA, ACME, UltimateBasic és C), `build`, `run` a beépített C64-en képernyőképpel, a képernyő szövegével és a videómóddal, `screenshot`, `read_memory`; a C64 ablakát bezárja, ha már nincs rá szüksége.
+- **Assetek** — sprite-ok, karakterkészlet, bitmap (Koala / hires), szöveges képernyő, pálya és SID zene olyan fájlként, amelyet a VA szerkesztői megnyitnak; képek az OpenAI képmodelljéből C64 bitmappé alakítva; a `read_asset` leír egy meglévő asset fájlt.
+- **Tudás** — keresés és olvasás a C64 Assembly Expert tudásbázisban: a C64 hardvere, a KERNAL, a Codebase64 rutinjai, valamint a VMA, az UltimateBasic és az Oscar64 C kézikönyve példákkal és sablonokkal. A VA minden kéréshez hozzáteszi a legjobb találatokat, így a modell látja, hol van leírva egy funkció.
+
+### Változások, jóváhagyás és visszavonás
+
+Minden fájlt, amit az asszisztens ír, előbb diffként látsz: az **Elfogad** menti, az **Elvet** változatlanul hagyja a fájlt, a **Mindet elfogad ennél a promptnál** a következő üzenetig nem kérdez. Az új asset előnézetét te hagyod jóvá; a **Megnyitás a szerkesztőben** a szerkesztőjében nyitja meg. Az elfogadott változás a kártyájáról a **Visszaállít** gombbal visszavonható (a VA rákérdez, ha a fájl azóta változott).
+
+### Előzmények, tokenek és korlátok
+
+Minden chat a VA config mappájában (`ai-chats`) mentődik. Az **Új chat** újat kezd; az óra gomb a korábbi chateket listázza — kattintásra megnyílik, a × törli. A fejléc a nyitott chat tokenjeit mutatja (be / ki és az utolsó kérés kontextusa; fölé állva a cache részletei), és minden válasz alatt ott van a költsége.
+
+Az asszisztens tévedhet. Nézd át, amit ír, tartsd a projektet verziókezelésben, és figyeld a választott modell költségét.
 
 ## 6. Expert mód
 
