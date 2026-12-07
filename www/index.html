@@ -1585,10 +1585,10 @@ PRINTABLE CHARACTERS
       </div>
       <div id="ai-thread" class="ai-thread" aria-live="polite"></div>
       <div class="ai-input-row">
-        <textarea id="ai-input" class="ai-input" rows="3" spellcheck="true" writingsuggestions="false"></textarea>
+        <div class="ai-input-wrap"><svg class="ai-ring" aria-hidden="true"><rect class="ai-ring-glow" pathLength="100"/><rect class="ai-ring-head" pathLength="100"/></svg><textarea id="ai-input" class="ai-input" rows="3" spellcheck="true" writingsuggestions="false"></textarea></div>
         <div class="ai-input-btns">
-          <button id="ai-send" class="primary" type="button">Send</button>
-          <button id="ai-stop" class="secondary" type="button" hidden>Stop</button>
+          <button id="ai-stop" class="ai-icon-btn ai-icon-btn--stop" type="button" aria-label="Stop" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg></button>
+          <button id="ai-send" class="primary ai-icon-btn ai-icon-btn--send" type="button" aria-label="Send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l12-6-4 12-2.5-4.5z"/><path d="M7.5 9.5L14 2"/></svg></button>
         </div>
       </div>
       <div id="ai-status" class="ai-status" role="status"></div>

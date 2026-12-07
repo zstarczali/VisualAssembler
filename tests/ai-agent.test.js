@@ -68,7 +68,9 @@ function load(chat) {
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "www", "ai-agent.js"), "utf8"), ctx);
-  storage["c64va-open-project"] = JSON.stringify({ path: "/p/game/game.proj", kind: "asm" });
+  // the project open now (live state, not the remembered one)
+  vm.runInContext(`var _expertProjectData = { name: "game", files: [], _projPath: "/p/game/game.proj" };`, ctx);
+  storage["c64va-open-project"] = JSON.stringify({ path: "/old/stale.proj", kind: "ub" });
   return { ctx, calls, run: (code) => vm.runInContext(code, ctx) };
 }
 
@@ -88,7 +90,7 @@ test("the loop runs the model's tool calls and sends back their results", async 
   assert.equal(app.calls.length, 2);
   assert.equal(msgs.length, 4);
   assert.match(msgs[0].content[0].text, /^\[VA context — editor: expert; assembler: VMA; project: \/p\/game\/game\.proj/);
-  assert.equal(msgs[0].content.at(-1).text, "why is the border black?");
+  assert.equal(msgs[0].content.find((b) => !b.context).text, "why is the border black?");
   // the open tab is read from the editor, lines 2-3 numbered
   const results = msgs[2].content;
   assert.equal(results[0].tool_use_id, "t1");
@@ -510,7 +512,7 @@ test("the system prompt says programs go into files and carries the UB / C essen
   const app = load(() => ({}));
   const sys = app.run("_aiSystemPrompt()");
   assert.match(sys, /Programs go into files/);
-  assert.match(sys, /call new_project first/);
+  assert.match(sys, /FIRST tool call is new_project/);
   assert.match(sys, /irq_exit/);
   assert.match(sys, /joy_poll\(0\)/);
   app.run(`_aiOpenProject = () => null`);
@@ -528,5 +530,95 @@ test("VA adds knowledge base matches to each request; a stub-only build is flagg
   const first = app.run("JSON.stringify(_ai.messages[0].content)");
   assert.match(first, /languages\/ultimatebasic\/MANUAL\.md:1258/);
   assert.match(first, /the language manual is languages\/ultimatebasic\/MANUAL\.md/);
+  // the user's message comes before VA's additions, and the noise is filtered
+  const blocks = app.run("_ai.messages[0].content");
+  assert.equal(blocks.findIndex((b) => !b.context), 1);
+  app.ctx.window.electronAPI.aiKbSearch = async () => [
+    { path: "languages/vma/VMA-Manual.md", line: 1, score: 200, title: "VMA", snippet: "x" },
+    { path: "sources/codebase64/pages/magazines__chacking10.txt", line: 2, score: 190, title: "C=Hacking", snippet: "y" },
+    { path: "sources/x.txt", line: 3, score: 40, title: "weak", snippet: "z" },
+  ];
+  const hint = await app.run(`_aiKbHints("pages")`);
+  assert.match(hint, /VMA-Manual\.md:1/);
+  assert.doesNotMatch(hint, /magazines__|x\.txt/);
   assert.match(app.run(`_aiPrgSummary({ bytes: [1, 8, 11, 8, 10, 0, 158, 50, 48, 54, 49, 0, 0, 0] })`), /only the BASIC SYS stub/);
+});
+
+test("the open project is the live one: a project remembered for the next launch does not count", () => {
+  const app = load(() => ({}));
+  assert.equal(app.run("_aiOpenProject().path"), "/p/game/game.proj");
+  app.run("_expertProjectData = null");
+  assert.equal(app.run("_aiOpenProject()"), null);
+  assert.match(app.run("_aiContextLine()"), /project: none open/);
+});
+
+test("each chat message carries a copy button with its raw text", () => {
+  const app = load(() => ({}));
+  const made = [];
+  app.ctx.document.createElement = (tag) => {
+    const el = { tag, className: "", children: [], attrs: {}, appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; }, set innerHTML(v) { this._html = v; }, get innerHTML() { return this._html; }, textContent: "" };
+    made.push(el);
+    return el;
+  };
+  const user = app.run(`_aiUserBubble("make a **game**")`);
+  assert.equal(user._aiCopyText, "make a **game**");
+  assert.equal(user.children.at(-1).className, "ai-msg-copy");
+  assert.equal(user.children.at(-1).attrs["aria-label"], "aiCopyMessage");
+  const bot = app.run(`_aiAssistantEl([{ type: "text", text: "Line 1" }, { type: "tool_use", id: "x" }, { type: "text", text: "\`\`\`asm\\nrts\\n\`\`\`" }])`);
+  assert.equal(bot._aiCopyText, "Line 1\n\n```asm\nrts\n```");
+  const empty = app.run(`_aiAssistantEl([{ type: "tool_use", id: "x" }])`);
+  assert.equal(empty.children.length, 0);
+});
+
+test("the system prompt carries the VMA essentials and its pitfalls", () => {
+  const app = load(() => ({}));
+  const sys = app.run("_aiSystemPrompt()");
+  assert.match(sys, /VMA \(\.asm, VA's own assembler\) — essentials/);
+  assert.match(sys, /\.text col, row, "HELLO"` is CODE/);
+  assert.match(sys, /starts at \$080D/);
+  assert.match(sys, /\.sprite_init 0, 7, \$80/);
+  assert.ok(sys.length < 20000, `system prompt is ${sys.length} chars`);
+});
+
+test("the VMA essentials explain how to store text as data", () => {
+  const sys = load(() => ({})).run("_aiSystemPrompt()");
+  assert.match(sys, /\.encoding "screencode_upper"/);
+  assert.match(sys, /never put strings in `\.byte`/);
+});
+
+test("a message sent while the agent works goes to the model with the next step", async () => {
+  let n = 0, app;
+  app = load((req) => {
+    n++;
+    if (n === 1) {
+      // the user writes during the first turn
+      app.ctx.document.getElementById = (id) => (id === "ai-input" ? input : null);
+      input.value = "use red";
+      app.run("_aiSend()");
+      return { ok: true, provider: "deepseek", stopReason: "end_turn", usage: {}, content: [{ type: "text", text: "done" }], raw: {} };
+    }
+    return { ok: true, provider: "deepseek", stopReason: "end_turn", usage: {}, content: [{ type: "text", text: "red it is" }], raw: {} };
+  });
+  const input = { value: "draw a box", focus() {} };
+  app.ctx.document.getElementById = (id) => (id === "ai-input" ? input : null);
+  await app.run("_aiSend()");
+  assert.equal(n, 2);
+  const msgs = app.run("_ai.messages");
+  const last = msgs.filter((m) => m.role === "user").at(-1);
+  assert.match(last.content.at(-1).text, /while you were working:\]\nuse red$/);
+  assert.equal(app.run("_ai.queue.length"), 0);
+  assert.equal(input.value, "");
+});
+
+test("the agent can close the built-in C64 when it no longer needs it", async () => {
+  const app = load(() => ({}));
+  let open = true, closed = 0;
+  app.ctx.document.getElementById = (id) => (id === "vice-dialog" ? { get open() { return open; } } : null);
+  app.run("var _w64Close;");
+  app.ctx._w64Close = () => { closed++; open = false; };
+  assert.match(await app.run(`_aiRunTool("close_c64", {})`), /Closed/);
+  assert.equal(closed, 1);
+  assert.match(await app.run(`_aiRunTool("close_c64", {})`), /not open/);
+  assert.match(app.run("_aiSystemPrompt()"), /close it with close_c64/);
+  assert.ok(app.run("_AI_TOOLS.some((t) => t.name === 'close_c64')"));
 });

@@ -13911,9 +13911,13 @@ html[data-theme="christmas"] .main-toolbar > .main-tb-btn:nth-of-type(6n+3) { co
 html[data-theme="christmas"] .main-toolbar > .main-tb-btn:nth-of-type(6n+4) { color: var(--xm-blue); }
 html[data-theme="christmas"] .main-toolbar > .main-tb-btn:nth-of-type(6n+5) { color: var(--xm-pink); }
 html[data-theme="christmas"] .main-toolbar > .main-tb-btn:nth-of-type(6n) { color: var(--xm-cyan); }
-html[data-theme="christmas"] .main-toolbar > .main-tb-btn--active,
+/* a pressed toggle: a lit tint of its own garland colour (currentColor), not a white block */
+html[data-theme="christmas"] .main-toolbar > .main-tb-btn--active {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 55%, transparent), 0 0 8px color-mix(in srgb, currentColor 35%, transparent);
+}
 html[data-theme="christmas"] .main-toolbar > .main-tb-btn--active:hover {
-  background: #ffffff;
+  background: color-mix(in srgb, currentColor 32%, transparent);
 }
 html[data-theme="christmas"] :is(.ce-hdr, .cc-hdr, .me-hdr, .nc-hdr, .hg-hdr, .se-hdr, .de-hdr, .dbe-hdr, .sid-hdr, .cg-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .ps-hdr, .template-hdr, .support-hdr, .te-hdr, .project-snapshot-hdr, .websid-play-header) {
   background: linear-gradient(90deg, #0d5a3e, #0b2a5b);
@@ -14276,7 +14280,8 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .ai-history-item--current { background: color-mix(in srgb, var(--primary) 16%, transparent); }
 .ai-history-name { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ai-history-meta { font-size: 0.66rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
-.ai-history-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; font-size: 0.95rem; opacity: 0.6; }
+.ai-history[hidden] { display: none; }
+.ai-history-item .ai-history-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; font-size: 0.95rem; opacity: 0.6; }
 .ai-history-del:hover { opacity: 1; }
 .ai-history-empty { padding: 14px; font-size: 0.76rem; color: var(--muted); text-align: center; }
 .ai-tool.ai-tool--text { width: auto; gap: 4px; padding: 0 8px; font-size: 0.72rem; border: 1px solid var(--panel-border); }
@@ -14318,6 +14323,19 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .ai-msg--user { align-self: flex-end; max-width: 85%; padding: 7px 11px; border-radius: 8px; white-space: pre-wrap;
   background: color-mix(in srgb, var(--primary) 12%, var(--control-bg)); border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--panel-border)); }
 .ai-msg--assistant { align-self: stretch; }
+.ai-msg { position: relative; }
+.ai-msg--user { padding-right: 26px; }
+.ai-msg--assistant:has(> .ai-msg-copy) { padding-right: 24px; }
+.ai-dialog .ai-msg-copy { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; min-height: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 3px; background: transparent;
+  box-shadow: none; color: var(--secondary); cursor: pointer; opacity: 0; transition: opacity 0.12s; }
+.ai-msg:hover > .ai-msg-copy, .ai-dialog .ai-msg-copy:focus-visible { opacity: 0.8; }
+.ai-dialog .ai-msg-copy:hover { opacity: 1; color: var(--text); background: color-mix(in srgb, var(--secondary) 18%, transparent); }
+.ai-dialog .ai-msg-copy--done { opacity: 1; color: #3a9a4a; }
+.ai-dialog .ai-msg-copy[aria-label]::after { content: attr(aria-label); position: absolute; right: 0; top: calc(100% + 4px); white-space: nowrap;
+  padding: 3px 7px; font-size: 0.68rem; border-radius: 3px; background: var(--panel-strong); border: 1px solid var(--panel-border); color: var(--text);
+  opacity: 0; pointer-events: none; transition: opacity 0.12s; z-index: 5; }
+.ai-dialog .ai-msg-copy:hover[aria-label]::after, .ai-dialog .ai-msg-copy--done[aria-label]::after { opacity: 1; }
 .ai-msg--live .ai-text:last-child::after { content: "▍"; color: var(--primary); animation: ai-caret 1s steps(2) infinite; }
 @keyframes ai-caret { 50% { opacity: 0; } }
 .ai-text p { margin: 0 0 6px; }
@@ -14368,13 +14386,36 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .ai-dialog textarea.ai-input { flex: 1 1 auto; min-height: 58px; max-height: 40vh; height: auto; resize: vertical; font-family: inherit; font-size: 0.84rem; padding: 6px 8px; }
 .ai-input-btns { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
 .ai-input-btns button { min-height: 0; height: 30px; padding: 2px 14px; }
+.ai-input-btns .ai-icon-btn { position: relative; width: 34px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--panel-border); border-radius: 3px; cursor: pointer; }
+.ai-icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ai-input-btns .ai-icon-btn--send { box-shadow: none; }
+.ai-icon-btn--send:hover { filter: brightness(1.12); }
+.ai-icon-btn--stop { background: transparent; color: #e5484d; border-color: color-mix(in srgb, #e5484d 60%, transparent); }
+.ai-icon-btn--stop svg { fill: currentColor; stroke: none; }
+.ai-icon-btn--stop:hover { background: color-mix(in srgb, #e5484d 14%, transparent); }
+.ai-dialog .ai-icon-btn[aria-label]::after { content: attr(aria-label); position: absolute; right: calc(100% + 6px); top: 50%; transform: translateY(-50%);
+  white-space: nowrap; padding: 3px 7px; font-size: 0.7rem; border-radius: 3px; background: var(--panel-strong); color: var(--text);
+  border: 1px solid var(--panel-border); opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 20; }
+.ai-dialog .ai-icon-btn:hover[aria-label]::after, .ai-dialog .ai-icon-btn:focus-visible[aria-label]::after { opacity: 1; }
+.ai-msg--queued { opacity: 0.6; border-style: dashed; }
 .ai-input-btns button[hidden] { display: none; }
 .ai-status { min-height: 18px; padding: 0 12px 5px; font-size: 0.7rem; color: var(--muted); }
 .ai-status { position: relative; font-variant-numeric: tabular-nums; }
 .ai-dialog--busy .ai-status { color: var(--secondary); }
 .ai-dialog--busy .ai-status::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: -1px;
   border: 2px solid color-mix(in srgb, var(--primary) 30%, transparent); border-top-color: var(--primary); border-radius: 50%; animation: ai-spin 0.8s linear infinite; }
-.ai-dialog--busy .ai-status::after { content: ""; position: absolute; left: 12px; right: 12px; top: -3px; height: 2px; border-radius: 1px;
-  background: linear-gradient(90deg, transparent, var(--primary), transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: ai-bar 1.3s ease-in-out infinite; }
+/* while the agent works a light runs round the input box at an even speed: a dash on the outline of an SVG
+   rectangle (pathLength 100), its offset animated */
+.ai-input-wrap { position: relative; flex: 1 1 auto; display: flex; min-width: 0; }
+.ai-input-wrap > textarea.ai-input { flex: 1 1 auto; width: 100%; }
+.ai-ring { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); pointer-events: none; overflow: visible; display: none; z-index: 2; }
+.ai-dialog--busy .ai-ring { display: block; }
+.ai-ring rect { x: 1.5px; y: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); rx: 5px; ry: 5px; fill: none; stroke: var(--primary);
+  stroke-linecap: round; animation: ai-ring 2.4s linear infinite; }
+.ai-ring-glow { stroke-width: 3px; opacity: 0.35; stroke-dasharray: 30 70; }
+.ai-ring-head { stroke-width: 2px; stroke-dasharray: 12 88; stroke-dashoffset: -18; animation-name: ai-ring-head; }
+@keyframes ai-ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes ai-ring-head { from { stroke-dashoffset: -18; } to { stroke-dashoffset: -118; } }
+@media (prefers-reduced-motion: reduce) { .ai-ring rect { animation-duration: 8s; } }
 @keyframes ai-spin { to { transform: rotate(360deg); } }
-@keyframes ai-bar { from { background-position: -40% 0; } to { background-position: 140% 0; } }

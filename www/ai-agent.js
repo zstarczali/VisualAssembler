@@ -46,8 +46,20 @@ function _aiDirOf(p) {
   return i > 0 ? s.slice(0, i) : s;
 }
 
+// The project open now (not the one remembered for the next launch: that localStorage entry stays
+// after the start window's "continue without project" and would point the assistant at an old project).
 function _aiOpenProject() {
-  try { return JSON.parse(localStorage.getItem("c64va-open-project") || "null"); } catch (_) { return null; }
+  const osc = globalThis._oscProjUserTarget?.();
+  if (globalThis._oscActive?.() && osc?.projPath) return { path: osc.projPath, kind: "c" };
+  const ub = typeof _ubProjectData !== "undefined" ? _ubProjectData : null;
+  if (ub?._projPath) return { path: ub._projPath, kind: "ub", startupFile: ub.startupFile || "" };
+  const asm = typeof _expertProjectData !== "undefined" ? _expertProjectData : null;
+  if (asm?._projPath) {
+    const kind = typeof _projAssemblerSyntax === "function" ? (_projAssemblerSyntax(asm) === "acme" ? "acme" : "asm") : "asm";
+    return { path: asm._projPath, kind, startupFile: asm.startupFile || "" };
+  }
+  if (osc?.projPath) return { path: osc.projPath, kind: "c" };
+  return null;
 }
 
 function _aiActiveTab() {
@@ -158,10 +170,13 @@ async function _aiKbHints(text) {
   const lang = _aiWorkLanguage();
   let hits = [];
   try { hits = await api.aiKbSearch(`${_AI_KB_LANG_WORD[lang]} ${String(text).slice(0, 400)}`, 5); } catch (_) { return ""; }
-  if (!hits?.length) return "";
+  // old magazines and the index match almost any wording; a weak hit is noise that buries a short message
+  const top = hits?.[0]?.score || 0;
+  hits = (hits || []).filter((h) => !/magazines__|^index-template\.md$/.test(h.path) && (h.score || 0) >= top * 0.5).slice(0, 4);
+  if (!hits.length) return "";
   const rows = hits.map((h) => `- ${h.path}:${h.line} — ${h.title}\n  ${String(h.snippet || "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 4).join(" ⏎ ").slice(0, 300)}`);
   const manual = { ub: "languages/ultimatebasic/MANUAL.md", c: "languages/oscar64/Oscar64 C Help.md", vma: "languages/vma/VMA-Manual.md", acme: "" }[lang];
-  return `[VA knowledge base matches for this request (found by VA, not the user). Read the relevant ones with kb_read before you write code${manual ? `; the language manual is ${manual}` : ""}:\n${rows.join("\n")}]`;
+  return `[Added by VA below the user's message above, not written by the user: knowledge base matches for it. They may be unrelated; the user's message is the request. Read the relevant ones with kb_read before you write code${manual ? `; the language manual is ${manual}` : ""}:\n${rows.join("\n")}]`;
 }
 
 // Short context in front of each user message (the system prompt stays the same, so it is cached).
@@ -296,6 +311,11 @@ const _AI_TOOLS = [
   {
     name: "screenshot",
     description: "The built-in C64's screen now (it keeps running): a screenshot, the screen text, colours and video mode.",
+    input_schema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "close_c64",
+    description: "Close the built-in C64's window (the machine is paused). Call it when you no longer need the emulator, e.g. after the last check of a task, unless the user wants to see the program running.",
     input_schema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -555,6 +575,10 @@ async function _aiRunTool(name, input) {
     case "screenshot":
       if (!_aiC64Ready()) return "The built-in C64 is not running. Use run first.";
       return _aiC64View("");
+    case "close_c64":
+      if (!document.getElementById("vice-dialog")?.open) return "The built-in C64 window is not open.";
+      if (typeof _w64Close === "function") _w64Close();
+      return "Closed the built-in C64 window.";
     case "read_memory":
       if (!_aiC64Ready()) return "The built-in C64 is not running. Use run first.";
       return _aiHexDump(input.address, input.length || 256);
@@ -1925,7 +1949,7 @@ function _aiSystemPrompt() {
 - Read: the project files, the active editor (unsaved edits included), the knowledge base.
 - Change files: edit_file (a unique old_text → new_text) and write_file (new file or whole content). The user sees each change as a diff and accepts or rejects it; an accepted change is saved to disk. Keep changes focused; several small edit_file calls are easier to review than one rewrite. If the user rejects a change, do not repeat it: ask what they want.
 - build: compiles the project as Run does. After changing code, build; on errors read the lines, fix them and build again until it is clean.
-- run: builds and runs the program in VA's built-in C64 and returns a screenshot (if you can see images) plus the screen text, colours and video mode; screenshot looks again later; read_memory reads its memory. Run the program to check visible results, and compare what you see with what was asked.
+- run: builds and runs the program in VA's built-in C64 and returns a screenshot (if you can see images) plus the screen text, colours and video mode; screenshot looks again later; read_memory reads its memory. Run the program to check visible results, and compare what you see with what was asked. The window stays open between steps; when your checks are done and you do not need it any more, close it with close_c64 (leave it open if the user asked to see or try the program).
 - Graphics: make_sprites, make_charset and make_bitmap write asset files (the user approves a preview; they open in VA's editors), read_asset reads sprites / charsets back as pixel rows. Then include them from the code (VMA: .incbin "file" at an aligned address, .koala "pic.koa") and build. Design within the C64's limits (sprite 24×21, 3 colours + transparent in multicolor; bitmap colours per cell).
 - Pictures: generate_image makes a title / loading picture with an image model (only when the user wants one: it costs money) and converts it to Koala / hires; make_bitmap draws exact shapes.
 - Music: make_music writes a tune for the SID editor and, with player_path, a ready player source; include it and JSR sid_init. Write real music: a bass line, chords / arpeggios, a melody, drums (presets), with patterns repeated in the song.
@@ -1937,14 +1961,23 @@ function _aiSystemPrompt() {
 
 # Programs go into files, not into the chat
 - When the user asks for a program, a game, a demo, an effect or a change to their code, DO it with the tools; never answer with the source code in the chat for the user to copy.
-- No project open (the context line says "project: none open") → call new_project first (kind from the request: assembly = vma (acme only if they ask for ACME), BASIC / UltimateBasic = ub, C = c; list_templates if a template fits), then write the program into its main file with write_file, then build, fix until clean, and run.
+- No project open (the context line says "project: none open") → your FIRST tool call is new_project (research comes after it, not before) (kind from the request: assembly = vma (acme only if they ask for ACME), BASIC / UltimateBasic = ub, C = c; list_templates if a template fits), then write the program into its main file with write_file, then build, fix until clean, and run.
 - A project is open → edit its files (edit_file / write_file) in the project's language; ask before starting an unrelated new project instead.
 - Short snippets in the chat are fine only when the user asks a question or an explanation, not a program.
 
-# VMA (.asm) — the manual is knowledge/languages/vma/VMA-Manual.md (every directive and VA macro); kb_read the part you need before using a directive or macro you are not sure of.
+# VMA (.asm, VA's own assembler) — essentials (manual: knowledge/languages/vma/VMA-Manual.md; kb_read a directive / macro section before using one you are not sure of)
+- Layout: one statement per line; comments \`;\` or \`//\`; labels need the colon \`start:\` (case-sensitive); local labels \`.loop:\` belong to the last global label (\`BNE .loop\`, from outside \`Global.loop\`); anonymous \`-\` / \`+\` with \`bne -\` / \`beq +\`. Mnemonics and directives are case-insensitive.
+- Program start: without an ORG the code goes to $0801 and VA adds the BASIC SYS line, so the code starts at $080D (\`RUN\` starts it). Write \`* = $0801\` (or nothing) for the main program; \`* = $C000\` etc. starts another section (several ORGs are fine). Do not write your own BASIC stub. Code inside a skipped \`.if\` or commented out assembles to nothing (a build of only 12 bytes = no code).
+- Numbers \`$D020\`, \`%0101\`, \`255\`, \`'A'\`; \`<label\` / \`>label\` low / high byte; operators \`+ - * / % & | ^ ~ << >>\`, \`*\` = current PC (\`BNE *-5\`). In instruction operands always write hex with \`$\` (a bare \`0900\` is decimal).
+- Data: \`.byte $01, 2, <msg\`, \`.word $0400, label\`, \`.fill 256, $00\`, \`.align 64\` (decimal 64 = sprite boundary; \`.align $100\` = page). Constants: \`.const SCREEN = $0400\` (a value ≤ $FF makes zero-page addressing), \`.var counter\` (auto zero-page byte). Text as DATA: \`.encoding "screencode_upper"\` then \`.text "HELLO 1", $00\` (screen codes for $0400: A = $01, space = $20, digits $30-$39), or \`.encoding "petscii_upper"\` + \`.text "HELLO", $0D, $00\` for CHROUT ($FFD2). The default encoding is screencode_mixed, where "HELLO" gives $48… = graphic characters on the default (uppercase) charset — always set the encoding first. A quoted string inside \`.byte\` is NOT stored (\`.byte "HI", 0\` emits only the 0): never put strings in \`.byte\`.
+- Pitfall — \`.text col, row, "HELLO"\` is CODE that writes to the screen at $0400 (LDA/STA per character), not data; \`.text "…"\` without coordinates is Kick-style data (screen codes). \`.print "HELLO"\` prints through CHROUT (code). \`.string addr, "TXT"\` pokes screen codes to addr (code).
+- Compile-time: \`.define DEBUG\`, \`.if DEBUG\` / \`.if LEVEL == 2\` … \`.else\` … \`.endif\`, \`.assert expr, "msg"\`. Runtime (registers only!): \`.if A == #$10\` … \`.endif\`, \`.while X != #0\` … \`.endw\`, \`.repeat\` … \`.until\`; \`.loop X, 10, l0\` … \`.next l0\` (counts down), \`.for X, $12, f0\` … \`.endf f0\` (counts up); \`.push AXY\` / \`.pull AXY\`.
+- Macros: \`.macro setColor color\` … body uses \`{color}\` or \`color\` … \`.endm\`, call \`.invoke setColor(#$07)\` or \`:setColor(#$07)\`; Kick style \`.macro name(a, b) { … }\` works too. A macro without parameters is also a subroutine (\`JSR name\`). Scopes \`name: { … }\`.
+- Files: \`.include "lib.asm"\`, \`.incbin "sprites.bin", $2000\` (at a fixed address; sprites 64-byte aligned, pointer = addr / 64), \`.koala "pic.koa"[, $2000]\` (shows the picture: 86-byte routine), \`.sid "tune.sid"[, $1000]\` + \`.sid_player\` (raster IRQ player) or \`JSR SID_INIT\` / \`JSR SID_PLAY\`, \`.level "level.bin", $2000\` (LEVEL_* tables).
+- Handy VA macros (inline code): \`.clear_screen\`, \`.set_border 0\`, \`.set_bg 0\`, \`.wait_raster $FF\`, \`.wait_key\`, \`.sprite_init 0, 7, $80[, multicolor]\` (sprite, colour, data page = addr / 64), \`.sprite_pos 0, 160, 100\` (constants only), \`.joystick 2, 0\` (moves sprite 0 by port 2), \`.sprite_col 0, sprite|background\`, \`.memcpy src=$C000, dst=$0400, size=$0100\`, \`.memset addr=$0400, value=#$20, size=$03E8\`, \`.irq_setup handler=irq, raster=$FA\`, \`.rand\` (A = random byte), \`.print_hex A\`. Long branches \`LBNE label\` etc. when a branch is out of range; \`LDA value:#$00\` puts the label \`value\` on the operand byte (self-modifying code).
 
 # UltimateBasic (.ub) — essentials (manual: knowledge/languages/ultimatebasic/MANUAL.md; examples next to it)
-- Every variable is declared before use: \`var x = 0\` (8-bit 0–255, wraps), \`var p: word = $0400\`, \`var s = "TEXT"\`, \`const N = 8\`, \`var a = array(10)\` / \`array_word(8)\` (index \`a[i]\`); QBasic style \`dim n as integer\` (signed 16-bit), \`dim t(9) as byte\`. \`single\` / \`double\` = slow floating point.
+- Every variable is declared before use: \`var x = 0\` (or \`let x = 0\`) (8-bit 0–255, wraps), \`var p: word = $0400\`, \`var s = "TEXT"\`, \`const N = 8\`, \`var a = array(10)\` / \`array_word(8)\` (index \`a[i]\`); QBasic style \`dim n as integer\` (signed 16-bit), \`dim t(9) as byte\`. \`single\` / \`double\` = slow floating point.
 - Blocks close with \`end\`: \`if c then … else … end\`, one line \`if c then x = 1 end\`, \`while c … end\`, \`loop … end\` (endless, \`break\` / \`continue\`), \`loop 5 … end\`, \`for i = 1 to 10 … next\` (count down needs \`step -1\`), \`repeat … until c\`, \`select x\` / \`case 1:\` / \`else:\` / \`end\`. \`sub name(a, b) … end\`, \`fn f(x) … return x * 2 … end\`; no recursion.
 - Comparison \`==\` / \`!=\`; bitwise \`and or xor shl shr bnot\`, \`mod\`; \`inc x\`, \`x += 2\`. Comments \`#\` or \`'\`; \`:\` separates statements.
 - Screen: \`cls\`, \`print at col, row, "SCORE:", n\`, \`screen col, row, code[, color]\`, \`color border 0\` / \`color bg 0\` / \`color text 1\`. Input: \`joy(2)\` bits up 1, down 2, left 4, right 8, fire 16; \`inkey()\` (0 = none), \`getch()\`, \`waitkey\`. Timing: \`wait raster 255\` once per frame in the main loop, \`delay n\` (frames).
@@ -2234,10 +2267,28 @@ function _aiAppend(el) {
   return el;
 }
 
+const _AI_COPY_ICON = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>`;
+
+// A copy button for a whole message: its raw text (Markdown for the assistant).
+function _aiAddCopy(el, text) {
+  if (!String(text || "").trim()) return;
+  el._aiCopyText = String(text);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "ai-msg-copy";
+  btn.setAttribute("aria-label", t("aiCopyMessage"));
+  btn.innerHTML = _AI_COPY_ICON;
+  el.appendChild(btn);
+}
+
 function _aiUserBubble(text) {
   const el = document.createElement("div");
   el.className = "ai-msg ai-msg--user";
-  el.textContent = text;
+  const body = document.createElement("div");
+  body.className = "ai-user-text";
+  body.textContent = text;
+  el.appendChild(body);
+  _aiAddCopy(el, text);
   return el;
 }
 
@@ -2246,8 +2297,18 @@ function _aiThinkingEl(text, open) {
   d.className = "ai-think";
   if (open) d.open = true;
   d.innerHTML = `<summary>${_aiEsc(t("aiThinking"))}</summary><div class="ai-think-body"></div>`;
-  d.querySelector(".ai-think-body").textContent = text;
+  const body = d.querySelector(".ai-think-body");
+  body.textContent = text;
+  // opened: the newest lines are the interesting ones
+  d.addEventListener("toggle", () => { if (d.open) body.scrollTop = body.scrollHeight; });
   return d;
+}
+
+// Streams more thinking into a body; it stays at the bottom unless the user scrolled up to read.
+function _aiThinkUpdate(body, text) {
+  const atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 24;
+  body.textContent = text;
+  if (atEnd) body.scrollTop = body.scrollHeight;
 }
 
 function _aiToolCard(name, input) {
@@ -2285,6 +2346,7 @@ function _aiAssistantEl(content) {
       el.appendChild(div);
     }
   }
+  _aiAddCopy(el, (content || []).filter((b) => b.type === "text" && b.text).map((b) => b.text).join("\n\n"));
   return el;
 }
 
@@ -2305,7 +2367,7 @@ function _aiRenderThread() {
   for (const m of _ai.messages) {
     if (m.role === "user") {
       for (const b of m.content || []) {
-        if (b.type === "text" && !b.context) th.appendChild(_aiUserBubble(b.text));
+        if (b.type === "text" && !b.context) th.appendChild(_aiUserBubble(b.text.startsWith(_AI_QUEUED_PREFIX) ? b.text.slice(_AI_QUEUED_PREFIX.length) : b.text));
         if (b.type === "tool_result" && cards.has(b.tool_use_id)) _aiToolDone(cards.get(b.tool_use_id), b.content, b.is_error);
       }
     } else {
@@ -2343,7 +2405,7 @@ function _aiOnStream(ev) {
     live.raf = 0;
     if (live.thinking) {
       if (!live.thinkEl) { live.thinkEl = _aiThinkingEl("", true); live.el.prepend(live.thinkEl); }
-      live.thinkEl.querySelector(".ai-think-body").textContent = live.thinking;
+      _aiThinkUpdate(live.thinkEl.querySelector(".ai-think-body"), live.thinking);
     }
     if (live.text) {
       if (!live.textEl) { live.textEl = document.createElement("div"); live.textEl.className = "ai-text"; live.el.appendChild(live.textEl); }
@@ -2387,8 +2449,7 @@ function _aiRenderProgress() {
 
 function _aiSetBusy(busy) {
   _ai.busy = busy;
-  const send = _aiEl("ai-send"), stop = _aiEl("ai-stop");
-  if (send) send.hidden = busy;
+  const stop = _aiEl("ai-stop");
   if (stop) stop.hidden = !busy;
   _aiEl("ai-dialog")?.classList.toggle("ai-dialog--busy", busy);
   clearInterval(_ai.progressTimer);
@@ -2466,6 +2527,8 @@ async function _aiToggleHistory(show) {
   const panel = _aiEl("ai-history");
   if (!panel) return;
   panel.hidden = show === undefined ? !panel.hidden : !show;
+  // inline too: a cached stylesheet without the [hidden] rule would keep the panel on screen
+  panel.style.display = panel.hidden ? "none" : "";
   _aiEl("ai-history-btn")?.setAttribute("aria-pressed", String(!panel.hidden));
   _aiEl("ai-history-btn")?.classList.toggle("ai-tool--active", !panel.hidden);
   if (!panel.hidden) await _aiRenderHistory();
@@ -2571,7 +2634,12 @@ async function _aiRun() {
         _aiNotice(t("aiMaxTokens"), "error");
         return;
       }
-      if (!uses.length) return;
+      if (!uses.length) {
+        if (!_ai.queue?.length || _ai.stop || step === maxSteps) return;
+        _ai.messages.push({ role: "user", content: [{ type: "text", text: _aiContextLine(), context: true }, ..._aiTakeQueue()] });
+        _aiSave();
+        continue;
+      }
 
       // every tool_use needs its tool_result, even when stopped
       const results = [];
@@ -2594,6 +2662,7 @@ async function _aiRun() {
         _aiToolDone(card, out, isError, images);
         results.push({ type: "tool_result", tool_use_id: u.id, content: String(out), is_error: isError, ...(images ? { images } : {}) });
       }
+      if (!_ai.stop && _ai.queue?.length) results.push(..._aiTakeQueue());
       _ai.messages.push({ role: "user", content: results });
       _aiSave();
       if (_ai.stop) { _aiNotice(t("aiStopped")); return; }
@@ -2606,14 +2675,51 @@ async function _aiRun() {
     _ai.turnId = null;
     _aiRunUsageLine(_ai.run);
     _ai.run = null;
+    _aiRestoreQueue();
     _aiSetBusy(false);
   }
+}
+
+const _AI_QUEUED_PREFIX = "[The user wrote this while you were working:]\n";
+
+// Messages written while the agent works: they go to the model with the next step (after the running tool
+// calls), the bubble stays dimmed until then.
+function _aiQueueMessage(text) {
+  const bubble = _aiUserBubble(text);
+  bubble.classList.add("ai-msg--queued");
+  _aiAppend(bubble);
+  (_ai.queue ||= []).push({ text, bubble });
+}
+
+// The queued messages as text blocks (and the bubbles become normal).
+function _aiTakeQueue() {
+  const q = _ai.queue || [];
+  _ai.queue = [];
+  return q.map(({ text, bubble }) => {
+    bubble.classList.remove("ai-msg--queued");
+    return { type: "text", text: _AI_QUEUED_PREFIX + text };
+  });
+}
+
+// A run that ended with queued messages left: they are not lost, they go back into the input box.
+function _aiRestoreQueue() {
+  const q = _ai.queue || [];
+  if (!q.length) return;
+  _ai.queue = [];
+  for (const { bubble } of q) bubble.remove();
+  const input = _aiEl("ai-input");
+  if (input) input.value = [...q.map((m) => m.text), input.value].filter(Boolean).join("\n\n");
 }
 
 async function _aiSend() {
   const input = _aiEl("ai-input");
   const text = (input?.value || "").trim();
-  if (!text || _ai.busy) return;
+  if (!text) return;
+  if (_ai.busy) {
+    input.value = "";
+    _aiQueueMessage(text);
+    return;
+  }
   if (!_aiApi()) { _aiNotice(t("aiNeedsDesktop"), "error"); return; }
   if (!_ai.settings) await _aiLoadSettings();
   if (!_ai.settings?.hasKey?.[_aiProvider()]) {
@@ -2627,9 +2733,9 @@ async function _aiSend() {
   const content = [{ type: "text", text: _aiContextLine(), context: true }];
   // VA searches the knowledge base for every request, so models that seldom call kb_search on their own
   // (DeepSeek) still see where the syntax / technique is documented
+  content.push({ type: "text", text });
   const kb = await _aiKbHints(text);
   if (kb) content.push({ type: "text", text: kb, context: true });
-  content.push({ type: "text", text });
   _ai.messages.push({ role: "user", content });
   _aiSave();
   await _aiRun();
@@ -2747,8 +2853,8 @@ function _aiApplyTranslations() {
   set("ai-history-title", "aiHistoryTitle");
   set("ai-settings-btn", "aiSettings", "aria-label");
   set("ai-x", "aiClose", "aria-label");
-  set("ai-send", "aiSend");
-  set("ai-stop", "aiStop");
+  set("ai-send", "aiSend", "aria-label");
+  set("ai-stop", "aiStop", "aria-label");
   set("ai-input", "aiPlaceholder", "placeholder");
   set("hw-settings-tab-ai", "aiSettingsTab");
   set("ai-providers-label", "aiProviders");
@@ -2796,8 +2902,17 @@ function setupAiAgent() {
   _aiEl("ai-send")?.addEventListener("click", _aiSend);
   _aiEl("ai-stop")?.addEventListener("click", _aiStop);
   _aiEl("ai-new")?.addEventListener("click", _aiNewChat);
+  if (_aiEl("ai-history")?.hidden) _aiEl("ai-history").style.display = "none";
   _aiEl("ai-history-btn")?.addEventListener("click", () => _aiToggleHistory());
-  _aiEl("ai-history-close")?.addEventListener("click", () => _aiToggleHistory(false));
+  _aiEl("ai-history-close")?.addEventListener("click", (e) => { e.stopPropagation(); _aiToggleHistory(false); });
+  // Esc or a click outside the panel closes it
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !_aiEl("ai-history")?.hidden) { e.preventDefault(); e.stopPropagation(); _aiToggleHistory(false); }
+  });
+  dlg.addEventListener("pointerdown", (e) => {
+    const panel = _aiEl("ai-history");
+    if (panel && !panel.hidden && !panel.contains(e.target) && !e.target.closest("#ai-history-btn")) _aiToggleHistory(false);
+  });
   _aiEl("ai-history-list")?.addEventListener("click", (e) => {
     const item = e.target.closest(".ai-history-item");
     if (!item) return;
@@ -2860,6 +2975,16 @@ function setupAiAgent() {
   });
 
   _aiThread()?.addEventListener("click", (e) => {
+    const msgCopy = e.target.closest(".ai-msg-copy");
+    if (msgCopy) {
+      const text = msgCopy.closest(".ai-msg")?._aiCopyText || "";
+      navigator.clipboard?.writeText(text).then(() => {
+        msgCopy.classList.add("ai-msg-copy--done");
+        msgCopy.setAttribute("aria-label", t("aiCopied"));
+        setTimeout(() => { msgCopy.classList.remove("ai-msg-copy--done"); msgCopy.setAttribute("aria-label", t("aiCopyMessage")); }, 1200);
+      }).catch(() => {});
+      return;
+    }
     const copy = e.target.closest(".ai-copy");
     if (copy) {
       const code = copy.closest(".ai-code")?.querySelector("code")?.textContent || "";
@@ -2879,6 +3004,14 @@ function setupAiAgent() {
     const size = JSON.parse(localStorage.getItem("c64va-ai-size") || "null");
     if (card && size?.w && size?.h) { card.style.width = size.w + "px"; card.style.height = size.h + "px"; }
   } catch (_) {}
+  // a corner grip: the CSS resize corner does not work in the macOS WebKit
+  if (card && typeof _sidSetupResizeHandle === "function") {
+    card.style.resize = "none";
+    _sidSetupResizeHandle(card, () => {
+      try { localStorage.setItem("c64va-ai-size", JSON.stringify({ w: card.offsetWidth, h: card.offsetHeight })); } catch (_) {}
+      _aiWinSave();
+    });
+  }
   if (card && typeof ResizeObserver === "function") {
     let timer = 0;
     new ResizeObserver(() => {

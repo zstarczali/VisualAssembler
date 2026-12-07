@@ -4,7 +4,7 @@
 C64 Assembly Expert knowledge base (github.com/zstarczali/C64AssemblyExpert, pinned commit in the script): the index
 (`index-template.md`), the Codebase64 wiki pages and the notes of the reference books and sites. The PDFs themselves
 and the download scripts are left out. `languages/` holds VA's other languages: the UltimateBasic manual, its examples
-and the UB templates (`ultimatebasic/`, from the commit pinned in `src-tauri/Cargo.toml` or `--ub <checkout>`), and the
+and the UB templates (`ultimatebasic/`) and the VMA manual (`vma/`): from `--ub` / `--vma`, else the `../UltimateBasic` / `../VMA` checkout next to the VA repository, else the commit `src-tauri/Cargo.lock` builds, and the
 Oscar64 C help, the C64 library headers of `tools/oscar64/include` (run `scripts/build-tools.mjs` first) and the C
 templates (`oscar64/`); sources are wrapped into `.md` files, and a section about them is appended to the index.
 

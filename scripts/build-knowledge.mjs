@@ -5,8 +5,9 @@
 //   ultimatebasic/  the UltimateBasic manual, its examples and VA's UB templates
 //   oscar64/        the Oscar64 C help, the library headers (tools/oscar64/include) and VA's C templates
 // Usage: node scripts/build-knowledge.mjs [--from <C64AssemblyExpert checkout>] [--ub <UltimateBasic checkout>] [--vma <VMA checkout>]
-// Without --from (or the C64_EXPERT_DIR env) the pinned commit is cloned. Without --ub (or UB_DIR) the
-// UltimateBasic commit pinned in src-tauri/Cargo.toml is used (cargo's checkout, else cloned).
+// Without --from (or the C64_EXPERT_DIR env) the pinned commit is cloned. UltimateBasic / VMA: --ub / --vma
+// (UB_DIR / VMA_DIR), else ../UltimateBasic / ../VMA next to the VA repository, else the commit in
+// src-tauri/Cargo.lock (cargo's checkout, else cloned).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -40,11 +41,15 @@ function source() {
   return { dir: clone(REPO, REV), rev: REV };
 }
 
-// A git dependency of src-tauri/Cargo.toml: the given folder, cargo's checkout of the pinned commit, or a clone.
-function depSource(crate, explicit, needFile) {
+// A git dependency of src-tauri: the given folder, the sibling checkout next to the VA repository
+// (../UltimateBasic, ../VMA: the manuals being written), cargo's checkout of the commit Cargo.lock
+// builds, or a clone of it.
+function depSource(crate, explicit, sibling, needFile) {
   if (explicit) return { dir: path.resolve(explicit), rev: "local" };
-  const cargo = fs.readFileSync(path.join(root, "src-tauri", "Cargo.toml"), "utf8");
-  const m = cargo.match(new RegExp(`^${crate}\\s*=\\s*\\{[^}]*git\\s*=\\s*"([^"]+)"[^}]*rev\\s*=\\s*"([0-9a-f]+)"`, "m"));
+  const near = path.resolve(root, "..", sibling);
+  if (fs.existsSync(path.join(near, needFile))) return { dir: near, rev: `local ../${sibling}` };
+  const lock = fs.readFileSync(path.join(root, "src-tauri", "Cargo.lock"), "utf8");
+  const m = lock.match(new RegExp(`name = "${crate}"\\nversion = "[^"]*"\\nsource = "git\\+([^?#"]+)[^#"]*#([0-9a-f]+)"`));
   if (!m) return null;
   const [, repo, rev] = m;
   const prefix = path.basename(repo, ".git").toLowerCase() + "-";
@@ -84,7 +89,7 @@ function listFiles(dir, test, base = dir) {
 
 function languages(stats) {
   const lines = ["", "---", "", "## LANGUAGES OF VISUAL ASSEMBLER (VMA, UltimateBasic, Oscar64 C)", ""];
-  const ub = depSource("ultimate-basic", ubArg, "MANUAL.md");
+  const ub = depSource("ultimate-basic", ubArg, "UltimateBasic", "MANUAL.md");
   if (ub && fs.existsSync(path.join(ub.dir, "MANUAL.md"))) {
     writeOut("languages/ultimatebasic/MANUAL.md", fs.readFileSync(path.join(ub.dir, "MANUAL.md"), "utf8"), stats);
     const ex = listFiles(path.join(ub.dir, "examples"), (n) => n.toLowerCase().endsWith(".ub"));
@@ -100,7 +105,7 @@ function languages(stats) {
     console.log(`UltimateBasic: manual + ${ex.length} examples + ${tpl.length} templates (${ub.rev})`);
   } else console.warn("UltimateBasic: no MANUAL.md found, left out (--ub <checkout>)");
 
-  const vma = depSource("vma", vmaArg, path.join("docs", "VMA-Manual.md"));
+  const vma = depSource("vma", vmaArg, "VMA", path.join("docs", "VMA-Manual.md"));
   if (vma && fs.existsSync(path.join(vma.dir, "docs", "VMA-Manual.md"))) {
     writeOut("languages/vma/VMA-Manual.md", fs.readFileSync(path.join(vma.dir, "docs", "VMA-Manual.md"), "utf8"), stats);
     const atpl = listFiles(path.join(root, "templates"), (n) => /\.asm$/i.test(n));
