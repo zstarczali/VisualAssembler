@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=2.9.4">
+  <link rel="stylesheet" href="style.css?v=2.9.5">
 </head>
 
 <body>
@@ -1978,7 +1978,25 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v2.9.4</p>
+      <p class="whats-new-version">v2.9.5</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>AI assistant:</strong> a chat window (the sparkle button on the toolbar) that works in VA with your own API key (Anthropic Claude, OpenAI or DeepSeek): it creates projects, reads and writes your files (every change is a diff you accept or reject, and can revert), builds, runs the program in the built-in C64 and looks at the screen, and makes sprites, charsets, bitmaps, screens, levels and SID tunes. Keys, models and limits are in Settings → AI.
+        </li>
+        <li>
+          <strong>Knows VA's languages:</strong> VMA, ACME, UltimateBasic and Oscar64 C, from the bundled C64 Assembly Expert knowledge base and the language manuals; VA adds the best matches to every request, and <code>lint</code> checks VMA, ACME, UltimateBasic and C sources.
+        </li>
+        <li>
+          <strong>Chats:</strong> saved and reopened from the history (clock button), each with its own token counter; progress round the input box, messages can be sent while it works, a copy button on every message.
+        </li>
+        <li>
+          <strong>Sprite Editor .bin:</strong> <strong>Save .bin</strong> saves every frame again (it saved only the current one).
+        </li>
+        <li>
+          <strong>Christmas theme:</strong> a pressed toolbar toggle is lit in its own colour instead of a white block.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v2.9.4</p>
       <ul class="whats-new-list">
         <li>
           <strong>TURBO_CHECK macro:</strong> <code>.turbo_check</code> checks the turbo of an Ultimate 64 / C64 Ultimate: are the turbo registers on (<code>$D031</code> reads back), and does the speed set with <code>.turbo_set</code> really run yet (after a start the firmware keeps the CPU at 1 MHz for about a second; it waits ~5 s at most). A=1, Z=0 → running (<code>BNE</code>), A=0, Z=1 → no (<code>BEQ</code>); 83 bytes. In the palette, the Expert editor and the block preview. See <a href="https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check">TURBO_CHECK</a>.
@@ -4846,12 +4864,12 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=2.9.4"></script>
-  <script src="i18n.js?v=2.9.4"></script>
-  <script src="tutorial-data.js?v=2.9.4"></script>
-  <script src="app.js?v=2.9.4"></script>
-  <script src="oscar64.js?v=2.9.4"></script>
-  <script src="ai-agent.js?v=2.9.4"></script>
+  <script src="tauri-bridge.js?v=2.9.5"></script>
+  <script src="i18n.js?v=2.9.5"></script>
+  <script src="tutorial-data.js?v=2.9.5"></script>
+  <script src="app.js?v=2.9.5"></script>
+  <script src="oscar64.js?v=2.9.5"></script>
+  <script src="ai-agent.js?v=2.9.5"></script>
 
 </body>
 

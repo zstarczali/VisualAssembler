@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.4**
+**Version 2.9.5**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.5 Highlights](#version-295-highlights)
 - [Version 2.9.4 Highlights](#version-294-highlights)
 - [Version 2.9.3 Highlights](#version-293-highlights)
 - [Version 2.9.2 Highlights](#version-292-highlights)
@@ -109,6 +110,12 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [C editor tools](#c-editor-tools)
   - [C projects, build scripts and the startup file](#c-projects-build-scripts-and-the-startup-file)
   - [Building, running and views](#building-running-and-views)
+- [AI Assistant](#ai-assistant)
+  - [Setting it up](#setting-it-up)
+  - [Chatting](#chatting)
+  - [What it can do](#what-it-can-do)
+  - [Changes, approval and undo](#changes-approval-and-undo)
+  - [History, tokens and limits](#history-tokens-and-limits)
 - [6. Expert Mode](#6-expert-mode)
   - [Switching modes](#switching-modes)
   - [Editor layout](#editor-layout)
@@ -168,6 +175,14 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.5 Highlights
+
+- **AI assistant** — a chat window (the sparkle button on the toolbar) that works in VA with your own API key (Anthropic Claude, OpenAI or DeepSeek): it creates projects, reads and writes your files (every change is a diff you accept or reject, and can revert), builds, runs the program in the built-in C64 and looks at the screen, and makes sprites, charsets, bitmaps, screens, levels and SID tunes. It knows VMA, ACME, UltimateBasic and Oscar64 C from the bundled C64 Assembly Expert knowledge base and the language manuals. Chats are saved and can be reopened, each with its own token counter. See [AI Assistant](#ai-assistant).
+- **Sprite Editor .bin** — **Save .bin** saves every frame again (it saved only the current one, so a reloaded file had a single frame).
+- **Christmas theme** — a pressed toolbar toggle is lit in its own colour instead of a white block.
 
 ---
 
@@ -1341,6 +1356,46 @@ A folder with a `build.sh`, `make.bat` or `makefile` but no Oscar64 `.proj` beco
 - **Map** — the sections and symbols of the compiler's map file.
 
 A C program runs in every Run mode — VICE, D64, built-in C64, C64 Ultimate, Ultimate emulator, Kung Fu Flash 2 — and shows in the memory map. **Debug** starts the source-level debugger, see [Source-level debugging](#source-level-debugging-c-and-ultimatebasic).
+
+## AI Assistant
+
+The AI assistant is a chat window that works inside Visual Assembler. Tell it what to build or ask about your code or the C64: it reads your project and the knowledge base, writes the program into the project's files, builds it, runs it in the built-in C64 and checks the screen — and fixes what it finds. It uses **your own API key**: the requests go from VA straight to the provider (Anthropic, OpenAI or DeepSeek) and are billed to your account there. It needs the desktop app.
+
+### Setting it up
+
+Open **Settings → AI**. Under *Providers and API keys* paste the key of the provider you use (**Get a key** opens its page), **Validate** checks it and **Save key** stores it in VA's config file. Then pick the provider and the model in the chat window's header. The *Agent* part of the tab sets:
+
+- **Effort (Claude)** — how much the Claude models think before they answer.
+- **Max tool steps per prompt** — how many tool calls one request may run (default 25); when it is reached, send a message to continue.
+- **Max output tokens per answer** — 0 = automatic. DeepSeek's limit is found automatically (and lowered when the model refuses a bigger one).
+- **Continue a cut-off answer automatically** — how many times an answer that hit the output limit is continued (default 3).
+- **Image model (OpenAI)** — the model of the `generate_image` tool; it always uses the OpenAI key, and every picture is billed.
+- **Knowledge base folder** — empty = the built-in one.
+
+### Chatting
+
+Open the window with the sparkle button on the toolbar; it remembers its place, size and whether it was open. Type in the box at the bottom: **Enter** sends, **Shift+Enter** starts a new line. While the assistant works a light runs round the box and the status line shows the phase, the step, the time and the characters received; the red square **stops** it. You can send a message while it works: it is shown dimmed and reaches the model with its next step.
+
+The model's thinking can be opened under each answer (it follows the newest lines). Every tool call is a card you can open to see its input and result; screenshots of the built-in C64 are shown in the chat. Each message has a **copy** button (an answer is copied as Markdown).
+
+Say what you want plainly — "make the border flash when fire is pressed", "write a scroller in UltimateBasic", "why does my sprite not show?". With no project open, the assistant creates one first (**New project** asks before it closes the open one).
+
+### What it can do
+
+- **Project and files** — the open project, the active editor, list / read / search files, create a project from a template, write and edit files, delete files.
+- **Build and test** — `lint` (VMA, ACME, UltimateBasic and C), `build`, `run` in the built-in C64 with a screenshot, the screen text and the video mode, `screenshot`, `read_memory`; it closes the C64 window when it no longer needs it.
+- **Assets** — sprites, charsets, bitmaps (Koala / hires), text screens, levels and SID tunes as files VA's editors open; pictures from the OpenAI image model converted to C64 bitmaps; `read_asset` describes an existing asset file.
+- **Knowledge** — search and read the C64 Assembly Expert knowledge base: the C64 hardware, KERNAL, Codebase64 routines, and the manuals of VMA, UltimateBasic and Oscar64 C with their examples and templates. VA adds the best matches to every request, so the model sees where a feature is documented.
+
+### Changes, approval and undo
+
+Every file the assistant writes is shown as a diff first: **Accept** saves it, **Reject** leaves the file as it was, **Accept all for this prompt** stops asking until the next message. A new asset opens a preview you approve; **Open in editor** opens it in its editor. An accepted change can be undone with **Revert** on its card (VA asks if the file was changed since).
+
+### History, tokens and limits
+
+Each chat is saved in VA's config folder (`ai-chats`). **New chat** starts a fresh one; the clock button lists the earlier chats — click one to open it, × deletes it. The header shows the tokens of the open chat (in / out and the context of the last request; hover for the cache details), and every answer shows what it cost.
+
+The assistant can be wrong. Check what it writes, keep your project under version control, and watch the cost of the model you choose.
 
 ## 6. Expert Mode
 

@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-294",
+  id: "va-295",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.4-ben",
+    eyebrow: "Újdonság a 2.9.5-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>TURBO_CHECK makró</strong>: a <code>.turbo_check</code> megnézi, be van-e kapcsolva az Ultimate turbója, és fut-e már a <code>.turbo_set</code> sebessége (A=1 / <code>BNE</code> igen, <code>BEQ</code> nem).</li><li><strong>Ultimate szoftveres sprite-ok</strong>: új minta: akár 100 multicolor golyó dupla pufferelt bitmapben, 40 MHz-en; <strong>+ / −</strong> golyók, <strong>SPACE</strong> sebesség.</li><li><strong>Ultimate raszteres sprite-színek</strong>: új minta: 8 hardveres sprite, soronként újraírt 4 színnel, golyónként akár 12 szín, 8 MHz-en.</li><li><strong>Sprite szerkesztő</strong>: a színsor és a <strong>Mind</strong> gomb az aktuális frame-et követi.</li></ul>`,
+    body: `<ul><li><strong>AI asszisztens</strong>: chat ablak (csillagos gomb az eszköztáron) a saját Anthropic, OpenAI vagy DeepSeek kulcsoddal: projektet hoz létre, megírja a kódot (minden változás egy elfogadható diff), lefordítja, a beépített C64-en futtatja és megnézi a képernyőt.</li><li><strong>Assetek is</strong>: sprite-ok, karakterkészlet, bitmap, pálya és SID zene a VA szerkesztőinek formátumában.</li><li><strong>Ismeri a nyelveket</strong>: VMA, ACME, UltimateBasic és Oscar64 C a beépített C64 Assembly Expert tudásbázisból.</li><li>Beállítás: <strong>Beállítások → AI</strong>. A chatek mentődnek, mindegyik saját tokenszámlálóval.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.4",
+    eyebrow: "New in 2.9.5",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>TURBO_CHECK macro</strong>: <code>.turbo_check</code> checks that the Ultimate turbo is on and the <code>.turbo_set</code> speed really runs (A=1 / <code>BNE</code> yes, <code>BEQ</code> no).</li><li><strong>Ultimate software sprites</strong>: new sample: up to 100 multicolor balls in a double-buffered bitmap at 40 MHz; <strong>+ / −</strong> balls, <strong>SPACE</strong> speed.</li><li><strong>Ultimate raster sprite colours</strong>: new sample: 8 hardware sprites with 4 colours rewritten on every line, up to 12 colours per ball, at 8 MHz.</li><li><strong>Sprite Editor</strong>: the colour row and the <strong>All</strong> button follow the current frame.</li></ul>`,
+    body: `<ul><li><strong>AI assistant</strong>: a chat window (the sparkle button on the toolbar) using your own Anthropic, OpenAI or DeepSeek key: it creates projects, writes the code (every change a diff you accept), builds, runs it in the built-in C64 and checks the screen.</li><li><strong>Assets too</strong>: sprites, charsets, bitmaps, levels and SID tunes in the formats of VA's editors.</li><li><strong>Knows the languages</strong>: VMA, ACME, UltimateBasic and Oscar64 C from the bundled C64 Assembly Expert knowledge base.</li><li>Set it up in <strong>Settings → AI</strong>. Chats are saved, each with its own token counter.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.4",
+    eyebrow: "Novedad en la 2.9.5",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Macro TURBO_CHECK</strong>: <code>.turbo_check</code> comprueba que el turbo del Ultimate está activo y que la velocidad de <code>.turbo_set</code> ya funciona (A=1 / <code>BNE</code> sí, <code>BEQ</code> no).</li><li><strong>Sprites por software de Ultimate</strong>: nuevo ejemplo: hasta 100 bolas multicolor en un bitmap con doble búfer a 40 MHz; <strong>+ / −</strong> bolas, <strong>ESPACIO</strong> velocidad.</li><li><strong>Colores de sprite por raster de Ultimate</strong>: nuevo ejemplo: 8 sprites de hardware con 4 colores reescritos en cada línea, hasta 12 colores por bola, a 8 MHz.</li><li><strong>Editor de sprites</strong>: la fila de color y el botón <strong>Todos</strong> siguen al fotograma actual.</li></ul>`,
+    body: `<ul><li><strong>Asistente de IA</strong>: una ventana de chat (el botón con destellos de la barra) que usa tu propia clave de Anthropic, OpenAI o DeepSeek: crea proyectos, escribe el código (cada cambio es un diff que aceptas), compila, lo ejecuta en el C64 integrado y revisa la pantalla.</li><li><strong>También recursos</strong>: sprites, juegos de caracteres, bitmaps, niveles y músicas SID en los formatos de los editores de VA.</li><li><strong>Conoce los lenguajes</strong>: VMA, ACME, UltimateBasic y Oscar64 C desde la base de conocimiento C64 Assembly Expert incluida.</li><li>Configúralo en <strong>Ajustes → IA</strong>. Los chats se guardan, cada uno con su contador de tokens.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.4",
+    eyebrow: "Neu in 2.9.5",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>TURBO_CHECK-Makro</strong>: <code>.turbo_check</code> prüft, ob der Ultimate-Turbo an ist und die <code>.turbo_set</code>-Geschwindigkeit schon läuft (A=1 / <code>BNE</code> ja, <code>BEQ</code> nein).</li><li><strong>Ultimate-Software-Sprites</strong>: neues Beispiel: bis zu 100 Multicolor-Bälle in einer doppelt gepufferten Bitmap mit 40 MHz; <strong>+ / −</strong> Bälle, <strong>LEERTASTE</strong> Tempo.</li><li><strong>Ultimate-Raster-Spritefarben</strong>: neues Beispiel: 8 Hardware-Sprites, 4 Farben in jeder Zeile neu gesetzt, bis zu 12 Farben pro Ball, mit 8 MHz.</li><li><strong>Sprite-Editor</strong>: die Farbzeile und die Taste <strong>Alle</strong> folgen dem aktuellen Frame.</li></ul>`,
+    body: `<ul><li><strong>KI-Assistent</strong>: ein Chatfenster (die Funkel-Taste in der Werkzeugleiste) mit deinem eigenen Anthropic-, OpenAI- oder DeepSeek-Schlüssel: legt Projekte an, schreibt den Code (jede Änderung ein Diff, das du annimmst), baut ihn, startet ihn im eingebauten C64 und prüft den Bildschirm.</li><li><strong>Auch Assets</strong>: Sprites, Zeichensätze, Bitmaps, Level und SID-Musik in den Formaten der VA-Editoren.</li><li><strong>Kennt die Sprachen</strong>: VMA, ACME, UltimateBasic und Oscar64 C aus der mitgelieferten C64-Assembly-Expert-Wissensbasis.</li><li>Einrichten unter <strong>Einstellungen → KI</strong>. Chats werden gespeichert, jeder mit eigenem Token-Zähler.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.4",
+    eyebrow: "Nieuw in 2.9.5",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>TURBO_CHECK-macro</strong>: <code>.turbo_check</code> controleert of de Ultimate-turbo aan staat en de <code>.turbo_set</code>-snelheid al draait (A=1 / <code>BNE</code> ja, <code>BEQ</code> nee).</li><li><strong>Ultimate-softwaresprites</strong>: nieuw voorbeeld: tot 100 multicolor-ballen in een dubbel gebufferde bitmap op 40 MHz; <strong>+ / −</strong> ballen, <strong>SPATIE</strong> snelheid.</li><li><strong>Ultimate-rasterspritekleuren</strong>: nieuw voorbeeld: 8 hardwaresprites met 4 kleuren die elke regel opnieuw worden gezet, tot 12 kleuren per bal, op 8 MHz.</li><li><strong>Sprite-editor</strong>: de kleurrij en de knop <strong>Alle</strong> volgen het huidige frame.</li></ul>`,
+    body: `<ul><li><strong>AI-assistent</strong>: een chatvenster (de sterretjesknop in de werkbalk) met je eigen Anthropic-, OpenAI- of DeepSeek-sleutel: maakt projecten, schrijft de code (elke wijziging een diff die je accepteert), bouwt, draait het in de ingebouwde C64 en bekijkt het scherm.</li><li><strong>Ook assets</strong>: sprites, tekensets, bitmaps, levels en SID-muziek in de formaten van de VA-editors.</li><li><strong>Kent de talen</strong>: VMA, ACME, UltimateBasic en Oscar64 C uit de meegeleverde C64 Assembly Expert-kennisbank.</li><li>Instellen via <strong>Instellingen → AI</strong>. Chats worden bewaard, elk met een eigen tokenteller.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.4",
+    eyebrow: "Nowość w 2.9.5",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Makro TURBO_CHECK</strong>: <code>.turbo_check</code> sprawdza, czy turbo Ultimate jest włączone i czy prędkość z <code>.turbo_set</code> już działa (A=1 / <code>BNE</code> tak, <code>BEQ</code> nie).</li><li><strong>Programowe sprite'y Ultimate</strong>: nowy przykład: do 100 kulek multicolor w podwójnie buforowanej bitmapie przy 40 MHz; <strong>+ / −</strong> kulki, <strong>SPACJA</strong> prędkość.</li><li><strong>Kolory sprite'ów z rastra Ultimate</strong>: nowy przykład: 8 sprite'ów sprzętowych, 4 kolory zmieniane w każdej linii, do 12 kolorów na kulkę, przy 8 MHz.</li><li><strong>Edytor sprite'ów</strong>: wiersz koloru i przycisk <strong>Wszystkie</strong> podążają za bieżącą klatką.</li></ul>`,
+    body: `<ul><li><strong>Asystent AI</strong>: okno czatu (przycisk z iskierkami na pasku) z Twoim własnym kluczem Anthropic, OpenAI lub DeepSeek: tworzy projekty, pisze kod (każda zmiana to diff do akceptacji), kompiluje, uruchamia go we wbudowanym C64 i sprawdza ekran.</li><li><strong>Także zasoby</strong>: sprite'y, zestawy znaków, bitmapy, poziomy i muzyka SID w formatach edytorów VA.</li><li><strong>Zna języki</strong>: VMA, ACME, UltimateBasic i Oscar64 C z dołączonej bazy wiedzy C64 Assembly Expert.</li><li>Konfiguracja: <strong>Ustawienia → AI</strong>. Czaty są zapisywane, każdy z własnym licznikiem tokenów.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.4",
+    eyebrow: "Novità nella 2.9.5",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Macro TURBO_CHECK</strong>: <code>.turbo_check</code> verifica che il turbo dell'Ultimate sia attivo e che la velocità di <code>.turbo_set</code> sia già in funzione (A=1 / <code>BNE</code> sì, <code>BEQ</code> no).</li><li><strong>Sprite software Ultimate</strong>: nuovo esempio: fino a 100 palline multicolore in una bitmap a doppio buffer a 40 MHz; <strong>+ / −</strong> palline, <strong>SPAZIO</strong> velocità.</li><li><strong>Colori sprite raster Ultimate</strong>: nuovo esempio: 8 sprite hardware con 4 colori riscritti a ogni riga, fino a 12 colori per pallina, a 8 MHz.</li><li><strong>Editor sprite</strong>: la riga dei colori e il pulsante <strong>Tutti</strong> seguono il frame corrente.</li></ul>`,
+    body: `<ul><li><strong>Assistente AI</strong>: una finestra di chat (il pulsante con le scintille nella barra) con la tua chiave Anthropic, OpenAI o DeepSeek: crea progetti, scrive il codice (ogni modifica è un diff da accettare), compila, lo esegue nel C64 integrato e controlla lo schermo.</li><li><strong>Anche risorse</strong>: sprite, set di caratteri, bitmap, livelli e musiche SID nei formati degli editor di VA.</li><li><strong>Conosce i linguaggi</strong>: VMA, ACME, UltimateBasic e Oscar64 C dalla base di conoscenza C64 Assembly Expert inclusa.</li><li>Si configura in <strong>Impostazioni → IA</strong>. Le chat vengono salvate, ognuna con il suo contatore di token.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
