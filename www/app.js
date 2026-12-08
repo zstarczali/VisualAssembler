@@ -20059,7 +20059,7 @@ function encodeTextMacro(text, charset = "upper") {
   //   $01-$1A → upper charset: nagybetű A-Z  |  lower charset: kisbetű a-z
   //   $41-$5A → upper charset: grafika       |  lower charset: nagybetű A-Z
   const isLower = charset === "lower" || charset === "lowercase";
-  return [...(text || "HELLO C64")].map(char => {
+  return [...(text || "")].map(char => {
     if (char === "\n") return 13;
     const code = char.charCodeAt(0);
     if (code >= 65 && code <= 90) return isLower ? code : code - 64;
@@ -20091,7 +20091,7 @@ function encodePetsciiMacro(text, charset = "upper") {
   // charset: "upper" = $41-$5A (PETSCII nagybetű, C64 alapmód)
   //          "lower" = a lowercase ROM-hoz igazított alphabetikus PETSCII
   const isLower = charset === "lower";
-  return [...(text || "HELLO")].map(char => {
+  return [...(text || "")].map(char => {
     if (char === "\n") return 13;
     const code = char.charCodeAt(0);
     if (code >= 65 && code <= 90) return isLower ? code + 32 : code;      // lower: visual case stays consistent

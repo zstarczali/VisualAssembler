@@ -4888,8 +4888,8 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vma"
-version = "2.6.1"
-source = "git+https://github.com/zstarczali/VMA.git?rev=de070e6500d968ffc6558aca77db814e906b5956#de070e6500d968ffc6558aca77db814e906b5956"
+version = "2.6.2"
+source = "git+https://github.com/zstarczali/VMA.git?rev=b0a74db6abe37a638398a208790db4e6d12c06a2#b0a74db6abe37a638398a208790db4e6d12c06a2"
 dependencies = [
  "embed-resource",
  "regex",
