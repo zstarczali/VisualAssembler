@@ -71,7 +71,7 @@ function asMarkdown(title, lang, text) {
 }
 
 function writeOut(rel, text, stats) {
-  const dst = path.join(out, rel);
+  const dst = path.join(out, path.dirname(rel), safeName(path.basename(rel)));
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.writeFileSync(dst, text);
   stats.files++;
@@ -145,11 +145,18 @@ function wanted(name) {
   return (lower.endsWith(".md") || lower.endsWith(".txt")) && !SKIP_FILES.has(lower);
 }
 
+// The Windows MSI (WiX) only takes file names that fit code page 1252, so "ő" / "ű" and
+// the like become their plain letter ("belső" → "belso").
+function safeName(name) {
+  if (/^[\x20-\x7e\u00a0-\u00ff]*$/.test(name)) return name;
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7e]/g, "_");
+}
+
 function copyTree(from, to, stats) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     if (entry.name.startsWith(".") || entry.name === "__pycache__") continue;
     const src = path.join(from, entry.name);
-    const dst = path.join(to, entry.name);
+    const dst = path.join(to, safeName(entry.name));
     if (entry.isDirectory()) copyTree(src, dst, stats);
     else if (entry.isFile() && wanted(entry.name)) {
       fs.mkdirSync(to, { recursive: true });
