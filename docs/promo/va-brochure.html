@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Visual Assembler Ad</title>
+<title>Visual Assembler Studio Ad</title>
 <style>
 @font-face { font-family: "C64"; src: url("C64_Pro_Mono-STYLE.woff2") format("woff2"); }
+@font-face { font-family: "Pacifico"; src: url("Pacifico-Regular.ttf") format("truetype"); }
+.va-studio { font-family: "Pacifico", cursive; color: #ff7a3d; text-shadow: 0 0 6px rgba(255,122,61,.4); display: inline-block; transform: rotate(-6deg); font-size: 19px; line-height: 1; vertical-align: -2px; margin-left: 4px; }
 :root {
   --paper: #f3e8cf; --ink: #1b1a2e; --red: #d7262b; --orange: #f08a1c;
   --yellow: #f6d321; --green: #2f9e4a; --blue: #2456a8; --c64: #40318d; --c64l: #7869c4;
@@ -44,7 +46,7 @@ body::after { /* paper grain + vignette */
 }
 h1 {
   font-family: Impact, "Arial Black", sans-serif; font-weight: 900;
-  font-size: 104px; line-height: .92; letter-spacing: -1px; text-transform: uppercase;
+  font-size: 96px; line-height: .92; letter-spacing: -1px; text-transform: uppercase;
   margin-top: 22px; color: var(--ink); max-width: 820px;
   text-shadow: 5px 5px 0 var(--yellow), 9px 9px 0 var(--red);
 }
@@ -55,9 +57,9 @@ h1 em { font-style: normal; color: var(--c64); }
 }
 
 /* CRT monitor */
-.hero { display: flex; gap: 40px; align-items: flex-start; margin-top: 40px; }
+.hero { display: flex; gap: 36px; align-items: flex-start; margin-top: 24px; }
 .monitor {
-  width: 560px; flex: none; background: linear-gradient(#d9ccb0, #b9aa88);
+  width: 440px; flex: none; background: linear-gradient(#d9ccb0, #b9aa88);
   border-radius: 22px; padding: 24px 24px 48px; position: relative;
   box-shadow: 10px 12px 0 rgba(27,26,46,.85), inset 0 2px 0 #f6eedb;
   border: 3px solid var(--ink);
@@ -73,9 +75,9 @@ h1 em { font-style: normal; color: var(--c64); }
               radial-gradient(ellipse at 35% 25%, rgba(255,255,255,.14), transparent 55%);
 }
 .monitor .badge {
-  position: absolute; left: 34px; bottom: 16px; font-family: "C64", monospace; font-size: 13px; color: #4b4436;
+  position: absolute; left: 30px; bottom: 16px; font-family: "C64", monospace; font-size: 12px; color: #4b4436;
 }
-.monitor .led { position: absolute; right: 40px; bottom: 20px; width: 14px; height: 14px; border-radius: 50%;
+.monitor .led { position: absolute; right: 22px; bottom: 20px; width: 14px; height: 14px; border-radius: 50%;
   background: #e8312f; box-shadow: 0 0 10px #ff4a3a; border: 2px solid var(--ink); }
 
 .burst {
@@ -90,51 +92,68 @@ h1 em { font-style: normal; color: var(--c64); }
 .burst b { font-family: Impact, sans-serif; font-size: 78px; line-height: .85; color: var(--red); display: block; }
 .burst span { font-family: Impact, sans-serif; font-size: 25px; line-height: 1; display: block; margin-top: 6px; }
 
-.pitch { flex: 1; background: #fffaf0; border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); padding: 20px 22px 18px; margin-top: 34px; }
-.pitch p { font-size: 23px; line-height: 1.32; margin-bottom: 18px; }
+.pitch { flex: 1; background: #fffaf0; border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); padding: 16px 22px 12px; margin-top: 120px; }
+.pitch p { font-size: 21px; line-height: 1.28; margin-bottom: 10px; }
 .pitch p b { font-weight: 700; }
 .ticks { list-style: none; margin-top: 8px; }
-.ticks li { font-family: Impact, sans-serif; font-size: 28px; text-transform: uppercase; padding: 3px 0 3px 44px; position: relative; letter-spacing: .5px; }
+.ticks li { font-family: Impact, sans-serif; font-size: 26px; text-transform: uppercase; padding: 3px 0 3px 44px; position: relative; letter-spacing: .5px; }
 .ticks li::before { content: "✔"; position: absolute; left: 0; top: 1px; color: #fff; background: var(--green);
   width: 32px; height: 32px; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 20px; }
 
 /* feature grid */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 22px; margin-top: 24px; }
 .box {
   background: #fffaf0; border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink);
   padding: 0 0 14px; position: relative;
 }
 .box h3 {
-  font-family: Impact, sans-serif; font-weight: 400; font-size: 27px; text-transform: uppercase;
-  color: #fff; padding: 6px 14px 4px; letter-spacing: .5px; margin-bottom: 10px;
+  font-family: Impact, sans-serif; font-weight: 400; font-size: 25px; text-transform: uppercase;
+  color: #fff; padding: 5px 14px 3px; letter-spacing: .5px; margin-bottom: 8px;
 }
 .box.r h3 { background: var(--red); } .box.o h3 { background: var(--orange); }
 .box.y h3 { background: var(--yellow); color: var(--ink); } .box.g h3 { background: var(--green); }
 .box.b h3 { background: var(--blue); } .box.c h3 { background: var(--c64); }
-.box p { font-size: 19.5px; line-height: 1.3; padding: 0 14px; }
+.box p { font-size: 17.5px; line-height: 1.27; padding: 0 14px; }
 .box code {
-  font-family: Consolas, "Courier New", monospace; font-size: 16px; font-weight: 700; white-space: nowrap;
+  font-family: Consolas, "Courier New", monospace; font-size: 14.5px; font-weight: 700; white-space: nowrap;
   background: #0b140c; color: #7dff8a; padding: 1px 6px; margin: 0 1px;
   text-shadow: 0 0 3px #3dff55, 0 0 7px rgba(61,255,85,.55);
   border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--red);
   background-image: repeating-linear-gradient(0deg, rgba(125,255,138,.07) 0 1px, transparent 1px 3px);
 }
+.box.wide { grid-column: span 2; }
 .box .big { font-family: Impact, sans-serif; font-size: 54px; line-height: 1; color: var(--red); float: right; margin: 0 12px 0 8px; }
+
+/* languages ribbon */
+.langs { margin-top: 24px; display: flex; align-items: stretch; border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); background: #fffaf0; }
+.langs .lbl { background: var(--ink); color: var(--yellow); font-family: "C64", monospace; font-size: 15px; padding: 0 16px; display: flex; align-items: center; line-height: 1.3; }
+.langs .lang { flex: 1; text-align: center; padding: 8px 4px 7px; border-left: 3px solid var(--ink); }
+.langs .lang b { display: block; font-family: Impact, sans-serif; font-weight: 400; font-size: 27px; line-height: 1; text-transform: uppercase; }
+.langs .lang span { display: block; font-size: 14px; margin-top: 3px; color: #4b4436; }
+.langs .lang:nth-child(2) b { color: var(--red); } .langs .lang:nth-child(3) b { color: var(--orange); }
+.langs .lang:nth-child(4) b { color: #b08d00; } .langs .lang:nth-child(5) b { color: var(--green); }
+.langs .lang:nth-child(6) b { color: var(--blue); } .langs .lang:nth-child(7) b { color: var(--c64); }
+/* AI box */
+.chips { display: flex; gap: 10px; padding: 8px 14px 0; flex-wrap: wrap; }
+.chip { font-family: Impact, sans-serif; font-size: 20px; padding: 3px 12px 2px; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--yellow); }
+.chip.c1 { background: #e9c8a8; } .chip.c2 { background: #b8f0d8; } .chip.c3 { background: #b9ccff; }
+.strip.tools { margin-top: 14px; border-top: 0; font-size: 13px; padding: 10px 26px; background: var(--c64); }
+.strip.tools span + span::before { color: var(--yellow); }
 
 /* bottom */
 .strip {
-  margin-top: 36px; background: var(--ink); color: var(--paper);
+  margin-top: 26px; background: var(--ink); color: var(--paper);
   display: flex; justify-content: space-between; align-items: center; padding: 14px 26px;
   font-family: "C64", monospace; font-size: 14px; letter-spacing: 0; white-space: nowrap;
   border-top: 6px solid var(--yellow); border-bottom: 6px solid var(--red);
 }
 .strip span + span::before { content: "★"; font-family: Arial, sans-serif; font-size: 20px; color: var(--red); margin-right: 18px; }
 .strip span b { color: var(--yellow); font-weight: normal; }
-.footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 34px; }
+.footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; }
 .coupon {
   border: 3px dashed var(--ink); padding: 14px 20px; background: #fffaf0; width: 560px; transform: rotate(-1deg);
 }
-.coupon h4 { font-family: Impact, sans-serif; font-weight: 400; font-size: 30px; text-transform: uppercase; }
+.coupon h4 { font-family: Impact, sans-serif; font-weight: 400; font-size: 28px; text-transform: uppercase; }
 .coupon p { font-size: 19px; margin-top: 4px; }
 .coupon .url { font-family: "C64", monospace; font-size: 30px; color: var(--c64); margin-top: 8px; }
 .ready { font-family: "C64", monospace; font-size: 18px; color: var(--c64); text-align: right; line-height: 1.5; }
@@ -200,70 +219,88 @@ h1 em { font-style: normal; color: var(--c64); }
     <text x="200" y="178" font-size="50" fill="url(#gold)" stroke="#fff6c8" stroke-width="1" letter-spacing="3">ASSEMBLER</text>
   </g>
   <text x="205" y="222" text-anchor="middle" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="40" fill="#5ef2ff" stroke="#0b0420" stroke-width="4" paint-order="stroke" filter="url(#glow)" transform="rotate(-6 205 222)">Commodore 64</text>
+  <text x="300" y="262" text-anchor="middle" font-family="Pacifico, cursive" font-size="40" fill="#ff7a3d" stroke="#0b0420" stroke-width="5" paint-order="stroke" filter="url(#glow)" transform="rotate(-6 300 262)">Studio</text>
   <g fill="#fff"><path d="M300 92 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" opacity=".95"/><path d="M92 160 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" opacity=".85"/></g>
-</svg>
-</div>
-      <div class="badge">VISUAL ASSEMBLER 2.8.2</div>
+</svg></div>
+      <div class="badge">VISUAL ASSEMBLER <span class="va-studio">Studio</span> 2.9.5</div>
       <div class="led"></div>
     </div>
     <div class="pitch">
-      <p>The complete <b>C64 development studio</b> on your desktop: assembler, emulator, debugger, SID tracker and graphics editors &mdash; all in one box.</p>
+      <p><b>Visual Assembler</b> <span class="va-studio" style="font-size:24px">Studio</span> &mdash; the complete C64 development studio on your desktop: six ways to code, an <b>AI assistant</b>, emulator, debugger, SID tracker and graphics editors &mdash; all in one box.</p>
       <ul class="ticks">
-        <li>Block &amp; Expert mode</li>
+        <li>AI that builds &amp; tests</li>
         <li>Built-in C64 + debugger</li>
         <li>Runs on real hardware</li>
-        <li>7 languages, 13 themes</li>
+        <li>7 languages, 14 themes</li>
       </ul>
     </div>
   </div>
 
+  <div class="langs">
+    <div class="lbl">WRITE IN<br>ANY OF:</div>
+    <div class="lang"><b>Blocks</b><span>drag &amp; drop 6502</span></div>
+    <div class="lang"><b>VMA</b><span>70+ macros</span></div>
+    <div class="lang"><b>ACME</b><span>built in</span></div>
+    <div class="lang"><b>KickAss</b><span>compatible + import</span></div>
+    <div class="lang"><b>UltimateBasic</b><span>compiled BASIC</span></div>
+    <div class="lang"><b>C</b><span>Oscar64 built in</span></div>
+  </div>
+
   <div class="grid">
-    <div class="box r">
-      <h3>Ultimate 64 Ready</h3>
-      <p>Set the <b>U64 colour palette</b> right from code: <code>.u64_palette</code>. Run directly on your C64 Ultimate via REST, or on the UE2 emulator with full debugging.</p>
-    </div>
-    <div class="box o">
-      <h3>Turbo &amp; REU</h3>
-      <p>Go <b>1&ndash;64 MHz</b> with turbo macros, detect the SuperCPU, and move data at DMA speed: <code>REU_STASH</code> <code>REU_FETCH</code> <code>REU_SWAP</code>.</p>
+    <div class="box wide c">
+      <h3>&#10022; AI Assistant &mdash; your C64 co-pilot</h3>
+      <p>Say what you want: it creates the project, writes the code, <b>builds it, runs it in the built-in C64 and checks the screen</b> &mdash; then fixes what it finds. Sprites, charsets, bitmaps, levels and SID tunes too. Every change is a diff <b>you approve</b>. It knows VMA, ACME, UltimateBasic and C from a bundled C64 knowledge base.</p>
+      <div class="chips"><span class="chip c1">CLAUDE</span><span class="chip c2">GPT</span><span class="chip c3">DEEPSEEK</span><span class="chip">YOUR OWN KEY</span></div>
     </div>
     <div class="box y">
-      <h3>Powered by VMA</h3>
-      <p><span class="big">70+</span>The <b>Visual Macro Assembler</b>: sprites, joystick, SID player, Koala, scrolling levels, loops, IF/ELSE, <code>.assert</code> &mdash; plus your own macros. Also a standalone <b>CLI</b> and a <b>VS Code</b> extension.</p>
+      <h3>Blocks to Assembly</h3>
+      <p><span class="big">70+</span>Drag instruction blocks or type in Expert mode &mdash; the <b>VMA</b> macros do sprites, joystick, SID, Koala, levels, loops, <code>.if</code>, <code>.assert</code>. CLI and <b>VS Code</b> extension too.</p>
     </div>
     <div class="box g">
       <h3>ACME &amp; KickAss</h3>
-      <p>Native <b>ACME mode</b>, a built-in <b>KickAssembler-compatible</b> compiler, and one-click import of whole Kick projects &mdash; byte-identical output.</p>
+      <p>Bundled <b>ACME 0.97</b>, a built-in <b>KickAssembler-compatible</b> compiler (R65) and one-click import of whole Kick projects &mdash; byte-identical output.</p>
+    </div>
+    <div class="box r">
+      <h3>UltimateBasic</h3>
+      <p>A compiled, QBasic-style BASIC: sprites, IRQs, tunes, scrolling maps, inline <code>asm { }</code> &mdash; with <b>source-level debugging</b>.</p>
     </div>
     <div class="box b">
-      <h3>SID Tracker</h3>
-      <p>3- or 6-voice (dual SID) tracker with <b>reSID</b> sound, MIDI recording, .sid import, PSID export &mdash; plus a SID Player with the full HVSC collection.</p>
+      <h3>C with Oscar64</h3>
+      <p>The <b>Oscar64</b> C compiler built in: completion, cycle gutter, line stepping, <b>variables and call stack</b> in the debugger.</p>
+    </div>
+    <div class="box o">
+      <h3>SID Studio</h3>
+      <p>3/6-voice tracker with <b>reSID</b>, MIDI in &amp; Learn, <code>.sid</code> / <code>.mid</code> import, PSID export &mdash; plus a player with the whole <b>HVSC</b>.</p>
     </div>
     <div class="box c">
       <h3>Pixel Workshop</h3>
-      <p>Sprite, character, charset canvas, hi-res &amp; multicolor bitmap, map and <b>level editor</b> &mdash; export to code with one click.</p>
+      <p>Sprite, character, charset canvas, hi-res &amp; <b>Koala</b>, map and <b>level editor</b>, PETSCII directory art &mdash; to code in one click.</p>
     </div>
     <div class="box b">
       <h3>Debug Like a Pro</h3>
-      <p>Built-in VICE C64 with breakpoints and stepping, VICE remote monitor with <b>hot reload</b>, live watches and a cycle profiler.</p>
+      <p>Built-in <b>VICE</b> C64 with breakpoints and stepping, remote monitor with <b>hot reload</b>, live watches, cycle profiler.</p>
     </div>
     <div class="box r">
-      <h3>Know Every Cycle</h3>
-      <p>Cycle counts per line, page-cross warnings, peephole optimisation hints, zero-page and memory maps &mdash; while you type.</p>
+      <h3>Ultimate &amp; Turbo</h3>
+      <p>Run on a <b>C64 Ultimate</b> or the UE2 emulator, U64 palettes, turbo <b>1&ndash;64 MHz</b>, REU DMA, SuperCPU, Kung Fu Flash 2.</p>
     </div>
     <div class="box g">
       <h3>Ship It!</h3>
-      <p>PRG, <b>D64</b> disk images, <b>CRT</b> cartridges, Exomizer packing, Kung Fu Flash 2 &mdash; and a D64 editor down to the sector.</p>
+      <p>PRG, <b>D64 / D71 / D81</b> with a sector-level disk editor, <b>CRT</b> cartridges, Exomizer packing. Cycle counts and lint as you type.</p>
+    </div>
+    <div class="box y">
+      <h3>Toolbox</h3>
+      <p>Number converter, table &amp; curve generators, memory &amp; zero-page map, char ROM, palette editor, VICE monitor &mdash; and <b>Git</b> version control.</p>
     </div>
   </div>
 
   <div class="strip">
-    <span><b>ULTIMATEBASIC</b></span>
-    <span><b>GIT</b> BUILT IN</span>
-    <span><b>90</b> SAMPLES</span>
-    <span><b>TUTORIALS</b></span>
-    <span><b>12</b> TEMPLATES</span>
+    <span><b>MIT</b> OPEN SOURCE</span>
+    <span><b>6</b> WAYS TO CODE</span>
+    <span><b>43</b> SAMPLES</span>
+    <span><b>21</b> TUTORIALS</span>
+    <span><b>22</b> TEMPLATES</span>
   </div>
-
   <div class="footer">
     <div class="coupon">
       <h4>&#9986; Get your copy today &mdash; it's free!</h4>
@@ -277,6 +314,6 @@ h1 em { font-style: normal; color: var(--c64); }
     </div>
   </div>
 </div>
-<div class="fine">Commodore 64, Ultimate 64 and C64 Ultimate are trademarks of their respective owners. Visual Assembler is free software under the MIT.</div>
+<div class="fine">Commodore 64, Ultimate 64 and C64 Ultimate are trademarks of their respective owners. Visual Assembler Studio is free, open-source software under the MIT license.</div>
 </body>
 </html>
