@@ -22089,9 +22089,14 @@ async function _vcProjectApply(ctx, files, label) {
 }
 
 // Git: a projekt fájljai egy adott revízióban (a repó gyökeréhez relatív úttal), a projektmappához relatív kulcsokkal
+// A gyökér a cwd-ből felfelé lépve (--show-cdup), nem a --show-toplevel feloldott útja: symlinkes
+// mappában (macOS /var → /private/var) az más alakú lenne, mint a fülök útja.
 async function _vcGitRoot(cwd) {
-  const res = await _vcGit(["rev-parse", "--show-toplevel"], cwd);
-  return res.ok ? res.stdout.trim().replace(/\\/g, "/") : "";
+  const res = await _vcGit(["rev-parse", "--show-cdup"], cwd);
+  if (!res.ok) return "";
+  const up = res.stdout.trim().replace(/\\/g, "/").split("/").filter(Boolean).length;
+  const parts = String(cwd).replace(/\\/g, "/").replace(/\/+$/, "").split("/");
+  return parts.slice(0, Math.max(1, parts.length - up)).join("/") || "/";
 }
 async function _vcGitProjectFiles(ctx, rev, root, relPaths) {
   const files = {};

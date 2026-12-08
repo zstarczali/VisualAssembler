@@ -10,7 +10,8 @@ const { spawnSync } = require("node:child_process");
 const appJs = fs.readFileSync(path.join(__dirname, "..", "www", "app.js"), "utf8");
 const start = appJs.indexOf("function _vcTabsUnder(");
 const end = appJs.indexOf("async function _vcGitCheckout(", start);
-const section = appJs.slice(start, end);
+const rootStart = appJs.indexOf("async function _vcGitRoot(");
+const section = appJs.slice(start, end) + appJs.slice(rootStart, appJs.indexOf("\n}\n", rootStart) + 3);
 
 const hasGit = spawnSync("git", ["--version"]).status === 0;
 
@@ -58,10 +59,6 @@ function load(dir, { answers = [], editorText = null } = {}) {
     _vcGit: async (args, cwd) => {
       const res = spawnSync("git", args, { cwd, encoding: "utf8" });
       return { ok: res.status === 0, code: res.status, stdout: res.stdout || "", stderr: res.stderr || "" };
-    },
-    _vcGitRoot: async (cwd) => {
-      const res = spawnSync("git", ["rev-parse", "--show-toplevel"], { cwd, encoding: "utf8" });
-      return res.status === 0 ? res.stdout.trim() : "";
     },
     _getActiveTab: () => tab,
     _tabActivate: () => {},
@@ -190,4 +187,15 @@ test("file actions: stage, unstage, discard and delete untracked", { skip: !hasG
   assert.equal(fs.readFileSync(`${dir}/main.asm`, "utf8"), "lda #$01\n");
   await click("discard", "new file.asm", "??");
   assert.equal(fs.existsSync(`${dir}/new file.asm`), false);
+});
+
+test("the repo root keeps the path form of a symlinked folder", { skip: !hasGit }, async () => {
+  const dir = makeRepo();
+  fs.mkdirSync(`${dir}/src`);
+  const link = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "va-vc-link-")), "proj").replace(/\\/g, "/");
+  try { fs.symlinkSync(dir, link, "dir"); } catch (_) { return; }
+  const { context } = load(dir);
+  assert.equal(await context._vcGitRoot(`${link}/src`), link);
+  assert.equal(await context._vcGitRoot(link), link);
+  assert.equal(await context._vcGitRoot(os.tmpdir()), "");
 });

@@ -173,6 +173,30 @@ pub(crate) fn parse_oscar64_diagnostic(line: &str) -> Option<serde_json::Value> 
     None
 }
 
+/// Oscar64 writes resolved paths (macOS: /var/… → /private/var/…) into the .dbj, the listing and its
+/// messages; VA compares them with the paths it gave. (resolved dir, given dir) for the folders that differ.
+fn symlinked_dirs(dirs: &[PathBuf]) -> Vec<(String, String)> {
+    if cfg!(windows) {
+        return Vec::new(); // canonicalize gives \\?\ paths there, and the compiler keeps the given form
+    }
+    let mut pairs: Vec<(String, String)> = Vec::new();
+    for d in dirs {
+        let Ok(real) = fs::canonicalize(d) else { continue };
+        let real = real.to_string_lossy().trim_end_matches('/').to_string();
+        let given = d.to_string_lossy().trim_end_matches('/').to_string();
+        if !real.is_empty() && real != given && !pairs.iter().any(|(r, _)| *r == real) {
+            pairs.push((real, given));
+        }
+    }
+    // the longest first, so a nested folder is not cut by its parent
+    pairs.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    pairs
+}
+
+fn logical_paths(text: String, pairs: &[(String, String)]) -> String {
+    pairs.iter().fold(text, |t, (real, given)| t.replace(&format!("{real}/"), &format!("{given}/")))
+}
+
 #[tauri::command]
 pub async fn build_oscar64_prg(app: AppHandle, payload: Oscar64BuildPayload) -> serde_json::Value {
     let cfg = read_config(&app);
@@ -219,8 +243,10 @@ pub async fn build_oscar64_prg(app: AppHandle, payload: Oscar64BuildPayload) -> 
     if payload.debug.unwrap_or(true) {
         command.arg("-g");
     }
-    for dir in payload.include_dirs.unwrap_or_default().iter().filter(|d| !d.trim().is_empty()) {
-        command.arg(format!("-i={}", dir.trim()));
+    let include_dirs: Vec<String> =
+        payload.include_dirs.unwrap_or_default().iter().map(|d| d.trim().to_string()).filter(|d| !d.is_empty()).collect();
+    for dir in &include_dirs {
+        command.arg(format!("-i={dir}"));
     }
     for define in payload.defines.unwrap_or_default().iter().filter(|d| !d.trim().is_empty()) {
         command.arg(format!("-d{}", define.trim()));
@@ -234,10 +260,16 @@ pub async fn build_oscar64_prg(app: AppHandle, payload: Oscar64BuildPayload) -> 
         Ok(result) => result,
         Err(e) => return serde_json::json!({ "ok": false, "error": format!("oscar64: {e}"), "compiler": compiler }),
     };
-    let stdout = String::from_utf8_lossy(&result.stdout).to_string();
-    let stderr = String::from_utf8_lossy(&result.stderr).to_string();
+    let mut dirs: Vec<PathBuf> = source_file.parent().map(Path::to_path_buf).into_iter().collect();
+    dirs.extend(include_dirs.iter().map(|d| {
+        let p = PathBuf::from(d);
+        if p.is_absolute() { p } else { source_file.parent().map(|s| s.join(&p)).unwrap_or(p) }
+    }));
+    let pairs = symlinked_dirs(&dirs);
+    let stdout = logical_paths(String::from_utf8_lossy(&result.stdout).to_string(), &pairs);
+    let stderr = logical_paths(String::from_utf8_lossy(&result.stderr).to_string(), &pairs);
     let diagnostics: Vec<serde_json::Value> = stderr.lines().chain(stdout.lines()).filter_map(parse_oscar64_diagnostic).collect();
-    let side = |ext: &str| fs::read_to_string(output.with_extension(ext)).unwrap_or_default();
+    let side = |ext: &str| logical_paths(fs::read_to_string(output.with_extension(ext)).unwrap_or_default(), &pairs);
     let bytes = if result.status.success() { fs::read(&output).ok() } else { None };
     let ok = bytes.as_ref().is_some_and(|b| b.len() > 2);
     serde_json::json!({
@@ -384,7 +416,26 @@ pub async fn oscar_choose_file(app: AppHandle, initial_dir: Option<String>, save
 
 #[cfg(test)]
 mod tests {
-    use super::{first_version, parse_oscar64_diagnostic};
+    #[cfg(unix)]
+    #[test]
+    fn symlinked_folders_keep_the_given_path_form() {
+        let base = std::env::temp_dir().join(format!("va-osc-link-{}", std::process::id()));
+        let real = base.join("real");
+        let link = base.join("link");
+        fs::create_dir_all(&real).unwrap();
+        let _ = fs::remove_file(&link);
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        let pairs = symlinked_dirs(&[link.clone(), real.clone()]);
+        let real_s = fs::canonicalize(&real).unwrap().to_string_lossy().to_string();
+        let link_s = link.to_string_lossy().to_string();
+        assert_eq!(pairs.iter().find(|(r, _)| *r == real_s).map(|(_, g)| g.as_str()), Some(link_s.as_str()));
+        let text = format!("{{\"source\": \"{real_s}/main.c\"}}");
+        assert!(logical_paths(text, &pairs[..1]).contains(&format!("{link_s}/main.c")));
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    use super::{first_version, logical_paths, parse_oscar64_diagnostic, symlinked_dirs};
+    use std::fs;
 
     #[test]
     fn finds_the_version_in_tool_output() {

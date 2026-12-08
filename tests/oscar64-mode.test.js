@@ -102,7 +102,9 @@ test("listing marks addresses, mnemonics and source lines", () => {
 const oscar = path.join(__dirname, "..", "tools", "oscar64", "bin", process.platform === "win32" ? "oscar64.exe" : "oscar64");
 test("a real Oscar64 build maps back to its C lines", { skip: !fs.existsSync(oscar) && "no bundled oscar64" }, () => {
   const { dbj, cycles } = load();
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "va-osc-"));
+  // the compiler writes resolved paths (macOS /var → /private/var); the app's build maps them back in Rust
+  // (symlinked_dirs), this test calls the compiler directly
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "va-osc-")));
   const src = path.join(dir, "main.c");
   fs.mkdirSync(path.join(dir, "out")); // oscar64 writes nothing into a missing folder
   fs.writeFileSync(src, "#include <c64/vic.h>\n\nint main(void)\n{\n    vic.color_border = 0;\n    return 0;\n}\n");
