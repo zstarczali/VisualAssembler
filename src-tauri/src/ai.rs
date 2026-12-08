@@ -1,5 +1,6 @@
 //! AI assistant: one model turn per call (the agent loop runs in the frontend, where the VA tools live).
-//! Providers: Anthropic (Messages API) and OpenAI-compatible Chat Completions (OpenAI, DeepSeek).
+//! Providers: Anthropic (Messages API), OpenAI (Responses API: reasoning models take function tools
+//! only there, and the pro / codex models exist only there) and DeepSeek (Chat Completions).
 //! The keys stay in the config (`cfg["ai"]["keys"]`); the frontend only learns whether one is set.
 //!
 //! Internal message format (from / to the frontend):
@@ -155,7 +156,8 @@ pub fn ai_set_key(app: AppHandle, provider: String, key: String) -> Value {
 fn http_client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(20))
-        .read_timeout(Duration::from_secs(300))
+        // a pro model can reason for minutes without sending anything
+        .read_timeout(Duration::from_secs(900))
         .build()
         .map_err(|e| e.to_string())
 }
@@ -203,17 +205,63 @@ pub async fn ai_list_models(app: AppHandle, provider: String, key: Option<String
         return Ok(ids);
     }
     if p == "openai" {
-        // chat models only (no embeddings, audio, images, moderation)
-        ids.retain(|id| {
-            let id = id.as_str();
-            (id.starts_with("gpt-") || id.starts_with('o'))
-                && !["embedding", "audio", "tts", "whisper", "image", "realtime", "transcribe", "moderation", "search"]
-                    .iter()
-                    .any(|w| id.contains(w))
-        });
+        ids.retain(|id| openai_agent_model(id));
         ids.sort_by(|a, b| b.cmp(a));
     }
+    let bad = unusable_models(&ai, p);
+    ids.retain(|id| !bad.contains(id));
     Ok(ids)
+}
+
+/// An OpenAI model the agent can drive: text in and out with function tools on the Responses API.
+/// Left out: the non-text models, the completions-only ones (instruct, davinci, babbage), the ones
+/// without function tools (chatgpt-*, o1-mini / o1-preview, search, deep research, computer use)
+/// and the old ones whose context (gpt-3.5, gpt-4 8k) the system prompt and the tools do not fit in.
+fn openai_agent_model(id: &str) -> bool {
+    let chat = id.starts_with("gpt-") || id.starts_with("codex") || (id.starts_with('o') && id[1..].starts_with(|c: char| c.is_ascii_digit()));
+    let excluded = [
+        "embedding", "audio", "tts", "whisper", "image", "dall-e", "realtime", "transcribe", "diarize", "moderation", "search",
+        "instruct", "davinci", "babbage", "computer-use", "deep-research", "o1-mini", "o1-preview", "gpt-3.5",
+    ];
+    let old_gpt4 = id == "gpt-4" || id.starts_with("gpt-4-0") || id.starts_with("gpt-4-32k");
+    chat && !old_gpt4 && !excluded.iter().any(|w| id.contains(w))
+}
+
+/// The models that failed for good in a chat (not a chat model, no function tools …), per provider.
+fn unusable_models(ai: &Value, provider: &str) -> Vec<String> {
+    ai["unusableModels"][provider].as_array().into_iter().flatten().filter_map(|m| m.as_str().map(str::to_string)).collect()
+}
+
+/// An error that says the model itself cannot do this (and never will), not a passing one.
+fn model_unusable_error(error: &str) -> bool {
+    let e = error.to_lowercase();
+    let status_ok = e.starts_with("http 400") || e.starts_with("http 404");
+    let about_model = ["not a chat model", "not supported", "does not support", "does not exist", "do not have access", "unsupported model"]
+        .iter()
+        .any(|w| e.contains(w));
+    // an input the model refuses (an image, a too large limit) is not the model's fault for every request
+    let about_input = ["image", "max_tokens", "max_output", "context", "too long", "rate limit"].iter().any(|w| e.contains(w));
+    status_ok && about_model && !about_input
+}
+
+fn remember_unusable(app: &AppHandle, provider: &str, model: &str) {
+    let mut cfg = read_config(app);
+    let mut ai = ai_cfg(&cfg);
+    let mut list = unusable_models(&ai, provider);
+    if list.iter().any(|m| m == model) {
+        return;
+    }
+    list.push(model.to_string());
+    if !ai["unusableModels"].is_object() {
+        ai["unusableModels"] = json!({});
+    }
+    ai["unusableModels"][provider] = json!(list);
+    // the stored choice goes back to the default model
+    if ai["models"][provider].as_str() == Some(model) {
+        ai["models"][provider] = json!("");
+    }
+    cfg["ai"] = ai;
+    write_config(app, &cfg);
 }
 
 // ── image generation (OpenAI) ────────────────────────────────────────────────
@@ -389,6 +437,8 @@ pub async fn ai_chat(app: AppHandle, request: Value) -> Value {
     clear_cancel(&id);
     let result = if provider == "anthropic" {
         anthropic_turn(&app, &turn, &request).await
+    } else if provider == "openai" {
+        responses_turn(&app, &turn, &request).await
     } else {
         openai_turn(&app, &turn, &request).await
     };
@@ -399,7 +449,14 @@ pub async fn ai_chat(app: AppHandle, request: Value) -> Value {
             v["provider"] = json!(provider);
             v
         }
-        Err(e) => json!({ "ok": false, "error": e, "provider": provider }),
+        Err(e) => {
+            let mut v = json!({ "ok": false, "error": e, "provider": provider });
+            if model_unusable_error(&e) {
+                remember_unusable(&app, provider, &turn.model);
+                v["unusableModel"] = json!(turn.model);
+            }
+            v
+        }
     }
 }
 
@@ -889,6 +946,194 @@ async fn openai_turn(app: &AppHandle, turn: &Turn, request: &Value) -> Result<Va
     Ok(json!({ "model": model, "content": content, "raw": raw, "stopReason": stop, "usage": usage }))
 }
 
+// ── OpenAI Responses API ─────────────────────────────────────────────────────
+
+fn data_url(b: &Value) -> String {
+    format!("data:{};base64,{}", b["media_type"].as_str().unwrap_or("image/png"), b["data"].as_str().unwrap_or(""))
+}
+
+/// The conversation as Responses input items. An OpenAI assistant message whose `raw` is the
+/// item list of an earlier response (reasoning with encrypted content, message, function calls)
+/// is replayed; anything else is rebuilt from `content`.
+fn responses_input(messages: &[Value]) -> Vec<Value> {
+    let mut out = Vec::new();
+    for m in messages {
+        let blocks = m["content"].as_array().cloned().unwrap_or_default();
+        if m["role"] == "assistant" {
+            if m["provider"] == "openai" {
+                if let Some(items) = m["raw"].as_array() {
+                    for it in items {
+                        let mut it = it.clone();
+                        // with store = false only the reasoning items may carry their id
+                        if it["type"] != "reasoning" {
+                            if let Some(o) = it.as_object_mut() {
+                                o.remove("id");
+                                o.remove("status");
+                            }
+                        }
+                        out.push(it);
+                    }
+                    continue;
+                }
+            }
+            let text: String = blocks.iter().filter(|b| b["type"] == "text").filter_map(|b| b["text"].as_str()).collect::<Vec<_>>().join("\n");
+            if !text.is_empty() {
+                out.push(json!({ "role": "assistant", "content": text }));
+            }
+            for b in blocks.iter().filter(|b| b["type"] == "tool_use") {
+                out.push(json!({ "type": "function_call", "call_id": b["id"], "name": b["name"], "arguments": b["input"].to_string() }));
+            }
+            continue;
+        }
+        let mut parts: Vec<Value> = Vec::new();
+        for b in &blocks {
+            match b["type"].as_str().unwrap_or("") {
+                "tool_result" => {
+                    out.push(json!({ "type": "function_call_output", "call_id": b["tool_use_id"], "output": b["content"].as_str().unwrap_or("") }));
+                    for img in b["images"].as_array().into_iter().flatten() {
+                        parts.push(json!({ "type": "input_image", "image_url": data_url(img) }));
+                    }
+                }
+                "text" => parts.push(json!({ "type": "input_text", "text": b["text"] })),
+                "image" => parts.push(json!({ "type": "input_image", "image_url": data_url(b) })),
+                _ => {}
+            }
+        }
+        if !parts.is_empty() {
+            out.push(json!({ "role": "user", "content": parts }));
+        }
+    }
+    out
+}
+
+fn responses_effort(effort: &str) -> &str {
+    match effort {
+        "max" => "xhigh",
+        e => e,
+    }
+}
+
+fn responses_body(turn: &Turn, request: &Value, reasoning: bool) -> Value {
+    let tools: Vec<Value> = request["tools"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|t| json!({ "type": "function", "name": t["name"], "description": t["description"], "parameters": t["input_schema"] }))
+        .collect();
+    let mut body = json!({
+        "model": turn.model,
+        "instructions": request["system"].as_str().unwrap_or(""),
+        "input": responses_input(request["messages"].as_array().map(Vec::as_slice).unwrap_or(&[])),
+        "stream": true,
+        "store": false,
+    });
+    if !tools.is_empty() {
+        body["tools"] = json!(tools);
+    }
+    if turn.max_out > 0 {
+        body["max_output_tokens"] = json!(turn.max_out);
+    }
+    if reasoning {
+        let mut r = json!({ "summary": "auto" });
+        if !turn.effort.is_empty() {
+            r["effort"] = json!(responses_effort(&turn.effort));
+        }
+        body["reasoning"] = r;
+        body["include"] = json!(["reasoning.encrypted_content"]);
+    }
+    body
+}
+
+async fn responses_turn(app: &AppHandle, turn: &Turn, request: &Value) -> Result<Value, String> {
+    let url = format!("{}/responses", turn.base);
+    let resp = match post_stream(turn, &url, &responses_body(turn, request, true), &[]).await {
+        Ok(r) => r,
+        // a model without reasoning (gpt-4o …) or without this effort: again with the model's defaults
+        Err((400, e)) if e.to_lowercase().contains("reasoning") => {
+            post_stream(turn, &url, &responses_body(turn, request, false), &[]).await.map_err(|(_, e)| e)?
+        }
+        Err((_, e)) => return Err(e),
+    };
+
+    let mut items: Vec<Value> = Vec::new();
+    let mut model = turn.model.clone();
+    let mut usage = json!({ "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 });
+    let mut incomplete = String::new();
+    read_sse(turn, resp, |data| {
+        let Ok(ev) = serde_json::from_str::<Value>(data) else { return Ok(true) };
+        match ev["type"].as_str().unwrap_or("") {
+            "response.output_text.delta" => emit(app, &turn.id, "text", ev["delta"].as_str().unwrap_or("")),
+            "response.reasoning_summary_text.delta" => emit(app, &turn.id, "thinking", ev["delta"].as_str().unwrap_or("")),
+            "response.reasoning_summary_part.done" => emit(app, &turn.id, "thinking", "\n\n"),
+            "response.output_item.added" if ev["item"]["type"] == "function_call" => {
+                emit(app, &turn.id, "tool", ev["item"]["name"].as_str().unwrap_or(""))
+            }
+            "response.output_item.done" => items.push(ev["item"].clone()),
+            "response.completed" | "response.incomplete" => {
+                let r = &ev["response"];
+                if let Some(m) = r["model"].as_str() {
+                    model = m.to_string();
+                }
+                let u = &r["usage"];
+                let cached = u["input_tokens_details"]["cached_tokens"].as_u64().unwrap_or(0);
+                usage["input"] = json!(u["input_tokens"].as_u64().unwrap_or(0).saturating_sub(cached));
+                usage["cacheRead"] = json!(cached);
+                usage["output"] = json!(u["output_tokens"].as_u64().unwrap_or(0));
+                if let Some(why) = r["incomplete_details"]["reason"].as_str() {
+                    incomplete = why.to_string();
+                }
+                return Ok(false);
+            }
+            "response.failed" => {
+                return Err(ev["response"]["error"]["message"].as_str().unwrap_or("response failed").to_string());
+            }
+            "error" => {
+                return Err(ev["message"].as_str().or(ev["error"]["message"].as_str()).unwrap_or("error").to_string());
+            }
+            _ => {}
+        }
+        Ok(true)
+    })
+    .await?;
+
+    let mut content = Vec::new();
+    let mut calls = 0;
+    for it in &items {
+        match it["type"].as_str().unwrap_or("") {
+            "reasoning" => {
+                let s: Vec<&str> = it["summary"].as_array().into_iter().flatten().filter_map(|p| p["text"].as_str()).collect();
+                if !s.is_empty() {
+                    content.push(json!({ "type": "thinking", "text": s.join("\n\n") }));
+                }
+            }
+            "message" => {
+                let s: String = it["content"].as_array().into_iter().flatten().filter_map(|p| p["text"].as_str().or(p["refusal"].as_str())).collect();
+                if !s.is_empty() {
+                    content.push(json!({ "type": "text", "text": s }));
+                }
+            }
+            "function_call" => {
+                calls += 1;
+                let args = it["arguments"].as_str().unwrap_or("");
+                let parsed = if args.trim().is_empty() { Some(json!({})) } else { serde_json::from_str::<Value>(args).ok().filter(Value::is_object) };
+                let mut t = json!({ "type": "tool_use", "id": it["call_id"], "name": it["name"], "input": parsed.clone().unwrap_or(json!({})) });
+                if parsed.is_none() {
+                    t["invalid"] = json!(true);
+                }
+                content.push(t);
+            }
+            _ => {}
+        }
+    }
+    let stop = match incomplete.as_str() {
+        "max_output_tokens" => "max_tokens",
+        "content_filter" => "refusal",
+        _ if calls > 0 => "tool_use",
+        _ => "end_turn",
+    };
+    Ok(json!({ "model": model, "content": content, "raw": items, "stopReason": stop, "usage": usage }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -943,5 +1188,57 @@ mod tests {
         // DeepSeek has no vision: the image is left out
         let d = openai_messages("deepseek", "sys", c["messages"].as_array().unwrap());
         assert_eq!(d.len(), 4);
+    }
+
+    #[test]
+    fn responses_body_uses_items_and_function_calls() {
+        let b = responses_body(&turn("openai", "gpt-5.5-pro"), &convo(), true);
+        assert_eq!(b["instructions"], "sys");
+        assert_eq!(b["store"], false);
+        assert_eq!(b["reasoning"]["effort"], "high");
+        assert_eq!(b["tools"][0]["name"], "read_file");
+        let i = &b["input"];
+        assert_eq!(i[0]["content"][0]["type"], "input_text");
+        assert_eq!(i[1]["role"], "assistant");
+        assert_eq!(i[2]["type"], "function_call");
+        assert_eq!(i[2]["arguments"], "{\"path\":\"a\"}");
+        assert_eq!(i[3]["type"], "function_call_output");
+        assert_eq!(i[3]["call_id"], "c1");
+        assert_eq!(i[4]["content"][0]["type"], "input_image");
+        assert!(responses_body(&turn("openai", "gpt-4o"), &convo(), false).get("reasoning").is_none());
+    }
+
+    #[test]
+    fn responses_replays_its_own_items_without_ids() {
+        let mut c = convo();
+        c["messages"][1]["provider"] = json!("openai");
+        c["messages"][1]["raw"] = json!([
+            { "type": "reasoning", "id": "rs_1", "encrypted_content": "e", "summary": [] },
+            { "type": "function_call", "id": "fc_1", "call_id": "c1", "name": "read_file", "arguments": "{}", "status": "completed" }
+        ]);
+        let i = responses_input(c["messages"].as_array().unwrap());
+        assert_eq!(i[1]["id"], "rs_1");
+        assert!(i[2].get("id").is_none() && i[2].get("status").is_none());
+        assert_eq!(i[3]["type"], "function_call_output");
+    }
+
+    #[test]
+    fn only_agent_capable_openai_models_are_listed() {
+        for ok in ["gpt-5", "gpt-5.5-pro", "gpt-6-sol", "gpt-4o", "gpt-4.1-mini", "o3", "o4-mini", "codex-mini-latest", "gpt-5-codex"] {
+            assert!(openai_agent_model(ok), "{ok}");
+        }
+        for bad in ["gpt-3.5-turbo-instruct", "gpt-4", "gpt-4-0613", "gpt-4o-audio-preview", "gpt-image-1", "o1-mini", "omni-moderation-latest",
+            "gpt-4o-search-preview", "o3-deep-research", "computer-use-preview", "davinci-002", "gpt-4o-mini-tts", "text-embedding-3-large"] {
+            assert!(!openai_agent_model(bad), "{bad}");
+        }
+    }
+
+    #[test]
+    fn unusable_errors_are_the_lasting_ones() {
+        assert!(model_unusable_error("HTTP 404: This is not a chat model and thus not supported in the v1/chat/completions endpoint."));
+        assert!(model_unusable_error("HTTP 400: Function tools with reasoning_effort are not supported for gpt-6-sol in /v1/chat/completions."));
+        assert!(!model_unusable_error("HTTP 429: Rate limit reached"));
+        assert!(!model_unusable_error("HTTP 400: Image input is not supported for this model"));
+        assert!(!model_unusable_error("error decoding response body"));
     }
 }

@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.5**
+**Version 2.9.6**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.6 Highlights](#version-296-highlights)
 - [Version 2.9.5 Highlights](#version-295-highlights)
 - [Version 2.9.4 Highlights](#version-294-highlights)
 - [Version 2.9.3 Highlights](#version-293-highlights)
@@ -175,6 +176,15 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.6 Highlights
+
+- **AI assistant with OpenAI** — VA now talks to OpenAI over the Responses API, so the GPT-5 / GPT-6 reasoning models work with the assistant's tools, as do the pro and codex models that exist only there. The reasoning summary shows in the chat, the **Effort** setting applies to them too, and VA waits up to 15 minutes for a slow pro model. See [AI Assistant](#ai-assistant).
+- **Only usable models** — the model lists show only the OpenAI models the assistant can drive; a model that fails for good (not a chat model, no function tools) is dropped from the list and the choice falls back to the default.
+- **VMA 2.6.2** — an empty text macro argument produces no bytes.
+- **Windows MSI** — the bundled knowledge base no longer breaks the MSI build with non-ASCII file names.
 
 ---
 
@@ -1363,9 +1373,9 @@ The AI assistant is a chat window that works inside Visual Assembler. Tell it wh
 
 ### Setting it up
 
-Open **Settings → AI**. Under *Providers and API keys* paste the key of the provider you use (**Get a key** opens its page), **Validate** checks it and **Save key** stores it in VA's config file. Then pick the provider and the model in the chat window's header. The *Agent* part of the tab sets:
+Open **Settings → AI**. Under *Providers and API keys* paste the key of the provider you use (**Get a key** opens its page), **Validate** checks it and **Save key** stores it in VA's config file. Then pick the provider and the model in the chat window's header. The lists show only the models the assistant can use; a model that fails for good is dropped from them, and the default model takes its place. The *Agent* part of the tab sets:
 
-- **Effort (Claude)** — how much the Claude models think before they answer.
+- **Effort (Claude, OpenAI)** — how much the Claude and the OpenAI reasoning models think before they answer (**max** is *xhigh* at OpenAI). A model without reasoning ignores it.
 - **Max tool steps per prompt** — how many tool calls one request may run (default 25); when it is reached, send a message to continue.
 - **Max output tokens per answer** — 0 = automatic. DeepSeek's limit is found automatically (and lowered when the model refuses a bigger one).
 - **Continue a cut-off answer automatically** — how many times an answer that hit the output limit is continued (default 3).

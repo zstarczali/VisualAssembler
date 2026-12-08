@@ -2204,6 +2204,16 @@ async function _aiFetchModels(provider = _aiProvider()) {
   } catch (_) {}
 }
 
+// The backend found the model unusable for the agent and remembered it: out of the lists, the
+// stored choice back to the default.
+async function _aiDropModel(p, model, error) {
+  if (Array.isArray(_ai.models[p])) _ai.models[p] = _ai.models[p].filter((id) => id !== model);
+  try { _ai.settings = await _aiApi().aiGetSettings(); } catch (_) {}
+  _aiRenderHeader();
+  _aiFillModelSelect(p);
+  _aiNotice(tf("aiModelUnusable", { model, error }), "error");
+}
+
 // ── markdown (escaped first, so the model's text can never inject markup) ───
 
 const _AI_KB_PATH = /^(?:knowledge\/)?sources\/[^\s<>]+\.(?:txt|md)$/;
@@ -2603,6 +2613,7 @@ async function _aiRun() {
       });
       if (!res?.ok) {
         _aiLiveEnd(null);
+        if (res?.unusableModel) { _aiDropModel(res.provider, res.unusableModel, res.error); return; }
         _aiNotice(_aiErrorText(res), res?.error === "cancelled" ? "info" : "error");
         if (res?.error === "noKey") _aiShowSettings();
         return;
