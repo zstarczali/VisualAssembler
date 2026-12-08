@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=2.9.5">
+  <link rel="stylesheet" href="style.css?v=2.9.6">
 </head>
 
 <body>
@@ -1978,7 +1978,22 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v2.9.5</p>
+      <p class="whats-new-version">v2.9.6</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>AI assistant with OpenAI:</strong> VA now talks to OpenAI over the Responses API, so the GPT-5 / GPT-6 reasoning models work with the assistant's tools (Chat Completions refused tools with reasoning), as do the pro and codex models that exist only there. The reasoning summary shows in the chat, and VA waits up to 15 minutes for a slow pro model.
+        </li>
+        <li>
+          <strong>Only usable models:</strong> the model lists show only the OpenAI models the assistant can drive (no audio, image, embedding, completions-only, search or old small-context models). A model that fails for good is dropped from the list, and the choice falls back to the default.
+        </li>
+        <li>
+          <strong>VMA 2.6.2:</strong> an empty text macro argument produces no bytes.
+        </li>
+        <li>
+          <strong>Windows MSI:</strong> the bundled knowledge base no longer breaks the MSI build with non-ASCII file names.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v2.9.5</p>
       <ul class="whats-new-list">
         <li>
           <strong>AI assistant:</strong> a chat window (the sparkle button on the toolbar) that works in VA with your own API key (Anthropic Claude, OpenAI or DeepSeek): it creates projects, reads and writes your files (every change is a diff you accept or reject, and can revert), builds, runs the program in the built-in C64 and looks at the screen, and makes sprites, charsets, bitmaps, screens, levels and SID tunes. Keys, models and limits are in Settings → AI.
@@ -4864,12 +4879,12 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=2.9.5"></script>
-  <script src="i18n.js?v=2.9.5"></script>
-  <script src="tutorial-data.js?v=2.9.5"></script>
-  <script src="app.js?v=2.9.5"></script>
-  <script src="oscar64.js?v=2.9.5"></script>
-  <script src="ai-agent.js?v=2.9.5"></script>
+  <script src="tauri-bridge.js?v=2.9.6"></script>
+  <script src="i18n.js?v=2.9.6"></script>
+  <script src="tutorial-data.js?v=2.9.6"></script>
+  <script src="app.js?v=2.9.6"></script>
+  <script src="oscar64.js?v=2.9.6"></script>
+  <script src="ai-agent.js?v=2.9.6"></script>
 
 </body>
 

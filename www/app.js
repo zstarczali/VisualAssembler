@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-295",
+  id: "va-296",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.5-ben",
+    eyebrow: "Újdonság a 2.9.6-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>AI asszisztens</strong>: chat ablak (csillagos gomb az eszköztáron) a saját Anthropic, OpenAI vagy DeepSeek kulcsoddal: projektet hoz létre, megírja a kódot (minden változás egy elfogadható diff), lefordítja, a beépített C64-en futtatja és megnézi a képernyőt.</li><li><strong>Assetek is</strong>: sprite-ok, karakterkészlet, bitmap, pálya és SID zene a VA szerkesztőinek formátumában.</li><li><strong>Ismeri a nyelveket</strong>: VMA, ACME, UltimateBasic és Oscar64 C a beépített C64 Assembly Expert tudásbázisból.</li><li>Beállítás: <strong>Beállítások → AI</strong>. A chatek mentődnek, mindegyik saját tokenszámlálóval.</li></ul>`,
+    body: `<ul><li><strong>AI asszisztens OpenAI-jal</strong>: a GPT-5 / GPT-6 gondolkodó, pro és codex modellek is működnek (Responses API), a gondolkodás összefoglalója a chatben látszik.</li><li><strong>Csak használható modellek</strong>: a listában csak az asszisztenssel működő modellek vannak; ami végleg hibát ad, kikerül, és az alapértelmezett modell lép a helyére.</li><li><strong>VMA 2.6.2</strong>: az üres szöveg-makró nem ad bájtot.</li><li><strong>Windows</strong>: az MSI telepítő ismét elkészül.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.5",
+    eyebrow: "New in 2.9.6",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>AI assistant</strong>: a chat window (the sparkle button on the toolbar) using your own Anthropic, OpenAI or DeepSeek key: it creates projects, writes the code (every change a diff you accept), builds, runs it in the built-in C64 and checks the screen.</li><li><strong>Assets too</strong>: sprites, charsets, bitmaps, levels and SID tunes in the formats of VA's editors.</li><li><strong>Knows the languages</strong>: VMA, ACME, UltimateBasic and Oscar64 C from the bundled C64 Assembly Expert knowledge base.</li><li>Set it up in <strong>Settings → AI</strong>. Chats are saved, each with its own token counter.</li></ul>`,
+    body: `<ul><li><strong>AI assistant with OpenAI</strong>: the GPT-5 / GPT-6 reasoning, pro and codex models work now (Responses API), and the reasoning summary shows in the chat.</li><li><strong>Only usable models</strong>: the list shows only the models the assistant can use; one that fails for good is dropped and the default model takes its place.</li><li><strong>VMA 2.6.2</strong>: an empty text macro produces no bytes.</li><li><strong>Windows</strong>: the MSI installer builds again.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.5",
+    eyebrow: "Novedad en la 2.9.6",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Asistente de IA</strong>: una ventana de chat (el botón con destellos de la barra) que usa tu propia clave de Anthropic, OpenAI o DeepSeek: crea proyectos, escribe el código (cada cambio es un diff que aceptas), compila, lo ejecuta en el C64 integrado y revisa la pantalla.</li><li><strong>También recursos</strong>: sprites, juegos de caracteres, bitmaps, niveles y músicas SID en los formatos de los editores de VA.</li><li><strong>Conoce los lenguajes</strong>: VMA, ACME, UltimateBasic y Oscar64 C desde la base de conocimiento C64 Assembly Expert incluida.</li><li>Configúralo en <strong>Ajustes → IA</strong>. Los chats se guardan, cada uno con su contador de tokens.</li></ul>`,
+    body: `<ul><li><strong>Asistente de IA con OpenAI</strong>: ya funcionan los modelos de razonamiento GPT-5 / GPT-6, pro y codex (Responses API), y el resumen del razonamiento aparece en el chat.</li><li><strong>Solo modelos utilizables</strong>: la lista muestra solo los modelos que el asistente puede usar; el que falla de forma permanente se quita y lo sustituye el modelo predeterminado.</li><li><strong>VMA 2.6.2</strong>: una macro de texto vacía no genera bytes.</li><li><strong>Windows</strong>: el instalador MSI vuelve a generarse.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.5",
+    eyebrow: "Neu in 2.9.6",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>KI-Assistent</strong>: ein Chatfenster (die Funkel-Taste in der Werkzeugleiste) mit deinem eigenen Anthropic-, OpenAI- oder DeepSeek-Schlüssel: legt Projekte an, schreibt den Code (jede Änderung ein Diff, das du annimmst), baut ihn, startet ihn im eingebauten C64 und prüft den Bildschirm.</li><li><strong>Auch Assets</strong>: Sprites, Zeichensätze, Bitmaps, Level und SID-Musik in den Formaten der VA-Editoren.</li><li><strong>Kennt die Sprachen</strong>: VMA, ACME, UltimateBasic und Oscar64 C aus der mitgelieferten C64-Assembly-Expert-Wissensbasis.</li><li>Einrichten unter <strong>Einstellungen → KI</strong>. Chats werden gespeichert, jeder mit eigenem Token-Zähler.</li></ul>`,
+    body: `<ul><li><strong>KI-Assistent mit OpenAI</strong>: die GPT-5- / GPT-6-Reasoning-, Pro- und Codex-Modelle funktionieren jetzt (Responses API), die Zusammenfassung des Nachdenkens erscheint im Chat.</li><li><strong>Nur nutzbare Modelle</strong>: die Liste zeigt nur Modelle, die der Assistent nutzen kann; ein dauerhaft fehlschlagendes wird entfernt und durch das Standardmodell ersetzt.</li><li><strong>VMA 2.6.2</strong>: ein leeres Textmakro erzeugt keine Bytes.</li><li><strong>Windows</strong>: der MSI-Installer wird wieder gebaut.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.5",
+    eyebrow: "Nieuw in 2.9.6",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>AI-assistent</strong>: een chatvenster (de sterretjesknop in de werkbalk) met je eigen Anthropic-, OpenAI- of DeepSeek-sleutel: maakt projecten, schrijft de code (elke wijziging een diff die je accepteert), bouwt, draait het in de ingebouwde C64 en bekijkt het scherm.</li><li><strong>Ook assets</strong>: sprites, tekensets, bitmaps, levels en SID-muziek in de formaten van de VA-editors.</li><li><strong>Kent de talen</strong>: VMA, ACME, UltimateBasic en Oscar64 C uit de meegeleverde C64 Assembly Expert-kennisbank.</li><li>Instellen via <strong>Instellingen → AI</strong>. Chats worden bewaard, elk met een eigen tokenteller.</li></ul>`,
+    body: `<ul><li><strong>AI-assistent met OpenAI</strong>: de GPT-5- / GPT-6-redeneer-, pro- en codexmodellen werken nu (Responses API), en de samenvatting van het redeneren staat in de chat.</li><li><strong>Alleen bruikbare modellen</strong>: de lijst toont alleen modellen die de assistent kan gebruiken; een model dat blijvend faalt, wordt verwijderd en vervangen door het standaardmodel.</li><li><strong>VMA 2.6.2</strong>: een lege tekstmacro levert geen bytes op.</li><li><strong>Windows</strong>: het MSI-installatieprogramma wordt weer gebouwd.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.5",
+    eyebrow: "Nowość w 2.9.6",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Asystent AI</strong>: okno czatu (przycisk z iskierkami na pasku) z Twoim własnym kluczem Anthropic, OpenAI lub DeepSeek: tworzy projekty, pisze kod (każda zmiana to diff do akceptacji), kompiluje, uruchamia go we wbudowanym C64 i sprawdza ekran.</li><li><strong>Także zasoby</strong>: sprite'y, zestawy znaków, bitmapy, poziomy i muzyka SID w formatach edytorów VA.</li><li><strong>Zna języki</strong>: VMA, ACME, UltimateBasic i Oscar64 C z dołączonej bazy wiedzy C64 Assembly Expert.</li><li>Konfiguracja: <strong>Ustawienia → AI</strong>. Czaty są zapisywane, każdy z własnym licznikiem tokenów.</li></ul>`,
+    body: `<ul><li><strong>Asystent AI z OpenAI</strong>: działają już modele rozumujące GPT-5 / GPT-6, pro i codex (Responses API), a podsumowanie rozumowania widać w czacie.</li><li><strong>Tylko działające modele</strong>: lista pokazuje tylko modele, których asystent może użyć; model, który trwale zawodzi, jest usuwany i zastępuje go model domyślny.</li><li><strong>VMA 2.6.2</strong>: puste makro tekstowe nie generuje bajtów.</li><li><strong>Windows</strong>: instalator MSI znów się buduje.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.5",
+    eyebrow: "Novità nella 2.9.6",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Assistente AI</strong>: una finestra di chat (il pulsante con le scintille nella barra) con la tua chiave Anthropic, OpenAI o DeepSeek: crea progetti, scrive il codice (ogni modifica è un diff da accettare), compila, lo esegue nel C64 integrato e controlla lo schermo.</li><li><strong>Anche risorse</strong>: sprite, set di caratteri, bitmap, livelli e musiche SID nei formati degli editor di VA.</li><li><strong>Conosce i linguaggi</strong>: VMA, ACME, UltimateBasic e Oscar64 C dalla base di conoscenza C64 Assembly Expert inclusa.</li><li>Si configura in <strong>Impostazioni → IA</strong>. Le chat vengono salvate, ognuna con il suo contatore di token.</li></ul>`,
+    body: `<ul><li><strong>Assistente AI con OpenAI</strong>: ora funzionano i modelli di ragionamento GPT-5 / GPT-6, pro e codex (Responses API), e il riepilogo del ragionamento compare nella chat.</li><li><strong>Solo modelli utilizzabili</strong>: l'elenco mostra solo i modelli che l'assistente può usare; quello che fallisce in modo permanente viene rimosso e sostituito dal modello predefinito.</li><li><strong>VMA 2.6.2</strong>: una macro di testo vuota non produce byte.</li><li><strong>Windows</strong>: l'installer MSI viene di nuovo generato.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }

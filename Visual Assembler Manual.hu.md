@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.5**
+**Verzió: 2.9.6**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 2.9.6 verzió újdonságai](#a-296-verzió-újdonságai)
 - [A 2.9.5 verzió újdonságai](#a-295-verzió-újdonságai)
 - [A 2.9.4 verzió újdonságai](#a-294-verzió-újdonságai)
 - [A 2.9.3 verzió újdonságai](#a-293-verzió-újdonságai)
@@ -177,6 +178,15 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.6 verzió újdonságai
+
+- **AI asszisztens OpenAI-jal** — a VA az OpenAI-jal a Responses API-n beszél, így a GPT-5 / GPT-6 gondolkodó modellek is használják az asszisztens eszközeit, és a csak ott elérhető pro és codex modellek is működnek. A gondolkodás összefoglalója a chatben látszik, az **Erőfeszítés** beállítás rájuk is vonatkozik, és a lassú pro modellre a VA legfeljebb 15 percet vár. Lásd: [AI asszisztens](#ai-asszisztens).
+- **Csak használható modellek** — a modell-listákban csak azok az OpenAI modellek vannak, amelyekkel az asszisztens dolgozni tud; a végleg hibát adó modell (nem chat modell, nincs function tool) kikerül a listából, és az alapértelmezett modell lép a helyére.
+- **VMA 2.6.2** — az üres szöveg-makró argumentum nem ad bájtot.
+- **Windows MSI** — a beépített tudásbázis nem ASCII fájlnevei már nem rontják el az MSI buildet.
 
 ---
 
@@ -1357,9 +1367,9 @@ Az AI asszisztens egy chat ablak, amely a Visual Assembleren belül dolgozik. Mo
 
 ### Beállítás
 
-Nyisd meg a **Beállítások → AI** fület. A *Szolgáltatók és API-kulcsok* résznél illeszd be a használt szolgáltató kulcsát (a **Kulcs igénylése** megnyitja az oldalát), az **Ellenőrzés** kipróbálja, a **Kulcs mentése** a VA config fájljába menti. Utána a chat ablak fejlécében válaszd ki a szolgáltatót és a modellt. A fül *Ágens* része:
+Nyisd meg a **Beállítások → AI** fület. A *Szolgáltatók és API-kulcsok* résznél illeszd be a használt szolgáltató kulcsát (a **Kulcs igénylése** megnyitja az oldalát), az **Ellenőrzés** kipróbálja, a **Kulcs mentése** a VA config fájljába menti. Utána a chat ablak fejlécében válaszd ki a szolgáltatót és a modellt. A listákban csak az asszisztenssel használható modellek vannak; a végleg hibát adó modell kikerül belőlük, és az alapértelmezett modell lép a helyére. A fül *Ágens* része:
 
-- **Erőfeszítés (Claude)** — mennyit gondolkodjanak a Claude modellek válasz előtt.
+- **Erőfeszítés (Claude, OpenAI)** — mennyit gondolkodjanak a Claude és az OpenAI gondolkodó modellek válasz előtt (a **max** az OpenAI-nál *xhigh*). Gondolkodás nélküli modellnél nincs hatása.
 - **Max. eszközlépés promptonként** — egy kérés legfeljebb hány eszközhívást futtathat (alapból 25); ha eléri, egy üzenettel folytathatod.
 - **Max. kimeneti token válaszonként** — 0 = automatikus. A DeepSeek korlátját a VA magától kitalálja (és csökkenti, ha a modell a nagyobbat elutasítja).
 - **Elvágott válasz automatikus folytatása** — a kimeneti korlátba ütköző választ hányszor folytassa (alapból 3).
