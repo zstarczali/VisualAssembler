@@ -153,6 +153,14 @@ html:is([data-theme="dark"], [data-theme="oled"], [data-theme="black"]) #sid-edi
 #sid-editor-dialog .sid-tstep .sid-input, #sid-editor-dialog .sid-speed { padding-left: 4px; }
 #sid-editor-dialog .ce-tool-btn { border-radius: 999px; width: 30px; height: 30px; }
 #sid-editor-dialog .sid-roll .ce-tool-btn { width: 26px; height: 26px; }
+/* the button of an open window (horizontal tracker, channel spectrum, channel curves, VA-VK, detached tracker) */
+#sid-editor-dialog .ce-tool-btn.sid-metronome-on:not(.sid-metronome-btn),
+#sid-editor-dialog:has(#sid-virtual-keyboard-dialog:not([hidden])) #sid-virtual-keyboard,
+#sid-editor-dialog.sid-dialog--trk-detached #sid-tracker-detach {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+}
 /* the transport is square: the tracker, VA-VK and the horizontal tracker */
 #sid-editor-dialog :is(#sid-record, #sid-play, #sid-stop, #sid-pause, #sid-metronome, .sid-vkbd-tbtn, #sid-roll-play, #sid-roll-stop, #sid-roll-metronome) { border-radius: 3px; }
 #sid-editor-dialog .sid-mini-btn { border-radius: 999px; border: 1px solid var(--panel-border); background: var(--control-bg); min-width: 28px; padding: 0 9px; }
