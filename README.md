@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v2.9.6-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v2.9.7-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,16 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v2.9.6**
+**Current version: v2.9.7**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v2.9.7
+
+- **SID Editor, a new look** — rounded panels, larger knobs with the name above and the value below, pill-shaped switches, square transport buttons, a wider window with the master volume in its header, and previous / next instrument buttons. The Black theme has orange controls; in Light, Starlight and Beige the tracker is light. The LCDs (the song, the position, the instrument on VA-VK) are dot-matrix displays, the same in every theme: yellow-green with dark characters, or black with red ones.
+- **Song LCD with a dial** — the song is one line however long it is: an LCD shows the steps around the selected one, and a dial (drag, mouse wheel or keys) steps through them; during playback it follows the playing step.
+- **SID volumes** — the **SID 1** and **SID 2** volume knobs and the second SID's address always show, disabled with one SID; the position LCD is at the right end of the Play / Stop row.
+- **Import .sid** — follows the original more closely: slides (portamento) become `U` / `D` effects, slow arpeggios wave tables, a tune with an off-pitch note table is retuned, and the rows follow the tune's tempo better.
 
 ## What's New in v2.9.6
 

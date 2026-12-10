@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.6**
+**Verzió: 2.9.7**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 2.9.7 verzió újdonságai](#a-297-verzió-újdonságai)
 - [A 2.9.6 verzió újdonságai](#a-296-verzió-újdonságai)
 - [A 2.9.5 verzió újdonságai](#a-295-verzió-újdonságai)
 - [A 2.9.4 verzió újdonságai](#a-294-verzió-újdonságai)
@@ -178,6 +179,15 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.7 verzió újdonságai
+
+- **SID szerkesztő, új kinézet** — lekerekített panelek, nagyobb tekerők (fölül a nevük, alul az értékük), pirula alakú kapcsolók, szögletes lejátszó gombok, szélesebb ablak a fejlécben a master hangerővel, és előző / következő hangszer gombok. A Black témában narancssárgák a vezérlők; a Light, Starlight és Beige témában világos a tracker. Az LCD-k (dal, pozíció, a VA-VK hangszere) pontmátrix kijelzők, minden témában egyformák: sárgászöldek sötét, vagy feketék piros betűkkel.
+- **Dal-LCD tekerővel** — a dal egyetlen sor, akármilyen hosszú: egy LCD a kiválasztott lépés körüli lépéseket mutatja, egy tekerő (húzás, görgő vagy billentyűk) lépked köztük; lejátszás közben a szóló lépést követi.
+- **SID-hangerők** — a **SID 1** és **SID 2** hangerő-tekerő és a második SID címe mindig látszik, egy SID-nél letiltva; a pozíció-LCD a Play / Stop sor jobb szélén van.
+- **.sid import** — pontosabban követi az eredetit: a csúszásokból (portamento) `U` / `D` effekt, a lassú arpeggiókból wave tábla lesz, az elhangolt hangjegytáblájú dalt áthangolja, és a sorok jobban követik a dal tempóját.
 
 ---
 
@@ -2237,10 +2247,11 @@ Több-hangszeres 3-voice tracker. A SID Editor eszköztár-gombjával nyílik. A
 
 **Előnézeti motor:** a **Beállítások → Általános → SID előnézet** alatt a **reSID (resid-rs)**, ez az alapértelmezett, vagy a **VA SID Core (Rust)**, az alkalmazás saját SID-emulációja választható, és a chip (MOS 6581 / 8580). A szerkesztő fejléce mutatja a használt motort (pl. *· reSID (MOS 8580)*). A **8580 digi boost** egyenfeszültséget ad az EXT IN bemenetre, mint a VICE: nélküle a `$D418` digik a 8580-on halkak (a VA SID Core 1.3 modellezi a 8580 hangjainak kis DC-szintjét, így nem is némák), vele hangosak. A 6581-re nem hat; a SID Playerre is érvényes, lejátszás közben is. A hangszer-paraméterek tekerőgombokkal állíthatók.
 
-**Két SID:** a tracker eszköztárán a **SID: 1 / 2** 3 és 6 hang között váltja a dalt. Két SID-nél a mellette lévő lista a második SID címét állítja: `$D420`–`$D7E0` vagy `$DE00`–`$DFE0`, `$20`-as lépésekben. Az oszlopok fejléce **S1 V1** … **S2 V3**. Mindkét SID-nek saját szűrője és hangereje van, és egy hang csak a saját chipjéét vezérli. A két SID sztereóban szól (SID 1 balra, SID 2 jobbra). A hang-előnézetek az első SID-en szólnak. Egy SID-re visszaváltva a második SID hangjai törlődnek, és ha van bennük valami, előbb rákérdez.
+**Két SID:** a tracker eszköztárán a **SID: 1 / 2** 3 és 6 hang között váltja a dalt. Két SID-nél a mellette lévő (egy SID-nél letiltott) lista a második SID címét állítja: `$D420`–`$D7E0` vagy `$DE00`–`$DFE0`, `$20`-as lépésekben. Az oszlopok fejléce **S1 V1** … **S2 V3**. Mindkét SID-nek saját szűrője és hangereje van, és egy hang csak a saját chipjéét vezérli. A két SID sztereóban szól (SID 1 balra, SID 2 jobbra). A hang-előnézetek az első SID-en szólnak. Egy SID-re visszaváltva a második SID hangjai törlődnek, és ha van bennük valami, előbb rákérdez.
 
 **Hangszerenkénti vezérlők:**
-- Hullámforma jelölőnégyzetek (TRI / SAW / PUL / NOI) — több hullámforma a SID-hez hasonlóan ÉS-elődik —, plusz **RING** (a háromszög gyűrűmodulációja az előző hanggal: 1 ← 3, 2 ← 1, 3 ← 2) és **SYNC** (hard sync az előző hanghoz).
+- A hangszerlista melletti **‹** és **›** az előző és a következő hangszerre lép.
+- Hullámforma gombok (TRI / SAW / PUL / NOI) — több hullámforma a SID-hez hasonlóan ÉS-elődik —, plusz **RING** (a háromszög gyűrűmodulációja az előző hanggal: 1 ← 3, 2 ← 1, 3 ← 2) és **SYNC** (hard sync az előző hanghoz).
 - ADSR (attack / decay / sustain / release) drag-grafikonként a négy csúszka fölött.
 - Pulzusszélesség csúszka (0-4095).
 - **Szűrő:** *A hang menjen át a szűrőn*, LP / BP / HP és **3 OFF** (a 3. hang némítása, ha nem megy át a szűrőn), cutoff, rezonancia, hangerő. A **Vége** + **Söprés** a cutoffot a Cut értéktől a Vége felé viszi frame-enként Söprés lépéssel; az **Oda-vissza** a kettő között pattog — ebből lesz a rezonáló szűrő-söprés. A szűrőt az a hang birtokolja, amelyik szűrőzött hangszert indított (cutoff, rezonancia, mód); minden hang átmegy rajta, amelyiknek a hangszere szűrőzött.
@@ -2261,7 +2272,7 @@ Több-hangszeres 3-voice tracker. A SID Editor eszköztár-gombjával nyílik. A
 - A **Preview row** meghallgatja a kiválasztott sort az összes voice-on a pattern-lejátszás indítása nélkül.
 - A cella-tartomány beillesztés mostantól a kijelölt tartomány kezdőcellájánál kezdődik, és tisztán megáll a voice- és sor-határoknál, ahelyett hogy a következő oszlopba vagy sorba fordulna.
 - Hangszerek törlése: a **+** melletti **−** törli az aktuális hangszert (a hangjai kérdés után az előtte lévőt játsszák), a Files → **Nem használt hangszerek törlése** pedig minden olyat, amelyet egy hang sem játszik. A tracker számai követik; a Visszavonás visszahozza őket.
-- A dal hangereje: a tracker eszköztárának **Hangerő** tekerője (0–15) a dal hangereje, vagyis a SID fő hangereje mindhárom hangra. Két SID-es dalnál chipenként van egy tekerő (**SID 1**, **SID 2**). A hangszereknek nincs saját hangerejük (egy hang szintjét a sustain adja), a korábban mentett dal az első hangszere hangerejét kapja.
+- A dal hangereje: a tracker eszköztárának **Hangerő** tekerője (0–15) a dal hangereje, vagyis a SID fő hangereje mindhárom hangra. Chipenként van egy tekerő (**SID 1**, **SID 2**); a SID 2 egy SID-es dalnál le van tiltva. A hangszereknek nincs saját hangerejük (egy hang szintjét a sustain adja), a korábban mentett dal az első hangszere hangerejét kapja.
 - PAL / NTSC: a BPM melletti kapcsoló adja meg, melyik gépre szól a dal. NTSC-n másodpercenként 60 frame fut az NTSC órajelén: ehhez igazodik az előnézet, a BPM, az exportált lejátszó hangjegytáblája és a `.sid` fejléce.
 - **Kvantálás** (a tracker eszköztárán): a rács 2, 4, 8 vagy 16 sor. A vízszintes trackerben a **Q** vagy a gombja a kijelölt hangokat a legközelebbi rácssorra teszi, a hosszuk megmarad; bekapcsolt **Felvételnél** mellett a felvett hangok a felvétel végén ugyanígy kvantálódnak.
 - **Kijelölés a vízszintes trackerben:** Shift+húzás: keret (Ctrl+Shift+húzás: hozzáadás a kijelöléshez), Ctrl+kattintás egy hangon, Ctrl+A: mind, Esc: törli a kijelölést. A Ctrl+X / C / V és a Del, vagy a fejléc gombjai kivágnak, másolnak, beillesztenek és törölnek. A beillesztés az egér alatti sorra kerül, egyébként a tracker kurzorához, és felülírja, ami ott van. Egy hang törlése után az előtte lévő hang megtartja a végét. A fejlécben **Visszavonás** és **Mégis** gomb is van.
@@ -2270,7 +2281,7 @@ Több-hangszeres 3-voice tracker. A SID Editor eszköztár-gombjával nyílik. A
 
 **Song / sorrend lista:**
 - A patternek elrendezése egy song/sorrend listán keresztül történik a nyers pattern-bank fölött — ugyanaz a pattern ismétlődhet, és a dal hosszabb is lehet, mint a tárolt patternek száma.
-- Lépések hozzáadása, eltávolítása és átrendezése a song-lista panelről; az aktuális lépés lejátszás közben kiemelve jelenik meg.
+- Lépések hozzáadása, eltávolítása és átrendezése a **Dal** sor **+**, **−**, **‹** és **›** gombjaival. Az LCD a kiválasztott lépés körüli lépéseket, a pozíciót (POZ) és a lépések számát (HOSSZ) mutatja; egy lépésre kattintva az nyílik meg. A mellette lévő tekerő húzható, mindkettő fölött működik az egérgörgő, a tekerőn pedig a nyilak, a PgUp / PgDn (8 lépés), a Home és az End. Lejátszás közben az LCD a szóló, kiemelt lépést követi.
 - Mind az app-on belüli lejátszás, mind minden export ezt a listát járja be, nem a nyers pattern-sorrendet — a sorrend-lista bevezetése előtt készült exportok továbbra is helyesen töltődnek be, egyszerű 0..N-1 dalként.
 
 **Effekt-oszlop:**
@@ -2289,7 +2300,7 @@ Az effektek soronként egyszer frissülnek (megegyezően az exportált lejátsz�
 
 **Lejátszás és virtuális billentyűzet:**
 - A Play eszköztár-gomb lejátszás közben Pause-ra, szüneteltetve Resume-ra vált; a Stop leállítja a lejátszást és visszaállítja az állapotot.
-- A tracker eszköztár végén lévő **LCD** lejátszás közben a song-pozíciót (POS), a patternt (PAT), a sort (ROW) és a lejátszási időt (TIME) mutatja, leállítva a szerkesztési pozíciót. A **Beállítások → Általános → SID előnézet → LCD színe** zöldre vagy pirosra állítja.
+- A Play / Stop sor jobb szélén lévő **LCD** lejátszás közben a song-pozíciót (POS), a patternt (PAT), a sort (ROW) és a lejátszási időt (TIME) mutatja, leállítva a szerkesztési pozíciót. A **Beállítások → Általános → SID előnézet → LCD színe** ezt, a dal LCD-jét és a VA-VK LCD-jét zöldre (sárgászöld, sötét betűkkel) vagy pirosra (fekete, piros betűkkel) állítja.
 - A tracker eszköztárán a **Csatorna-spektrum** gomb egy ablakot nyit, amelyben hangonként egy 16 sávos analizátor látszik (két SID-nél 6). A lejátszott SID-regiszterekből számolódik — frekvencia, hullámforma, pulzusszélesség, közelített ADSR, szűrő és hangerő —, nem a hangból, mert a kimenet egyetlen keverék. A gyűrűmoduláció, a sync és a szűrő rezonanciája nem látszik, és csak tracker-lejátszás közben mozog, hang-előnézetnél nem.
 - A billentyűzet eszköztár-gomb a **VA-VK**-t, egy nem-modális zongorát nyit (2, 3 vagy 4 oktáv; a helyét, a nyitott állapotát, az oktávot és az *Insert into tracker*-t megjegyzi) saját **Play / Stop** gombokkal, amely használható marad, míg a SID szerkesztő aktív. Húzd a fejlécét a fő alkalmazás fölé bárhova.
 - A VA-VK **Hangszer** tekerőgombja (húzás, görgő vagy nyílbillentyűk) választja ki a hangszert, a mellette lévő LCD a számát és a nevét mutatja; a szerkesztő hangszerlistáját követi. A VA-VK címe melletti jelvény a használt SID-emulációt mutatja (reSID vagy VA SID Core, a chip-modellel).
@@ -2306,7 +2317,7 @@ Az effektek soronként egyszer frissülnek (megegyezően az exportált lejátsz�
 - A hozzárendelések és a megjegyzett eszköz a beállításfájlba is mentődnek, így újratelepítés vagy új webnézet-profil után is megmaradnak.
 - **MIDI import / export:** a **Files → Export MIDI (.mid)** egy 1-es formátumú MIDI fájlt ír: egy tempósáv, majd SID hangonként egy sáv (1–6. csatorna), a dal tempójával; a hang a SID hang + 12. Az **Import MIDI (.mid)** ablakában kiválaszthatók a sávok (legfeljebb 3, két SID-del 6; a 10-es dobcsatorna alapból ki van kapcsolva), a sorok ütemenként, az akkordok szétosztása a szabad hangokra és a hangszer (sávonként egy új vagy az aktuális). A hangok sorokra kerekednek, a tempóváltásokból `F` effekt lesz; az import visszavonható.
 - **Pattern törlése:** a **Pat +** melletti **−** gomb törli az aktuális patternt (ha van benne hang, előbb rákérdez). Az azt használó song-lépések kikerülnek, a többi átszámozódik; legalább egy pattern mindig megmarad.
-- A **master hangerő** tekerőgombja a VA-VK-n van.
+- A **master hangerő** tekerőgombja a szerkesztő fejlécében és a VA-VK-n van.
 
 **Files menü exportok:**
 | Export | Mit csinál |
