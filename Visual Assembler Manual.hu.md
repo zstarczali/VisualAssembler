@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.7**
+**Verzió: 2.9.8**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,7 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
-- [A 2.9.7 verzió újdonságai](#a-297-verzió-újdonságai)
+- [A 2.9.8 verzió újdonságai](#a-298-verzió-újdonságai)
 - [A 2.9.6 verzió újdonságai](#a-296-verzió-újdonságai)
 - [A 2.9.5 verzió újdonságai](#a-295-verzió-újdonságai)
 - [A 2.9.4 verzió újdonságai](#a-294-verzió-újdonságai)
@@ -179,6 +179,13 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.8 verzió újdonságai
+
+- **SID szerkesztő, nyitott ablakok** — a nyitott ablak eszköztár-gombja (vízszintes tracker, csatorna-spektrum, csatornagörbék, virtuális billentyűzet, leválasztott tracker) a téma színével kiemelve látszik.
+- **Virtuális billentyűzet** — a gombja be is zárja a billentyűzetet; eddig csak megnyitni tudta.
 
 ---
 

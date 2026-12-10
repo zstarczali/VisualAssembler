@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.7**
+**Version 2.9.8**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,7 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
-- [Version 2.9.7 Highlights](#version-297-highlights)
+- [Version 2.9.8 Highlights](#version-298-highlights)
 - [Version 2.9.6 Highlights](#version-296-highlights)
 - [Version 2.9.5 Highlights](#version-295-highlights)
 - [Version 2.9.4 Highlights](#version-294-highlights)
@@ -177,6 +177,13 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.8 Highlights
+
+- **SID Editor, open windows** — the toolbar button of an open window (horizontal tracker, channel spectrum, channel curves, virtual keyboard, detached tracker) is highlighted in the theme's colour.
+- **Virtual keyboard** — the button also closes the keyboard; it could only open it.
 
 ---
 
