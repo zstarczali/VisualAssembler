@@ -59603,8 +59603,10 @@ function setupSidEditor() {
   onId("sid-vkbd-play", "click", _sidPauseToggle);
   onId("sid-vkbd-stop", "click", _sidStop);
   onId("sid-virtual-keyboard", "click", function(){
+    const keyboard = document.getElementById("sid-virtual-keyboard-dialog");
+    if (!keyboard.hidden) { _sidCloseVirtualKeyboard(); return; }
     _sidOpenVirtualKeyboard();
-    _dlgRaisePanel(document.getElementById("sid-virtual-keyboard-dialog"));
+    _dlgRaisePanel(keyboard);
   });
   onId("sid-midi-connect", "click", _sidMidiConnect);
   try { _sidMidiPoly = localStorage.getItem("c64va-sid-midi-poly") === "1"; } catch (_) {}
