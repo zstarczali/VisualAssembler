@@ -1,0 +1,223 @@
+/* The SID Editor's look: rounded panels, knobs with the label above and the value below,
+   pill-shaped switches and segments. Loaded after style.css.
+   The neutral dark themes get the charcoal palette, Black with orange controls; the others keep their own colours. */
+html[data-theme="black"] #sid-editor-dialog {
+  --primary: #e8964a;
+  --primary-deep: #d07f35;
+  --active-bg: #e8964a;
+  --active-fg: #ffffff;
+  --accent: #e8964a;
+}
+html:is([data-theme="dark"], [data-theme="oled"], [data-theme="black"]) #sid-editor-dialog {
+  --bg: #0b0b0b;
+  --panel: #0b0b0b;
+  --panel-strong: #0b0b0b;
+  --panel-border: #262626;
+  --text: #f2f2f2;
+  --muted: #8a8a8a;
+  --secondary: #9a9a9a;
+  --control-bg: #1b1b1b;
+  --input-bg: #1b1b1b;
+  --sid-panel-bg: #131313;
+  --sid-well: #0d0d0d;
+  --sid-seg-on: #383838;
+  --sid-lbl: #8c8c8c;
+  color: var(--text);
+}
+#sid-editor-dialog {
+  --sid-radius: 12px;
+  width: min(1180px, 97vw);
+}
+#sid-editor-dialog > .sid-card { border-radius: 16px; }
+#sid-editor-dialog .sid-hdr { padding: 10px 18px; border-bottom: none; border-radius: 16px 16px 0 0; }
+#sid-editor-dialog .sid-brand { font-size: 1.15rem; letter-spacing: 0.04em; }
+#sid-editor-dialog .sid-brand b { color: var(--primary); }
+#sid-editor-dialog .sid-engine-name { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; }
+#sid-editor-dialog .sid-body { padding: 2px 14px 14px; gap: 8px; }
+#sid-editor-dialog .sid-row { gap: 8px; }
+
+/* panels */
+#sid-editor-dialog .sid-panel,
+#sid-editor-dialog .sid-tracker-section {
+  border: 1px solid var(--panel-border);
+  border-radius: var(--sid-radius);
+  background: var(--sid-panel-bg, color-mix(in srgb, var(--text) 4%, var(--panel)));
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+#sid-editor-dialog .sid-trk-float-body .sid-tracker-section { border: none; padding: 0; background: none; }
+#sid-editor-dialog .sid-trk-float { border-radius: var(--sid-radius); }
+#sid-editor-dialog .sid-trk-float-hdr { border-radius: var(--sid-radius) var(--sid-radius) 0 0; }
+#sid-editor-dialog .sid-tracker-dock { flex-basis: auto; min-height: 340px; }
+#sid-editor-dialog.sid-dialog--trk-detached .sid-tracker-dock { display: none; }
+#sid-editor-dialog .sid-tracker-section { gap: 8px; }
+#sid-editor-dialog .sid-panels { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; flex-shrink: 0; }
+#sid-editor-dialog .sid-inst-row { flex-shrink: 0; }
+#sid-editor-dialog .sid-panel--sound { flex: 1 1 494px; min-width: 0; }
+#sid-editor-dialog .sid-panel--filter { flex: 0 1 284px; min-width: 270px; display: flex; flex-direction: column; gap: 6px; }
+#sid-editor-dialog .sid-panel--table { flex: 1 1 356px; min-width: 300px; display: flex; flex-direction: column; max-height: 320px; }
+#sid-editor-dialog .sid-panel--table .sid-table-steps { flex: 0 1 auto; min-height: 0; max-height: none; }
+#sid-editor-dialog .sid-panel--table #sid-table-add { align-self: flex-start; flex-shrink: 0; }
+#sid-editor-dialog :is(.sid-song-row, .sid-tracker-row) { border-top: none; padding-top: 0; }
+
+/* labels */
+#sid-editor-dialog :is(.sid-lbl, .sid-section) {
+  color: var(--sid-lbl, var(--secondary));
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+}
+#sid-editor-dialog .sid-lbl { width: auto; min-width: 84px; }
+#sid-editor-dialog .sid-section { margin-bottom: 6px; }
+#sid-editor-dialog .sid-row > .sid-section { margin-bottom: 0; }
+#sid-editor-dialog .sid-master-vol-lbl { color: var(--sid-lbl, var(--secondary)); letter-spacing: 0.1em; }
+
+/* knobs: label, knob, value */
+#sid-editor-dialog .sid-groups { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 12px; }
+#sid-editor-dialog .sid-adsr { flex: 0 0 auto; }
+#sid-editor-dialog .sid-adsr-canvas {
+  flex: 1 1 180px; width: 180px; min-width: 160px; height: 112px;
+  border-radius: 10px; background: var(--sid-well, #0a0e1a);
+}
+#sid-editor-dialog .sid-knobs { display: flex; gap: 4px; }
+#sid-editor-dialog .sid-slider-row { flex-direction: column; gap: 3px; min-width: 56px; margin: 0; position: relative; }
+#sid-editor-dialog .sid-slider-row .sid-sl-lbl {
+  width: auto; font-family: inherit; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; color: var(--sid-lbl, var(--secondary));
+}
+#sid-editor-dialog .sid-slider-row .sid-num {
+  min-width: 0; font-family: inherit; font-size: 0.78rem; font-weight: 700; text-align: center;
+  color: var(--text); font-variant-numeric: tabular-nums;
+}
+#sid-editor-dialog .sid-param-knob { width: 46px; height: 46px; flex: 0 0 46px; }
+#sid-editor-dialog .sid-tracker-row .sid-param-knob { width: 30px; height: 30px; flex-basis: 30px; }
+#sid-editor-dialog #sid-ed-master-vol { width: 34px; height: 34px; }
+#sid-editor-dialog :is(.websid-play-knob-track, .websid-play-knob-value) { stroke-width: 2.6; }
+#sid-editor-dialog .websid-play-knob-track { stroke: color-mix(in srgb, var(--text) 16%, transparent); }
+#sid-editor-dialog .websid-play-knob-body { r: 13px; fill: color-mix(in srgb, var(--text) 7%, var(--control-bg)); }
+/* only the outer end of the pointer: a short white mark */
+#sid-editor-dialog .websid-play-knob-pointer { stroke-width: 2.2; stroke-linecap: butt; stroke-dasharray: 4 20; stroke-dashoffset: -5; }
+
+/* toggles */
+#sid-editor-dialog :is(.sid-check, .me-check) input[type="checkbox"] { width: 34px; height: 20px; border-radius: 10px; }
+#sid-editor-dialog :is(.sid-check, .me-check) input[type="checkbox"]::after { top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #9a9a9a; }
+#sid-editor-dialog :is(.sid-check, .me-check) input[type="checkbox"]:checked::after { background: #fff; transform: translateX(14px); }
+#sid-editor-dialog :is(.sid-check, .me-check) { font-size: 0.74rem; }
+#sid-editor-dialog :is(.sid-check, .me-check):has(input:checked) { color: var(--text); }
+
+/* segments */
+#sid-editor-dialog .sid-seg {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--panel-border); border-radius: 999px; background: var(--control-bg);
+}
+#sid-editor-dialog .sid-seg > :is(.sid-check, button) {
+  position: relative; margin: 0; padding: 0 12px; height: 24px; min-height: 0; border: none; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--secondary); box-shadow: none;
+  font: inherit; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; transform: none;
+}
+#sid-editor-dialog .sid-seg > .sid-check span { font: inherit; }
+#sid-editor-dialog .sid-seg > .sid-check input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#sid-editor-dialog .sid-seg > :is(.sid-check, button):hover { color: var(--text); }
+#sid-editor-dialog .sid-seg > :is(.sid-check:has(input:checked), [aria-pressed="true"]) {
+  background: var(--sid-seg-on, color-mix(in srgb, var(--primary) 30%, var(--control-bg))); color: var(--text);
+}
+#sid-editor-dialog .sid-seg > :is(.sid-check:has(input:focus-visible), button:focus-visible) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 70%, transparent); }
+/* one of several: the highlight is a thumb that slides to the chosen button (_sidMakeSegment) */
+#sid-editor-dialog .sid-seg--select { position: relative; isolation: isolate; }
+#sid-editor-dialog .sid-seg-thumb {
+  position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px;
+  background: var(--sid-seg-on, color-mix(in srgb, var(--primary) 30%, var(--control-bg)));
+  transition: left 0.22s cubic-bezier(0.4, 0, 0.2, 1), width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#sid-editor-dialog .sid-seg.sid-seg--select > button[aria-pressed] { background: transparent; }
+/* any number of them (waveform, ring / sync, filter type): each one fades in and out */
+#sid-editor-dialog .sid-seg > .sid-check { transition: background 0.22s ease, color 0.22s ease; }
+@media (prefers-reduced-motion: reduce) {
+  #sid-editor-dialog :is(.sid-seg-thumb, .sid-seg > .sid-check, .sid-seg > button) { transition: none; }
+}
+#sid-editor-dialog .sid-select--segmented { position: absolute; width: 1px !important; height: 1px; min-width: 0; opacity: 0; pointer-events: none; padding: 0; border: 0; }
+#sid-editor-dialog .sid-filter-types { margin: 0 0 0 auto; }
+
+/* filter + gate */
+#sid-editor-dialog .sid-filt-route { margin: 0; justify-content: space-between; flex-wrap: nowrap; }
+#sid-editor-dialog .sid-section--sub { margin: 4px 0 0; }
+#sid-editor-dialog .sid-gate { display: flex; align-items: center; gap: 16px; }
+#sid-editor-dialog .sid-gate-opts { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+#sid-editor-dialog .sid-first-row { display: flex; align-items: center; gap: 8px; }
+#sid-editor-dialog .sid-first-row .sid-sl-lbl { width: auto; font-family: inherit; font-size: 0.74rem; white-space: nowrap; }
+#sid-editor-dialog .sid-adv-hint { display: none; }
+
+/* buttons, selects, inputs */
+#sid-editor-dialog :is(.sid-select, .sid-input) { border-radius: 999px; box-shadow: none; border-color: var(--panel-border); padding-left: 12px; font-weight: 600; }
+#sid-editor-dialog .sid-select { background-position: calc(100% - 10px) 50%; background-size: 9px 6px; }
+#sid-editor-dialog :is(.sid-select, .sid-input):focus-visible { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent); }
+#sid-editor-dialog .sid-tstep .sid-input, #sid-editor-dialog .sid-speed { padding-left: 4px; }
+#sid-editor-dialog .ce-tool-btn { border-radius: 999px; width: 30px; height: 30px; }
+#sid-editor-dialog .sid-roll .ce-tool-btn { width: 26px; height: 26px; }
+/* the transport is square: the tracker, VA-VK and the horizontal tracker */
+#sid-editor-dialog :is(#sid-record, #sid-play, #sid-stop, #sid-pause, #sid-metronome, .sid-vkbd-tbtn, #sid-roll-play, #sid-roll-stop, #sid-roll-metronome) { border-radius: 3px; }
+#sid-editor-dialog .sid-mini-btn { border-radius: 999px; border: 1px solid var(--panel-border); background: var(--control-bg); min-width: 28px; padding: 0 9px; }
+#sid-editor-dialog .sid-mini-btn:hover { background: color-mix(in srgb, var(--secondary) 24%, var(--control-bg)); }
+#sid-editor-dialog .ed-file-btn { border-radius: 999px; border: 1px solid var(--panel-border); background: var(--control-bg); }
+#sid-editor-dialog .ed-file-menu { border-radius: 12px; background: var(--control-bg); }
+#sid-editor-dialog .ed-file-menu button { border-radius: 8px; }
+#sid-editor-dialog .sid-inst-row #sid-inst-name { width: 150px; }
+#sid-editor-dialog .sid-inst-row .sid-midi-input { width: 130px; }
+
+/* tracker */
+#sid-editor-dialog .sid-tracker-wrap { border-radius: 10px; }
+html:is([data-theme="dark"], [data-theme="oled"], [data-theme="black"]) #sid-editor-dialog {
+  & .sid-tracker-wrap { background: #0d0d0d; }
+  & .sid-tracker th { background: #131313; color: #f2f2f2; border-bottom-color: #262626; letter-spacing: 0.14em; }
+  & .sid-tracker td { color: #c9c9c9; }
+  & .sid-tracker .sid-rownum { color: #666; }
+  & .sid-tracker tr.sid-beat td { background: rgba(255, 255, 255, 0.04); }
+  & .sid-tracker tr.sid-beat .sid-rownum { color: #a8a8a8; }
+  & .sid-tracker tr.sid-playing td { background: color-mix(in srgb, var(--primary) 20%, transparent); }
+  & .sid-tracker .sid-col-sid2 { border-left-color: #3a3a3a; }
+  & .sid-tracker td.sid-cell--sel { color: #14100b; }
+}
+
+/* the light themes: a light tracker grid */
+html:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"]) #sid-editor-dialog {
+  /* opaque: the header row stays in place over the scrolled notes */
+  --sid-grid: color-mix(in srgb, #fff 65%, var(--bg));
+  & .sid-tracker-wrap { background: var(--sid-grid); color-scheme: light; }
+  & .sid-tracker th { background: color-mix(in srgb, var(--text) 8%, var(--sid-grid)); color: var(--text); border-bottom-color: var(--panel-border); }
+  & .sid-tracker td { color: var(--text); }
+  & .sid-tracker .sid-rownum { color: var(--muted); }
+  & .sid-tracker tr.sid-beat td { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  & .sid-tracker tr.sid-beat .sid-rownum { color: var(--text); }
+  & .sid-tracker tr.sid-playing td { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+  & .sid-tracker .sid-col-sid2 { border-left-color: var(--panel-border); }
+  & .sid-tracker td.sid-cell--sel { color: var(--active-fg); }
+}
+
+/* the active window keeps a neutral header: the outline shows it already */
+#sid-editor-dialog.dlg-active[open]:not(:modal) > .sid-card > .sid-hdr,
+#sid-editor-dialog .sid-trk-float.dlg-active > .sid-trk-float-hdr { background: var(--panel-strong); }
+#sid-editor-dialog .sid-hdr .sid-master-vol-wrap { padding-right: 0; }
+#sid-editor-dialog .sid-filt-route, #sid-editor-dialog .sid-filt-route .sid-check { min-width: 0; }
+#sid-editor-dialog .sid-filt-more { justify-content: space-between; flex-wrap: nowrap; }
+#sid-editor-dialog .sid-filt-more .sid-check { margin-left: 0; white-space: nowrap; }
+
+/* wave table rows: room for the waveform select */
+#sid-editor-dialog .sid-tstep { grid-template-columns: 16px minmax(64px, 1fr) 44px auto auto 24px 24px; }
+#sid-editor-dialog .sid-tstep .sid-select { padding: 2px 18px 2px 10px; background-position: calc(100% - 7px) 50%; }
+#sid-editor-dialog .sid-tstep .sid-check { line-height: 1.05; max-width: 66px; }
+#sid-editor-dialog .sid-tstep .sid-check input[type="checkbox"] { width: 26px; height: 16px; }
+#sid-editor-dialog .sid-tstep .sid-check input[type="checkbox"]::after { width: 12px; height: 12px; }
+#sid-editor-dialog .sid-tstep .sid-check input[type="checkbox"]:checked::after { transform: translateX(10px); }
+#sid-editor-dialog .sid-tstep-del { width: 24px; min-width: 24px; height: 24px; padding: 0; }
+#sid-editor-dialog .sid-tstep-more .sid-input { padding-left: 8px; }
+/* the canvas of the light themes is dark: let the panel show through */
+#sid-editor-dialog .sid-adsr-canvas { background: var(--sid-well, color-mix(in srgb, var(--text) 6%, transparent)); }
+#sid-editor-dialog #sid-table-loop { flex: 1; width: auto; min-width: 92px; }
+/* no top highlight and no downward shadow: the round thumb looks centred */
+#sid-editor-dialog :is(.sid-check, .me-check) input[type="checkbox"]:not(:focus-visible) { box-shadow: none; }
+#sid-editor-dialog :is(.sid-check, .me-check) input[type="checkbox"]::after { box-shadow: 0 0 2px rgba(0, 0, 0, 0.3); }
+
+/* themes with a light primary colour: dark marks on it, white is hard to see */
+html:is([data-theme="retro8"], [data-theme="commodore77"], [data-theme="c64"], [data-theme="phosphor"], [data-theme="beige"]) #sid-editor-dialog {
+  & :is(.sid-check, .me-check) input[type="checkbox"]:checked::after { background: var(--active-fg); }
+  & .sid-tracker td.sid-cell--sel, & .sid-tracker td.sid-cell--sel * { color: var(--active-fg); }
+}

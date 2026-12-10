@@ -1,6 +1,7 @@
 # macOS Installation Guide
-Version 2.9.6
+Version 2.9.7
 
+2.9.7: SID Editor - a new look (panels, larger knobs, pill switches, dot-matrix LCDs, a light tracker in the light themes), the song on an LCD with a dial, SID 1 / SID 2 volumes always shown, a truer .sid import.
 2.9.6: AI assistant with OpenAI - the GPT-5 / GPT-6 reasoning, pro and codex models now work (the Responses API), the model list shows only the models the assistant can use, and a model that fails for good is dropped from it; VMA 2.6.2 - an empty text macro produces no bytes; the Windows MSI installer builds again.
 2.9.5: AI assistant - a chat window that, with your own Anthropic, OpenAI or DeepSeek API key, creates projects, writes the code (every change a diff you accept), builds, runs it in the built-in C64 and checks the screen, and makes sprites, charsets, bitmaps, levels and SID tunes; it knows VMA, ACME, UltimateBasic and Oscar64 C from the bundled C64 Assembly Expert knowledge base; saved chats with their own token counters. Sprite Editor Save .bin saves every frame again.
 2.9.4: new TURBO_CHECK macro (is the Ultimate turbo on and does the TURBO_SET speed run yet); new Ultimate samples - software sprites (up to 100 multicolor balls in a double-buffered bitmap) and raster sprite colours (4 colours rewritten on every line, 12 colours per ball); the Sprite Editor colour row follows the current frame.
@@ -155,7 +156,7 @@ Both `sfx sys` (Run/Build with Exomizer toggle) and `mem` mode (per-file EXO in 
 
 ---
 
-**Version:** 2.9.6 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 2.9.7 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
 
 ## Building from source: macOS app icon
 

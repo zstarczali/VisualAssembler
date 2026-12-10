@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.6**
+**Version 2.9.7**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.7 Highlights](#version-297-highlights)
 - [Version 2.9.6 Highlights](#version-296-highlights)
 - [Version 2.9.5 Highlights](#version-295-highlights)
 - [Version 2.9.4 Highlights](#version-294-highlights)
@@ -176,6 +177,17 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.7 Highlights
+
+- **SID Editor, a new look** — rounded panels, larger knobs with the name above and the value below, pill-shaped switches, square transport buttons, a wider window with the master volume in its header, and previous / next instrument buttons. The Black theme has orange controls; in Light, Starlight and Beige the tracker is light. The LCDs (the song, the position, the instrument on VA-VK) are dot-matrix displays, the same in every theme: yellow-green with dark characters, or black with red ones.
+- **Song LCD with a dial** — the song is one line however long it is: an LCD shows the steps around the selected one, and a dial (drag, mouse wheel or keys) steps through them; during playback it follows the playing step.
+- **SID volumes** — the **SID 1** and **SID 2** volume knobs and the second SID's address always show, disabled with one SID; the position LCD is at the right end of the Play / Stop row.
+- **Import .sid** — follows the original more closely: slides (portamento) become `U` / `D` effects, slow arpeggios wave tables, a tune with an off-pitch note table is retuned, and the rows follow the tune's tempo better.
+
+See [SID Editor](#sid-editor-3-voice-tracker).
 
 ---
 
@@ -2249,10 +2261,11 @@ Multi-instrument 3-voice tracker. Open it with the SID Editor toolbar button. Pl
 
 **Preview engine:** **Settings → General → SID preview** selects **reSID (resid-rs)**, the default, or **VA SID Core (Rust)**, the app's own SID emulation, and the chip (MOS 6581 / 8580). The editor's header shows the engine in use (e.g. *· reSID (MOS 8580)*). **8580 digi boost** drives a DC level on the EXT IN input, as VICE does: without it `$D418` digis are quiet on the 8580 (VA SID Core 1.3 models the small DC level of the 8580 voices, so they are not silent either); with it they are loud. The 6581 ignores it; it applies to the SID Player too, also while a tune plays. The instrument parameters are set with knobs.
 
-**Two SIDs:** **SID: 1 / 2** in the tracker toolbar switches the tune between 3 and 6 voices. With two SIDs, the list next to it sets the second SID's address: `$D420`–`$D7E0` or `$DE00`–`$DFE0`, in steps of `$20`. The columns are headed **S1 V1** … **S2 V3**. Each SID has its own filter and volume, and a voice controls only its own chip's. The two SIDs play in stereo (SID 1 left, SID 2 right). Note previews play on the first SID. Switching back to one SID deletes the second SID's voices, and asks first if they hold anything.
+**Two SIDs:** **SID: 1 / 2** in the tracker toolbar switches the tune between 3 and 6 voices. With two SIDs, the list next to it (disabled with one) sets the second SID's address: `$D420`–`$D7E0` or `$DE00`–`$DFE0`, in steps of `$20`. The columns are headed **S1 V1** … **S2 V3**. Each SID has its own filter and volume, and a voice controls only its own chip's. The two SIDs play in stereo (SID 1 left, SID 2 right). Note previews play on the first SID. Switching back to one SID deletes the second SID's voices, and asks first if they hold anything.
 
 **Per-instrument controls:**
-- Waveform checkboxes (TRI / SAW / PUL / NOI) — multiple waveforms are ANDed like on the SID — plus **RING** (ring modulation of the triangle by the previous voice: 1 ← 3, 2 ← 1, 3 ← 2) and **SYNC** (hard sync to the previous voice).
+- **‹** and **›** beside the instrument list step to the previous and the next instrument.
+- Waveform buttons (TRI / SAW / PUL / NOI) — multiple waveforms are ANDed like on the SID — plus **RING** (ring modulation of the triangle by the previous voice: 1 ← 3, 2 ← 1, 3 ← 2) and **SYNC** (hard sync to the previous voice).
 - ADSR (attack / decay / sustain / release) shown as a drag-graph above the four sliders.
 - Pulse width slider (0-4095).
 - **Filter:** *Route this voice through the filter*, LP / BP / HP and **3 OFF** (mute voice 3 when it is not routed), cutoff, resonance, volume. **End** + **Sweep** move the cutoff from Cut toward End by Sweep per frame; **Ping-pong** bounces between the two — this is what makes resonant filter sweeps. The voice that starts a filter-routed instrument owns the filter (cutoff, resonance, mode); every voice whose instrument is routed goes through it.
@@ -2273,7 +2286,7 @@ Multi-instrument 3-voice tracker. Open it with the SID Editor toolbar button. Pl
 - **Preview row** auditions the selected row across all voices without starting pattern playback.
 - Cell-range paste now starts at the selected range start cell and stops cleanly at voice and row boundaries instead of wrapping into the next column or row.
 - Deleting instruments: **−** next to **+** deletes the current instrument (the notes that play it switch to the one before it, after a question), and Files → **Delete unused instruments** removes every instrument no note plays. The numbers in the tracker follow; Undo brings them back.
-- Song volume: **Vol**, a knob in the tracker toolbar (0–15), is the tune's volume: the SID's master volume for all three voices. A two-SID tune has a knob for each chip (**SID 1**, **SID 2**). An instrument has no volume of its own (use sustain for the level of one voice), and a tune saved earlier takes its first instrument's volume.
+- Song volume: **Vol**, a knob in the tracker toolbar (0–15), is the tune's volume: the SID's master volume for all three voices. Each chip has its own knob (**SID 1**, **SID 2**); SID 2 is disabled while the tune has one SID. An instrument has no volume of its own (use sustain for the level of one voice), and a tune saved earlier takes its first instrument's volume.
 - PAL / NTSC: the switch next to BPM sets the machine the tune is for. NTSC plays 60 frames a second on the NTSC clock: the preview, the BPM, the exported player's note table and the `.sid` header follow it.
 - **Quantize** (in the tracker toolbar): the grid is 2, 4, 8 or 16 rows. In the horizontal tracker, **Q** or its button moves the selected notes to the nearest grid row and keeps their lengths; with **On record** checked, the notes of a recording are quantized the same way when it stops.
 - **Selection in the horizontal tracker:** Shift+drag a frame (Ctrl+Shift+drag adds to the selection), Ctrl+click a note, Ctrl+A for all, Esc to clear. Ctrl+X / C / V and Del, or the buttons in its header, cut, copy, paste and delete. A paste goes to the row under the mouse, or else to the tracker cursor, and writes over what is there. Deleting a note keeps the end of the note before it. The header has **Undo** and **Redo** as well.
@@ -2282,7 +2295,7 @@ Multi-instrument 3-voice tracker. Open it with the SID Editor toolbar button. Pl
 
 **Song / order list:**
 - Patterns are arranged through a song/order list layered on top of the raw pattern bank — the same pattern can repeat, and the song can be longer than the number of stored patterns.
-- Add, remove, and reorder steps from the song list panel; the current step highlights during playback.
+- Add, remove, and reorder steps with the **+**, **−**, **‹** and **›** buttons of the **Song** row. Its LCD shows the steps around the selected one, the position (POS) and the number of steps (LEN); click a step to open it. Drag the dial next to it, use the mouse wheel over either, or the arrow keys, PgUp / PgDn (8 steps), Home and End on the dial. During playback the LCD follows the playing step, which is highlighted.
 - Both the in-app playback and every export walk this list, not the raw pattern order — exports made before the order list existed still load correctly as a plain 0..N-1 song.
 
 **Effect column:**
@@ -2301,7 +2314,7 @@ Effects update once per row (matching the exported player's timing), run identic
 
 **Playback and virtual keyboard:**
 - The Play toolbar button changes to Pause during playback and to Resume while paused; Stop ends playback and resets the state.
-- The **LCD** at the end of the tracker toolbar shows the song position (POS), pattern (PAT), row (ROW) and play time (TIME) during playback, and the edit position when stopped. **Settings → General → SID preview → LCD colour** makes it green or red.
+- The **LCD** at the right end of the Play / Stop row shows the song position (POS), pattern (PAT), row (ROW) and play time (TIME) during playback, and the edit position when stopped. **Settings → General → SID preview → LCD colour** makes it, the song LCD and VA-VK's LCD green (yellow-green with dark characters) or red (black with red characters).
 - The **Channel spectrum** button in the tracker toolbar opens a window with a 16-band analyzer per voice (6 with two SIDs). It is calculated from the SID registers being played — frequency, waveform, pulse width, approximated ADSR, filter and volume — not from the audio, because the output is one mix. Ring modulation, sync and filter resonance do not show, and it moves during tracker playback only, not for note previews.
 - The keyboard toolbar button opens **VA-VK**, a non-modal piano (2, 3 or 4 octaves; position, open state, octave and *Insert into tracker* are remembered) with its own **Play / Stop** buttons that remains usable while the SID editor is active. Drag its header to place it anywhere over the main application.
 - The **Instrument** knob on VA-VK (drag, mouse wheel or arrow keys) selects the instrument, shown with its number and name on the LCD next to it; it follows the instrument list of the editor. The badge next to the VA-VK title shows the SID emulation in use (reSID or VA SID Core, with the chip model).
@@ -2315,7 +2328,7 @@ Effects update once per row (matching the exported player's timing), run identic
 - **MIDI knobs:** right-click any knob (an instrument parameter, the tune's volume, the master volume, VA-VK's instrument knob) → **MIDI Learn**, then turn a knob or fader on your MIDI controller: from then on that controller turns this knob. A mapped knob shows its CC number; the same menu removes one mapping or all of them. The mappings are kept between sessions.
 - **MIDI buttons:** right-click Play, Pause, Stop, Record, Undo or Redo (on the toolbar, in the piano roll or in VA-VK) → **MIDI Learn (hardware button)**, then press a button or pad on your MIDI controller: a transport button (Control Change) or a pad (a note, which then no longer plays) presses that button, once per press, while it is enabled. The mapping is saved with the knob mappings.
 - **Pattern delete:** the **−** button next to **Pat +** deletes the current pattern (it asks first if the pattern has notes). The song steps that used it are removed and the others renumbered; at least one pattern always remains.
-- The **master volume** knob is on VA-VK.
+- The **master volume** knob is in the editor's header and on VA-VK.
 
 **Files menu exports:**
 | Export | What it does |

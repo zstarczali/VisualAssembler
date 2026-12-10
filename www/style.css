@@ -10502,7 +10502,8 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 #sid-play-mode { width: 92px; flex: 0 0 92px; }
 #sid-chip-count { width: 52px; flex: 0 0 52px; min-width: 0; padding-right: 20px; }
 #sid-chip-addr { width: 82px; flex: 0 0 82px; min-width: 0; padding-right: 20px; }
-#sid-chip-addr[hidden] { display: none; }
+#sid-chip-addr:disabled { opacity: 0.4; cursor: default; }
+#sid-song-vol2-group:has(input:disabled) { opacity: 0.4; pointer-events: none; }
 #sid-inst-name { width: 180px; flex: 0 0 auto; }
 .sid-wave-row .sid-mini-lbl { margin-left: 20px; }
 .sid-input.sid-speed { width: 40px; padding: 0 4px; text-align: center; -moz-appearance: textfield; appearance: textfield; }
@@ -10534,38 +10535,33 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .ce-tool-btn.sid-transport-on { color: #4ade80; }
 .ce-tool-btn.sid-pause-btn.sid-pause-on { color: #f5b942; background: rgba(245, 185, 66, 0.16); }
 /* SID Editor playback counter: a backlit digital LCD (position, pattern, row, time) */
-.sid-lcd {
-  display: inline-flex; align-items: stretch; gap: 10px;
-  height: 30px; padding: 2px 10px; box-sizing: border-box; border-radius: 3px;
-  background: linear-gradient(180deg, #0f1d0d 0%, #071206 100%);
-  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.8), 0 0 0 2px #262626, 0 0 0 3px rgba(255, 255, 255, 0.12);
-  color: #8dff6e; font-family: "C64ProMono", monospace; text-transform: uppercase;
+@font-face { font-family: "LcdMatrix"; src: url("assets/LcdMatrix.woff2") format("woff2"); font-display: block; }
+/* The LCDs look the same in every theme: yellow-green with dark dots, or with --red black and square with
+   red dots. LcdMatrix has 8 dots per em: the sizes are multiples of 8 px, for whole-pixel dots. */
+.sid-lcd, .sid-vkbd-lcd {
+  --lcd-bg: #86ab0c; --lcd-ink: #1c2b07; --lcd-dim: 0.62;
+  box-sizing: border-box; height: 34px; border-radius: 5px;
+  background: var(--lcd-bg); color: var(--lcd-ink);
+  box-shadow: inset 0 0 7px 1px rgba(38, 56, 0, 0.8), 0 0 0 2px #171b1e, 0 0 0 3px rgba(255, 255, 255, 0.14);
+  font-family: "LcdMatrix", "C64ProMono", monospace; line-height: 1; letter-spacing: 0; text-transform: uppercase;
   user-select: none;
 }
-.sid-lcd-cell { display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; line-height: 1.1; }
-.sid-lcd-cell i { font-style: normal; font-size: 7px; letter-spacing: 0.08em; color: #4f9c40; }
-.sid-lcd-cell b { font-weight: normal; font-size: 12px; letter-spacing: 0.04em; text-shadow: 0 0 4px rgba(141, 255, 110, 0.75); font-variant-numeric: tabular-nums; }
-.sid-lcd--playing .sid-lcd-cell b { color: #b8ff9e; }
-/* red LED variant (Settings → SID preview → LCD colour) */
-.sid-lcd.sid-lcd--red { background: linear-gradient(180deg, #1d0606 0%, #110303 100%); color: #ff5a4a; }
-.sid-lcd--red .sid-lcd-cell i { color: #9a2a22; }
-.sid-lcd--red .sid-lcd-cell b { text-shadow: 0 0 5px rgba(255, 60, 45, 0.85); }
-.sid-lcd--red.sid-lcd--playing .sid-lcd-cell b { color: #ff7a6c; }
+.sid-lcd.sid-lcd--red, .sid-vkbd-lcd.sid-lcd--red {
+  --lcd-bg: #070203; --lcd-ink: #e0172f; --lcd-dim: 0.55;
+  border-radius: 0;
+  box-shadow: inset 0 0 8px rgba(130, 8, 24, 0.4), 0 0 0 2px #16090b, 0 0 0 3px rgba(255, 255, 255, 0.14);
+  text-shadow: 0 0 5px rgba(224, 23, 47, 0.6);
+}
+.sid-lcd { display: inline-flex; align-items: stretch; gap: 10px; padding: 4px 10px; }
+.sid-lcd-cell { display: inline-flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.sid-lcd-cell i { font-style: normal; font-size: 8px; opacity: 0.85; }
+.sid-lcd-cell b { font-weight: normal; font-size: 16px; white-space: nowrap; }
 /* VA-VK instrument knob + LCD (the knob steps through the instruments) */
 .sid-vkbd-inst-wrap { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
 .sid-vkbd-inst-wrap + .sid-master-vol-wrap { margin-left: 0; }
-.sid-vkbd-lcd {
-  display: inline-flex; flex-direction: column; justify-content: center;
-  width: 150px; height: 34px; padding: 2px 8px; box-sizing: border-box;
-  border-radius: 3px; overflow: hidden;
-  background: linear-gradient(180deg, #b4cf72 0%, #93b453 100%);
-  color: #1d2b0f; font-family: "C64ProMono", monospace; font-size: 8px; line-height: 1.5;
-  letter-spacing: 0.02em; text-transform: uppercase;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55), 0 0 0 2px #262626, 0 0 0 3px rgba(255, 255, 255, 0.12);
-  text-shadow: 1px 1px 0 rgba(29, 43, 15, 0.18);
-}
-.sid-vkbd-lcd-num { opacity: 0.7; }
-.sid-vkbd-lcd-name { white-space: nowrap; overflow: hidden; font-size: 10px; }
+.sid-vkbd-lcd { display: inline-flex; flex-direction: column; justify-content: space-between; width: 176px; padding: 4px 8px; overflow: hidden; }
+.sid-vkbd-lcd-num { font-size: 8px; opacity: 0.85; }
+.sid-vkbd-lcd-name { white-space: nowrap; overflow: hidden; font-size: 16px; }
 .sid-master-vol-lbl {
   font-family: inherit;
   font-size: 0.7rem;
@@ -11048,17 +11044,33 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .sid-tstep-more label { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 0.7rem; }
 .sid-tstep-more .sid-input { width: 58px; height: 24px; padding: 2px 5px; font-size: 0.72rem; text-align: right; }
 .sid-song-row { border-top: 1px solid var(--panel-border); padding-top: 8px; }
-.sid-song-list { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; min-height: 28px; }
-.sid-song-chip {
-  font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; font-weight: 600;
-  height: 24px; min-height: 0; min-width: 24px; padding: 0 6px; line-height: 1;
-  border: 1px solid var(--panel-border); border-radius: 3px;
-  background: var(--control-bg); color: var(--secondary); cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+/* the song: an LCD window on the steps, and a dial that turns through them */
+.sid-lcd.sid-song-lcd { flex: 0 1 440px; min-width: 0; gap: 12px; }
+.sid-song-list {
+  position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
-.sid-song-chip:hover { background: color-mix(in srgb, var(--secondary) 18%, transparent); color: var(--text); }
-.sid-song-chip--selected { border-color: var(--primary); color: var(--text); background: color-mix(in srgb, var(--primary) 16%, transparent); }
-.sid-song-chip--playing { border-color: var(--primary); background: var(--primary); color: #fff; }
+/* so the first and the last step can stand in the middle too */
+.sid-song-list::before, .sid-song-list::after { content: ""; flex: 0 0 50%; }
+.sid-song-chip {
+  flex: 0 0 42px; box-sizing: border-box; padding: 3px 0 1px; border: 1px solid transparent;
+  font-size: 16px; line-height: 1; text-align: center; opacity: var(--lcd-dim); cursor: pointer;
+}
+.sid-song-chip:hover { opacity: 1; }
+.sid-song-chip--selected { border-color: currentColor; opacity: 1; }
+.sid-song-chip--playing { background: var(--lcd-ink); color: var(--lcd-bg); opacity: 1; text-shadow: none; }
+.sid-song-dial { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; cursor: grab; touch-action: none; outline: none; }
+.sid-song-dial:active { cursor: grabbing; }
+.sid-song-dial:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 55%, transparent); }
+.sid-song-dial svg { display: block; width: 100%; height: 100%; }
+/* the knurled edge */
+.sid-song-dial-rim { fill: var(--control-bg); stroke: var(--secondary); stroke-width: 3; stroke-dasharray: 1.4 2.05; opacity: 0.7; }
+.sid-song-dial-cap { fill: color-mix(in srgb, var(--text) 10%, var(--control-bg)); stroke: var(--panel-border); }
+.sid-song-dial:hover .sid-song-dial-cap { stroke: var(--secondary); }
+.sid-song-dial .sid-song-dial-dot { fill: var(--primary); stroke: none; }
+/* the counter: at the right end of the Play / Stop row */
+#sid-lcd { margin-left: auto; }
 .sid-tracker-row { border-top: 1px solid var(--panel-border); padding-top: 8px; }
 .sid-harmony-row { gap: 7px; flex-wrap: wrap; white-space: normal; }
 #sid-chord-root { width: 58px; min-width: 0; padding-right: 20px; }
@@ -11579,7 +11591,9 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .websid-play-knob:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 55%, transparent); }
 /* a knob a MIDI controller drives: its CC number as a badge; MIDI Learn waiting: a pulsing ring */
 .sid-knob--midi, .sid-knob--learning { position: relative; }
-.sid-knob--midi::after {
+/* on a button ::after is the tooltip, so its badge is ::before */
+:not(button).sid-knob--midi::after,
+button.sid-knob--midi::before {
   content: attr(data-midi-cc);
   position: absolute; right: -6px; bottom: -4px;
   min-width: 12px; padding: 0 2px; border-radius: 6px;
@@ -13247,7 +13261,8 @@ html[data-theme="retro8"] select,
 html[data-theme="retro8"] textarea {
   font-family: var(--retro8-font);
 }
-html[data-theme="retro8"] :is(button, input, select, textarea, dialog, details, summary, pre, .panel, .secondary, .primary, .ed-file-menu):not([class*="knob"]):not(.theme-option-dot) {
+html[data-theme="retro8"] :is(button, input, select, textarea, dialog, details, summary, pre, .panel, .secondary, .primary, .ed-file-menu):not([class*="knob"]):not(.theme-option-dot),
+html[data-theme="retro8"] button:is(.sid-knob--midi, .sid-knob--learning) {
   border-radius: 0 !important;
 }
 /* rainbow stripe on top, CRT scanlines + vignette over the window (click-through) */

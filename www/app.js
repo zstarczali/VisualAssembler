@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-296",
+  id: "va-297",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.6-ban",
+    eyebrow: "Újdonság a 2.9.7-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>AI asszisztens OpenAI-jal</strong>: a GPT-5 / GPT-6 gondolkodó, pro és codex modellek is működnek (Responses API), a gondolkodás összefoglalója a chatben látszik.</li><li><strong>Csak használható modellek</strong>: a listában csak az asszisztenssel működő modellek vannak; ami végleg hibát ad, kikerül, és az alapértelmezett modell lép a helyére.</li><li><strong>VMA 2.6.2</strong>: az üres szöveg-makró nem ad bájtot.</li><li><strong>Windows</strong>: az MSI telepítő ismét elkészül.</li></ul>`,
+    body: `<ul><li><strong>SID szerkesztő, új kinézet</strong>: panelek, nagyobb tekerők, szögletes lejátszó gombok, pontmátrix LCD-k, a világos témákban világos tracker.</li><li><strong>Dal-LCD tekerővel</strong>: a dal egy sorban, egy tekerővel lépkedve.</li><li><strong>.sid import</strong>: pontosabban követi az eredetit (csúszások, arpeggiók, tempó).</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.6",
+    eyebrow: "New in 2.9.7",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>AI assistant with OpenAI</strong>: the GPT-5 / GPT-6 reasoning, pro and codex models work now (Responses API), and the reasoning summary shows in the chat.</li><li><strong>Only usable models</strong>: the list shows only the models the assistant can use; one that fails for good is dropped and the default model takes its place.</li><li><strong>VMA 2.6.2</strong>: an empty text macro produces no bytes.</li><li><strong>Windows</strong>: the MSI installer builds again.</li></ul>`,
+    body: `<ul><li><strong>SID Editor, a new look</strong>: panels, larger knobs, square transport buttons, dot-matrix LCDs, and a light tracker in the light themes.</li><li><strong>Song LCD with a dial</strong>: the song on one line, stepped with a dial.</li><li><strong>Import .sid</strong>: follows the original more closely (slides, arpeggios, tempo).</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.6",
+    eyebrow: "Novedad en la 2.9.7",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Asistente de IA con OpenAI</strong>: ya funcionan los modelos de razonamiento GPT-5 / GPT-6, pro y codex (Responses API), y el resumen del razonamiento aparece en el chat.</li><li><strong>Solo modelos utilizables</strong>: la lista muestra solo los modelos que el asistente puede usar; el que falla de forma permanente se quita y lo sustituye el modelo predeterminado.</li><li><strong>VMA 2.6.2</strong>: una macro de texto vacía no genera bytes.</li><li><strong>Windows</strong>: el instalador MSI vuelve a generarse.</li></ul>`,
+    body: `<ul><li><strong>Editor SID, nuevo aspecto</strong>: paneles, mandos más grandes, botones de transporte cuadrados, LCD de matriz de puntos y, en los temas claros, un tracker claro.</li><li><strong>LCD de la canción con dial</strong>: la canción en una sola línea, recorrida con un dial.</li><li><strong>Importar .sid</strong>: sigue mejor el original (deslizamientos, arpegios, tempo).</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.6",
+    eyebrow: "Neu in 2.9.7",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>KI-Assistent mit OpenAI</strong>: die GPT-5- / GPT-6-Reasoning-, Pro- und Codex-Modelle funktionieren jetzt (Responses API), die Zusammenfassung des Nachdenkens erscheint im Chat.</li><li><strong>Nur nutzbare Modelle</strong>: die Liste zeigt nur Modelle, die der Assistent nutzen kann; ein dauerhaft fehlschlagendes wird entfernt und durch das Standardmodell ersetzt.</li><li><strong>VMA 2.6.2</strong>: ein leeres Textmakro erzeugt keine Bytes.</li><li><strong>Windows</strong>: der MSI-Installer wird wieder gebaut.</li></ul>`,
+    body: `<ul><li><strong>SID-Editor, neues Aussehen</strong>: Panels, größere Drehregler, eckige Transporttasten, Punktmatrix-LCDs und in den hellen Themen ein heller Tracker.</li><li><strong>Song-LCD mit Drehrad</strong>: der Song in einer Zeile, mit einem Drehrad durchlaufen.</li><li><strong>.sid-Import</strong>: folgt dem Original genauer (Slides, Arpeggios, Tempo).</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.6",
+    eyebrow: "Nieuw in 2.9.7",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>AI-assistent met OpenAI</strong>: de GPT-5- / GPT-6-redeneer-, pro- en codexmodellen werken nu (Responses API), en de samenvatting van het redeneren staat in de chat.</li><li><strong>Alleen bruikbare modellen</strong>: de lijst toont alleen modellen die de assistent kan gebruiken; een model dat blijvend faalt, wordt verwijderd en vervangen door het standaardmodel.</li><li><strong>VMA 2.6.2</strong>: een lege tekstmacro levert geen bytes op.</li><li><strong>Windows</strong>: het MSI-installatieprogramma wordt weer gebouwd.</li></ul>`,
+    body: `<ul><li><strong>SID-editor, nieuw uiterlijk</strong>: panelen, grotere knoppen, vierkante transportknoppen, dotmatrix-LCD's en in de lichte thema's een lichte tracker.</li><li><strong>Nummer-LCD met draaiknop</strong>: het nummer op één regel, doorlopen met een draaiknop.</li><li><strong>.sid importeren</strong>: volgt het origineel nauwkeuriger (slides, arpeggio's, tempo).</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.6",
+    eyebrow: "Nowość w 2.9.7",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Asystent AI z OpenAI</strong>: działają już modele rozumujące GPT-5 / GPT-6, pro i codex (Responses API), a podsumowanie rozumowania widać w czacie.</li><li><strong>Tylko działające modele</strong>: lista pokazuje tylko modele, których asystent może użyć; model, który trwale zawodzi, jest usuwany i zastępuje go model domyślny.</li><li><strong>VMA 2.6.2</strong>: puste makro tekstowe nie generuje bajtów.</li><li><strong>Windows</strong>: instalator MSI znów się buduje.</li></ul>`,
+    body: `<ul><li><strong>Edytor SID, nowy wygląd</strong>: panele, większe pokrętła, kwadratowe przyciski odtwarzania, wyświetlacze LCD z matrycą punktową, a w jasnych motywach jasny tracker.</li><li><strong>LCD utworu z pokrętłem</strong>: utwór w jednej linii, przewijany pokrętłem.</li><li><strong>Import .sid</strong>: wierniej oddaje oryginał (slajdy, arpeggia, tempo).</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.6",
+    eyebrow: "Novità nella 2.9.7",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Assistente AI con OpenAI</strong>: ora funzionano i modelli di ragionamento GPT-5 / GPT-6, pro e codex (Responses API), e il riepilogo del ragionamento compare nella chat.</li><li><strong>Solo modelli utilizzabili</strong>: l'elenco mostra solo i modelli che l'assistente può usare; quello che fallisce in modo permanente viene rimosso e sostituito dal modello predefinito.</li><li><strong>VMA 2.6.2</strong>: una macro di testo vuota non produce byte.</li><li><strong>Windows</strong>: l'installer MSI viene di nuovo generato.</li></ul>`,
+    body: `<ul><li><strong>Editor SID, nuovo aspetto</strong>: pannelli, manopole più grandi, pulsanti di trasporto quadrati, LCD a matrice di punti e, nei temi chiari, un tracker chiaro.</li><li><strong>LCD del brano con manopola</strong>: il brano su una riga, percorso con una manopola.</li><li><strong>Importa .sid</strong>: segue meglio l'originale (slide, arpeggi, tempo).</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -2800,7 +2800,7 @@ function setupDraggableEditorDialogs() {
       });
     });
     header.addEventListener("pointerdown", function(e) {
-      if (e.target.closest("button, input, select, textarea, label, .ed-file-menu")) return;
+      if (e.target.closest("button, input, select, textarea, label, [role=slider], .ed-file-menu")) return;
       const rect = dialog.getBoundingClientRect();
       dialog.style.position = "fixed";
       dialog.style.margin = "0";
@@ -4623,6 +4623,9 @@ function _applyEditorTranslations() {
   setText("#se-fdel", t("seDelete"));
   // SID Editor
   setText(".sid-title", t("sidTitle"));
+  // the "SID" of the title in the accent colour
+  const sidBrand = document.querySelector(".sid-brand");
+  if (sidBrand) sidBrand.innerHTML = sidBrand.innerHTML.replace("SID", "<b>SID</b>");
   setText("#sid-load-bin", t("sidLoadBin"));
   setText("#sid-save-bin", t("sidSaveBin"));
   setText("#sid-import-goat", t("sidImportGoat"));
@@ -4641,6 +4644,9 @@ function _applyEditorTranslations() {
   setText("#sid-master-vol-lbl", t("sidMasterVolume"));
   setText("#sid-vkbd-inst-lbl", t("sidVkbdInstrumentLabel"));
   setText("#sid-lcd-pos-lbl", t("sidLcdPos"));
+  setText("#sid-song-pos-lbl", t("sidLcdPos"));
+  setText("#sid-song-len-lbl", t("sidSongLen"));
+  setAttr("#sid-song-dial", t("sidSongDial"));
   setText("#sid-lcd-pat-lbl", t("sidLcdPat"));
   setText("#sid-lcd-row-lbl", t("sidLcdRow"));
   setText("#sid-lcd-time-lbl", t("sidLcdTime"));
@@ -4864,7 +4870,8 @@ function _applyEditorTranslations() {
   setAttr("#sid-inst-add", t("sidAddInstrument"));
   setAttr("#sid-inst-del", t("sidDeleteInstrument"));
   setText("#sid-inst-unused", t("sidRemoveUnused"));
-  setText("#sid-song-vol-lbl", t(document.getElementById("sid-song-vol2-group")?.hidden === false ? "sidSongVol1" : "sidSongVol"));
+  setText("#sid-song-vol-lbl", t("sidSongVol"));
+  setText("#sid-song-vol1-lbl", t("sidSongVol1"));
   setText("#sid-song-vol2-lbl", t("sidSongVol2"));
   setAttr("#sid-song-vol2", t("sidSongVol2Tip"));
   setAttr("#sid-song-vol2-knob", t("sidSongVol2Tip"));
@@ -4874,11 +4881,8 @@ function _applyEditorTranslations() {
   setAttr("#sid-preview", t("sidPreview"));
   const sidWaveLbl = document.querySelector(".sid-wave-row .sid-lbl");
   if (sidWaveLbl) sidWaveLbl.textContent = t("sidWaveformLabel");
-  const sidPwLbl = document.querySelector(".sid-wave-row .sid-mini-lbl");
-  if (sidPwLbl) sidPwLbl.textContent = t("sidPwLabel");
-  const sidSections = document.querySelectorAll(".sid-section");
-  if (sidSections[0]) sidSections[0].textContent = t("sidAdsrLabel");
-  if (sidSections[1]) sidSections[1].textContent = t("sidFilterLabel");
+  setText("#sid-pw-lbl", t("sidPwLabel"));
+  setText("#sid-adsr-title", t("sidAdsrLabel"));
   const sidAdsrLbls = document.querySelectorAll(".sid-adsr .sid-sl-lbl");
   if (sidAdsrLbls[0]) sidAdsrLbls[0].textContent = t("sidAttack");
   if (sidAdsrLbls[1]) sidAdsrLbls[1].textContent = t("sidDecay");
@@ -4895,6 +4899,12 @@ function _applyEditorTranslations() {
    ['#sid-first-wave option[value="0"]', "sidFirstOff"]].forEach(function(p) { setText(p[0], t(p[1])); });
   try { _sidBuildPresetSelect(); } catch (_) {}
   setText("#sid-filter-title", t("sidFilterLabel"));
+  // the labels stand above their knobs: no colon
+  document.querySelectorAll("#sid-editor-dialog .sid-sl-lbl").forEach(function(el) {
+    el.textContent = el.textContent.replace(/:\s*$/, "");
+  });
+  setAttr("#sid-inst-prev", t("sidInstPrev"));
+  setAttr("#sid-inst-next", t("sidInstNext"));
   [["#sid-ring-wrap", "sidRingTip"], ["#sid-sync-wrap", "sidSyncTip"], ["#sid-off3-wrap", "sidOff3Tip"],
    ["#sid-cut-ping-wrap", "sidCutPingTip"], ["#sid-hr-wrap", "sidHardRestartTip"]].forEach(function(p) {
     document.querySelector(p[0])?.setAttribute("title", t(p[1]));
@@ -50377,26 +50387,114 @@ function _sidSetPattern(index, rebuildTracker) {
 // _sidSong is the arrangement: an array of pattern indices, played back in
 // order (and looping). A pattern can appear more than once, so a song can
 // reuse a verse/chorus pattern instead of needing a full copy per repeat.
-function _sidBuildSongList() {
+// The LCD shows the steps around one of them in its middle: the selected step, or with
+// follow = true (the player reached a new step) the playing one.
+var _sidSongView; // no initializer, see _sidSongVol; undefined reads as 0
+function _sidBuildSongList(follow) {
   const wrap = document.getElementById("sid-song-list");
   if (!wrap || !_sidSong) return;
+  const two = function(v) { return String(v).padStart(2, "0"); };
+  const last = Math.max(0, _sidSong.length - 1);
+  _sidSongView = Math.max(0, Math.min(last, follow === true ? _sidSongPlayPos : _sidSongPos));
   wrap.innerHTML = "";
   const playing = !!_sidTimer && !_sidPaused;
   _sidSong.forEach(function(patIdx, pos) {
-    const chip = document.createElement("button");
-    chip.type = "button";
+    const chip = document.createElement("span");
     chip.className = "sid-song-chip" +
       (pos === _sidSongPos ? " sid-song-chip--selected" : "") +
       (playing && pos === _sidSongPlayPos ? " sid-song-chip--playing" : "");
-    chip.textContent = (patIdx < 10 ? "0" : "") + patIdx;
-    chip.setAttribute("aria-label", tf("sidSongSlot", { pos: pos, pat: patIdx }));
-    chip.addEventListener("click", function() {
-      _sidSongPos = pos;
-      _sidSetPattern(patIdx, true);
-      _sidBuildSongList();
-    });
+    chip.textContent = two(patIdx);
+    chip.dataset.pos = pos;
     wrap.appendChild(chip);
   });
+  const set = function(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set("sid-song-pos", two(_sidSongView));
+  set("sid-song-len", two(_sidSong.length));
+  const dial = document.getElementById("sid-song-dial");
+  if (dial) {
+    dial.setAttribute("aria-valuemax", last);
+    dial.setAttribute("aria-valuenow", _sidSongView);
+    dial.setAttribute("aria-valuetext", tf("sidSongSlot", { pos: _sidSongView, pat: _sidSong[_sidSongView] }));
+    document.getElementById("sid-song-dial-cap")?.setAttribute("transform", "rotate(" + (_sidSongView * 24 % 360) + " 20 20)");
+  }
+  _sidSongCenter();
+}
+
+function _sidSongCenter() {
+  const wrap = document.getElementById("sid-song-list");
+  const chip = wrap?.children[_sidSongView | 0];
+  if (chip) wrap.scrollLeft = chip.offsetLeft + chip.offsetWidth / 2 - wrap.clientWidth / 2;
+}
+
+function _sidSongSelect(pos) {
+  if (!_sidSong || !_sidSong.length) return;
+  pos = Math.max(0, Math.min(_sidSong.length - 1, pos));
+  if (pos === _sidSongPos && pos === _sidSongView && _sidPat === _sidSong[pos]) return;
+  _sidSongPos = pos;
+  _sidSetPattern(_sidSong[pos], true);
+  _sidBuildSongList();
+  if (!_sidTimer) _sidLcdIdle();
+}
+
+// The song LCD and its dial: drag, wheel or keys step through the song, a click picks a step.
+function _sidSongDialInit() {
+  const lcd = document.getElementById("sid-song-lcd");
+  const list = document.getElementById("sid-song-list");
+  const dial = document.getElementById("sid-song-dial");
+  if (!lcd || !list || !dial) return;
+  const step = function(n) { _sidSongSelect((_sidSongView | 0) + n); };
+
+  list.addEventListener("click", function(e) {
+    const chip = e.target.closest(".sid-song-chip");
+    if (chip) _sidSongSelect(Number(chip.dataset.pos));
+  });
+
+  let wheel = 0;
+  const onWheel = function(e) {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 33 : 1);
+    if (wheel * d < 0) wheel = 0;
+    wheel += d;
+    if (Math.abs(wheel) < 40) return; // a touchpad sends many small deltas
+    step(wheel > 0 ? 1 : -1);
+    wheel = 0;
+  };
+  lcd.addEventListener("wheel", onWheel, { passive: false });
+  dial.addEventListener("wheel", onWheel, { passive: false });
+
+  let drag = null;
+  dial.addEventListener("pointerdown", function(e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    dial.focus({ preventScroll: true });
+    dial.setPointerCapture(e.pointerId);
+    drag = { at: e.clientX - e.clientY };
+  });
+  dial.addEventListener("pointermove", function(e) {
+    if (!drag) return;
+    // right or up: forward, a step per 10 px
+    const n = Math.trunc((e.clientX - e.clientY - drag.at) / 10);
+    if (!n) return;
+    drag.at += n * 10;
+    step(n);
+  });
+  const end = function() { drag = null; };
+  dial.addEventListener("pointerup", end);
+  dial.addEventListener("pointercancel", end);
+  dial.addEventListener("lostpointercapture", end);
+
+  dial.addEventListener("keydown", function(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const steps = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 8, PageDown: -8, Home: -255, End: 255 };
+    if (!Object.hasOwn(steps, e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    step(steps[e.key]);
+  });
+
+  // the window opens or changes size: keep the step in the middle
+  new ResizeObserver(_sidSongCenter).observe(list);
 }
 
 // Inserts the pattern currently open in the editor (_sidPat) right after
@@ -50756,7 +50854,7 @@ function _sidSetupTrackerFloat() {
   if (!float || !hdr) return;
   let drag = null;
   hdr.addEventListener("pointerdown", function(e) {
-    if (e.target.closest("button")) return;
+    if (e.target.closest("button, [role=slider]")) return;
     const rect = float.getBoundingClientRect();
     drag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
     try { hdr.setPointerCapture(e.pointerId); } catch (_) {}
@@ -50984,13 +51082,14 @@ function _sidMakeParamKnob(input) {
   knob.className = "websid-play-knob sid-param-knob";
   knob.tabIndex = 0;
   knob.setAttribute("role", "slider");
-  knob.setAttribute("aria-label", input.getAttribute("aria-label") || input.closest(".sid-slider-row")?.querySelector(".sid-sl-lbl")?.textContent || input.closest(".sid-wave-row")?.querySelector(".sid-mini-lbl")?.textContent || input.id);
+  knob.setAttribute("aria-label", input.getAttribute("aria-label") || input.closest(".sid-slider-row")?.querySelector(".sid-sl-lbl")?.textContent || input.id);
   knob.setAttribute("aria-valuemin", input.min);
   knob.setAttribute("aria-valuemax", input.max);
   knob.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><path class="websid-play-knob-track" d=""/><path class="websid-play-knob-value" d=""/><circle class="websid-play-knob-body" cx="20" cy="20" r="11.5"/><line class="websid-play-knob-pointer" x1="20" y1="20" x2="20" y2="11"/></svg>';
   input.classList.add("sid-range--knob-source");
   input.after(knob);
   const set = function(pct) {
+    if (input.disabled) return;
     const min = Number(input.min) || 0;
     const max = Number(input.max) || 100;
     input.value = String(Math.round(min + Math.max(0, Math.min(100, pct)) * (max - min) / 100));
@@ -51004,6 +51103,67 @@ function _sidMakeParamKnob(input) {
   }, set);
   _sidParamKnobSync(input);
 }
+/* A short select as a row of pill buttons. The select stays the value, hidden: the code goes on
+   setting it and listening to its "change". */
+function _sidMakeSegment(select) {
+  if (!select || select.hidden || select._segment) return;
+  const box = document.createElement("div");
+  box.className = "sid-seg sid-seg--select";
+  box.setAttribute("role", "group");
+  // the highlight: it slides to the chosen button (sid-editor.css)
+  const thumb = document.createElement("span");
+  thumb.className = "sid-seg-thumb";
+  let buttons = [];
+  const place = function(animate) {
+    const b = buttons[select.selectedIndex];
+    if (!animate) thumb.style.transition = "none";
+    thumb.style.left = (b ? b.offsetLeft : 0) + "px";
+    thumb.style.width = (b ? b.offsetWidth : 0) + "px";
+    if (!animate) { void thumb.offsetWidth; thumb.style.transition = ""; }
+  };
+  // the window opens, or the language or the font changes: follow the buttons at once
+  const sizes = new ResizeObserver(function() { place(false); });
+  const render = function() {
+    box.setAttribute("aria-label", select.getAttribute("aria-label") || "");
+    const options = [...select.options];
+    if (buttons.length !== options.length) {
+      sizes.disconnect();
+      buttons = options.map(function(_, i) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.addEventListener("click", function() {
+          if (select.selectedIndex === i) return;
+          select.value = select.options[i].value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        sizes.observe(b);
+        return b;
+      });
+      box.replaceChildren(thumb, ...buttons);
+    }
+    options.forEach(function(o, i) {
+      if (buttons[i].textContent !== o.textContent) buttons[i].textContent = o.textContent;
+      buttons[i].setAttribute("aria-pressed", String(o.selected));
+    });
+    place(true);
+  };
+  // a value set from code fires no event: watch the property itself
+  const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(select, "value", {
+    configurable: true,
+    get: function() { return proto.get.call(select); },
+    set: function(v) { proto.set.call(select, v); render(); }
+  });
+  select.addEventListener("change", render);
+  new MutationObserver(render).observe(select, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["aria-label"] });
+  select._segment = box;
+  select.classList.add("sid-select--segmented");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+  select.after(box);
+  render();
+}
+
 function _sidLoadInstUI() {
   const inst = _sidCurInst();
   Object.assign(inst, _sidInstNorm(inst));
@@ -51380,6 +51540,7 @@ function _sidDrawADSR() {
   const ctx = c.getContext("2d"), W = c.width, H = c.height;
   ctx.clearRect(0,0,W,H);
   const inst = _sidCurInst();
+  const color = getComputedStyle(c).getPropertyValue("--primary").trim() || "#5ec8ff";
   const x0 = 10, x1 = W - 10, yTop = 10, y0 = H - 18, span = x1 - x0, q = span / 4;
   // grid (4 horizontal levels + 3 segment dividers)
   ctx.strokeStyle = "rgba(120,140,200,0.12)"; ctx.lineWidth = 1;
@@ -51392,10 +51553,10 @@ function _sidDrawADSR() {
   const sx = x0 + 3 * q;
   const rx = x0 + 3 * q + q * (inst.r / 15);
   ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(ax, yTop); ctx.lineTo(dx, susY); ctx.lineTo(sx, susY); ctx.lineTo(rx, y0);
-  ctx.strokeStyle = "#5ec8ff"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.lineTo(x0, y0); ctx.closePath(); ctx.fillStyle = "rgba(94,200,255,0.12)"; ctx.fill();
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+  ctx.lineTo(x0, y0); ctx.closePath(); ctx.globalAlpha = 0.14; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1;
   const handles = [{id:"a",x:ax,y:yTop},{id:"d",x:dx,y:susY},{id:"s",x:sx,y:susY},{id:"r",x:rx,y:y0}];
-  ctx.fillStyle = "#5ec8ff";
+  ctx.fillStyle = color;
   handles.forEach(function(p){ ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); });
   ctx.fillStyle = "#6a7a9a"; ctx.font = "10px monospace";
   ctx.fillText("A", ax-3, H-4); ctx.fillText("D", dx-3, H-4); ctx.fillText("S", sx-3, H-4); ctx.fillText("R", rx-3, H-4);
@@ -51596,7 +51757,7 @@ function _sidBuildTracker() {
   const chips = document.getElementById("sid-chip-count");
   if (chips) chips.value = String(pat.length / 3);
   const addr = document.getElementById("sid-chip-addr");
-  if (addr) { addr.value = String(_sidSid2Addr); addr.hidden = pat.length <= 3; }
+  if (addr) { addr.value = String(_sidSid2Addr); addr.disabled = pat.length <= 3; }
   _sidSongVolSync(pat.length > 3);
   _sidRollSyncHeader();
   let html = "<thead><tr><th></th>";
@@ -52345,7 +52506,7 @@ function _sidSetupRoll() {
   // drag the window by its header; save the size after a CSS resize
   let move = null, sizeAtDown = null;
   hdr.addEventListener("pointerdown", function(e) {
-    if (e.target.closest("button")) return;
+    if (e.target.closest("button, [role=slider]")) return;
     const rect = roll.getBoundingClientRect();
     move = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
     try { hdr.setPointerCapture(e.pointerId); } catch (_) {}
@@ -52975,12 +53136,15 @@ function _sidSetSongVol(vol) {
   const val = document.getElementById("sid-song-vol-val");
   if (val) val.textContent = String(_sidSongVol);
 }
-// Two SIDs: a volume knob for each chip, labelled by chip.
+// A volume knob for each chip; the second one is disabled while the tune has one SID.
 function _sidSongVolSync(twoSids) {
-  const vol2 = document.getElementById("sid-song-vol2-group");
-  if (vol2) vol2.hidden = !twoSids;
-  const vol1 = document.getElementById("sid-song-vol-lbl");
-  if (vol1) vol1.textContent = t(twoSids ? "sidSongVol1" : "sidSongVol");
+  const vol2 = document.getElementById("sid-song-vol2");
+  if (vol2) vol2.disabled = !twoSids;
+  const knob = document.getElementById("sid-song-vol2-knob");
+  if (knob) {
+    knob.tabIndex = twoSids ? 0 : -1;
+    knob.setAttribute("aria-disabled", String(!twoSids));
+  }
 }
 function _sidSetSongVol2(vol) {
   _sidSongVol2 = Math.max(0, Math.min(15, Number(vol) | 0));
@@ -54938,7 +55102,7 @@ function _sidSetupAna() {
   document.getElementById("sid-ana-close")?.addEventListener("click", function() { _sidAnaShow(false); });
   let move = null, sizeAtDown = null;
   hdr.addEventListener("pointerdown", function(e) {
-    if (e.target.closest("button")) return;
+    if (e.target.closest("button, [role=slider]")) return;
     const rect = box.getBoundingClientRect();
     move = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
     try { hdr.setPointerCapture(e.pointerId); } catch (_) {}
@@ -55655,7 +55819,7 @@ function _sidLcdShow(pos, pat, row, frames, playing) {
 function _sidLcdApplyColor() {
   let color = "green";
   try { if (localStorage.getItem("c64va-sid-lcd-color") === "red") color = "red"; } catch (_) {}
-  document.getElementById("sid-lcd")?.classList.toggle("sid-lcd--red", color === "red");
+  ["sid-lcd", "sid-song-lcd", "sid-vkbd-lcd"].forEach(function(id) { document.getElementById(id)?.classList.toggle("sid-lcd--red", color === "red"); });
   const sel = document.getElementById("sid-lcd-color");
   if (sel) sel.value = color;
 }
@@ -55670,7 +55834,7 @@ function _sidWaShowRow(ev) {
     _sidSongPlayPos = ev.opos;
     _sidPlayPat = ev.pat;
     if (_sidPat !== ev.pat) _sidSetPattern(ev.pat, true);
-    if (ev.row === 0) _sidBuildSongList();
+    if (ev.row === 0) _sidBuildSongList(true);
   }
   _sidVkbdTrackRow(ev);
   if ((ev.row % _SID_ROWS_PER_BEAT) === 0) {
@@ -55733,7 +55897,7 @@ async function _sidPlay(resetPosition = true) {
       _sidPlayPat = _sidPat;
     }
     _sidRow = 0;
-    _sidBuildSongList();
+    _sidBuildSongList(playAll);
   }
   _sidPaused = false;
 
@@ -56691,7 +56855,20 @@ function _sidDumpImport(regs, meta) {
   const R = function(f, i) { return regs[f * FB + i]; };
   const ft = _sidFreqTables();
   // the editor's note table is PAL; NTSC tunes run on a faster clock
-  const clockScale = (meta.frameRate || 50) > 55 ? 1022727 / 985248 : 1;
+  let clockScale = (meta.frameRate || 50) > 55 ? 1022727 / 985248 : 1;
+  // a tune with a note table of its own can lie up to half a semitone off the editor's: its notes would
+  // fall between two semitones, rounded now up, now down. Its usual distance from the semitones is its tuning
+  {
+    let x = 0, y = 0, n = 0;
+    for (let f = 0; f < frames; f++) for (let at = 0; at < FB; at += 26) for (let v = 0; v < 3; v++) {
+      const b = at + v * 7, c = R(f, b + 4), freq = R(f, b) | (R(f, b + 1) << 8);
+      if (!(c & 1) || (c & 0x88) || !(c & 0x70) || freq < 0x180) continue;
+      const a = 2 * Math.PI * 12 * Math.log2(freq * clockScale / ft.f[0]);
+      x += Math.cos(a); y += Math.sin(a); n++;
+    }
+    const off = Math.atan2(y, x) / (2 * Math.PI);
+    if (n >= 16 && Math.hypot(x, y) > 0.6 * n && Math.abs(off) > 0.15) clockScale *= Math.pow(2, -off / 12);
+  }
   const noteOf = function(freq) {
     if (!freq) return null;
     const n = Math.round(12 * Math.log2(freq * clockScale / ft.f[0]));
@@ -56737,10 +56914,29 @@ function _sidDumpImport(regs, meta) {
       if (solo && filt >= 2 && other >= 2) vc.detail.add(f);
     });
   });
-  // legato: under a held gate the pitch moves to a new semitone and stays there
+  // legato: under a held gate the pitch moves to a new semitone and stays there. A pitch that slides
+  // there (portamento) is no new note: its frames become U / D effects, see "slides" below
   const LEGATO_HOLD = 5;
   voices.forEach(function(vc) {
     const b = vc.b, extra = [];
+    const freqAt = function(g) { return R(g, b) | (R(g, b + 1) << 8); };
+    vc.slides = [];
+    vc.loose = new Set();
+    // the slide that reaches its new semitone at frame s0: { from, to } or null
+    const slideTo = function(f, s0, next) {
+      const dir = Math.sign(freqAt(s0) - freqAt(s0 - 1));
+      if (!dir) return null;
+      const step = function(g) { return Math.sign(freqAt(g) - freqAt(g - 1)) * dir; };
+      let from = s0, to = s0, moves = 0;
+      // the player may skip a frame now and then: two frames without a move end the slide
+      for (let g = s0, still = 0; g > f && still < 2 && step(g) >= 0; g--) {
+        if (step(g)) { from = g; moves++; still = 0; } else still++;
+      }
+      for (let g = s0 + 1, still = 0; g < next && still < 2 && step(g) >= 0; g++) {
+        if (step(g)) { to = g; moves++; still = 0; } else still++;
+      }
+      return moves >= 3 ? { from: from, to: to } : null;
+    };
     const pitchAt = function(g) {
       const c = R(g, b + 4);
       return c & 1 ? noteOf(R(g, b) | (R(g, b + 1) << 8)) * 256 + (c & 0xF0) : null;
@@ -56749,6 +56945,7 @@ function _sidDumpImport(regs, meta) {
       const next = k + 1 < vc.ons.length ? vc.ons[k + 1] : frames;
       if (vc.detail.has(f)) return;
       let held = null;
+      const moves = [], pitches = [];
       for (let g = f; g + LEGATO_HOLD <= next; g++) {
         const p = pitchAt(g);
         if (p == null) break;
@@ -56759,28 +56956,46 @@ function _sidDumpImport(regs, meta) {
           // skip back to where this pitch started
           let s0 = g;
           while (s0 - 1 > f && pitchAt(s0 - 1) === p) s0--;
-          if (!extra.length || s0 - extra[extra.length - 1] > 2) extra.push(s0);
+          const slide = slideTo(f, s0, next);
+          // U / D move at most 255 a row: a faster slide is a legato note, off the row grid
+          let fast = false;
+          if (slide) for (let h = slide.from; h <= slide.to; h++) if (Math.abs(freqAt(h) - freqAt(Math.max(slide.from - 1, h - 6))) > 255) fast = true;
+          if (slide && !fast) vc.slides.push(slide);
+          else if (slide) { if (!extra.length || s0 - extra[extra.length - 1] > 2) { extra.push(s0); vc.loose.add(s0); } }
+          else if (!moves.length || s0 - moves[moves.length - 1] > 2) { moves.push(s0); pitches.push(p); }
         }
+        if (held === null) pitches.push(p);
         held = p;
         g += LEGATO_HOLD - 1;
       }
+      // a slow arpeggio: a few pitches round and round, a few frames each. That is a wave table, no notes
+      const even = moves.length >= 4 && moves[1] - moves[0] <= 8 &&
+        moves.every(function(m, i){ return !i || m - moves[i - 1] === moves[1] - moves[0]; });
+      const arp = even && [2, 3, 4].some(function(n) {
+        return pitches.length > n && pitches.every(function(p, i){ return i < n || p === pitches[i - n]; });
+      });
+      if (!arp) moves.forEach(function(m){ extra.push(m); });
     });
     if (extra.length) {
       vc.leg = new Set(extra);
+      extra.sort(function(a, c){ return a - c; });
       vc.ons = vc.ons.concat(extra).sort(function(a, c){ return a - c; });
     }
   });
   const allOns = [].concat.apply([], voices.map(function(vc){ return vc.ons; })).sort(function(a, b){ return a - b; });
   if (!allOns.length) return null;
-  // note ons a frame apart on different voices share a row
-  const times = allOns.filter(function(f, i){ return !i || f - allOns[i - 1] > 1; });
+  // the note ons with every voice moved by its own shift; those a frame apart share a row
+  const timesOf = function(shifts) {
+    const all = [].concat.apply([], voices.map(function(vc, v){ return vc.ons.filter(function(f){ return !vc.loose.has(f); }).map(function(f){ return Math.max(0, f + shifts[v]); }); }));
+    all.sort(function(a, b){ return a - b; });
+    return all.filter(function(f, i){ return !i || f - all[i - 1] > 1; });
+  };
 
   // ── row timing: rows of L or L+1 frames start exactly on the note ons (funktempo,
   // swing and tempo changes included); L = the longest that fits ≥ 97 % of the gaps ──
-  const gaps = [];
-  for (let i = 1; i < times.length; i++) gaps.push(times[i] - times[i - 1]);
+  const gapsOf = function(ts) { return ts.slice(1).map(function(f, i){ return f - ts[i]; }); };
   const splits = function(g, L) { return Math.ceil(g / (L + 1)) <= Math.floor(g / L); };
-  const pickL = function(minRatio) {
+  const pickL = function(gaps, minRatio) {
     for (let L = 64; L >= 2; L--) {
       let ok = 0;
       gaps.forEach(function(g){ if (splits(g, L)) ok++; });
@@ -56788,7 +57003,19 @@ function _sidDumpImport(regs, meta) {
     }
     return 0;
   };
-  const speed = gaps.length ? (pickL(0.97) || pickL(0.9) || pickL(0.75) || 1) : 6;
+  const speedOf = function(gaps) { return gaps.length ? (pickL(gaps, 0.97) || pickL(gaps, 0.9) || pickL(gaps, 0.75) || 1) : 6; };
+  // a player can start the notes of one voice a frame earlier or later than the others': moved back, longer rows fit
+  let shifts = voices.map(function(){ return 0; });
+  let times = timesOf(shifts), speed = speedOf(gapsOf(times));
+  voices.forEach(function(_, v) {
+    [-1, 1].forEach(function(d) {
+      const tryShifts = shifts.slice();
+      tryShifts[v] = d;
+      const ts = timesOf(tryShifts), sp = speedOf(gapsOf(ts));
+      if (sp >= 2 * speed) { shifts = tryShifts; times = ts; speed = sp; }
+    });
+  });
+  const gaps = gapsOf(times);
   // the player starts its first row on the first frame: silence before the first note is whole rows
   // (what is left of it, less than a row, is dropped)
   const rowStart = [];
@@ -56798,13 +57025,15 @@ function _sidDumpImport(regs, meta) {
     const at = rowStart[rowStart.length - 1];
     for (let i = 1; i <= k; i++) rowStart.push(at + Math.round(i * g / k));
   };
+  // a steady tempo: the gaps are whole rows of `speed` frames. Otherwise the rows alternate, L and L+1
+  const rowMean = gaps.filter(function(g){ return g % speed === 0; }).length >= 0.8 * gaps.length ? speed : speed + 0.5;
   // a note on too close to the previous row joins it; the next gap counts from that row
   let carry = 0;
   gaps.forEach(function(g0) {
     const g = g0 + carry;
     carry = 0;
     const lo = Math.ceil(g / (speed + 1)), hi = Math.floor(g / speed);
-    if (lo <= hi) pushRows(g, Math.max(lo, Math.min(hi, Math.round(g / (speed + 0.5)))));
+    if (lo <= hi) pushRows(g, Math.max(lo, Math.min(hi, Math.round(g / rowMean))));
     else if (g <= speed / 3) { skip("timing (rounded)"); carry = g; }
     else pushRows(g, Math.max(1, Math.round(g / speed)));
   });
@@ -56902,6 +57131,9 @@ function _sidDumpImport(regs, meta) {
       for (let i = 1; i < len; i++) { if (!(R(f + i, b + 4) & 0xF0)) { len = i; break; } }
       let off = -1;
       for (let g = f + 1; g < next; g++) { if (!(R(g, b + 4) & 1)) { off = g; break; } }
+      // a slide away from the note: its frames say nothing about the note's own pitch
+      const slide = vc.slides.find(function(x){ return x.from > f && x.from < next; });
+      const own = slide ? slide.from - f : Infinity;
       const row = rowOf(f);
       if (row >= totalRows) return;
       if (cols[v][row].note != null) { skip("notes on the same row"); return; }
@@ -56911,7 +57143,7 @@ function _sidDumpImport(regs, meta) {
       for (let i = 0; i < len; i++) { const w = R(f + i, b + 4) & 0xFE; if (!(w & 0x08) && (w & 0xF0)) waves.push(w); }
       const w = mode(waves) || (R(f, b + 4) & 0xF6);
       const pitches = [];
-      for (let i = 0; i < len; i++) { if ((R(f + i, b + 4) & 0xF0) === (w & 0xF0)) pitches.push(noteOf(freqAt(f + i))); }
+      for (let i = 0; i < Math.min(len, own); i++) { if ((R(f + i, b + 4) & 0xF0) === (w & 0xF0)) pitches.push(noteOf(freqAt(f + i))); }
       const base = mode(pitches.length ? pitches : [noteOf(freqAt(f))]);
       if (base == null) return;
 
@@ -56945,7 +57177,7 @@ function _sidDumpImport(regs, meta) {
       for (let i = 0; i < len; i++) {
         const sw = R(f + i, b + 4) & 0xFE;
         const silent = (sw & 0x08) || !(sw & 0xF0);
-        raw.push({ w: silent ? (sw & 0xF0) | 0x08 : sw, n: silent ? null : noteOf(freqAt(f + i)) });
+        raw.push({ w: silent ? (sw & 0xF0) | 0x08 : sw, n: silent ? null : i >= own ? base : noteOf(freqAt(f + i)) });
       }
       // vibrato: a regular wobble of the main-wave pitch around the note → instrument
       // vibrato (the player's triangle LFO: half period = speed frames, depth*speed/64
@@ -56955,7 +57187,7 @@ function _sidDumpImport(regs, meta) {
         const dev = [];
         for (let i = 0; i < len; i++) {
           const fr = freqAt(f + i), sw = raw[i].w;
-          dev.push(fr && (sw & 0xF0) === (w & 0xF0) && !(sw & 0x08) ? 12 * Math.log2(fr * clockScale / ft.f[0]) - base : null);
+          dev.push(fr && i < own && (sw & 0xF0) === (w & 0xF0) && !(sw & 0x08) ? 12 * Math.log2(fr * clockScale / ft.f[0]) - base : null);
         }
         let start = 0;
         while (start < len && dev[start] == null) start++;
@@ -56971,7 +57203,10 @@ function _sidDumpImport(regs, meta) {
           dir = nd;
         }
         const wob = dev.slice(d0 + 1).filter(function(x){ return x != null; });
-        if (ext.length >= 4 && wob.length && wob.every(function(x){ return Math.abs(x) < 0.6; })) {
+        // a wider wobble counts when it glides: a trill or an arpeggio jumps by whole semitones
+        const most = wob.reduce(function(x, y){ return Math.max(x, Math.abs(y)); }, 0);
+        const glides = dev.every(function(x, i){ return i <= d0 || x == null || dev[i - 1] == null || Math.abs(x - dev[i - 1]) < 0.6; });
+        if (ext.length >= 4 && wob.length && (most < 0.6 || (most < 1.6 && glides))) {
           const gaps = [];
           for (let k = 1; k < ext.length; k++) gaps.push(ext[k].i - ext[k - 1].i);
           const half = gaps.reduce(function(x, y){ return x + y; }, 0) / gaps.length;
@@ -56991,11 +57226,16 @@ function _sidDumpImport(regs, meta) {
       // gate: released on a later row → note cut there; a few frames before the
       // next note → gate timer (hard restart if ADSR is zeroed); within the first
       // frames of a note → the envelope decays at the release rate instead
+      let lateCut = -1;
       if (off >= 0) {
         const cr = rowOf(off), gap = next - off;
         // a release between two rows, less than a row before the next note: the gate timer is exact
         const timer = next < frames && gap < speed && gap <= 15;
-        if (cr > row && (next >= frames || cr < rowOf(next)) && (!timer || rowStart[cr] === off)) {
+        // a note with a wave table anyway, released in its first row, between two rows: a table step
+        // is exact, a note cut is not
+        const early = raw.some(function(x){ return x.w !== w || x.n !== base; }) && off - f < speed && off - f < Math.min(raw.length, _SID_DUMP_TABLE_STEPS) && rowStart[cr] !== off;
+        if (early && cr > row && (next >= frames || cr < rowOf(next)) && !timer) lateCut = cr;
+        if (cr > row && !early && (next >= frames || cr < rowOf(next)) && (!timer || rowStart[cr] === off)) {
           if (cr < totalRows && cols[v][cr].note == null && !cols[v][cr].fx) cols[v][cr] = { note: null, inst: 0, fx: "C", fxval: 0 };
         } else if (timer) {
           ins.gateTimer = gap;
@@ -57015,7 +57255,8 @@ function _sidDumpImport(regs, meta) {
       }
 
       // the filter keeps moving after the waveform went silent (a drum's hard restart): the whole note counts
-      const moveEnd = Math.min(next, f + _SID_DUMP_WINDOW, frames);
+      // (a slow sweep turns back only seconds into a long note)
+      const moveEnd = Math.min(next, f + 4 * _SID_DUMP_WINDOW, frames);
       // units per frame, also when the player writes only every few frames; a wrap-around is no speed
       const movement = function(valueAt, from, until) {
         const steps = [];
@@ -57035,40 +57276,74 @@ function _sidDumpImport(regs, meta) {
         const p = pwAt(g);
         lo = Math.min(lo, p); hi = Math.max(hi, p);
       }
+      // a sweep can start outside the range it then bounces in: the range counts from the first turn on
+      {
+        let dir = 0, turns = 0, tlo = Infinity, thi = -Infinity;
+        for (let g = pf + 1; g < moveEnd && (R(g, b + 4) & 0xF0); g++) {
+          const p = pwAt(g), d = p - pwAt(g - 1);
+          if (Math.abs(d) >= 0x200) break;
+          if (d && dir && (d > 0) !== (dir > 0)) { turns++; tlo = Math.min(tlo, pwAt(g - 1)); thi = Math.max(thi, pwAt(g - 1)); }
+          if (d) dir = d;
+        }
+        if (turns >= 2 && ins.pw < tlo) { lo = tlo; hi = thi; }
+      }
       if (hi > lo) { ins.pwmSpeed = Math.min(255, movement(pwAt, pf, end)); ins.pwmMin = lo; ins.pwmMax = hi; }
       // filter: global registers, routed per voice
-      const mv = R(f, at + 0x18);
-      ins.vol = mv & 15; ins.songVol = false;
+      // a player that writes the filter first switches it on or off for a new note one frame late
+      const ff = f + 1 < moveEnd && (R(f, at + 0x17) !== R(f + 1, at + 0x17) || ((R(f, at + 0x18) ^ R(f + 1, at + 0x18)) & 0xF0)) ? f + 1 : f;
+      const mv = R(ff, at + 0x18);
+      ins.vol = R(f, at + 0x18) & 15; ins.songVol = false;
       ins.off3 = !!(mv & 0x80);
-      ins.filt = !!((R(f, at + 0x17) >> vc.bit) & 1);
+      ins.filt = !!((R(ff, at + 0x17) >> vc.bit) & 1);
       if (ins.filt) {
         ins.lp = !!(mv & 0x10); ins.bp = !!(mv & 0x20); ins.hp = !!(mv & 0x40);
-        ins.res = R(f, at + 0x17) >> 4;
+        ins.res = R(ff, at + 0x17) >> 4;
         // the next change of the cutoff after frame g
         const nextCut = function(g) {
           for (let i = g + 1; i < moveEnd; i++) { const d = cutAt(i) - cutAt(i - 1); if (d) return d; }
           return 0;
         };
+        // a jump of the cutoff: far more than its usual step in this note
+        const cutSteps = [];
+        for (let g = f + 1; g < moveEnd; g++) { const d = Math.abs(cutAt(g) - cutAt(g - 1)); if (d) cutSteps.push(d); }
+        cutSteps.sort(function(a, c){ return a - c; });
+        const jump = cutSteps.length >= 8 ? Math.max(24, Math.min(64, 4 * cutSteps[cutSteps.length >> 1])) : 64;
         // a filter table can start one frame after the gate: a big step that then turns back
-        let cf = f;
-        if (f + 2 < moveEnd) {
+        let cf = ff;
+        if (cf === f && f + 2 < moveEnd) {
           const d1 = cutAt(f + 1) - cutAt(f), d2 = nextCut(f + 1);
-          if (Math.abs(d1) >= 64 && d2 && (d1 > 0) !== (d2 > 0)) cf = f + 1;
+          if (Math.abs(d1) >= jump && d2 && (d1 > 0) !== (d2 > 0)) cf = f + 1;
         }
         ins.cut = cutAt(cf);
         // the sweep of this note ends where the filter jumps again: another voice's note restarted it
+        const startedBy = function(g) {
+          return voices.some(function(o) { return o !== vc && o.at === at && o.ons.some(function(x){ return x <= g && x >= g - 2; }); });
+        };
+        let turned = -1;
         let sweepEnd = moveEnd, dir = 0, still = 0, up = false, down = false;
         for (let g = cf + 1; g < moveEnd; g++) {
           const d = cutAt(g) - cutAt(g - 1);
           if (!d) { still++; continue; }
           const turns = function(a, c) { return a && c && (a > 0) !== (c > 0); };
-          if (Math.abs(d) >= 64 && (turns(dir, d) || (still >= 2 && turns(d, nextCut(g))))) { sweepEnd = g; break; }
+          if (Math.abs(d) >= jump && (turns(dir, d) || (still >= 2 && turns(d, nextCut(g)))) && (g - cf > 16 || startedBy(g))) { sweepEnd = g; break; }
+          if (turned < 0 && turns(dir, d)) turned = g;
           still = 0;
           dir = d;
           if (d > 0) up = true; else down = true;
         }
         ins.cutEnd = cutAt(sweepEnd - 1);
-        if (up && down) {
+        // a short rise before a long fall (or the other way round) is no LFO: the long way counts
+        let far = -1;
+        if (turned > 0 && turned - cf <= 8) {
+          const first = cutAt(turned - 1), way = Math.sign(cutAt(turned) - first);
+          let g = turned;
+          while (g + 1 < sweepEnd && (cutAt(g + 1) - cutAt(g)) * way >= 0) g++;
+          if (Math.abs(cutAt(g) - first) > 4 * Math.abs(first - ins.cut)) far = g;
+        }
+        if (far > 0) {
+          ins.cutEnd = cutAt(far);
+          ins.cutSpeed = Math.min(127, Math.max(1, Math.ceil(Math.abs(ins.cutEnd - ins.cut) / (far - cf))));
+        } else if (up && down) {
           // an LFO: the player bounces between two values, so those are the extremes, whatever the phase
           let cutLo = ins.cut, cutHi = ins.cut;
           for (let g = cf + 1; g < sweepEnd; g++) { cutLo = Math.min(cutLo, cutAt(g)); cutHi = Math.max(cutHi, cutAt(g)); }
@@ -57093,7 +57368,29 @@ function _sidDumpImport(regs, meta) {
       // a legato note (L): a note on under the held gate, the envelope goes on
       const leg = !!(vc.leg && vc.leg.has(f));
       cols[v][row] = { note: base, inst: 0, fx: leg ? "L" : null, fxval: 0 };
-      recs.push({ v: v, row: row, base: base, w: w, ins: ins, raw: raw, vibFrom: vibFrom });
+      recs.push({ v: v, row: row, base: base, w: w, ins: ins, raw: raw, vibFrom: vibFrom, cut: lateCut });
+    });
+  });
+
+  // ── slides: the pitch moves by U / D, one step per row, up to the pitch the slide ends on ──
+  voices.forEach(function(vc, v) {
+    const freqAt = function(g) { return Math.round((R(g, vc.b) | (R(g, vc.b + 1) << 8)) * clockScale); };
+    vc.slides.forEach(function(sl, k) {
+      const later = vc.ons.find(function(f){ return f > sl.from; });
+      const follow = vc.slides[k + 1];
+      const endRow = Math.min(totalRows, later !== undefined ? rowOf(later) : totalRows,
+        follow ? rowOf(follow.from) : totalRows);
+      let cur = freqAt(sl.from - 1);
+      for (let r = rowOf(sl.from); r < endRow; r++) {
+        const at = (rowStart[r] !== undefined ? rowStart[r] : rowStart[rowStart.length - 1] + (r - rowStart.length + 1) * speed) + (rowLen(r) >> 1);
+        const d = freqAt(Math.max(sl.from, Math.min(sl.to, at))) - cur;
+        if (!d && at >= sl.to) break;
+        const c = cols[v][r];
+        if (!d || c.note != null || c.fx) continue;
+        c.fx = d > 0 ? "U" : "D";
+        c.fxval = Math.min(255, Math.abs(d));
+        cur += Math.sign(d) * c.fxval;
+      }
     });
   });
 
@@ -57242,6 +57539,12 @@ function _sidDumpImport(regs, meta) {
     }
     stored[JSON.stringify(ins.table)] = true;
     tableLeft -= ins.table.length;
+  });
+  // a table that lost the step releasing the gate: a note cut on the nearest row instead
+  recs.forEach(function(r) {
+    if (!(r.cut >= 0) || r.cut >= totalRows || finalInsts[cols[r.v][r.row].inst].table.some(function(st){ return st.off; })) return;
+    const c = cols[r.v][r.cut];
+    if (c.note == null && !c.fx) { c.fx = "C"; c.fxval = 0; }
   });
   finalInsts.forEach(function(ins){
     const wave = [ins.tri && "TRI", ins.saw && "SAW", ins.pul && "PUL", ins.noi && "NOI"].filter(Boolean).join("+") || "---";
@@ -59157,6 +59460,15 @@ function setupSidEditor() {
     _sidRenderTable();
   });
   onId("sid-inst-name", "input", function(e){ _sidCurInst().name = e.target.value; _sidBuildInstSel(); });
+  [["sid-inst-prev", -1], ["sid-inst-next", 1]].forEach(function(b) {
+    onId(b[0], "click", function() {
+      const sel = document.getElementById("sid-inst-sel"), n = sel.options.length;
+      if (n < 2) return;
+      sel.selectedIndex = (sel.selectedIndex + b[1] + n) % n;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+  ["sid-play-mode", "sid-chip-count", "sid-video"].forEach(function(id) { _sidMakeSegment(document.getElementById(id)); });
   onId("sid-inst-sel", "change", function(e){ _sidInst = parseInt(e.target.value,10); _sidLoadInstUI(); });
   _sidVkbdInstKnobBind();
   onId("sid-inst-add", "click", function(){ _sidInsts.push(_sidNewInst(t("sidNewInstrumentName") + " " + (_sidInsts.length+1))); _sidInst = _sidInsts.length-1; _sidBuildInstSel(); _sidLoadInstUI(); });
@@ -59173,6 +59485,8 @@ function setupSidEditor() {
         if (w > 0 && h > 0 && (adsrC.width !== w || adsrC.height !== h)) { adsrC.width = w; adsrC.height = h; _sidDrawADSR(); }
       }).observe(adsrC);
     }
+    // the graph is drawn in the theme's colour
+    new MutationObserver(_sidDrawADSR).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     let drag = null;
     const pos = function(e){ const r = adsrC.getBoundingClientRect(); return { x:(e.clientX-r.left)*(adsrC.width/r.width), y:(e.clientY-r.top)*(adsrC.height/r.height) }; };
     const cl = function(v){ return Math.max(0, Math.min(15, Math.round(v))); };
@@ -59215,6 +59529,7 @@ function setupSidEditor() {
     });
   }
   onId("sid-pat-add", "click", function(){ _sidPatterns.push(_sidNewPattern()); _sidBuildPatSel(); _sidSetPattern(_sidPatterns.length-1, true); });
+  _sidSongDialInit();
   onId("sid-song-add", "click", _sidSongInsert);
   onId("sid-song-del", "click", _sidSongRemove);
   onId("sid-song-up", "click", function(){ _sidSongMove(-1); });
@@ -59331,7 +59646,7 @@ function setupSidEditor() {
   const sidVkbdDlg = document.getElementById("sid-virtual-keyboard-dialog");
   if (sidVkbdHdr && sidVkbdDlg) {
     sidVkbdHdr.addEventListener("pointerdown", function(e) {
-      if (e.target.closest("button")) return;
+      if (e.target.closest("button, [role=slider]")) return;
       const rect = sidVkbdDlg.getBoundingClientRect();
       _sidVkbdDrag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
       try { sidVkbdHdr.setPointerCapture(e.pointerId); } catch(_) {}

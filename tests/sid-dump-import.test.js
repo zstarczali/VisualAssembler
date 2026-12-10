@@ -526,3 +526,45 @@ test("GoatTracker's hard restart (ADSR 0F 00) is recognized", () => {
   const ins = r.insts[r.patterns[r.song[0]][0][0].inst];
   assert.deepEqual([ins.gateTimer, ins.hr], [2, true]);
 });
+
+const setFreq = (d, f, v, fr) => { d[f * FB + v * 7] = fr & 0xFF; d[f * FB + v * 7 + 1] = fr >> 8; };
+
+test("a portamento becomes U / D effects and does not shorten the rows", () => {
+  const { imp, freq } = load();
+  const d = dump(96, [{ v: 0, frame: 0, note: 36, len: 96 }, ...[0, 1, 2, 3].map((k) => ({ v: 1, frame: k * 24, note: 30, len: 6 })),
+    ...[1, 3, 5].map((k) => ({ v: 2, frame: k * 6, note: 40, len: 6 }))]);
+  const a = freq(36), b = freq(38);
+  for (let f = 37; f < 96; f++) setFreq(d, f, 0, Math.min(b, a + (f - 36) * 12));
+  const r = imp(d, {});
+  const col = r.song.flatMap((p) => r.patterns[p][0]);
+  assert.equal(col.filter((c) => c.note != null).length, 1);
+  const up = col.filter((c) => c.fx === "U").reduce((n, c) => n + c.fxval, 0);
+  assert.equal(up, b - a, "the slide ends on the target pitch");
+  assert.ok(r.speed >= 6);
+});
+
+test("a tune tuned between two semitones keeps its intervals", () => {
+  const { imp, freq } = load();
+  const notes = [40, 43, 47, 52, 41, 45].map((n, k) => ({ v: 0, frame: k * 6, note: n, len: 6 }));
+  const d = dump(40, notes);
+  for (let f = 0; f < 36; f++) setFreq(d, f, 0, Math.round(freq(notes[f / 6 | 0].note) * Math.pow(2, ((f / 6 | 0) % 2 ? 0.46 : 0.54) / 12)));
+  const r = imp(d, {});
+  const got = r.patterns[0][0].filter((c) => c.note != null).map((c) => c.note);
+  assert.deepEqual(got.map((n) => n - got[0]), notes.map((n) => n.note - 40));
+});
+
+test("a slow arpeggio is a wave table, not legato notes", () => {
+  const { imp } = load();
+  const arp = [0, 4, 7].flatMap((n) => [n, n, n, n, n]);
+  const r = imp(dump(192, [0, 1, 2, 3].map((k) => ({ v: 0, frame: k * 48, note: 40, len: 48, arp }))), {});
+  const col = r.song.flatMap((p) => r.patterns[p][0]);
+  assert.equal(col.filter((c) => c.note != null).length, 4);
+  assert.ok(r.insts[0].table.length >= 3);
+});
+
+test("a voice whose notes start a frame early does not halve the rows", () => {
+  const { imp } = load();
+  const notes = [];
+  for (let k = 0; k < 30; k++) notes.push({ v: k % 3 ? 0 : 1, frame: 1 + k * 5 - (k % 3 ? 0 : 1), note: 40 + (k % 5), len: 4 });
+  assert.equal(imp(dump(160, notes), {}).speed, 5);
+});
