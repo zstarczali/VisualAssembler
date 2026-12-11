@@ -4,8 +4,9 @@
 // C64 Assembly Expert knowledge base (src-tauri/src/ai_kb.rs), changing files after the user approves
 // a diff, building, and running in the built-in C64 with a screenshot.
 
-const _AI_PROVIDERS = ["anthropic", "openai", "deepseek"];
-const _AI_PROVIDER_NAMES = { anthropic: "Anthropic (Claude)", openai: "OpenAI (ChatGPT)", deepseek: "DeepSeek" };
+const _AI_CLI = "claude-cli"; // the installed Claude Code CLI (ai_cli.rs): no key, its own sign-in
+const _AI_PROVIDERS = [_AI_CLI, "anthropic", "openai", "deepseek"];
+const _AI_PROVIDER_NAMES = { [_AI_CLI]: "Claude Code CLI", anthropic: "Anthropic (Claude)", openai: "OpenAI (ChatGPT)", deepseek: "DeepSeek" };
 const _AI_KEY_URLS = {
   anthropic: "https://console.anthropic.com/settings/keys",
   openai: "https://platform.openai.com/api-keys",
@@ -2022,7 +2023,7 @@ function _aiModel(p = _aiProvider()) { return _ai.settings?.models?.[p] || _ai.s
 function _aiRenderHeader() {
   const sel = _aiEl("ai-provider");
   if (sel) {
-    sel.innerHTML = _AI_PROVIDERS.map((p) => `<option value="${p}">${_AI_PROVIDER_NAMES[p]}${_ai.settings?.hasKey?.[p] ? "" : " — " + _aiEsc(t("aiNoKeyShort"))}</option>`).join("");
+    sel.innerHTML = _AI_PROVIDERS.map((p) => `<option value="${p}">${_AI_PROVIDER_NAMES[p]}${_ai.settings?.hasKey?.[p] ? "" : " — " + _aiEsc(t(p === _AI_CLI ? "aiCliMissingShort" : "aiNoKeyShort"))}</option>`).join("");
     sel.value = _aiProvider();
   }
   const model = _aiEl("ai-model");
@@ -2071,9 +2072,25 @@ function _aiRenderSettings() {
   if (!box || !_ai.settings) return;
   _ai.formShown = true;
   const s = _ai.settings;
-  box.innerHTML = _AI_PROVIDERS.map((p) => `
-    <fieldset class="ai-prov" data-provider="${p}">
-      <legend>${_AI_PROVIDER_NAMES[p]}</legend>
+  // one provider open at a time: the one the user opened, at first the one in use
+  const opened = box.querySelector(".ai-prov[open]")?.dataset.provider || _aiProvider();
+  const head = (p) => `<summary>${_AI_PROVIDER_NAMES[p]}<span class="ai-prov-state${s.hasKey?.[p] ? " ai-prov-state--ok" : ""}">${s.hasKey?.[p] ? "✓" : _aiEsc(t(p === _AI_CLI ? "aiCliMissingShort" : "aiNoKeyShort"))}</span></summary>`;
+  box.innerHTML = _AI_PROVIDERS.map((p) => p === _AI_CLI ? `
+    <details class="ai-prov" name="ai-prov" data-provider="${p}"${p === opened ? " open" : ""}>
+      ${head(p)}
+      <p class="menu-note">${_aiEsc(t("aiCliNote"))}</p>
+      <label class="ai-field"><span>${_aiEsc(t("aiCliPath"))}</span>
+        <input type="text" class="ai-cli-path" spellcheck="false" value="${_aiEsc(s.cliPath || "")}" placeholder="${_aiEsc(s.cliFound || t("aiCliMissingShort"))}"></label>
+      <div class="ai-key-row">
+        <button type="button" class="secondary ai-key-check">${_aiEsc(t("aiCheckKey"))}</button>
+        <button type="button" class="ai-link" data-url="https://code.claude.com/docs/en/setup">${_aiEsc(t("aiCliGet"))}</button>
+      </div>
+      <div class="ai-key-status" hidden></div>
+      <label class="ai-field"><span>${_aiEsc(t("aiModel"))}</span>
+        <select class="ai-select ai-prov-model">${_aiModelOptions(_ai.models[p], s.models?.[p] || "", "")}</select></label>
+    </details>` : `
+    <details class="ai-prov" name="ai-prov" data-provider="${p}"${p === opened ? " open" : ""}>
+      ${head(p)}
       <label class="ai-field"><span>${_aiEsc(t("aiApiKey"))}</span>
         <input type="password" class="ai-key" autocomplete="off" spellcheck="false" placeholder="${_aiEsc(s.hasKey?.[p] ? t("aiKeySaved") + " " + (s.keyHint?.[p] || "") : t("aiKeyPaste"))}"></label>
       <div class="ai-key-row">
@@ -2087,7 +2104,7 @@ function _aiRenderSettings() {
         <select class="ai-select ai-prov-model">${_aiModelOptions(_ai.models[p], s.models?.[p] || "", s.defaults?.[p]?.model || "")}</select></label>
       <label class="ai-field"><span>${_aiEsc(t("aiBaseUrl"))}</span>
         <input type="text" class="ai-prov-base" spellcheck="false" value="${_aiEsc(s.baseUrls?.[p] || "")}" placeholder="${_aiEsc(s.defaults?.[p]?.baseUrl || "")}"></label>
-    </fieldset>`).join("");
+    </details>`).join("");
   const effort = _aiEl("ai-effort");
   if (effort) effort.value = s.effort ?? "high";
   const steps = _aiEl("ai-max-steps");
@@ -2100,7 +2117,8 @@ function _aiRenderSettings() {
   if (kbPath) kbPath.value = s.knowledgePath || "";
   _aiFillImageModels();
   _aiRenderKbStatus();
-  for (const p of _AI_PROVIDERS) if (s.hasKey?.[p] && !_ai.models[p]) _aiFetchModels(p);
+  // the CLI's list would start a process: only when it is the one in use
+  for (const p of _AI_PROVIDERS) if (s.hasKey?.[p] && !_ai.models[p] && (p !== _AI_CLI || p === _aiProvider())) _aiFetchModels(p);
   if (s.hasKey?.openai && !_ai.imageModels) _aiFetchImageModels();
 }
 
@@ -2137,23 +2155,24 @@ async function _aiCheckKey(fs, p) {
   const status = fs.querySelector(".ai-key-status");
   const btn = fs.querySelector(".ai-key-check");
   const typed = fs.querySelector(".ai-key")?.value.trim() || "";
-  if (!typed && !_ai.settings?.hasKey?.[p]) { status.hidden = false; status.className = "ai-key-status ai-key-status--bad"; status.textContent = t("aiKeyPaste"); return; }
+  if (!typed && !_ai.settings?.hasKey?.[p]) { status.hidden = false; status.className = "ai-key-status ai-key-status--bad"; status.textContent = t(p === _AI_CLI ? "aiCliMissing" : "aiKeyPaste"); return; }
   status.hidden = false;
   status.className = "ai-key-status";
-  status.textContent = t("aiKeyChecking");
+  status.textContent = t(p === _AI_CLI ? "aiCliChecking" : "aiKeyChecking");
   if (btn) btn.disabled = true;
   let ids;
   try {
     ids = await _aiApi().aiListModels(p, typed);
   } catch (e) {
     status.className = "ai-key-status ai-key-status--bad";
-    status.textContent = tf("aiKeyInvalid", { error: String(e?.message || e) });
+    const error = String(e?.message || e);
+    status.textContent = p === _AI_CLI ? _aiErrorText({ provider: p, error }) : tf("aiKeyInvalid", { error });
     return;
   } finally {
     if (btn) btn.disabled = false;
   }
   status.className = "ai-key-status ai-key-status--ok";
-  status.textContent = tf(typed ? "aiKeyValidUnsaved" : "aiKeyValid", { n: ids.length });
+  status.textContent = p === _AI_CLI ? tf("aiCliOk", { path: _ai.settings?.cliFound || "" }) : tf(typed ? "aiKeyValidUnsaved" : "aiKeyValid", { n: ids.length });
   if (!typed) {
     _ai.models[p] = ids;
     _aiFillModelSelect(p);
@@ -2177,7 +2196,7 @@ async function _aiSaveSettings(extra = {}) {
   document.querySelectorAll("#ai-settings-providers .ai-prov").forEach((fs) => {
     const p = fs.dataset.provider;
     models[p] = fs.querySelector(".ai-prov-model")?.value || "";
-    baseUrls[p] = fs.querySelector(".ai-prov-base")?.value || "";
+    if (p !== _AI_CLI) baseUrls[p] = fs.querySelector(".ai-prov-base")?.value || "";
   });
   const payload = {
     models, baseUrls,
@@ -2187,6 +2206,7 @@ async function _aiSaveSettings(extra = {}) {
     autoContinue: Math.max(0, Math.min(10, Number(_aiEl("ai-auto-continue")?.value ?? 3) | 0)),
     knowledgePath: _aiEl("ai-kb-path")?.value || "",
     imageModel: _aiEl("ai-image-model")?.value || "",
+    cliPath: document.querySelector("#ai-settings-providers .ai-cli-path")?.value || "",
     ...extra,
   };
   _ai.settings = await api.aiSetSettings(payload);
@@ -2566,9 +2586,15 @@ async function _aiDeleteChat(id) {
   _aiRenderHistory();
 }
 
+// The provider cannot be used yet: its key is missing, or the CLI is not installed.
+function _aiNoKeyText(p) {
+  return p === _AI_CLI ? t("aiCliMissing") : tf("aiNoKey", { provider: _AI_PROVIDER_NAMES[p] || p });
+}
+
 function _aiErrorText(res) {
   const e = String(res?.error || "");
-  if (e === "noKey") return tf("aiNoKey", { provider: _AI_PROVIDER_NAMES[res.provider] || res.provider });
+  if (e === "noKey") return _aiNoKeyText(res.provider);
+  if (e === "cliLogin") return t("aiCliLogin");
   if (e === "cancelled") return t("aiStopped");
   return tf("aiError", { error: e });
 }
@@ -2734,7 +2760,7 @@ async function _aiSend() {
   if (!_aiApi()) { _aiNotice(t("aiNeedsDesktop"), "error"); return; }
   if (!_ai.settings) await _aiLoadSettings();
   if (!_ai.settings?.hasKey?.[_aiProvider()]) {
-    _aiNotice(tf("aiNoKey", { provider: _AI_PROVIDER_NAMES[_aiProvider()] }), "error");
+    _aiNotice(_aiNoKeyText(_aiProvider()), "error");
     _aiShowSettings();
     return;
   }
@@ -2834,7 +2860,7 @@ async function _aiOpen() {
   await _aiLoadSettings();
   _aiRenderHeader();
   if (!_aiApi()) _aiNotice(t("aiNeedsDesktop"), "error");
-  else if (!_ai.settings?.hasKey?.[_aiProvider()]) _aiNotice(tf("aiNoKey", { provider: _AI_PROVIDER_NAMES[_aiProvider()] }), "error");
+  else if (!_ai.settings?.hasKey?.[_aiProvider()]) _aiNotice(_aiNoKeyText(_aiProvider()), "error");
   else _aiFetchModels();
   _aiEl("ai-input")?.focus();
 }
@@ -2982,6 +3008,7 @@ function setupAiAgent() {
     }
   });
   _aiEl("ai-settings-providers")?.addEventListener("change", (e) => {
+    if (e.target.matches(".ai-cli-path")) { _ai.models[_AI_CLI] = null; _aiSaveSettings().then(_aiRenderSettings); return; }
     if (e.target.matches(".ai-prov-model, .ai-prov-base")) _aiSaveSettings();
   });
 

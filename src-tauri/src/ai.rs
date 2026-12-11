@@ -1,6 +1,7 @@
 //! AI assistant: one model turn per call (the agent loop runs in the frontend, where the VA tools live).
 //! Providers: Anthropic (Messages API), OpenAI (Responses API: reasoning models take function tools
-//! only there, and the pro / codex models exist only there) and DeepSeek (Chat Completions).
+//! only there, and the pro / codex models exist only there), DeepSeek (Chat Completions) and the
+//! user's own Claude Code CLI ("claude-cli", no key: ai_cli.rs).
 //! The keys stay in the config (`cfg["ai"]["keys"]`); the frontend only learns whether one is set.
 //!
 //! Internal message format (from / to the frontend):
@@ -17,12 +18,14 @@ use std::sync::Mutex;
 use std::time::Duration;
 use tauri::{AppHandle, Emitter};
 
+use crate::ai_cli::{self, PROVIDER as CLI};
 use crate::{read_config, write_config};
 
-pub(crate) const PROVIDERS: [&str; 3] = ["anthropic", "openai", "deepseek"];
+pub(crate) const PROVIDERS: [&str; 4] = [CLI, "anthropic", "openai", "deepseek"];
 
 fn default_base(provider: &str) -> &'static str {
     match provider {
+        CLI => "",
         "anthropic" => "https://api.anthropic.com/v1",
         "deepseek" => "https://api.deepseek.com",
         _ => "https://api.openai.com/v1",
@@ -31,6 +34,7 @@ fn default_base(provider: &str) -> &'static str {
 
 fn default_model(provider: &str) -> &'static str {
     match provider {
+        CLI => "", // the CLI's own default
         "anthropic" => "claude-opus-5-5",
         "deepseek" => "deepseek-chat",
         _ => "gpt-5",
@@ -60,6 +64,20 @@ fn model_of(ai: &Value, provider: &str) -> String {
     if m.is_empty() { default_model(provider).to_string() } else { m.to_string() }
 }
 
+fn cli_exe(ai: &Value) -> Option<std::path::PathBuf> {
+    ai_cli::find(ai["cliPath"].as_str().unwrap_or(""))
+}
+
+fn cli_config(app: &AppHandle, ai: &Value, model: String) -> Result<ai_cli::Config, String> {
+    use tauri::Manager;
+    Ok(ai_cli::Config {
+        exe: cli_exe(ai).ok_or("noKey")?,
+        dir: app.path().app_cache_dir().map_err(|e| e.to_string())?.join("claude-cli"),
+        model,
+        effort: ai["effort"].as_str().unwrap_or("high").to_string(),
+    })
+}
+
 /// The settings without the keys: {provider, models, baseUrls, effort, maxSteps, knowledgePath, imageModel, hasKey, keyHint, defaults}.
 #[tauri::command]
 pub fn ai_get_settings(app: AppHandle) -> Value {
@@ -68,16 +86,20 @@ pub fn ai_get_settings(app: AppHandle) -> Value {
     let mut hint = json!({});
     let mut defaults = json!({});
     let mut models = json!({});
+    let cli = cli_exe(&ai);
+    // nothing chosen yet, no key, but Claude Code is installed: that one works right away
+    let first = if cli.is_some() && PROVIDERS.iter().all(|p| key_of(&ai, p).is_empty()) { CLI } else { "anthropic" };
     for p in PROVIDERS {
         let k = key_of(&ai, p);
-        has[p] = json!(!k.is_empty());
+        // the CLI needs no key, only to be installed
+        has[p] = json!(if p == CLI { cli.is_some() } else { !k.is_empty() });
         let tail: String = k.chars().rev().take(4).collect::<Vec<_>>().into_iter().rev().collect();
         hint[p] = json!(if k.len() > 8 { format!("…{tail}") } else { String::new() });
         defaults[p] = json!({ "model": default_model(p), "baseUrl": default_base(p) });
         models[p] = json!(model_of(&ai, p));
     }
     json!({
-        "provider": ai["provider"].as_str().and_then(valid_provider).unwrap_or("anthropic"),
+        "provider": ai["provider"].as_str().and_then(valid_provider).unwrap_or(first),
         "models": models,
         "baseUrls": if ai["baseUrls"].is_object() { ai["baseUrls"].clone() } else { json!({}) },
         "effort": ai["effort"].as_str().unwrap_or("high"),
@@ -86,6 +108,8 @@ pub fn ai_get_settings(app: AppHandle) -> Value {
         "autoContinue": ai["autoContinue"].as_u64().unwrap_or(3),
         "knowledgePath": ai["knowledgePath"].as_str().unwrap_or(""),
         "imageModel": ai["imageModel"].as_str().unwrap_or(""),
+        "cliPath": ai["cliPath"].as_str().unwrap_or(""),
+        "cliFound": cli.map(|c| c.to_string_lossy().to_string()).unwrap_or_default(),
         "hasKey": has,
         "keyHint": hint,
         "defaults": defaults,
@@ -128,6 +152,9 @@ pub fn ai_set_settings(app: AppHandle, settings: Value) -> Value {
     }
     if let Some(m) = settings["imageModel"].as_str() {
         ai["imageModel"] = json!(m.trim());
+    }
+    if let Some(c) = settings["cliPath"].as_str() {
+        ai["cliPath"] = json!(c.trim());
     }
     if let Some(k) = settings["knowledgePath"].as_str() {
         ai["knowledgePath"] = json!(k.trim());
@@ -184,6 +211,10 @@ fn api_error(status: u16, body: &str) -> String {
 pub async fn ai_list_models(app: AppHandle, provider: String, key: Option<String>, kind: Option<String>) -> Result<Vec<String>, String> {
     let p = valid_provider(&provider).ok_or("provider")?;
     let ai = ai_cfg(&read_config(&app));
+    if p == CLI {
+        let cfg = cli_config(&app, &ai, String::new())?;
+        return tauri::async_runtime::spawn_blocking(move || ai_cli::models(&cfg)).await.map_err(|e| e.to_string())?;
+    }
     let key = key.map(|k| k.trim().to_string()).filter(|k| !k.is_empty()).unwrap_or_else(|| key_of(&ai, p));
     if key.is_empty() {
         return Err("noKey".into());
@@ -420,6 +451,9 @@ pub async fn ai_chat(app: AppHandle, request: Value) -> Value {
         .and_then(valid_provider)
         .or_else(|| ai["provider"].as_str().and_then(valid_provider))
         .unwrap_or("anthropic");
+    if provider == CLI {
+        return cli_chat(app, id, &ai, request).await;
+    }
     let key = key_of(&ai, provider);
     if key.is_empty() {
         return json!({ "ok": false, "error": "noKey", "provider": provider });
@@ -457,6 +491,29 @@ pub async fn ai_chat(app: AppHandle, request: Value) -> Value {
             }
             v
         }
+    }
+}
+
+async fn cli_chat(app: AppHandle, id: String, ai: &Value, request: Value) -> Value {
+    let model = request["model"].as_str().map(str::trim).filter(|m| !m.is_empty()).map(str::to_string).unwrap_or_else(|| model_of(ai, CLI));
+    clear_cancel(&id);
+    let result = match cli_config(&app, ai, model) {
+        Ok(cfg) => {
+            let id = id.clone();
+            tauri::async_runtime::spawn_blocking(move || ai_cli::turn(&cfg, &request, &mut |kind, text| emit(&app, &id, kind, text), &|| is_cancelled(&id)))
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()))
+        }
+        Err(e) => Err(e),
+    };
+    clear_cancel(&id);
+    match result {
+        Ok(mut v) => {
+            v["ok"] = json!(true);
+            v["provider"] = json!(CLI);
+            v
+        }
+        Err(e) => json!({ "ok": false, "error": e, "provider": CLI }),
     }
 }
 
@@ -540,7 +597,7 @@ fn anthropic_fallbacks(model: &str) -> bool {
     ["claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-fable-5-2"].iter().any(|p| model.starts_with(p))
 }
 
-fn anthropic_user_block(b: &Value) -> Option<Value> {
+pub(crate) fn anthropic_user_block(b: &Value) -> Option<Value> {
     match b["type"].as_str()? {
         "text" => Some(json!({ "type": "text", "text": b["text"].as_str().unwrap_or("") })),
         "tool_result" => {
@@ -644,39 +701,63 @@ async fn anthropic_turn(app: &AppHandle, turn: &Turn, request: &Value) -> Result
         Err((_, e)) => return Err(e),
     };
 
-    let mut blocks: Vec<Value> = Vec::new();
-    let mut partial: Vec<String> = Vec::new();
-    let mut stop = String::new();
-    let mut model = turn.model.clone();
-    let mut usage = json!({ "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 });
+    let mut stream = AnthropicStream::new(&turn.model);
     read_sse(turn, resp, |data| {
         let Ok(ev) = serde_json::from_str::<Value>(data) else { return Ok(true) };
+        stream.event(&ev, &mut |kind, text| emit(app, &turn.id, kind, text))
+    })
+    .await?;
+    Ok(stream.finish())
+}
+
+/// A message built from the Messages API's stream events (the API's own, or the CLI's `stream_event`s).
+pub(crate) struct AnthropicStream {
+    blocks: Vec<Value>,
+    partial: Vec<String>,
+    stop: String,
+    model: String,
+    usage: Value,
+}
+
+impl AnthropicStream {
+    pub(crate) fn new(model: &str) -> Self {
+        AnthropicStream {
+            blocks: Vec::new(),
+            partial: Vec::new(),
+            stop: String::new(),
+            model: model.to_string(),
+            usage: json!({ "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }),
+        }
+    }
+
+    /// false: the message is complete.
+    pub(crate) fn event(&mut self, ev: &Value, emit: &mut dyn FnMut(&str, &str)) -> Result<bool, String> {
         match ev["type"].as_str().unwrap_or("") {
             "message_start" => {
                 let u = &ev["message"]["usage"];
-                usage["input"] = json!(u["input_tokens"].as_u64().unwrap_or(0));
-                usage["cacheRead"] = json!(u["cache_read_input_tokens"].as_u64().unwrap_or(0));
-                usage["cacheWrite"] = json!(u["cache_creation_input_tokens"].as_u64().unwrap_or(0));
-                usage["output"] = json!(u["output_tokens"].as_u64().unwrap_or(0));
+                self.usage["input"] = json!(u["input_tokens"].as_u64().unwrap_or(0));
+                self.usage["cacheRead"] = json!(u["cache_read_input_tokens"].as_u64().unwrap_or(0));
+                self.usage["cacheWrite"] = json!(u["cache_creation_input_tokens"].as_u64().unwrap_or(0));
+                self.usage["output"] = json!(u["output_tokens"].as_u64().unwrap_or(0));
                 if let Some(m) = ev["message"]["model"].as_str() {
-                    model = m.to_string();
+                    self.model = m.to_string();
                 }
             }
             "content_block_start" => {
                 let i = ev["index"].as_u64().unwrap_or(0) as usize;
-                while blocks.len() <= i {
-                    blocks.push(Value::Null);
-                    partial.push(String::new());
+                while self.blocks.len() <= i {
+                    self.blocks.push(Value::Null);
+                    self.partial.push(String::new());
                 }
                 let block = ev["content_block"].clone();
                 if block["type"] == "tool_use" {
-                    emit(app, &turn.id, "tool", block["name"].as_str().unwrap_or(""));
+                    emit("tool", block["name"].as_str().unwrap_or(""));
                 }
-                blocks[i] = block;
+                self.blocks[i] = block;
             }
             "content_block_delta" => {
                 let i = ev["index"].as_u64().unwrap_or(0) as usize;
-                if i >= blocks.len() {
+                if i >= self.blocks.len() {
                     return Ok(true);
                 }
                 let d = &ev["delta"];
@@ -687,29 +768,29 @@ async fn anthropic_turn(app: &AppHandle, turn: &Turn, request: &Value) -> Result
                 match d["type"].as_str().unwrap_or("") {
                     "text_delta" => {
                         let s = d["text"].as_str().unwrap_or("");
-                        append(&mut blocks[i], "text", s);
-                        emit(app, &turn.id, "text", s);
+                        append(&mut self.blocks[i], "text", s);
+                        emit("text", s);
                     }
                     "thinking_delta" => {
                         let s = d["thinking"].as_str().unwrap_or("");
-                        append(&mut blocks[i], "thinking", s);
-                        emit(app, &turn.id, "thinking", s);
+                        append(&mut self.blocks[i], "thinking", s);
+                        emit("thinking", s);
                     }
-                    "signature_delta" => append(&mut blocks[i], "signature", d["signature"].as_str().unwrap_or("")),
-                    "input_json_delta" => partial[i].push_str(d["partial_json"].as_str().unwrap_or("")),
+                    "signature_delta" => append(&mut self.blocks[i], "signature", d["signature"].as_str().unwrap_or("")),
+                    "input_json_delta" => self.partial[i].push_str(d["partial_json"].as_str().unwrap_or("")),
                     _ => {}
                 }
             }
             "content_block_stop" => {
                 let i = ev["index"].as_u64().unwrap_or(0) as usize;
-                if i < blocks.len() && blocks[i]["type"] == "tool_use" {
-                    let text = partial[i].trim();
+                if i < self.blocks.len() && self.blocks[i]["type"] == "tool_use" {
+                    let text = self.partial[i].trim();
                     if !text.is_empty() {
                         match serde_json::from_str::<Value>(text) {
-                            Ok(v) if v.is_object() => blocks[i]["input"] = v,
+                            Ok(v) if v.is_object() => self.blocks[i]["input"] = v,
                             _ => {
-                                blocks[i]["input"] = json!({});
-                                blocks[i]["_invalid"] = json!(true);
+                                self.blocks[i]["input"] = json!({});
+                                self.blocks[i]["_invalid"] = json!(true);
                             }
                         }
                     }
@@ -717,10 +798,10 @@ async fn anthropic_turn(app: &AppHandle, turn: &Turn, request: &Value) -> Result
             }
             "message_delta" => {
                 if let Some(s) = ev["delta"]["stop_reason"].as_str() {
-                    stop = s.to_string();
+                    self.stop = s.to_string();
                 }
                 if let Some(n) = ev["usage"]["output_tokens"].as_u64() {
-                    usage["output"] = json!(n);
+                    self.usage["output"] = json!(n);
                 }
             }
             "message_stop" => return Ok(false),
@@ -730,28 +811,30 @@ async fn anthropic_turn(app: &AppHandle, turn: &Turn, request: &Value) -> Result
             _ => {}
         }
         Ok(true)
-    })
-    .await?;
-
-    let mut content = Vec::new();
-    let mut raw = Vec::new();
-    for mut b in blocks.into_iter().filter(|b| !b.is_null()) {
-        let invalid = b.as_object_mut().and_then(|o| o.remove("_invalid")).is_some();
-        match b["type"].as_str().unwrap_or("") {
-            "text" => content.push(json!({ "type": "text", "text": b["text"] })),
-            "thinking" => content.push(json!({ "type": "thinking", "text": b["thinking"] })),
-            "tool_use" => {
-                let mut t = json!({ "type": "tool_use", "id": b["id"], "name": b["name"], "input": b["input"] });
-                if invalid {
-                    t["invalid"] = json!(true);
-                }
-                content.push(t);
-            }
-            _ => {}
-        }
-        raw.push(b);
     }
-    Ok(json!({ "model": model, "content": content, "raw": raw, "stopReason": stop, "usage": usage }))
+
+    /// {model, content, raw, stopReason, usage}
+    pub(crate) fn finish(self) -> Value {
+        let mut content = Vec::new();
+        let mut raw = Vec::new();
+        for mut b in self.blocks.into_iter().filter(|b| !b.is_null()) {
+            let invalid = b.as_object_mut().and_then(|o| o.remove("_invalid")).is_some();
+            match b["type"].as_str().unwrap_or("") {
+                "text" => content.push(json!({ "type": "text", "text": b["text"] })),
+                "thinking" => content.push(json!({ "type": "thinking", "text": b["thinking"] })),
+                "tool_use" => {
+                    let mut t = json!({ "type": "tool_use", "id": b["id"], "name": b["name"], "input": b["input"] });
+                    if invalid {
+                        t["invalid"] = json!(true);
+                    }
+                    content.push(t);
+                }
+                _ => {}
+            }
+            raw.push(b);
+        }
+        json!({ "model": self.model, "content": content, "raw": raw, "stopReason": self.stop, "usage": self.usage })
+    }
 }
 
 // ── OpenAI-compatible (OpenAI, DeepSeek) ─────────────────────────────────────

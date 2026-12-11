@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.8**
+**Version 2.9.9**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 2.9.9 Highlights](#version-299-highlights)
 - [Version 2.9.8 Highlights](#version-298-highlights)
 - [Version 2.9.6 Highlights](#version-296-highlights)
 - [Version 2.9.5 Highlights](#version-295-highlights)
@@ -177,6 +178,14 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 2.9.9 Highlights
+
+- **AI assistant with the Claude Code CLI** — if Claude Code is installed on your computer, the assistant can use it without an API key, with the CLI's own sign-in: VA finds the `claude` program by itself, choose *Claude Code CLI* in the chat window's header. It works with VA's tools like the other providers. See [AI Assistant](#ai-assistant).
+- **AI settings** — the providers open one at a time and show whether they are ready, so the Settings window is shorter.
+- **AI window** — in a narrow window New chat is an icon button, and every button of the header stays visible.
 
 ---
 
@@ -1388,11 +1397,13 @@ A C program runs in every Run mode — VICE, D64, built-in C64, C64 Ultimate, Ul
 
 ## AI Assistant
 
-The AI assistant is a chat window that works inside Visual Assembler. Tell it what to build or ask about your code or the C64: it reads your project and the knowledge base, writes the program into the project's files, builds it, runs it in the built-in C64 and checks the screen — and fixes what it finds. It uses **your own API key**: the requests go from VA straight to the provider (Anthropic, OpenAI or DeepSeek) and are billed to your account there. It needs the desktop app.
+The AI assistant is a chat window that works inside Visual Assembler. Tell it what to build or ask about your code or the C64: it reads your project and the knowledge base, writes the program into the project's files, builds it, runs it in the built-in C64 and checks the screen — and fixes what it finds. It uses **your own API key**: the requests go from VA straight to the provider (Anthropic, OpenAI or DeepSeek) and are billed to your account there. If the **Claude Code CLI** is installed on your computer, the assistant can use that instead, without an API key. It needs the desktop app.
 
 ### Setting it up
 
-Open **Settings → AI**. Under *Providers and API keys* paste the key of the provider you use (**Get a key** opens its page), **Validate** checks it and **Save key** stores it in VA's config file. Then pick the provider and the model in the chat window's header. The lists show only the models the assistant can use; a model that fails for good is dropped from them, and the default model takes its place. The *Agent* part of the tab sets:
+**Claude Code CLI:** VA finds the installed `claude` program by itself; choose *Claude Code CLI* as the provider in the chat window's header. It works with the CLI's own sign-in and its usage counts there, so sign in once by running `claude` in a terminal. In **Settings → AI** you can set the program's path if VA does not find it, and **Validate** starts it as a test. The assistant works with VA's tools as with the other providers; the CLI's own tools, settings and MCP servers are off.
+
+For an API key open **Settings → AI**. Under *Providers and API keys* paste the key of the provider you use (**Get a key** opens its page), **Validate** checks it and **Save key** stores it in VA's config file. Then pick the provider and the model in the chat window's header. The lists show only the models the assistant can use; a model that fails for good is dropped from them, and the default model takes its place. The *Agent* part of the tab sets:
 
 - **Effort (Claude, OpenAI)** — how much the Claude and the OpenAI reasoning models think before they answer (**max** is *xhigh* at OpenAI). A model without reasoning ignores it.
 - **Max tool steps per prompt** — how many tool calls one request may run (default 25); when it is reached, send a message to continue.

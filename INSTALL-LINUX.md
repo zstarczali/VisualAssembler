@@ -1,6 +1,7 @@
 # Linux Installation Guide (Ubuntu / Debian)
-Version 2.9.8
+Version 2.9.9
 
+2.9.9: AI assistant - works with the Claude Code CLI installed on your computer, without an API key; AI settings - the providers open one at a time, so the Settings window is shorter; a narrow AI window keeps every button of its header visible.
 2.9.8: SID Editor - the buttons of the open windows are highlighted, and the virtual keyboard button closes the keyboard too.
 2.9.7: SID Editor - a new look (panels, larger knobs, pill switches, dot-matrix LCDs, a light tracker in the light themes), the song on an LCD with a dial, SID 1 / SID 2 volumes always shown, a truer .sid import.
 2.9.6: AI assistant with OpenAI - the GPT-5 / GPT-6 reasoning, pro and codex models now work (the Responses API), the model list shows only the models the assistant can use, and a model that fails for good is dropped from it; VMA 2.6.2 - an empty text macro produces no bytes; the Windows MSI installer builds again.
@@ -116,7 +117,7 @@ Built on Ubuntu 22.04, so it runs there and on newer distributions; tested on Ub
 Download the `.deb` package from the releases page and install:
 
 ```bash
-  sudo dpkg -i "c64-visual-assembler_2.9.8_amd64.deb"
+  sudo dpkg -i "c64-visual-assembler_2.9.9_amd64.deb"
 sudo apt-get install -f   # fix any missing dependencies
 ```
 
@@ -235,4 +236,4 @@ The app propagates `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `DBUS_SESSIO
 - **Blank window, with `Failed to create GBM buffer` in the terminal:** start the application with `WEBKIT_DMABUF_RENDERER_DISABLE_GBM=1`, and if that does not help, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` in front of its command.
 - **No sound, with `GStreamer element ... not found` in the terminal:** the SID Player seems to run, but stays silent. Install the plugins: `sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio`.
 
-**Version:** 2.9.8 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 2.9.9 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64

@@ -136,6 +136,24 @@ test("the loop stops at the step limit and on a missing key", async () => {
   assert.equal(noKey.run("_ai.busy"), false);
 });
 
+test("the Claude Code CLI needs no key: its errors and its settings box speak of the CLI", async () => {
+  const app = load(() => ({}));
+  assert.equal(app.run(`_aiErrorText({ error: "noKey", provider: "claude-cli" })`), "aiCliMissing");
+  assert.equal(app.run(`_aiErrorText({ error: "cliLogin", provider: "claude-cli" })`), "aiCliLogin");
+  const el = () => ({ value: "", hidden: true, className: "", textContent: "", disabled: false });
+  app.ctx.fs = { parts: { ".ai-key-status": el(), ".ai-key-check": el() }, querySelector(q) { return this.parts[q] || null; } };
+  app.ctx.document.querySelector = () => null;
+  app.ctx.window.electronAPI.aiListModels = async () => ["opus", "sonnet"];
+  const status = () => app.ctx.fs.parts[".ai-key-status"].textContent;
+  app.run(`_ai.settings = { hasKey: { "claude-cli": false } }`);
+  await app.run(`_aiCheckKey(fs, "claude-cli")`);
+  assert.equal(status(), "aiCliMissing");
+  app.run(`_ai.settings = { hasKey: { "claude-cli": true }, cliFound: "/bin/claude" }`);
+  await app.run(`_aiCheckKey(fs, "claude-cli")`);
+  assert.equal(status(), 'aiCliOk{"path":"/bin/claude"}');
+  assert.deepEqual([...app.run(`_ai.models["claude-cli"]`)], ["opus", "sonnet"]);
+});
+
 test("markdown escapes the model's text and links knowledge base paths", () => {
   const app = load(() => ({}));
   const html = app.run("_aiMarkdown");

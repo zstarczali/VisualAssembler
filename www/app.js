@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-297",
+  id: "va-299",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.7-ben",
+    eyebrow: "Újdonság a 2.9.9-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>SID szerkesztő, új kinézet</strong>: panelek, nagyobb tekerők, szögletes lejátszó gombok, pontmátrix LCD-k, a világos témákban világos tracker.</li><li><strong>Dal-LCD tekerővel</strong>: a dal egy sorban, egy tekerővel lépkedve.</li><li><strong>.sid import</strong>: pontosabban követi az eredetit (csúszások, arpeggiók, tempó).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: ha a gépeden telepítve van, az AI asszisztens API-kulcs nélkül is tudja használni.</li><li><strong>AI beállítások</strong>: a szolgáltatók egyenként nyithatók le, alacsonyabb a Beállítások ablak.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.7",
+    eyebrow: "New in 2.9.9",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>SID Editor, a new look</strong>: panels, larger knobs, square transport buttons, dot-matrix LCDs, and a light tracker in the light themes.</li><li><strong>Song LCD with a dial</strong>: the song on one line, stepped with a dial.</li><li><strong>Import .sid</strong>: follows the original more closely (slides, arpeggios, tempo).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: if it is installed on your computer, the AI assistant can use it without an API key.</li><li><strong>AI settings</strong>: the providers open one at a time, and the Settings window is shorter.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.7",
+    eyebrow: "Novedad en la 2.9.9",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Editor SID, nuevo aspecto</strong>: paneles, mandos más grandes, botones de transporte cuadrados, LCD de matriz de puntos y, en los temas claros, un tracker claro.</li><li><strong>LCD de la canción con dial</strong>: la canción en una sola línea, recorrida con un dial.</li><li><strong>Importar .sid</strong>: sigue mejor el original (deslizamientos, arpegios, tempo).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: si está instalado en tu equipo, el asistente de IA puede usarlo sin clave API.</li><li><strong>Ajustes de IA</strong>: los proveedores se abren de uno en uno y la ventana de ajustes es más baja.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.7",
+    eyebrow: "Neu in 2.9.9",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>SID-Editor, neues Aussehen</strong>: Panels, größere Drehregler, eckige Transporttasten, Punktmatrix-LCDs und in den hellen Themen ein heller Tracker.</li><li><strong>Song-LCD mit Drehrad</strong>: der Song in einer Zeile, mit einem Drehrad durchlaufen.</li><li><strong>.sid-Import</strong>: folgt dem Original genauer (Slides, Arpeggios, Tempo).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: ist sie auf deinem Computer installiert, kann der KI-Assistent sie ohne API-Schlüssel nutzen.</li><li><strong>KI-Einstellungen</strong>: die Anbieter werden einzeln aufgeklappt, das Einstellungsfenster ist niedriger.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.7",
+    eyebrow: "Nieuw in 2.9.9",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>SID-editor, nieuw uiterlijk</strong>: panelen, grotere knoppen, vierkante transportknoppen, dotmatrix-LCD's en in de lichte thema's een lichte tracker.</li><li><strong>Nummer-LCD met draaiknop</strong>: het nummer op één regel, doorlopen met een draaiknop.</li><li><strong>.sid importeren</strong>: volgt het origineel nauwkeuriger (slides, arpeggio's, tempo).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: als die op je computer staat, kan de AI-assistent hem zonder API-sleutel gebruiken.</li><li><strong>AI-instellingen</strong>: de aanbieders klappen één voor één open en het instellingenvenster is lager.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.7",
+    eyebrow: "Nowość w 2.9.9",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Edytor SID, nowy wygląd</strong>: panele, większe pokrętła, kwadratowe przyciski odtwarzania, wyświetlacze LCD z matrycą punktową, a w jasnych motywach jasny tracker.</li><li><strong>LCD utworu z pokrętłem</strong>: utwór w jednej linii, przewijany pokrętłem.</li><li><strong>Import .sid</strong>: wierniej oddaje oryginał (slajdy, arpeggia, tempo).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: jeśli jest zainstalowany na komputerze, asystent AI może go używać bez klucza API.</li><li><strong>Ustawienia AI</strong>: dostawcy rozwijają się pojedynczo, a okno ustawień jest niższe.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.7",
+    eyebrow: "Novità nella 2.9.9",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Editor SID, nuovo aspetto</strong>: pannelli, manopole più grandi, pulsanti di trasporto quadrati, LCD a matrice di punti e, nei temi chiari, un tracker chiaro.</li><li><strong>LCD del brano con manopola</strong>: il brano su una riga, percorso con una manopola.</li><li><strong>Importa .sid</strong>: segue meglio l'originale (slide, arpeggi, tempo).</li></ul>`,
+    body: `<ul><li><strong>Claude Code CLI</strong>: se è installata sul computer, l'assistente AI può usarla senza chiave API.</li><li><strong>Impostazioni AI</strong>: i provider si aprono uno alla volta e la finestra delle impostazioni è più bassa.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -27966,6 +27966,8 @@ function setupHardwareSettingsDialog() {
     requestAnimationFrame(syncPanelHeight);
   });
   dialog.addEventListener("toggle", () => requestAnimationFrame(syncPanelHeight));
+  // a lenyitható részek (AI szolgáltatók) magasságváltozása
+  dialog.addEventListener("toggle", (e) => { if (e.target !== dialog) requestAnimationFrame(syncPanelHeight); }, true);
   window.addEventListener("resize", syncPanelHeight);
   document.getElementById("hardware-settings-close")?.addEventListener("click", () => dialog.close());
   document.getElementById("sid-preview-engine")?.addEventListener("change", function(e) {
