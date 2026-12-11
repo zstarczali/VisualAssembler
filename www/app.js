@@ -10174,10 +10174,12 @@ async function _ubOpen(addToProject = false) {
 }
 
 async function _ubSave(forceSaveAs = false) {
-  const result = await window.electronAPI?.saveUbFile?.(forceSaveAs ? "" : _ubFilePath, ubEditor.value);
+  const ubPath = forceSaveAs ? "" : _ubFilePath;
+  const result = await window.electronAPI?.saveUbFile?.(ubPath, ubEditor.value);
   if (!result || result.canceled) return false;
   if (!result.ok) { _ubSetStatus(result.error || "Save failed", true); return false; }
   _ubSetFile(result.filePath || _ubFilePath);
+  if (!ubPath && result.filePath) _studioRememberFile(result.filePath);
   _ubDirty = false;
   const tab = _getActiveTab();
   if (tab) { tab.ubText = ubEditor.value; _tabMarkSaved(tab); }
@@ -10929,6 +10931,11 @@ function _expertAcCommit() {
   return true;
 }
 
+// R65 (KickAssembler) reads only lowercase mnemonics: an uppercase one is a pseudo command call.
+function _expertMnemCase(mnem) {
+  return _r65Mode() ? mnem.toLowerCase() : mnem.toUpperCase();
+}
+
 function _expertAcInsert(value, kind) {
   if (!expertEditor) return;
   const ta = expertEditor;
@@ -11044,8 +11051,8 @@ function _expertAcUpdate() {
     if (!mnems.length) { _expertAcHide(); return; }
     mnems.sort();
     _expertAcShowList(mnems.map(m => ({
-      value: m,
-      label: m,
+      value: _expertMnemCase(m),
+      label: _expertMnemCase(m),
       desc: translations.en.mnemonicDescriptions[m] ? translations.en.mnemonicDescriptions[m].replace(/\.$/, "") : "",
       kind: "mnemonic"
     })), ta, pos);
@@ -11140,7 +11147,7 @@ function _expertFormatSource() {
   function formatInstr(code) {
     const m = code.trim().match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(.*)/s);
     if (!m) return code.trim();
-    const mnem = _EXPERT_MNEM_SET.has(m[1].toUpperCase()) ? m[1].toUpperCase() : m[1];
+    const mnem = _EXPERT_MNEM_SET.has(m[1].toUpperCase()) ? _expertMnemCase(m[1]) : m[1];
     const operand = m[2].trim();
     return operand ? mnem + " " + operand : mnem;
   }
@@ -11219,6 +11226,7 @@ async function _expertSaveAsm(forceSaveAs = false, targetPath = "") {
     _expertAsmFilePath = res.filePath;
     const name = res.filePath.replace(/\\/g, "/").split("/").pop();
     _setCurrentFile(name, name, res.filePath);
+    if (!asmPath) _studioRememberFile(res.filePath);
     _expertSetStatus(t("vasmSavedStatus") + ": " + name, "ok");
     return true;
   } catch (e) {
@@ -24251,7 +24259,8 @@ async function _saveSourceTab(tab, forceSaveAs = false, targetPath = "") {
     return;
   }
   const content = program.map(_blockToExpertSourceLine).join("\n") + "\n";
-  const res = await window.electronAPI?.saveAsmFile?.(targetPath || (forceSaveAs ? "" : tab.filePath), content);
+  const asmPath = targetPath || (forceSaveAs ? "" : tab.filePath);
+  const res = await window.electronAPI?.saveAsmFile?.(asmPath, content);
   if (!res || res.canceled) return;
   if (!res.ok) {
     if (emulatorStatus) emulatorStatus.textContent = res.error || t("projectSaveFailed");
@@ -24259,6 +24268,7 @@ async function _saveSourceTab(tab, forceSaveAs = false, targetPath = "") {
   }
   const name = res.filePath.replace(/\\/g, "/").split("/").pop();
   _setCurrentFile(name, name, res.filePath);
+  if (!asmPath) _studioRememberFile(res.filePath);
   if (emulatorStatus) emulatorStatus.textContent = `${t("projectSaved")}: ${res.filePath}`;
   markTabClean();
 }
@@ -24330,8 +24340,34 @@ async function saveProjectToFile({ forceSaveAs = false } = {}) {
 
 let _lastCompileErrors = [];
 
+// KickAssembler-only syntax (none of it builds in VMA or ACME): a failed VMA / ACME build of such a
+// source gets an R65 suggestion at the end of the error list. Not here: `.macro name(p) {` and
+// `.pc =` (VMA reads them too), VMA's `.for X, …` / `.while A != #0` (no parenthesis).
+const _KICK_SYNTAX_RES = [
+  /^\s*![A-Za-z_]*:/m,                                   // !: / !loop: multi labels
+  /^\s*[A-Za-z]{3}(?:\.\w+)?\s+![A-Za-z_]*[-+]+\s*(?:\/\/.*)?$/m,  // bne !- / jmp !loop+
+  /^\s*\.(?:for|while)\s*\(/m,
+  /^\s*\.if\s*\(.*\)\s*\{/m,
+  /\bBasicUpstart2?\s*\(/,
+  /^\s*#(?:import|importif|define|undef|if|elif|endif)\b/m,
+  /^\s*\.(?:eval|function|pseudocommand|filenamespace|segmentdef|importonce|lohifill|fillword)\b/m,
+  /\bLoad(?:Binary|Sid|Picture)\s*\(/,
+];
+function _looksLikeKickSyntax(text) {
+  const src = String(text || "");
+  return _KICK_SYNTAX_RES.some(re => re.test(src));
+}
+function _kickSyntaxHintNeeded() {
+  if (typeof expertMode === "undefined" || !expertMode) return false;
+  if (typeof ultimateBasicMode !== "undefined" && ultimateBasicMode) return false;
+  if (globalThis._oscActive?.()) return false;
+  if (_kickHighlightActive()) return false;  // R65 mode or a Kick project
+  try { return _looksLikeKickSyntax(_expertGetSourceText()); } catch (_) { return false; }
+}
+
 function showCompileErrorDialog(errors) {
   if (!compileErrorDialog || !compileErrorList) return;
+  if (errors?.length && _kickSyntaxHintNeeded()) errors = [...errors, { text: t("kickSyntaxHint") }];
   if (compileErrorTitle) compileErrorTitle.textContent = t("compileErrorTitle");
   _lastCompileErrors = errors;
   compileErrorList.innerHTML = errors.map((err, idx) => {

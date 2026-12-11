@@ -619,13 +619,15 @@ async function _oscSaveFile(idx = _osc.current, saveAs = false) {
   const f = _osc.files[idx];
   if (!f) return false;
   let path = f.path;
-  if (!path || saveAs) {
+  const picked = !path || saveAs;
+  if (picked) {
     const pick = await window.electronAPI?.oscarChooseFile?.(path ? _oscDir(path) : _osc.root, true, f.name);
     if (!pick || pick.canceled) return false;
     path = pick.path;
   }
   const res = await window.electronAPI?.saveTextFile?.(path, f.text);
   if (!res?.ok) { _oscStatus(res?.error || t("oscSaveFailed"), true); return false; }
+  if (picked) globalThis._studioRememberFile?.(path);
   const oldKey = _oscKey(f);
   Object.assign(f, { path, name: _oscBase(path), saved: f.text, dirty: false });
   _oscAcForget(path);

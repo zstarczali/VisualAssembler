@@ -1716,6 +1716,8 @@ const translations = {
     "kickTextBadChar": "A .text karaktere nem kódolható ({encoding})",
     "autostartImageOverlapsStub": "A program {address}-tól a BASIC SYS sor alá lóg, és nincs hely az indító töltőnek. Kapcsold ki a BASIC SYS-t, vagy hagyj szabadon $033C-$03FB-t.",
     "vmaAcmeDirective": "{directive} ACME-direktíva; VMA módban nem használható (Beállítások → ACME mód).",
+
+    "kickSyntaxHint": "A forrás KickAssembler-szintaxisnak tűnik. Próbáld R65 módban fordítani (Beállítások → Assembler mód: R65; projektben: Projekt beállítások).",
     "compileUnknownMacro": "Ismeretlen makró: {name}. Definiálj egy MACRO / ENDM blokkot ilyen névvel, vagy javítsd az INVOKE nevét.",
     "compileNestedMacro": "A(z) {outer} makró törzsében a(z) {name} makró hívása nem támogatott: a makrók csak egy szint mélyen bomlanak ki.",
     "compileUnresolvedMacroParam": "Feloldatlan makró paraméter a(z) {mnemonic} sorban: {operand}",
@@ -4715,6 +4717,8 @@ const translations = {
     "kickTextBadChar": "The .text has a character {encoding} cannot encode",
     "autostartImageOverlapsStub": "The program starts at {address}, below the BASIC SYS line, and there is no room for the start loader. Turn off BASIC SYS or keep $033C-$03FB free.",
     "vmaAcmeDirective": "{directive} is an ACME directive; it cannot be used in VMA mode (Settings → ACME mode).",
+
+    "kickSyntaxHint": "The source looks like KickAssembler syntax. Try building it in R65 mode (Settings → Assembler mode: R65; in a project: Project settings).",
     "compileUnknownMacro": "Unknown macro: {name}. Define a MACRO / ENDM block with this name, or fix the INVOKE name.",
     "compileNestedMacro": "Calling macro {name} inside macro {outer} is not supported: macros expand one level deep.",
     "compileUnresolvedMacroParam": "Unresolved macro parameter on the {mnemonic} line: {operand}",
@@ -7891,6 +7895,8 @@ const translations = {
     "kickTextBadChar": "El .text tiene un carácter que {encoding} no puede codificar",
     "autostartImageOverlapsStub": "El programa empieza en {address}, bajo la línea BASIC SYS, y no hay sitio para el cargador. Desactiva BASIC SYS o deja libre $033C-$03FB.",
     "vmaAcmeDirective": "{directive} es una directiva ACME; no se puede usar en modo VMA (Ajustes → modo ACME).",
+
+    "kickSyntaxHint": "El código parece sintaxis de KickAssembler. Prueba a compilarlo en modo R65 (Ajustes → Modo ensamblador: R65; en un proyecto: Ajustes del proyecto).",
     "compileUnknownMacro": "Macro desconocida: {name}. Define un bloque MACRO / ENDM con ese nombre o corrige el nombre en INVOKE.",
     "compileNestedMacro": "No se admite llamar a la macro {name} dentro de la macro {outer}: las macros se expanden un solo nivel.",
     "compileUnresolvedMacroParam": "Parámetro de macro sin resolver en la línea {mnemonic}: {operand}",
@@ -11067,6 +11073,8 @@ const translations = {
     "kickTextBadChar": "Der .text enthält ein Zeichen, das {encoding} nicht kodieren kann",
     "autostartImageOverlapsStub": "Das Programm beginnt bei {address} unter der BASIC-SYS-Zeile, und für den Startlader ist kein Platz. Schalte BASIC SYS aus oder lass $033C-$03FB frei.",
     "vmaAcmeDirective": "{directive} ist eine ACME-Direktive; im VMA-Modus nicht verwendbar (Einstellungen → ACME-Modus).",
+
+    "kickSyntaxHint": "Der Quelltext sieht nach KickAssembler-Syntax aus. Versuche, ihn im R65-Modus zu übersetzen (Einstellungen → Assembler-Modus: R65; im Projekt: Projekteinstellungen).",
     "compileUnknownMacro": "Unbekanntes Makro: {name}. Definiere einen MACRO / ENDM-Block mit diesem Namen oder korrigiere den INVOKE-Namen.",
     "compileNestedMacro": "Der Aufruf von Makro {name} innerhalb von Makro {outer} wird nicht unterstützt: Makros werden nur eine Ebene tief expandiert.",
     "compileUnresolvedMacroParam": "Unaufgelöster Makroparameter in der {mnemonic}-Zeile: {operand}",
@@ -14243,6 +14251,8 @@ const translations = {
     "kickTextBadChar": "De .text bevat een teken dat {encoding} niet kan coderen",
     "autostartImageOverlapsStub": "Het programma begint op {address}, onder de BASIC SYS-regel, en er is geen ruimte voor de startlader. Zet BASIC SYS uit of houd $033C-$03FB vrij.",
     "vmaAcmeDirective": "{directive} is een ACME-directief; niet bruikbaar in VMA-modus (Instellingen → ACME-modus).",
+
+    "kickSyntaxHint": "De bron lijkt KickAssembler-syntaxis. Probeer hem in R65-modus te bouwen (Instellingen → Assembler-modus: R65; in een project: Projectinstellingen).",
     "compileUnknownMacro": "Unknown macro: {name}. Define a MACRO / ENDM block with this name, or fix the INVOKE name.",
     "compileNestedMacro": "Macro {name} aanroepen binnen macro {outer} wordt niet ondersteund: macro's worden één niveau diep uitgevouwen.",
     "compileUnresolvedMacroParam": "Unresolved macro parameter on the {mnemonic} line: {operand}",
@@ -17430,6 +17440,8 @@ const translations = {
     "kickTextBadChar": "Tekst .text zawiera znak, którego {encoding} nie może zakodować",
     "autostartImageOverlapsStub": "Program zaczyna się od {address}, poniżej linii BASIC SYS, i brak miejsca na loader startowy. Wyłącz BASIC SYS lub zostaw wolne $033C-$03FB.",
     "vmaAcmeDirective": "{directive} to dyrektywa ACME; nie można jej użyć w trybie VMA (Ustawienia → tryb ACME).",
+
+    "kickSyntaxHint": "Źródło wygląda na składnię KickAssemblera. Spróbuj skompilować je w trybie R65 (Ustawienia → Tryb asemblera: R65; w projekcie: Ustawienia projektu).",
     "compileUnknownMacro": "Nieznane makro: {name}. Zdefiniuj blok MACRO / ENDM o tej nazwie lub popraw nazwę w INVOKE.",
     "compileNestedMacro": "Wywołanie makra {name} wewnątrz makra {outer} nie jest obsługiwane: makra rozwijają się tylko o jeden poziom.",
     "compileUnresolvedMacroParam": "Nierozwiązany parametr makra w linii {mnemonic}: {operand}",
@@ -20617,6 +20629,8 @@ const translations = {
     "kickTextBadChar": "Il .text contiene un carattere che {encoding} non può codificare",
     "autostartImageOverlapsStub": "Il programma inizia a {address}, sotto la riga BASIC SYS, e non c’è spazio per il loader di avvio. Disattiva BASIC SYS o lascia libero $033C-$03FB.",
     "vmaAcmeDirective": "{directive} è una direttiva ACME; non utilizzabile in modalità VMA (Impostazioni → modalità ACME).",
+
+    "kickSyntaxHint": "Il sorgente sembra sintassi KickAssembler. Prova a compilarlo in modalità R65 (Impostazioni → Modalità assembler: R65; in un progetto: Impostazioni progetto).",
     "compileUnknownMacro": "Macro sconosciuta: {name}. Definisci un blocco MACRO / ENDM con questo nome, oppure correggi il nome in INVOKE.",
     "compileNestedMacro": "Chiamare la macro {name} dentro la macro {outer} non è supportato: le macro si espandono di un solo livello.",
     "compileUnresolvedMacroParam": "Parametro di macro non risolto sulla riga {mnemonic}: {operand}",
