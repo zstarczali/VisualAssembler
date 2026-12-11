@@ -7,7 +7,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { spawnSync } = require("node:child_process");
 
-const appJs = fs.readFileSync(path.join(__dirname, "..", "www", "app.js"), "utf8");
+const appJs = fs.readFileSync(path.join(__dirname, "..", "www", "app.js"), "utf8").replace(/\r\n/g, "\n");
 const start = appJs.indexOf("function _vcTabsUnder(");
 const end = appJs.indexOf("async function _vcGitCheckout(", start);
 const rootStart = appJs.indexOf("async function _vcGitRoot(");

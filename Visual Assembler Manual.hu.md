@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.8**
+**Verzió: 2.9.9**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 2.9.9 verzió újdonságai](#a-299-verzió-újdonságai)
 - [A 2.9.8 verzió újdonságai](#a-298-verzió-újdonságai)
 - [A 2.9.6 verzió újdonságai](#a-296-verzió-újdonságai)
 - [A 2.9.5 verzió újdonságai](#a-295-verzió-újdonságai)
@@ -179,6 +180,14 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 2.9.9 verzió újdonságai
+
+- **AI asszisztens a Claude Code CLI-vel** — ha a gépeden telepítve van a Claude Code, az asszisztens API-kulcs nélkül, a CLI saját bejelentkezésével is tudja használni: a VA magától megtalálja a `claude` programot, a chat ablak fejlécében válaszd a *Claude Code CLI* szolgáltatót. Ugyanúgy a VA eszközeivel dolgozik, mint a többi szolgáltató. Lásd: [AI asszisztens](#ai-asszisztens).
+- **AI beállítások** — a szolgáltatók egyenként nyithatók le, és látszik, melyik használható, így a Beállítások ablak alacsonyabb.
+- **AI ablak** — keskeny ablakban az Új chat ikonos gomb, és a fejléc minden gombja látszik.
 
 ---
 
@@ -1380,11 +1389,13 @@ A C program minden futtatási módban fut — VICE, D64, beépített C64, C64 Ul
 
 ## AI asszisztens
 
-Az AI asszisztens egy chat ablak, amely a Visual Assembleren belül dolgozik. Mondd meg, mit készítsen, vagy kérdezz a kódodról vagy a C64-ről: olvassa a projektet és a tudásbázist, a programot a projekt fájljaiba írja, lefordítja, a beépített C64-en futtatja és megnézi a képernyőt — és kijavítja, amit talál. **A saját API-kulcsoddal** dolgozik: a kérések a VA-ból közvetlenül a szolgáltatóhoz (Anthropic, OpenAI vagy DeepSeek) mennek, a költség a te fiókodon jelentkezik. Az asztali app kell hozzá.
+Az AI asszisztens egy chat ablak, amely a Visual Assembleren belül dolgozik. Mondd meg, mit készítsen, vagy kérdezz a kódodról vagy a C64-ről: olvassa a projektet és a tudásbázist, a programot a projekt fájljaiba írja, lefordítja, a beépített C64-en futtatja és megnézi a képernyőt — és kijavítja, amit talál. **A saját API-kulcsoddal** dolgozik: a kérések a VA-ból közvetlenül a szolgáltatóhoz (Anthropic, OpenAI vagy DeepSeek) mennek, a költség a te fiókodon jelentkezik. Ha a gépeden telepítve van a **Claude Code CLI**, az asszisztens API-kulcs nélkül azt is használhatja. Az asztali app kell hozzá.
 
 ### Beállítás
 
-Nyisd meg a **Beállítások → AI** fület. A *Szolgáltatók és API-kulcsok* résznél illeszd be a használt szolgáltató kulcsát (a **Kulcs igénylése** megnyitja az oldalát), az **Ellenőrzés** kipróbálja, a **Kulcs mentése** a VA config fájljába menti. Utána a chat ablak fejlécében válaszd ki a szolgáltatót és a modellt. A listákban csak az asszisztenssel használható modellek vannak; a végleg hibát adó modell kikerül belőlük, és az alapértelmezett modell lép a helyére. A fül *Ágens* része:
+**Claude Code CLI:** a telepített `claude` programot a VA magától megtalálja; a chat ablak fejlécében válaszd a *Claude Code CLI* szolgáltatót. A CLI saját bejelentkezésével dolgozik, a használat ott számít, ezért egyszer jelentkezz be: indítsd el a `claude` parancsot egy terminálban. A **Beállítások → AI** fülön megadhatod a program útvonalát, ha a VA nem találja, az **Ellenőrzés** próbaképp elindítja. Az asszisztens ugyanúgy a VA eszközeivel dolgozik, mint a többi szolgáltatónál; a CLI saját eszközei, beállításai és MCP-szerverei ki vannak kapcsolva.
+
+API-kulcshoz nyisd meg a **Beállítások → AI** fület. A *Szolgáltatók és API-kulcsok* résznél illeszd be a használt szolgáltató kulcsát (a **Kulcs igénylése** megnyitja az oldalát), az **Ellenőrzés** kipróbálja, a **Kulcs mentése** a VA config fájljába menti. Utána a chat ablak fejlécében válaszd ki a szolgáltatót és a modellt. A listákban csak az asszisztenssel használható modellek vannak; a végleg hibát adó modell kikerül belőlük, és az alapértelmezett modell lép a helyére. A fül *Ágens* része:
 
 - **Erőfeszítés (Claude, OpenAI)** — mennyit gondolkodjanak a Claude és az OpenAI gondolkodó modellek válasz előtt (a **max** az OpenAI-nál *xhigh*). Gondolkodás nélküli modellnél nincs hatása.
 - **Max. eszközlépés promptonként** — egy kérés legfeljebb hány eszközhívást futtathat (alapból 25); ha eléri, egy üzenettel folytathatod.

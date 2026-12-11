@@ -16,6 +16,7 @@ use tauri_plugin_dialog::{MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_opener::OpenerExt;
 
 mod ai;
+mod ai_cli;
 mod ai_kb;
 mod debugger;
 mod hvsc;

@@ -14270,7 +14270,7 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 /* ── AI assistant (www/ai-agent.js) ─────────────────────────────────────── */
 .ai-dialog { border: none; padding: 0; margin: 0; background: transparent; color: var(--text); overflow: visible; }
 .ai-dialog[open] { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9978; }
-.ai-card { display: flex; flex-direction: column; position: relative; width: 560px; height: 680px; min-width: 380px; min-height: 360px; max-width: 96vw; max-height: 94vh;
+.ai-card { display: flex; flex-direction: column; position: relative; container: ai-card / inline-size; width: 560px; height: 680px; min-width: 380px; min-height: 360px; max-width: 96vw; max-height: 94vh;
   resize: both; overflow: hidden; background-color: var(--bg); background-image: linear-gradient(var(--panel-bg), var(--panel-bg)); border: 1px solid var(--panel-border); border-radius: 4px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35); }
 .ai-hdr { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--panel-border); background: var(--panel-strong); }
 .ai-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
@@ -14300,6 +14300,21 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .ai-history-del:hover { opacity: 1; }
 .ai-history-empty { padding: 14px; font-size: 0.76rem; color: var(--muted); text-align: center; }
 .ai-tool.ai-tool--text { width: auto; gap: 4px; padding: 0 8px; font-size: 0.72rem; border: 1px solid var(--panel-border); }
+/* a narrow window: New chat is an icon button like the others, the selects give way, the buttons never do */
+.ai-hdr > button { flex: none; }
+.ai-tool--text > span { white-space: nowrap; }
+.ai-dialog .ai-hdr > .ai-select { flex: 0 1 auto; min-width: 60px; text-overflow: ellipsis; }
+@container ai-card (max-width: 720px) {
+  .ai-tool.ai-tool--text { width: 28px; padding: 0; border: none; }
+  .ai-tool--text > span { display: none; }
+}
+@container ai-card (max-width: 500px) {
+  .ai-title { display: none; }
+}
+@container ai-card (max-width: 440px) {
+  .ai-hdr > .ai-usage { display: none; }
+  .ai-hdr > #ai-new { margin-left: auto; }
+}
 .ai-tool--active { background: color-mix(in srgb, var(--primary) 22%, transparent); color: var(--primary); }
 .ai-xbtn { width: 28px; height: 28px; min-height: 0; padding: 0; border: none; background: none; color: var(--secondary); font-size: 1.1rem; line-height: 1; cursor: pointer; position: relative; }
 .ai-xbtn:hover { color: var(--text); }
@@ -14312,8 +14327,12 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 #hw-settings-ai .ai-select { max-width: none; width: 100%; }
 #hw-settings-ai .ai-field + .ai-field { margin-top: 6px; }
 .ai-settings-providers { display: flex; flex-direction: column; gap: 8px; }
-.ai-prov { margin: 0; padding: 6px 10px 8px; border: 1px solid var(--panel-border); border-radius: 3px; display: flex; flex-direction: column; gap: 6px; }
-.ai-prov legend { font-size: 0.74rem; font-weight: 600; padding: 0 4px; }
+.ai-prov { margin: 0; padding: 6px 10px 8px; border: 1px solid var(--panel-border); border-radius: 3px; }
+.ai-prov[open] { padding-bottom: 10px; }
+.ai-prov > * + * { margin-top: 6px; }
+.ai-prov > summary { font-size: 0.78rem; font-weight: 600; cursor: pointer; padding: 2px 0; user-select: none; }
+.ai-prov-state { float: right; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+.ai-prov-state--ok { color: #3a9a4a; }
 .ai-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--muted); }
 .ai-dialog .ai-field input, #hw-settings-ai .ai-field input { height: 28px; min-height: 0; padding: 3px 8px; font-size: 0.78rem; }
 .ai-key-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
