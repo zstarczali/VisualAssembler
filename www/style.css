@@ -11184,8 +11184,6 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .expert-project-item-star,
 .expert-project-item-del,
 .expert-project-item-name,
-.tab-close,
-.tab-new-btn,
 .panel-heading-actions button,
 .drag-handle,
 .bp-toggle,
@@ -11212,8 +11210,6 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .expert-project-item-star[aria-label]::after,
 .expert-project-item-del[aria-label]::after,
 .expert-project-item-name[aria-label]::after,
-.tab-close[aria-label]::after,
-.tab-new-btn[aria-label]::after,
 .panel-heading-actions button[aria-label]::after,
 .drag-handle[aria-label]::after,
 .bp-toggle:not(.source-line-number)[aria-label]::after,
@@ -11252,6 +11248,25 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
+/* A fülsáv (overflow-x: auto) levágná a ::after-t, ezért ott JS-es, fix pozíciós tooltip van (_tabTipInit) */
+.tab-tip {
+  position: fixed;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.tab-tip--on { opacity: 1; transition-delay: 0.35s; }
+
 /* Left-anchored variant: toolbar tools sit near the LEFT edge of their
    dialog, so the default `right: 0` pushes the tooltip off-canvas where
    the card's `overflow: hidden` clips it. Anchor left instead. */
@@ -11280,8 +11295,6 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .expert-project-item-star:hover[aria-label]::after,
 .expert-project-item-del:hover[aria-label]::after,
 .expert-project-item-name:hover[aria-label]::after,
-.tab-close:hover[aria-label]::after,
-.tab-new-btn:hover[aria-label]::after,
 .panel-heading-actions button:hover[aria-label]::after,
 .drag-handle:hover[aria-label]::after,
 .bp-toggle:not(.source-line-number):hover[aria-label]::after,
@@ -11308,8 +11321,6 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .expert-project-item-star:focus-visible[aria-label]::after,
 .expert-project-item-del:focus-visible[aria-label]::after,
 .expert-project-item-name:focus-visible[aria-label]::after,
-.tab-close:focus-visible[aria-label]::after,
-.tab-new-btn:focus-visible[aria-label]::after,
 .panel-heading-actions button:focus-visible[aria-label]::after,
 .drag-handle:focus-visible[aria-label]::after,
 .bp-toggle:not(.source-line-number):focus-visible[aria-label]::after,

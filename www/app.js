@@ -23862,8 +23862,40 @@ function renderTabBar() {
   const activeEl = tabBar.querySelector(".tab-item--active");
   if (activeEl) activeEl.scrollIntoView({ block: "nearest", inline: "nearest" });
 
+  _tabTipHide();
+  _tabTipInit();
   _updateTabScrollButtons();
   _workspaceScheduleAutoSave();
+}
+
+// A fülsáv görgethető (overflow), így a CSS ::after tooltipet levágná: fix pozíciós elem a body-ban
+var _tabTipEl = null; // var: a renderTabBar a deklaráció előtt is futhat (TDZ)
+function _tabTipHide() { _tabTipEl?.classList.remove("tab-tip--on"); }
+function _tabTipShow(btn) {
+  if (!_tabTipEl) {
+    _tabTipEl = document.createElement("div");
+    _tabTipEl.className = "tab-tip";
+    _tabTipEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(_tabTipEl);
+  }
+  _tabTipEl.textContent = btn.getAttribute("aria-label");
+  const r = btn.getBoundingClientRect();
+  const w = _tabTipEl.offsetWidth;
+  _tabTipEl.style.top = `${Math.round(r.bottom + 5)}px`;
+  _tabTipEl.style.left = `${Math.round(Math.max(4, Math.min(r.right - w, innerWidth - w - 4)))}px`;
+  _tabTipEl.classList.add("tab-tip--on");
+}
+function _tabTipInit() {
+  const bar = document.getElementById("tab-bar");
+  if (!bar || bar._tipBound) return;
+  bar._tipBound = true;
+  const pick = e => e.target.closest?.(".tab-close[aria-label], .tab-new-btn[aria-label]");
+  bar.addEventListener("pointerover", e => { const b = pick(e); if (b) _tabTipShow(b); else _tabTipHide(); });
+  bar.addEventListener("pointerleave", _tabTipHide);
+  bar.addEventListener("focusin", e => { const b = pick(e); if (b?.matches(":focus-visible")) _tabTipShow(b); });
+  bar.addEventListener("focusout", _tabTipHide);
+  bar.addEventListener("pointerdown", _tabTipHide);
+  bar.addEventListener("scroll", _tabTipHide, { passive: true });
 }
 
 function _updateTabScrollButtons() {
