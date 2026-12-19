@@ -2215,7 +2215,7 @@ no_turbo:
 
 The memory they use and the other details are in the VMA manual, under *UPIC_LOAD / UPIC_PALETTE / UPIC_INIT / UPIC_SHOW*.
 
-Sample: **UPIC picture** (`samples/upic-demo.asm`). In C, the bundled [Ultimate library](#the-ultimate-library) loads and shows the saved `.upic` files, also on 48 MHz machines.
+Sample: **UPIC picture** (`samples/upic-demo.asm`). Sample: **UPIC + software sprites** (`samples/upic-sprites-demo.asm`) — VIC sprites do not show over a UPIC picture, so the balls are drawn into the picture bytes and the bytes under them are restored, after `.upic_show`, while the beam is in the border. The balls are compiled sprites (one store per byte, no loops). It starts with 60 balls on PAL, 35 on NTSC; the `+` / `-` keys change the count by 5, and the FPS at the bottom shows the ball updates per second. An update that does not fit in the border time would show the balls half redrawn (flicker), so it lowers the count to what fits, and that is the most from then on (MAX at the bottom): about 70 balls on PAL, 40 on NTSC. In C, the bundled [Ultimate library](#the-ultimate-library) loads and shows the saved `.upic` files, also on 48 MHz machines.
 
 ### Sprite Editor
 
