@@ -89,47 +89,10 @@ vmaTest("the UPIC program uses VMA's macros and draws the picture", () => {
   checkFrame(m.frame(3, m.at("main"), m.at("main") + 3), pix, 6);
 });
 
-const driver = () => compileText(app.run('_upicDriverAsm("p.bin")'), { basicStub: false, files: { "p.bin": file(true) } });
-
-for (const [name, line, lines] of [["PAL", 3969, 312], ["NTSC", 4095, 263]]) {
-  vmaTest(`UltimateBasic's driver, ${name}: cycle-exact, and it gives the machine back`, () => {
-    const m = upicMachine(driver(), line, lines), { c, mem } = m;
-    for (let a = 2; a < 256; a++) mem[a] = a ^ 0x5A;
-    mem[1] = 0x37;
-    const zp = () => Array.from(mem.slice(1, 256)).join();
-    const before = zp();
-    const call = (entry, frame) => {
-      const sp = c.sp;
-      mem[0x100 + sp] = 0xC0; mem[0x100 + sp - 1] = 0xFF; c.sp -= 2;      // returns to $C100
-      const r = frame === undefined ? m.run(entry, 0xC100) : m.frame(frame, entry, 0xC100);
-      assert.equal(c.sp, sp);
-      assert.equal(zp(), before, "zero page and $01");
-      return r;
-    };
-    call(0x1B06);                                                          // before upic_init: nothing
-    call(0x1B00);
-    assert.equal(m.uci.length, 50);
-    call(0x1B03);
-    assert.equal(mem[0x1B0C], 1);
-    for (const phase of [0, 5, 11]) checkFrame(call(0x1B06, phase), pix, 6);
-    call(0x1B09);
-    assert.deepEqual([mem[0x1B0C], mem[0xD031], mem[0xD011] & 0x7F], [0, 0, 0x1B]);
-  });
-}
-
-vmaTest("UltimateBasic's data file: zeros from $1000, the driver at $1B00, the picture at $2000", () => {
-  const b = driver();
-  assert.ok(b.ok, b.error);
-  app.p = Array.from(b.bytes);
-  const d = app.run("_upicUbData(p)");
-  assert.equal(d.length, 0xB000);
-  assert.ok(d.slice(0, 0xB00).every(v => v === 0));
-  assert.equal(d[0xB00], 0x4C);
-  const pic = file(true);
-  assert.ok(pic.every((v, i) => d[0x1000 + i] === v));
-  const ub = app.run('_upicProgramUb("p-ub.bin")');
-  assert.match(ub, /incbin "p-ub\.bin", \$1000\norg \$C000/);
-  for (const [n, at] of [["palette", "1B00"], ["init", "1B03"], ["show", "1B06"], ["off", "1B09"], ["ok", "1B0C"]]) assert.ok(ub.includes(`const upic_${n} = $${at} `), n);
+test("the UltimateBasic program uses the language's own commands", () => {
+  const ub = app.run('_upicProgramUb("p.upic")');
+  for (const line of ['upic load "p.upic"', "upic on", "if upic() then", "upic show", "upic off"]) assert.match(ub, new RegExp("^\\s*" + line.replace(/[()]/g, "\\$&"), "m"), line);
+  assert.doesNotMatch(ub, /\b(sys|peek|incbin|org)\b/);
 });
 
 vmaTest("the sample: .vas and .asm agree, it builds, and the menu has it", () => {

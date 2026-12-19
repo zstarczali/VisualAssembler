@@ -139,89 +139,7 @@ function _upicProgramAsm(file) {
   ].join("\n") + "\n";
 }
 
-// UltimateBasic has no .upic_* of its own: it gets the VMA's code as a small driver at $1B00 in one file with
-// the picture. Every entry gives the zero page, $01 and the interrupt flag back, so the UB program and the
-// KERNAL's keyboard scan run between two frames. The file starts at $1000 (zeros up to $1AFF, where the
-// display code goes), so the UB compiler reports a program that runs into it.
-const _UPIC_UB_ORG = 0x1000;
-function _upicDriverAsm(file) {
-  const copy = function(label, from, to, last) {
-    return ["    LDX #" + last, label + ":", "    LDA " + from + ",X", "    STA " + to + ",X", "    DEX", "    BPL " + label];
-  };
-  return [
-    "* = $1B00",
-    "    JMP d_palette",
-    "    JMP d_init",
-    "    JMP d_show",
-    "    JMP d_off",
-    "d_ok:",
-    "    .byte 0",
-    "d_std:",
-    "    .byte 0",
-    "d_palette:",
-    "    .upic_palette",
-    "    RTS",
-    "d_init:",
-    "    PHP",
-    "    SEI",
-    "    JSR d_save",
-    "    .upic_init",
-    "    LDA #$00",
-    "    ROL",
-    "    EOR #$01",
-    "    STA d_ok",
-    "    LDA $02",
-    "    STA d_std",
-    "    JMP d_restore",
-    "d_show:",
-    "    LDA d_ok",
-    "    BEQ d_ret",
-    "    PHP",
-    "    SEI",
-    "    JSR d_save",
-    "    LDA #$35",
-    "    STA $01",
-    "    LDA d_std",
-    "    STA $02",
-    "    .upic_show",
-    "d_restore:",
-  ].concat(copy("d_r1", "d_zp", "$B0", 39), copy("d_r2", "d_zp+40", "$FB", 3), [
-    "    LDA d_zp+44",
-    "    STA $02",
-    "    LDA d_zp+45",
-    "    STA $01",
-    "    PLP",
-    "d_ret:",
-    "    RTS",
-    "d_off:",
-    "    LDA #$00",
-    "    STA $D031",
-    "    STA d_ok",
-    "    LDA #$1B",
-    "    STA $D011",
-    "    LDA #$0E",
-    "    STA $D020",
-    "    RTS",
-    "d_save:",
-  ], copy("d_s1", "$B0", "d_zp", 39), copy("d_s2", "$FB", "d_zp+40", 3), [
-    "    LDA $02",
-    "    STA d_zp+44",
-    "    LDA $01",
-    "    STA d_zp+45",
-    "    RTS",
-    "d_zp:",
-    "    .fill 46, 0",
-    "d_end:",
-    ".assert d_end <= $2000, \"the driver runs into the picture\"",
-    ".upic_load \"" + file + "\"",
-  ]).join("\n") + "\n";
-}
-// The driver's PRG → the file for `incbin "…", $1000`: up to $BFFF.
-function _upicUbData(prg) {
-  const out = new Uint8Array(0xC000 - _UPIC_UB_ORG);
-  out.set(Uint8Array.from(prg).subarray(2), (prg[0] | (prg[1] << 8)) - _UPIC_UB_ORG);
-  return out;
-}
+// The same for UltimateBasic 1.7.0+, which has the picture's commands itself.
 function _upicProgramUb(file) {
   return [
     "# UPIC viewer: 320x200, any of 16 colours on every pixel",
@@ -229,35 +147,26 @@ function _upicProgramUb(file) {
     "# F2 menu -> U64 Specific Settings -> Turbo Control = C64U / U64 Turbo Registers.",
     "# VICE cannot run this.",
     "#",
-    "# Memory: $1000-$1FFF display code, $2000-$BFFF picture. The main program stays below",
-    "# $1000; the subs go to $C000 (the org below), so this program has no arrays there.",
+    "# Memory: $1000-$BFFF display code and picture. The main program stays below $1000;",
+    "# the subs and then the arrays go to $C000.",
     "",
-    "const upic_palette = $1B00     # the picture's colours",
-    "const upic_init = $1B03        # 64 MHz and the display code",
-    "const upic_show = $1B06        # one frame",
-    "const upic_off = $1B09         # 1 MHz and the text screen again",
-    "const upic_ok = $1B0C          # 1 after upic_init: the picture can be shown",
+    "upic load \"" + file + "\"",
     "",
     "var key = 0",
     "",
-    "sys upic_palette",
-    "sys upic_init",
-    "if peek(upic_ok) = 1 then",
+    "upic on                        # the picture's colours, 64 MHz",
+    "if upic() then",
     "  while key = 0",
-    "    sys upic_show              # every frame, or the picture flickers",
+    "    upic show                  # every frame, or the picture flickers",
     "    call each_frame()",
     "    key = inkey()",
     "  wend",
-    "  sys upic_off",
+    "  upic off                     # 1 MHz and the text screen again",
     "else",
-    "  cls",
     "  print \"this picture needs 64 mhz:\"",
     "  print \"a c64 ultimate or ultimate 64 elite-ii\"",
     "  print \"turbo control = turbo registers\"",
     "end",
-    "",
-    "incbin \"" + file + "\", $1000",
-    "org $C000",
     "",
     "# Your code: about 100 raster lines a frame on PAL, 50 on NTSC. The text screen is off.",
     "sub each_frame()",
@@ -348,19 +257,17 @@ function _upicSaveProgram() {
   return _upicSaveWithSource(_upicBytes(), "-upic.bin", ".asm", _upicProgramAsm);
 }
 // A VMA source around the picture ("picture.bin"); null after showing what went wrong.
-async function _upicBuild(source, basicStub) {
+async function _upicBuild(source) {
   const input = _vmaTextInput(source);
   input.assets = { "picture.bin": Array.from(_upicBytes()) };
-  const prg = _vmaBuildResult(await _vmaAnalyze(input, basicStub));
+  const prg = _vmaBuildResult(await _vmaAnalyze(input, true));
   if (prg?.ok) return prg;
   if (prg?.errors?.length) showCompileErrorDialog(prg.errors);
   else showViceToast(prg?.error || t("ultimateRunFailed"), true);
   return null;
 }
-async function _upicSaveUb() {
-  if (!window.electronAPI?.vmaAnalyze) { showViceToast(t("vmaNeedsDesktop"), true); return; }
-  const prg = await _upicBuild(_upicDriverAsm("picture.bin"), false);
-  if (prg) await _upicSaveWithSource(_upicUbData(prg.bytes), "-ub.bin", ".ub", _upicProgramUb);
+function _upicSaveUb() {
+  return _upicSaveWithSource(_upicEncodeFile(_hgPixU, _upicColors(), _hgPaper), ".upic", ".ub", _upicProgramUb);
 }
 
 async function _upicRun() {
@@ -369,7 +276,7 @@ async function _upicRun() {
   const emulator = _ue2Ready && (!host || runMode === "ue2" || runMode === "ue2-d64");
   if (!host && !emulator) { showViceToast(t("ultimateNotConfigured"), true); return; }
   if (!window.electronAPI?.runOnUltimate) { showViceToast(t("vmaNeedsDesktop"), true); return; }
-  const prg = await _upicBuild(_upicProgramAsm("picture.bin"), true);
+  const prg = await _upicBuild(_upicProgramAsm("picture.bin"));
   if (!prg) return;
   if (emulator) {
     showViceToast(t("workProgressRunUe2"), false, true);

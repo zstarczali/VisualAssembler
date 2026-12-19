@@ -4769,8 +4769,8 @@ dependencies = [
 
 [[package]]
 name = "ultimate-basic"
-version = "1.6.9"
-source = "git+https://github.com/zstarczali/UltimateBasic.git?rev=d19117667ad516c11377461cc30a978aaf71f0c8#249872579f9f2ad720de1374932192661ece9ef5"
+version = "1.7.0"
+source = "git+https://github.com/zstarczali/UltimateBasic.git?rev=5b1ceaf7f9c1d4333e88d0a07e821d3af213caa3#5b1ceaf7f9c1d4333e88d0a07e821d3af213caa3"
 dependencies = [
  "winresource",
 ]

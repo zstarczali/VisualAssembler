@@ -7839,6 +7839,7 @@ const ubCommandDescriptionsEn = {
   "scroll": "Controls VIC-II fine scrolling, display width, or shifts a screen row.",
   "badlines": "Controls Ultimate badline timing.",
   "palette": "Sets the Ultimate 64 / C64 Ultimate palette through the Command Interface (firmware 3.15+).",
+  "upic": "Shows a picture with 16 colours on every pixel on a C64 Ultimate at 64 MHz (UB 1.7.0+); call upic show every frame.",
   "speed": "Sets the C64 Ultimate CPU speed.",
   "fast": "Enables the compiler's fast execution mode where supported.",
   "getch": "Reads a character using the KERNAL.",
@@ -7978,6 +7979,7 @@ const ubCommandDescriptionsHu = {
   "scroll": "Finomgörgetést (fine scroll), képernyőszélességet vezérel vagy eltol egy képernyősort.",
   "badlines": "Vezérli az Ultimate badline időzítést.",
   "palette": "Az Ultimate 64 / C64 Ultimate palettáját állítja a Command Interface-en át (firmware 3.15+).",
+  "upic": "Pixelenként 16 színű képet mutat C64 Ultimate-en 64 MHz-en (UB 1.7.0+); az upic show-t képkockánként hívd.",
   "speed": "Beállítja a C64 Ultimate processzor sebességét (MHz, max, off).",
   "fast": "Bekapcsolja a fordító gyors végrehajtási módját ahol támogatott.",
   "getch": "Karaktert olvas be a KERNAL GETIN ($FFE4) rutinjával.",
@@ -8117,6 +8119,7 @@ const ubCommandDescriptionsEs = {
   "scroll": "Controla el desplazamiento fino del VIC-II, el ancho de pantalla o desplaza una fila.",
   "badlines": "Controla la temporización de badlines en Ultimate.",
   "palette": "Ajusta la paleta del Ultimate 64 / C64 Ultimate mediante el Command Interface (firmware 3.15+).",
+  "upic": "Muestra una imagen con 16 colores en cada píxel en un C64 Ultimate a 64 MHz (UB 1.7.0+); llama a upic show en cada fotograma.",
   "speed": "Establece la velocidad de CPU de C64 Ultimate.",
   "fast": "Activa el modo de ejecución rápida del compilador donde sea compatible.",
   "getch": "Lee un carácter mediante el KERNAL.",
@@ -8256,6 +8259,7 @@ const ubCommandDescriptionsDe = {
   "scroll": "Steuert VIC-II-Feinscrolling, Bildschirmbreite oder verschiebt eine Bildschirmzeile.",
   "badlines": "Steuert das Ultimate Badline-Timing.",
   "palette": "Setzt die Palette des Ultimate 64 / C64 Ultimate über das Command Interface (Firmware 3.15+).",
+  "upic": "Zeigt ein Bild mit 16 Farben auf jedem Pixel auf einem C64 Ultimate mit 64 MHz (UB 1.7.0+); upic show in jedem Frame aufrufen.",
   "speed": "Setzt die C64 Ultimate CPU-Geschwindigkeit.",
   "fast": "Aktiviert den schnellen Ausführungsmodus des Compilers, falls unterstützt.",
   "getch": "Liest ein Zeichen über das KERNAL ein.",
@@ -8395,6 +8399,7 @@ const ubCommandDescriptionsNl = {
   "scroll": "Bestuurt VIC-II fijn scrollen, schermbreedte of verschuift een schermrij.",
   "badlines": "Bestuurt Ultimate badline-timing.",
   "palette": "Stelt het palet van de Ultimate 64 / C64 Ultimate in via de Command Interface (firmware 3.15+).",
+  "upic": "Toont een beeld met 16 kleuren op elke pixel op een C64 Ultimate op 64 MHz (UB 1.7.0+); roep upic show elk frame aan.",
   "speed": "Stelt de C64 Ultimate CPU-snelheid in.",
   "fast": "Schakelt de snelle uitvoeringsmodus van de compiler in waar ondersteund.",
   "getch": "Leest een teken in via de KERNAL.",
@@ -8534,6 +8539,7 @@ const ubCommandDescriptionsPl = {
   "scroll": "Steruje płynnym przewijaniem VIC-II, szerokością ekranu lub przesuwa wiersz ekranu.",
   "badlines": "Steruje czasowaniem badline w Ultimate.",
   "palette": "Ustawia paletę Ultimate 64 / C64 Ultimate przez Command Interface (firmware 3.15+).",
+  "upic": "Pokazuje obraz z 16 kolorami na każdym pikselu na C64 Ultimate przy 64 MHz (UB 1.7.0+); wywołuj upic show w każdej klatce.",
   "speed": "Ustawia prędkość CPU C64 Ultimate.",
   "fast": "Włącza szybki tryb wykonania kompilatora tam, gdzie jest obsługiwany.",
   "getch": "Odczytuje znak za pomocą KERNAL.",
@@ -8673,6 +8679,7 @@ const ubCommandDescriptionsIt = {
   "scroll": "Controlla lo scroll fine del VIC-II, la larghezza del display o scorre una riga dello schermo.",
   "badlines": "Controlla il timing delle badline in Ultimate.",
   "palette": "Imposta la tavolozza dell'Ultimate 64 / C64 Ultimate tramite il Command Interface (firmware 3.15+).",
+  "upic": "Mostra un'immagine con 16 colori su ogni pixel su un C64 Ultimate a 64 MHz (UB 1.7.0+); chiama upic show a ogni fotogramma.",
   "speed": "Imposta la velocità della CPU del C64 Ultimate.",
   "fast": "Attiva la modalità di esecuzione rapida del compilatore dove supportata.",
   "getch": "Legge un carattere tramite il KERNAL.",
@@ -8826,6 +8833,7 @@ const _UB_COMMAND_REFERENCE = [
   ["scroll", "scroll x amount [narrow|wide]\nscroll y amount\nscroll row row_number left", "Controls VIC-II fine scrolling, display width, or shifts a screen row."],
   ["badlines", "badlines on | off", "Controls Ultimate badline timing."],
   ["palette", "palette \"f.vpl\" | palette i, $RRGGBB | palette i, r, g, b | palette reset", "Sets the Ultimate 64 / C64 Ultimate palette through the Command Interface (firmware 3.15+)."],
+  ["upic", "upic load \"picture.upic\"     # one picture per program: $1000-$BFFF\nupic on                       # its colours, 64 MHz\nif upic() then                # 1 = it can be shown\n  while inkey() = 0\n    upic show                 # one frame\n  wend\n  upic off                    # 1 MHz, the text screen\nend", "Shows a picture with 16 colours on every pixel on a C64 Ultimate at 64 MHz (UB 1.7.0+); call upic show every frame."],
   ["speed", "speed value | max | off", "Sets the C64 Ultimate CPU speed."],
   ["fast", "fast", "Enables the compiler's fast execution mode where supported."],
   ["getch", "getch()", "Reads a character using the KERNAL."],
@@ -8965,6 +8973,8 @@ const _UB_BASIC_TYPES = new Set(["byte", "integer", "single", "double"]);
 // Words the compiler reads as keywords only right after the given keyword (case is, map view,
 // wait key, scroll row|x|y) or anywhere in a scroll statement.
 const _UB_CONTEXT_KEYWORDS = new Map([["case", new Set(["is"])], ["map", new Set(["view"])], ["wait", new Set(["key"])], ["scroll", new Set(["row", "x", "y"])], ["print", new Set(["using"])], ["option", new Set(["basic"])]]);
+// `upic` is a plain name unless one of its commands or () follows.
+const _UB_UPIC_RE = /^(?:\s+(?:load|on|show|off)\b|\s*\(\s*\))/i;
 const _UB_SCROLL_WORDS = new Set(["left", "right", "narrow", "wide"]);
 const _UB_FUNCTIONS = new Set(("str_to_int numstr chr$ str$ inkey waitkey len asc val reudet reu_present turbo clamp peek peek16 rnd abs min max sgn spc tab joy mouse_x mouse_x_hi mouse_y mouse_btn sprhit sprbghit sprite_hit sprite_bg_hit sprite_x sprite_y map_tile map_color box_hit sin cos hex bin getch left$ right$ mid$").split(" "));
 const _UB_ASM_MNEMONICS = new Set(("adc and asl bcc bcs beq bit bmi bne bpl brk bvc bvs clc cld cli clv cmp cpx cpy dec dex dey eor inc inx iny jmp jsr lda ldx ldy lsr nop ora pha php pla plp rol ror rti rts sbc sec sed sei sta stx sty tax tay tsx txa txs tya").split(" "));
@@ -9006,7 +9016,7 @@ function _ubAcUpdate() {
     const key = name.split(" ")[0].toLowerCase();
     if (!descriptions.has(key) || name === key) descriptions.set(key, _ubGetCommandDescription(name) || desc);
   });
-  const words = [...new Set([..._UB_KEYWORDS, ..._UB_TYPES, ..._UB_BASIC_TYPES, ..._UB_FUNCTIONS])].filter(word => word.startsWith(typed) && word !== typed).sort().slice(0, 12);
+  const words = [...new Set([..._UB_KEYWORDS, ..._UB_TYPES, ..._UB_BASIC_TYPES, ..._UB_FUNCTIONS, "upic"])].filter(word => word.startsWith(typed) && word !== typed).sort().slice(0, 12);
   if (!words.length) { _ubAcHide(); return; }
   const el = _ubAcEl(); _ubAcActive = -1;
   el.innerHTML = words.map(word => `<div class="expert-ac-item" data-value="${_ubEsc(word)}"><span class="expert-ac-item-kw">${_ubEsc(word)}</span><span class="expert-ac-item-desc">${_ubEsc(descriptions.get(word) || (_UB_FUNCTIONS.has(word) ? "function" : (_UB_TYPES.has(word) || _UB_BASIC_TYPES.has(word)) ? "type" : "keyword"))}</span></div>`).join("");
@@ -9148,6 +9158,7 @@ function _ubHighlightSource(source) {
       const afterAs = adjacent && prevWord === "as";
       const asKeyword = !inAsm && ((lower === "as" && /^\s+(?:byte|int|integer|word|single|double|float|string)\b/i.test(code.slice(match.index + token.length)))
         || (adjacent && _UB_CONTEXT_KEYWORDS.get(prevWord)?.has(lower))
+        || (lower === "upic" && _UB_UPIC_RE.test(code.slice(match.index + token.length)))
         || (scrollStatement && _UB_SCROLL_WORDS.has(lower)));
       const cls = match[1] ? "ub-string" : match[2] ? "ub-number" : _UB_TYPES.has(lower) || (afterAs && _UB_BASIC_TYPES.has(lower)) ? "ub-type" : _UB_FUNCTIONS.has(lower) ? "ub-fn" : asKeyword || _UB_KEYWORDS.has(lower) || (inAsm && _UB_ASM_MNEMONICS.has(lower)) || (tuneWord && lower === tuneWord && match.index === code.search(/\S/)) ? "ub-kw" : "";
       html += cls ? `<span class="${cls}">${_ubEsc(token)}</span>` : _ubEsc(token);
