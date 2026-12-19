@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-299",
+  id: "va-300",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 2.9.9-ben",
+    eyebrow: "Újdonság a 3.0.0-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: ha a gépeden telepítve van, az AI asszisztens API-kulcs nélkül is tudja használni.</li><li><strong>AI beállítások</strong>: a szolgáltatók egyenként nyithatók le, alacsonyabb a Beállítások ablak.</li></ul>`,
+    body: `<ul><li><strong>UPIC képek</strong>: a Hi-Res szerkesztőben minden pixel a 16 szín bármelyike lehet, saját RGB-színekkel, C64 Ultimate-re.</li><li><strong>Saját skillek</strong>: az AI beállításaiban saját skill mappákat adhatsz az asszisztenshez.</li><li><strong>Ultimate könyvtár C-hez</strong>: az ultimate-uci-oscar64 beépítve, sablonnal.</li><li><strong>C szerkesztő</strong>: a szöveg nem csúszik el többé a kurzortól.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 2.9.9",
+    eyebrow: "New in 3.0.0",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: if it is installed on your computer, the AI assistant can use it without an API key.</li><li><strong>AI settings</strong>: the providers open one at a time, and the Settings window is shorter.</li></ul>`,
+    body: `<ul><li><strong>UPIC pictures</strong>: in the Hi-Res Editor every pixel can have any of 16 colours, with your own RGB colours, for the C64 Ultimate.</li><li><strong>Your own skills</strong>: add your own skill folders for the assistant in the AI settings.</li><li><strong>Ultimate library for C</strong>: ultimate-uci-oscar64 is built in, with a template.</li><li><strong>C editor</strong>: the text no longer slips away from the cursor.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 2.9.9",
+    eyebrow: "Novedad en la 3.0.0",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: si está instalado en tu equipo, el asistente de IA puede usarlo sin clave API.</li><li><strong>Ajustes de IA</strong>: los proveedores se abren de uno en uno y la ventana de ajustes es más baja.</li></ul>`,
+    body: `<ul><li><strong>Imágenes UPIC</strong>: en el editor Hi-Res cada píxel puede tener cualquiera de los 16 colores, con tus propios colores RGB, para el C64 Ultimate.</li><li><strong>Tus propias skills</strong>: añade tus carpetas de skills para el asistente en los ajustes de IA.</li><li><strong>Biblioteca Ultimate para C</strong>: ultimate-uci-oscar64 viene integrada, con una plantilla.</li><li><strong>Editor C</strong>: el texto ya no se desplaza respecto al cursor.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 2.9.9",
+    eyebrow: "Neu in 3.0.0",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: ist sie auf deinem Computer installiert, kann der KI-Assistent sie ohne API-Schlüssel nutzen.</li><li><strong>KI-Einstellungen</strong>: die Anbieter werden einzeln aufgeklappt, das Einstellungsfenster ist niedriger.</li></ul>`,
+    body: `<ul><li><strong>UPIC-Bilder</strong>: im Hi-Res-Editor kann jedes Pixel jede der 16 Farben haben, mit eigenen RGB-Farben, für den C64 Ultimate.</li><li><strong>Eigene Skills</strong>: füge in den KI-Einstellungen eigene Skill-Ordner für den Assistenten hinzu.</li><li><strong>Ultimate-Bibliothek für C</strong>: ultimate-uci-oscar64 ist eingebaut, mit einer Vorlage.</li><li><strong>C-Editor</strong>: der Text verrutscht nicht mehr gegenüber dem Cursor.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 2.9.9",
+    eyebrow: "Nieuw in 3.0.0",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: als die op je computer staat, kan de AI-assistent hem zonder API-sleutel gebruiken.</li><li><strong>AI-instellingen</strong>: de aanbieders klappen één voor één open en het instellingenvenster is lager.</li></ul>`,
+    body: `<ul><li><strong>UPIC-afbeeldingen</strong>: in de Hi-Res-editor kan elke pixel elk van de 16 kleuren hebben, met je eigen RGB-kleuren, voor de C64 Ultimate.</li><li><strong>Eigen skills</strong>: voeg in de AI-instellingen je eigen skillmappen voor de assistent toe.</li><li><strong>Ultimate-bibliotheek voor C</strong>: ultimate-uci-oscar64 is ingebouwd, met een sjabloon.</li><li><strong>C-editor</strong>: de tekst verschuift niet meer ten opzichte van de cursor.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 2.9.9",
+    eyebrow: "Nowość w 3.0.0",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: jeśli jest zainstalowany na komputerze, asystent AI może go używać bez klucza API.</li><li><strong>Ustawienia AI</strong>: dostawcy rozwijają się pojedynczo, a okno ustawień jest niższe.</li></ul>`,
+    body: `<ul><li><strong>Obrazy UPIC</strong>: w edytorze Hi-Res każdy piksel może mieć dowolny z 16 kolorów, z własnymi kolorami RGB, dla C64 Ultimate.</li><li><strong>Własne skille</strong>: w ustawieniach AI dodasz asystentowi własne foldery skilli.</li><li><strong>Biblioteka Ultimate dla C</strong>: ultimate-uci-oscar64 jest wbudowana, z szablonem.</li><li><strong>Edytor C</strong>: tekst nie przesuwa się już względem kursora.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 2.9.9",
+    eyebrow: "Novità nella 3.0.0",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Claude Code CLI</strong>: se è installata sul computer, l'assistente AI può usarla senza chiave API.</li><li><strong>Impostazioni AI</strong>: i provider si aprono uno alla volta e la finestra delle impostazioni è più bassa.</li></ul>`,
+    body: `<ul><li><strong>Immagini UPIC</strong>: nell'editor Hi-Res ogni pixel può avere uno qualsiasi dei 16 colori, con i tuoi colori RGB, per il C64 Ultimate.</li><li><strong>Le tue skill</strong>: aggiungi nelle impostazioni AI le tue cartelle di skill per l'assistente.</li><li><strong>Libreria Ultimate per C</strong>: ultimate-uci-oscar64 è integrata, con un modello.</li><li><strong>Editor C</strong>: il testo non si sposta più rispetto al cursore.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -266,6 +266,10 @@ const mnemonicLibrary = {
     { mnemonic: "U64_PALETTE", description: "Palettafajl (.vpl, .gpl, .act) betoltese az Ultimate 64 / C64U video-palettajaba a Command Interface-en at ($DF1C-$DF1F). Firmware 3.15+ es bekapcsolt Command Interface kell, kulonben nem csinal semmit. 109 byte.", modes: ["implied"], isIncBinMacro: true, incBinU64Pal: true },
     { mnemonic: "U64_PALETTE_COLOR", description: "Az Ultimate 64 / C64U paletta egy szinenek beallitasa: index 0-15 es 24 bites $RRGGBB ertek (Command Interface). 65 byte.", modes: ["implied"], isUciPaletteColorMacro: true },
     { mnemonic: "U64_PALETTE_RESET", description: "Az Ultimate 64 / C64U menujeben beallitott paletta visszaallitasa (Command Interface). 61 byte.", modes: ["implied"], isUciPaletteResetMacro: true },
+    { mnemonic: "UPIC_LOAD", description: "UPIC-kep (320x200, pixelenkent 16 szin) betoltese a $2000-$BFFF teruletre: .upic (Upic 1.3) vagy a Hi-Res szerkeszto adatfajlja. C64 Ultimate / Ultimate 64 Elite-II, 64 MHz. Kodot nem general.", modes: ["implied"], isIncBinMacro: true, incBinUpic: true },
+    { mnemonic: "UPIC_PALETTE", description: "A UPIC-kep sajat szineit elkuldi az Ultimate-nek (Command Interface). Az UPIC_INIT ele tedd. 72 byte.", modes: ["implied"], isUpicPaletteMacro: true },
+    { mnemonic: "UPIC_INIT", description: "UPIC megjelenito elokeszitese: 64 MHz, megszakitas es ROM ki, ciklusra pontos kod a $1000-$1AFF teruletre. C=1 -> nincs 64 MHz (BCS), C=0 -> mehet. Parameter: vizszintes eltolas ciklusban (8 = egy pixel jobbra). 507 byte.", modes: ["implied"], isUpicInitMacro: true },
+    { mnemonic: "UPIC_SHOW", description: "Egy kepkocka kirajzolasa a UPIC-kepbol (raszter 51-250). Minden kepkockaban hivd meg a 46. sor elott; A, X, Y elvesz. 3 byte, UPIC_INIT kell hozza.", modes: ["implied"], isUpicShowMacro: true },
     { mnemonic: "TURBO_CHECK", description: "Ultimate 64 / C64U turbo ellenorzese: be vannak-e kapcsolva a turboregiszterek ($D031 visszaolvasas), es a TURBO_SET-tel beallitott sebesseg tenyleg fut-e mar (a firmware inditas utan kb. 1 mp-ig 1 MHz-en tartja a CPU-t; legfeljebb ~5 mp-et var). A=1, Z=0 → megy (BNE), A=0, Z=1 → nincs (BEQ). A, X, Y valtozik. 83 byte.", modes: ["implied"], isTurboCheckMacro: true },
     { mnemonic: "SUPERCPU_DETECT", description: "CMD SuperCPU jelenletenek ellenorzese: LDA $D0B8 / CMP #$FF. Z=0 → SuperCPU jelen (BNE-vel ugri), Z=1 → nincs (BEQ-vel ugri). 5 byte.", modes: ["implied"], isSuperCpuDetectMacro: true },
     { mnemonic: "TURBO_ENABLE", description: "CMD SuperCPU turbo be/ki: BE → LDA #$00 / STA $D07A, KI → LDA #$00 / STA $D07B. 5 byte.", modes: ["implied"], isTurboEnableMacro: true },
@@ -1123,6 +1127,10 @@ const mnemonicExpertHints = {
   U64_PALETTE: `.u64_palette "colodore.vpl"`,
   U64_PALETTE_COLOR: ".u64_palette_color 6, $3050C0",
   U64_PALETTE_RESET: ".u64_palette_reset",
+  UPIC_LOAD: `.upic_load "picture.upic"`,
+  UPIC_PALETTE: ".upic_palette",
+  UPIC_INIT: ".upic_init",
+  UPIC_SHOW: ".upic_show",
   TURBO_CHECK: ".turbo_check",
   SUPERCPU_DETECT: ".supercpu_detect",
   TURBO_ENABLE: mnemonicSyntax("turbo_enable", "on"),
@@ -3678,7 +3686,9 @@ function applyTranslations() {
     setText("#about-ue2-credit-label", t("aboutUe2CreditLabel"));
     setText("#about-ue2-credit-license", t("aboutLicenseLabel"));
     setText("#about-oscar64-credit-label", t("aboutOscar64CreditLabel"));
+    setText("#about-uci-credit-label", t("aboutUciCreditLabel"));
     setText("#about-oscar64-credit-license", t("aboutLicenseLabel"));
+    setText("#about-uci-credit-license", t("aboutLicenseLabel"));
     setText("#about-acme-credit-label", t("aboutAcmeCreditLabel"));
     setText("#about-acme-credit-license", t("aboutLicenseLabel"));
     setText("#about-repo-label", t("aboutRepoLabel"));
@@ -4284,6 +4294,7 @@ function applyTranslations() {
   if (sampleOptions[40]) sampleOptions[40].textContent = t("sampleSpriteColorsDemo");
   if (sampleOptions[41]) sampleOptions[41].textContent = t("sampleUltimateSoftSpriteDemo");
   if (sampleOptions[42]) sampleOptions[42].textContent = t("sampleUltimateRasterSpritesDemo");
+  if (sampleOptions[43]) sampleOptions[43].textContent = t("sampleUpicDemo");
 
   updateThemeToggleLabel();
   refreshCategoryOptions();
@@ -4511,6 +4522,11 @@ function _applyEditorTranslations() {
   setText("#hg-export-koala", t("hgExportKoala"));
   setText("#hg-export-blocks", t("hgExportBlocks"));
   setText("#hg-save-d64", t("hgSaveD64"));
+  [["load", "hgUpicLoad"], ["save", "hgUpicSave"], ["program", "hgUpicProgram"], ["ub", "hgUpicUb"], ["run", "hgUpicRun"], ["lbl", "hgUpicColors"],
+    ["pal-load", "hgUpicPalLoad"], ["pal-save", "hgUpicPalSave"], ["pal-reset", "hgUpicPalReset"], ["hint", "hgUpicHint"]]
+    .forEach(p => setText("#hg-upic-" + p[0], t(p[1])));
+  setAttr("#hg-upic-wrap", t("hgUpicTip"));
+  setAttr("#hg-upic-color", t("hgUpicColorTip"));
   setAttr('.hg-tool[data-tool="pencil"]', t("hgToolPencil"));
   setAttr('.hg-tool[data-tool="eraser"]', t("hgToolEraser"));
   setAttr('.hg-tool[data-tool="spray"]', t("hgToolSpray"));
@@ -5086,7 +5102,7 @@ function _applyEditorTranslations() {
   setAttr("#me-charset-editor", t("meCharsetFromEditor"));
   setAttr("#charset-canvas-dialog .cc-check", t("meMulticolor"));
   setAttr("#charset-canvas-dialog .cc-grid-check", t("ccGridTip"));
-  const hgChecks = document.querySelectorAll("#hires-editor-dialog .hg-check");
+  const hgChecks = document.querySelectorAll("#hires-editor-dialog .hg-check:not(#hg-upic-wrap)");
   if (hgChecks[0]) { hgChecks[0].setAttribute("aria-label", t("hgMulticolorTip")); hgChecks[0].removeAttribute("title"); }
   if (hgChecks[1]) { hgChecks[1].setAttribute("aria-label", t("hgGridTip")); hgChecks[1].removeAttribute("title"); }
   setAttr("#hg-paper", t("hgPaperTip"));
@@ -5407,6 +5423,13 @@ function renderMnemonicDescription() {
     });
     return;
   }
+  if (item.isIncBinMacro && item.incBinUpic) {
+    mnemonicDescription.innerHTML = buildMnemonicDescriptionMarkup(item, {
+      lines: [t("macroAddrUpic"), t("macroAddrBrowseAfter")],
+      example: '.upic_load "picture.upic"'
+    });
+    return;
+  }
   if (item.isUciPaletteColorMacro) {
     mnemonicDescription.innerHTML = buildMnemonicDescriptionMarkup(item, {
       lines: [t("macroAddrU64PaletteColor"), t("macroAddrU64PaletteNote")],
@@ -5507,7 +5530,7 @@ function renderPaletteItems() {
               : item.isRawTextMacro
                 ? `${t("paletteRawText")} | ${preview.preview}`
                 : item.isIncBinMacro
-                  ? `${t(item.incBinU64Pal ? "paletteU64Palette" : item.incBinKoala ? "paletteKoala" : item.incBinLevel ? "paletteLevel" : "paletteBinAtAddr")}`
+                  ? `${t(item.incBinU64Pal ? "paletteU64Palette" : item.incBinUpic ? "paletteUpic" : item.incBinKoala ? "paletteKoala" : item.incBinLevel ? "paletteLevel" : "paletteBinAtAddr")}`
                   : item.isIncludeMacro
                   ? `${t("paletteIncludeProj")}`
                   : item.isSidMacro
@@ -5691,7 +5714,7 @@ function getSelectedMnemonic() {
  * macro's Expert line. File macros keep their own file picker. */
 const _PALETTE_OPERAND_FLAGS = ["isLabel", "isComment", "isTextMacro", "isByteMacro", "isStringMacro", "isDataMacro", "isRawBytesMacro",
   "isRawTextMacro", "isPetsciiMacro", "isWordMacro", "isFillMacro", "isAlignMacro", "isDefineMacro", "isIfMacro", "isMacroDefStart",
-  "isRegionMacro", "isAssertMacro", "isLevelRowMacro", "isLongBranchMacro", "isUciPaletteColorMacro"];
+  "isRegionMacro", "isAssertMacro", "isLevelRowMacro", "isLongBranchMacro", "isUciPaletteColorMacro", "isUpicInitMacro"];
 const _PALETTE_FILE_FLAGS = ["isIncBinMacro", "isIncludeMacro", "isSidMacro", "isTableMacro"];
 // ".set_bg $06" → { keyword: ".set_bg", args: "$06" }; "* = $C000" → { keyword: "* =", args: "$C000" }
 function _macroLineArgs(line) {
@@ -5990,15 +6013,16 @@ function _createBlockFromPalette(item) {
       description: item.description,
       addressingMode: "implied",
       base: "hex",
-      validationError: t(item.incBinU64Pal ? "u64PaletteNeedsFile" : item.incBinKoala ? "koalaMacroNeedsFile" : item.incBinLevel ? "levelMacroNeedsFile" : "incbinMacroNeedsFile"),
+      validationError: t(item.incBinU64Pal ? "u64PaletteNeedsFile" : item.incBinUpic ? "upicNeedsFile" : item.incBinKoala ? "koalaMacroNeedsFile" : item.incBinLevel ? "levelMacroNeedsFile" : "incbinMacroNeedsFile"),
       collapsed: true,
       isIncBinMacro: true,
       ...(item.incBinKoala ? { incBinKoala: true } : {}),
       ...(item.incBinLevel ? { incBinLevel: true } : {}),
       ...(item.incBinU64Pal ? { incBinU64Pal: true } : {}),
+      ...(item.incBinUpic ? { incBinUpic: true } : {}),
       incBinFile: "",
       incBinFileName: "",
-      incBinAddress: item.incBinU64Pal ? "" : item.incBinKoala ? "$6000" : item.incBinLevel ? "$2000" : "$C000",
+      incBinAddress: item.incBinU64Pal ? "" : item.incBinKoala ? "$6000" : item.incBinLevel || item.incBinUpic ? "$2000" : "$C000",
       incBinBytes: []
     };
   }
@@ -6249,6 +6273,8 @@ function _createBlockFromPalette(item) {
   }
 
   if (item.isUciPaletteColorMacro) return { ..._importMakeU64PalColor(operandInput.value.trim() || "6, $3050C0"), category: categorySelect.value, description: item.description };
+  if (item.isUpicInitMacro || item.isUpicPaletteMacro || item.isUpicShowMacro)
+    return { ..._importMakeUpic(item.mnemonic, item.isUpicInitMacro ? operandInput.value.trim() : ""), category: categorySelect.value, description: item.description };
   if (item.isUciPaletteResetMacro) return { ..._importMakeU64PalReset(), category: categorySelect.value, description: item.description };
 
   if (item.isTurboSetMacro) {
@@ -7222,6 +7248,10 @@ function _blockToExpertLine(block) {
   if (block.isIncBinMacro && block.incBinU64Pal) return `.u64_palette "${block.incBinFileName || "palette.vpl"}"`;
   if (block.isUciPaletteColorMacro) return `.u64_palette_color ${(block.rawOperand || "6, $3050C0").trim()}`;
   if (block.isUciPaletteResetMacro) return ".u64_palette_reset";
+  if (block.isIncBinMacro && block.incBinUpic) return `.upic_load "${block.incBinFileName || "picture.upic"}"`;
+  if (block.isUpicInitMacro) return `.upic_init ${(block.rawOperand || "").trim()}`.trim();
+  if (block.isUpicPaletteMacro) return ".upic_palette";
+  if (block.isUpicShowMacro) return ".upic_show";
   if (block.isIncBinMacro && block.incBinKoala) return `.koala "${block.incBinFileName || "picture.koa"}"${block.incBinAddress && parseAddressValue(block.incBinAddress) !== 0x6000 ? ", $" + block.incBinAddress.replace(/^\$/, "") : ""}`;
   if (block.isIncBinMacro)    return `.incbin "${block.incBinFileName || "data.bin"}"${block.incBinAddress && block.incBinAddress !== "$C000" ? ", $" + block.incBinAddress.replace(/^\$/,"") : ""}`;
   if (block.isPetsciiMacro)   return `.petscii ${fmtAddr(block.petsciiAddress)}, "${block.rawOperand || "HELLO"}"${block.petsciiCharset === "lower" ? ", lower" : ""}${block.petsciiNullTerminated ? ", null" : ""}${fmtMacroLabel(block.macroLabel)}`;
@@ -7249,7 +7279,9 @@ function _blockToExpertLine(block) {
     const raw = String(block.rawOperand ?? block.constValue ?? "0").trim();
     const base = block.base || "hex";
     let formatted;
-    if (base === "dec") {
+    if (raw && !/^\$?[0-9A-Fa-f]+$/.test(raw)) {
+      formatted = raw; // an expression, as written
+    } else if (base === "dec") {
       formatted = raw.replace(/^\$/, "") ; // already decimal digits
     } else if (base === "hex") {
       // rawOperand stores the hex digits without $; re-add $
@@ -7807,6 +7839,7 @@ const ubCommandDescriptionsEn = {
   "scroll": "Controls VIC-II fine scrolling, display width, or shifts a screen row.",
   "badlines": "Controls Ultimate badline timing.",
   "palette": "Sets the Ultimate 64 / C64 Ultimate palette through the Command Interface (firmware 3.15+).",
+  "upic": "Shows a picture with 16 colours on every pixel on a C64 Ultimate at 64 MHz (UB 1.7.0+); call upic show every frame.",
   "speed": "Sets the C64 Ultimate CPU speed.",
   "fast": "Enables the compiler's fast execution mode where supported.",
   "getch": "Reads a character using the KERNAL.",
@@ -7946,6 +7979,7 @@ const ubCommandDescriptionsHu = {
   "scroll": "Finomgörgetést (fine scroll), képernyőszélességet vezérel vagy eltol egy képernyősort.",
   "badlines": "Vezérli az Ultimate badline időzítést.",
   "palette": "Az Ultimate 64 / C64 Ultimate palettáját állítja a Command Interface-en át (firmware 3.15+).",
+  "upic": "Pixelenként 16 színű képet mutat C64 Ultimate-en 64 MHz-en (UB 1.7.0+); az upic show-t képkockánként hívd.",
   "speed": "Beállítja a C64 Ultimate processzor sebességét (MHz, max, off).",
   "fast": "Bekapcsolja a fordító gyors végrehajtási módját ahol támogatott.",
   "getch": "Karaktert olvas be a KERNAL GETIN ($FFE4) rutinjával.",
@@ -8085,6 +8119,7 @@ const ubCommandDescriptionsEs = {
   "scroll": "Controla el desplazamiento fino del VIC-II, el ancho de pantalla o desplaza una fila.",
   "badlines": "Controla la temporización de badlines en Ultimate.",
   "palette": "Ajusta la paleta del Ultimate 64 / C64 Ultimate mediante el Command Interface (firmware 3.15+).",
+  "upic": "Muestra una imagen con 16 colores en cada píxel en un C64 Ultimate a 64 MHz (UB 1.7.0+); llama a upic show en cada fotograma.",
   "speed": "Establece la velocidad de CPU de C64 Ultimate.",
   "fast": "Activa el modo de ejecución rápida del compilador donde sea compatible.",
   "getch": "Lee un carácter mediante el KERNAL.",
@@ -8224,6 +8259,7 @@ const ubCommandDescriptionsDe = {
   "scroll": "Steuert VIC-II-Feinscrolling, Bildschirmbreite oder verschiebt eine Bildschirmzeile.",
   "badlines": "Steuert das Ultimate Badline-Timing.",
   "palette": "Setzt die Palette des Ultimate 64 / C64 Ultimate über das Command Interface (Firmware 3.15+).",
+  "upic": "Zeigt ein Bild mit 16 Farben auf jedem Pixel auf einem C64 Ultimate mit 64 MHz (UB 1.7.0+); upic show in jedem Frame aufrufen.",
   "speed": "Setzt die C64 Ultimate CPU-Geschwindigkeit.",
   "fast": "Aktiviert den schnellen Ausführungsmodus des Compilers, falls unterstützt.",
   "getch": "Liest ein Zeichen über das KERNAL ein.",
@@ -8363,6 +8399,7 @@ const ubCommandDescriptionsNl = {
   "scroll": "Bestuurt VIC-II fijn scrollen, schermbreedte of verschuift een schermrij.",
   "badlines": "Bestuurt Ultimate badline-timing.",
   "palette": "Stelt het palet van de Ultimate 64 / C64 Ultimate in via de Command Interface (firmware 3.15+).",
+  "upic": "Toont een beeld met 16 kleuren op elke pixel op een C64 Ultimate op 64 MHz (UB 1.7.0+); roep upic show elk frame aan.",
   "speed": "Stelt de C64 Ultimate CPU-snelheid in.",
   "fast": "Schakelt de snelle uitvoeringsmodus van de compiler in waar ondersteund.",
   "getch": "Leest een teken in via de KERNAL.",
@@ -8502,6 +8539,7 @@ const ubCommandDescriptionsPl = {
   "scroll": "Steruje płynnym przewijaniem VIC-II, szerokością ekranu lub przesuwa wiersz ekranu.",
   "badlines": "Steruje czasowaniem badline w Ultimate.",
   "palette": "Ustawia paletę Ultimate 64 / C64 Ultimate przez Command Interface (firmware 3.15+).",
+  "upic": "Pokazuje obraz z 16 kolorami na każdym pikselu na C64 Ultimate przy 64 MHz (UB 1.7.0+); wywołuj upic show w każdej klatce.",
   "speed": "Ustawia prędkość CPU C64 Ultimate.",
   "fast": "Włącza szybki tryb wykonania kompilatora tam, gdzie jest obsługiwany.",
   "getch": "Odczytuje znak za pomocą KERNAL.",
@@ -8641,6 +8679,7 @@ const ubCommandDescriptionsIt = {
   "scroll": "Controlla lo scroll fine del VIC-II, la larghezza del display o scorre una riga dello schermo.",
   "badlines": "Controlla il timing delle badline in Ultimate.",
   "palette": "Imposta la tavolozza dell'Ultimate 64 / C64 Ultimate tramite il Command Interface (firmware 3.15+).",
+  "upic": "Mostra un'immagine con 16 colori su ogni pixel su un C64 Ultimate a 64 MHz (UB 1.7.0+); chiama upic show a ogni fotogramma.",
   "speed": "Imposta la velocità della CPU del C64 Ultimate.",
   "fast": "Attiva la modalità di esecuzione rapida del compilatore dove supportata.",
   "getch": "Legge un carattere tramite il KERNAL.",
@@ -8794,6 +8833,7 @@ const _UB_COMMAND_REFERENCE = [
   ["scroll", "scroll x amount [narrow|wide]\nscroll y amount\nscroll row row_number left", "Controls VIC-II fine scrolling, display width, or shifts a screen row."],
   ["badlines", "badlines on | off", "Controls Ultimate badline timing."],
   ["palette", "palette \"f.vpl\" | palette i, $RRGGBB | palette i, r, g, b | palette reset", "Sets the Ultimate 64 / C64 Ultimate palette through the Command Interface (firmware 3.15+)."],
+  ["upic", "upic load \"picture.upic\"     # one picture per program: $1000-$BFFF\nupic on                       # its colours, 64 MHz\nif upic() then                # 1 = it can be shown\n  while inkey() = 0\n    upic show                 # one frame\n  wend\n  upic off                    # 1 MHz, the text screen\nend", "Shows a picture with 16 colours on every pixel on a C64 Ultimate at 64 MHz (UB 1.7.0+); call upic show every frame."],
   ["speed", "speed value | max | off", "Sets the C64 Ultimate CPU speed."],
   ["fast", "fast", "Enables the compiler's fast execution mode where supported."],
   ["getch", "getch()", "Reads a character using the KERNAL."],
@@ -8933,6 +8973,8 @@ const _UB_BASIC_TYPES = new Set(["byte", "integer", "single", "double"]);
 // Words the compiler reads as keywords only right after the given keyword (case is, map view,
 // wait key, scroll row|x|y) or anywhere in a scroll statement.
 const _UB_CONTEXT_KEYWORDS = new Map([["case", new Set(["is"])], ["map", new Set(["view"])], ["wait", new Set(["key"])], ["scroll", new Set(["row", "x", "y"])], ["print", new Set(["using"])], ["option", new Set(["basic"])]]);
+// `upic` is a plain name unless one of its commands or () follows.
+const _UB_UPIC_RE = /^(?:\s+(?:load|on|show|off)\b|\s*\(\s*\))/i;
 const _UB_SCROLL_WORDS = new Set(["left", "right", "narrow", "wide"]);
 const _UB_FUNCTIONS = new Set(("str_to_int numstr chr$ str$ inkey waitkey len asc val reudet reu_present turbo clamp peek peek16 rnd abs min max sgn spc tab joy mouse_x mouse_x_hi mouse_y mouse_btn sprhit sprbghit sprite_hit sprite_bg_hit sprite_x sprite_y map_tile map_color box_hit sin cos hex bin getch left$ right$ mid$").split(" "));
 const _UB_ASM_MNEMONICS = new Set(("adc and asl bcc bcs beq bit bmi bne bpl brk bvc bvs clc cld cli clv cmp cpx cpy dec dex dey eor inc inx iny jmp jsr lda ldx ldy lsr nop ora pha php pla plp rol ror rti rts sbc sec sed sei sta stx sty tax tay tsx txa txs tya").split(" "));
@@ -8974,7 +9016,7 @@ function _ubAcUpdate() {
     const key = name.split(" ")[0].toLowerCase();
     if (!descriptions.has(key) || name === key) descriptions.set(key, _ubGetCommandDescription(name) || desc);
   });
-  const words = [...new Set([..._UB_KEYWORDS, ..._UB_TYPES, ..._UB_BASIC_TYPES, ..._UB_FUNCTIONS])].filter(word => word.startsWith(typed) && word !== typed).sort().slice(0, 12);
+  const words = [...new Set([..._UB_KEYWORDS, ..._UB_TYPES, ..._UB_BASIC_TYPES, ..._UB_FUNCTIONS, "upic"])].filter(word => word.startsWith(typed) && word !== typed).sort().slice(0, 12);
   if (!words.length) { _ubAcHide(); return; }
   const el = _ubAcEl(); _ubAcActive = -1;
   el.innerHTML = words.map(word => `<div class="expert-ac-item" data-value="${_ubEsc(word)}"><span class="expert-ac-item-kw">${_ubEsc(word)}</span><span class="expert-ac-item-desc">${_ubEsc(descriptions.get(word) || (_UB_FUNCTIONS.has(word) ? "function" : (_UB_TYPES.has(word) || _UB_BASIC_TYPES.has(word)) ? "type" : "keyword"))}</span></div>`).join("");
@@ -9116,6 +9158,7 @@ function _ubHighlightSource(source) {
       const afterAs = adjacent && prevWord === "as";
       const asKeyword = !inAsm && ((lower === "as" && /^\s+(?:byte|int|integer|word|single|double|float|string)\b/i.test(code.slice(match.index + token.length)))
         || (adjacent && _UB_CONTEXT_KEYWORDS.get(prevWord)?.has(lower))
+        || (lower === "upic" && _UB_UPIC_RE.test(code.slice(match.index + token.length)))
         || (scrollStatement && _UB_SCROLL_WORDS.has(lower)));
       const cls = match[1] ? "ub-string" : match[2] ? "ub-number" : _UB_TYPES.has(lower) || (afterAs && _UB_BASIC_TYPES.has(lower)) ? "ub-type" : _UB_FUNCTIONS.has(lower) ? "ub-fn" : asKeyword || _UB_KEYWORDS.has(lower) || (inAsm && _UB_ASM_MNEMONICS.has(lower)) || (tuneWord && lower === tuneWord && match.index === code.search(/\S/)) ? "ub-kw" : "";
       html += cls ? `<span class="${cls}">${_ubEsc(token)}</span>` : _ubEsc(token);
@@ -10174,10 +10217,12 @@ async function _ubOpen(addToProject = false) {
 }
 
 async function _ubSave(forceSaveAs = false) {
-  const result = await window.electronAPI?.saveUbFile?.(forceSaveAs ? "" : _ubFilePath, ubEditor.value);
+  const ubPath = forceSaveAs ? "" : _ubFilePath;
+  const result = await window.electronAPI?.saveUbFile?.(ubPath, ubEditor.value);
   if (!result || result.canceled) return false;
   if (!result.ok) { _ubSetStatus(result.error || "Save failed", true); return false; }
   _ubSetFile(result.filePath || _ubFilePath);
+  if (!ubPath && result.filePath) _studioRememberFile(result.filePath);
   _ubDirty = false;
   const tab = _getActiveTab();
   if (tab) { tab.ubText = ubEditor.value; _tabMarkSaved(tab); }
@@ -10788,6 +10833,7 @@ const _DIRECTIVE_TO_MNEM = {
   byte:"BYTE", word:"WORD", fill:"FILL", align:"ALIGN", incbin:"INCBIN", koala:"KOALA",
   level:"LEVEL", level_row:"LEVEL_ROW",
   u64_palette:"U64_PALETTE", u64_palette_color:"U64_PALETTE_COLOR", u64_palette_reset:"U64_PALETTE_RESET",
+  upic_load:"UPIC_LOAD", upic_palette:"UPIC_PALETTE", upic_init:"UPIC_INIT", upic_show:"UPIC_SHOW",
   petscii:"PETSCII", table:"TABLE", loadfile:"LOADFILE", sid:"SID", include:"INCLUDE",
   loop:"LOOP", next:"NEXT", for:"FOR", endf:"ENDF", push:"PUSH", pull:"PULL",
   macro:"MACRO", endm:"ENDM", invoke:"INVOKE", call:"INVOKE",
@@ -10874,6 +10920,7 @@ const _AC_DIRECTIVE_DESC = {
   ".wait_raster":"wait raster line", ".delay":"frame delay", ".wait":"frame delay", ".joystick":"joystick macro", ".mouse":"1351 mouse macro", ".sprite_col":"sprite collision",
   ".turbo_set":"U64 turbo speed",
   ".u64_palette":"U64 palette from a file", ".u64_palette_color":"set one U64 palette colour", ".u64_palette_reset":"restore the U64 palette",
+  ".upic_load":"UPIC picture at $2000", ".upic_palette":"send the UPIC picture's colours", ".upic_init":"set up the UPIC display (C=1: no 64 MHz)", ".upic_show":"draw one UPIC frame",
   ".turbo_check":"U64 turbo running?",
   ".supercpu_detect":"detect SuperCPU",
   ".turbo_enable":"SuperCPU turbo on/off",
@@ -10927,6 +10974,11 @@ function _expertAcCommit() {
   if (!item) return false;
   _expertAcInsert(item.dataset.value, item.dataset.kind);
   return true;
+}
+
+// R65 (KickAssembler) reads only lowercase mnemonics: an uppercase one is a pseudo command call.
+function _expertMnemCase(mnem) {
+  return _r65Mode() ? mnem.toLowerCase() : mnem.toUpperCase();
 }
 
 function _expertAcInsert(value, kind) {
@@ -11044,8 +11096,8 @@ function _expertAcUpdate() {
     if (!mnems.length) { _expertAcHide(); return; }
     mnems.sort();
     _expertAcShowList(mnems.map(m => ({
-      value: m,
-      label: m,
+      value: _expertMnemCase(m),
+      label: _expertMnemCase(m),
       desc: translations.en.mnemonicDescriptions[m] ? translations.en.mnemonicDescriptions[m].replace(/\.$/, "") : "",
       kind: "mnemonic"
     })), ta, pos);
@@ -11140,7 +11192,7 @@ function _expertFormatSource() {
   function formatInstr(code) {
     const m = code.trim().match(/^([A-Za-z_][A-Za-z0-9_]*)\s*(.*)/s);
     if (!m) return code.trim();
-    const mnem = _EXPERT_MNEM_SET.has(m[1].toUpperCase()) ? m[1].toUpperCase() : m[1];
+    const mnem = _EXPERT_MNEM_SET.has(m[1].toUpperCase()) ? _expertMnemCase(m[1]) : m[1];
     const operand = m[2].trim();
     return operand ? mnem + " " + operand : mnem;
   }
@@ -11219,6 +11271,7 @@ async function _expertSaveAsm(forceSaveAs = false, targetPath = "") {
     _expertAsmFilePath = res.filePath;
     const name = res.filePath.replace(/\\/g, "/").split("/").pop();
     _setCurrentFile(name, name, res.filePath);
+    if (!asmPath) _studioRememberFile(res.filePath);
     _expertSetStatus(t("vasmSavedStatus") + ": " + name, "ok");
     return true;
   } catch (e) {
@@ -12393,7 +12446,7 @@ function _expertHighlightLine(raw) {
   if (!code.trim()) return esc(code) + commentHtml;
 
   // Token regex (order matters)
-  const TOKEN_RE = /("(?:[^"\\]|\\.)*")|(\*\s*=)|(\.(?:text|string|rawtext|rawbytes|data|byte|word|fill|align|assert|loop|next|for|endf|push|pull|endif|endregion|region|macro|endm|endw|repeat|until|while|memcpy|memset|print|print_char|print_hex|clear_screen|wait_key|delay|wait|set_border|set_bg|irq_setup|sid_player|sprite_init|sprite_pos|wait_raster|joystick|mouse|sprite_col|map_copy16x16|map_copy|sprite_anim|score_bcd|define|else|if|const|end|var|incbin|koala|include|sid|petscii|charset|table|loadfile|invoke|call|rand|exodecrunch|reu_check|reu_stash|reu_fetch|reu_swap|turbo_set|turbo_enable|turbo_check|supercpu_detect|u64_palette_color|u64_palette_reset|u64_palette|chardef|box_hit|level_row|level)\b)|(#?\$[0-9A-Fa-f]+|#\d+\b)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_]*\s*:)|([A-Za-z_][A-Za-z0-9_]*)|(\{[A-Za-z_][A-Za-z0-9_]*\})|(:[A-Za-z_][A-Za-z0-9_]*)/gi;
+  const TOKEN_RE = /("(?:[^"\\]|\\.)*")|(\*\s*=)|(\.(?:text|string|rawtext|rawbytes|data|byte|word|fill|align|assert|loop|next|for|endf|push|pull|endif|endregion|region|macro|endm|endw|repeat|until|while|memcpy|memset|print|print_char|print_hex|clear_screen|wait_key|delay|wait|set_border|set_bg|irq_setup|sid_player|sprite_init|sprite_pos|wait_raster|joystick|mouse|sprite_col|map_copy16x16|map_copy|sprite_anim|score_bcd|define|else|if|const|end|var|incbin|koala|include|sid|petscii|charset|table|loadfile|invoke|call|rand|exodecrunch|reu_check|reu_stash|reu_fetch|reu_swap|turbo_set|turbo_enable|turbo_check|supercpu_detect|u64_palette_color|u64_palette_reset|u64_palette|upic_load|upic_palette|upic_init|upic_show|chardef|box_hit|level_row|level)\b)|(#?\$[0-9A-Fa-f]+|#\d+\b)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_]*\s*:)|([A-Za-z_][A-Za-z0-9_]*)|(\{[A-Za-z_][A-Za-z0-9_]*\})|(:[A-Za-z_][A-Za-z0-9_]*)/gi;
 
   let result = "";
   let lastIdx = 0;
@@ -13663,7 +13716,8 @@ function _blockDrawMinimap() {
                b.isJoystickMacro || b.isMouseMacro || b.isLoadFileMacro || b.isReuCheckMacro ||
                b.isReuStashMacro || b.isReuFetchMacro || b.isReuSwapMacro || b.isTurboSetMacro ||
                b.isTurboEnableMacro || b.isSuperCpuDetectMacro || b.isTurboCheckMacro || b.isSpriteColMacro ||
-               b.isUciPaletteColorMacro || b.isUciPaletteResetMacro) {
+               b.isUciPaletteColorMacro || b.isUciPaletteResetMacro ||
+               b.isUpicInitMacro || b.isUpicPaletteMacro || b.isUpicShowMacro) {
       color = cMacro;
     } else {
       color = cInstr;
@@ -14287,6 +14341,15 @@ function parseExpertText(text) {
       continue;
     }
 
+    // .upic_load "file.upic" (INCBIN variant), .upic_init [shift], .upic_palette, .upic_show
+    const upicM = line.match(/^\.upic_load\s+"([^"]*)"\s*$/i);
+    const upicCmdM = line.match(/^\.upic_(?:(init)\b\s*(.*)|(palette|show)\s*)$/i);
+    if (upicM || upicCmdM) {
+      blocks.push(upicM ? _importMakeUpicLoad(upicM[1]) : _importMakeUpic("UPIC_" + (upicCmdM[1] || upicCmdM[3]).toUpperCase(), (upicCmdM[2] || "").trim()));
+      if (commentText) blocks.push(_importMakeComment(commentText));
+      continue;
+    }
+
     // .incbin "filename" [, $ADDR]
     const incbinM = line.match(/^\.incbin\s+"([^"]*)"\s*(?:,\s*\$([0-9A-Fa-f]{1,4}))?\s*$/i);
     if (incbinM) {
@@ -14318,7 +14381,7 @@ function parseExpertText(text) {
     // Malformed asset directives — `.include`, `.incbin`, `.sid` without a
     // quoted filename must still surface as an error instead of silently
     // becoming a comment via the fallback path.
-    const bareAssetDirM = line.match(/^\.(include|incbin|koala|level|u64_palette|sid)\b(.*)$/i);
+    const bareAssetDirM = line.match(/^\.(include|incbin|koala|level|u64_palette|upic_load|sid)\b(.*)$/i);
     if (bareAssetDirM) {
       const kind = bareAssetDirM[1].toLowerCase();
       if (kind === "include") {
@@ -14331,6 +14394,8 @@ function parseExpertText(text) {
         blocks.push(_importMakeLevel("", ""));
       } else if (kind === "u64_palette") {
         blocks.push(_importMakeU64Palette(""));
+      } else if (kind === "upic_load") {
+        blocks.push(_importMakeUpicLoad(""));
       } else {
         blocks.push({ id: crypto.randomUUID(), category: "Makrok", mnemonic: "SID", operand: "", rawOperand: "", description: "", addressingMode: "implied", base: "hex", validationError: t("sidMacroNeedsFile"), collapsed: true, isSidMacro: true, sidFile: "", sidFileName: "", sidTitle: "", sidAuthor: "", sidLoadAddress: 0, sidInitAddress: 0, sidPlayAddress: 0, sidBytes: [], sidCustomAddress: "" });
       }
@@ -16884,12 +16949,12 @@ async function _studioOpenForeign(absPath, current) {
 }
 
 // A data file one of VA's own editors opens; "" = none.
-//   "hires": a Koala picture (.koa / .koala)
+//   "hires": a Koala picture (.koa / .koala), a UPIC (.upic) or Atari ST one (.pi1 / .neo)
 //   "font":  a charset: .64c / .chr / .fnt, or a .bin of at most 2 KB (+ load address) whose name or
 //            folder says font / char (a raw .bin could be anything: sprites, music, a map …)
 function _studioAssetEditor(name, size = -1) {
   const n = String(name || "").replace(/\\/g, "/");
-  if (/\.(koa|koala)$/i.test(n)) return "hires";
+  if (/\.(koa|koala|upic|pi1|neo)$/i.test(n)) return "hires";
   if (/\.(64c|chr|fnt)$/i.test(n)) return "font";
   const parts = n.split("/");
   const hint = /font|char/i.test(parts.pop() || "") || /font|char/i.test(parts.pop() || "");
@@ -16911,7 +16976,8 @@ async function _studioOpenAsset(absPath) {
     return true;
   }
   document.getElementById("hires-editor-btn")?.click();
-  if (!_hgImportKoala(bytes)) showViceToast?.(t("hgKoalaInvalid"), true);
+  if (globalThis._upicImportBytes?.(bytes, absPath)) return true;
+  if (!_hgImportKoala(bytes)) showViceToast?.(t(/\.(upic|pi1|neo)$/i.test(absPath) ? "hgUpicInvalid" : "hgKoalaInvalid"), true);
   return true;
 }
 
@@ -17738,7 +17804,7 @@ async function _templateCreateProject(tpl = _templateSelected(), paths = _templa
   if (!await _studioCloseAll()) return opts.onError ? fail(t("aiProjectNotClosed")) : false;
 
   if (tpl.kind === "c") {
-    const proj = JSON.stringify({ app: "oscar64", name: paths.name, startupFile: "main.c", defines: [], includeDirs: [] }, null, 2) + "\n";
+    const proj = JSON.stringify({ app: "oscar64", name: paths.name, startupFile: "main.c", defines: (tpl.meta?.defines?.[""] || "").split(/\s+/).filter(Boolean), includeDirs: [] }, null, 2) + "\n";
     const cres = await api.createTemplateProject(paths.projPath, proj, paths.mainPath, tpl.body.replaceAll("{{PROJECT}}", paths.name));
     if (!cres?.ok) {
       return fail(cres?.exists
@@ -17844,7 +17910,7 @@ const _SAMPLE_CATEGORIES = [
   ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "sprite-colors-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
   ["sampleCatFiles", ["incbin-demo", "loadfile-demo", "exo-multicolor-demo", "include-demo"]],
   ["sampleCatMusic", ["sid-demo", "sid-direct-demo"]],
-  ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "ultimate-softsprite-demo", "ultimate-raster-sprites-demo", "u64-palette-demo"]]
+  ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "ultimate-softsprite-demo", "ultimate-raster-sprites-demo", "upic-demo", "u64-palette-demo"]]
 ];
 let _sampleDlgSelected = "";
 
@@ -18516,6 +18582,9 @@ function updateProgramBlock(index, field, value) {
     } else if (block.isLevelRowMacro) {
       block.operand = block.rawOperand.trim();
       block.validationError = _levelRowParse(block.rawOperand) ? "" : t("levelRowSyntax");
+    } else if (block.isUpicInitMacro) {
+      block.operand = block.rawOperand.trim();
+      block.validationError = "";
     } else if (block.isUciPaletteColorMacro) {
       block.operand = block.rawOperand.trim();
       block.validationError = _u64PalColorError(block.rawOperand);
@@ -19960,6 +20029,7 @@ function parseAddressValue(raw, labelMap) {
 // The U64_PALETTE variant has no address; its file must be a palette once it is loaded.
 function _incBinBlockError(block) {
   if (block.incBinU64Pal) return (block.incBinBytes || []).length ? _u64PalError(block) : "";
+  if (block.incBinUpic) return (block.incBinBytes || []).length && !_upicIsPicture(block.incBinBytes) ? t("upicBadFile") : "";
   return validateIncBinMacro(block.incBinBytes, block.incBinAddress);
 }
 
@@ -19986,7 +20056,7 @@ function validateAssetMacroHasFile(block) {
     }
   } else if (block.isIncBinMacro) {
     if (!nonEmpty(block.incBinFile) && !nonEmpty(block.incBinFileName)) {
-      return t(block.incBinU64Pal ? "u64PaletteNeedsFile" : block.incBinKoala ? "koalaMacroNeedsFile" : block.incBinLevel ? "levelMacroNeedsFile" : "incbinMacroNeedsFile");
+      return t(block.incBinU64Pal ? "u64PaletteNeedsFile" : block.incBinUpic ? "upicNeedsFile" : block.incBinKoala ? "koalaMacroNeedsFile" : block.incBinLevel ? "levelMacroNeedsFile" : "incbinMacroNeedsFile");
     }
   } else if (block.isSidMacro) {
     if (!nonEmpty(block.sidFile) && !nonEmpty(block.sidFileName)) {
@@ -23862,8 +23932,40 @@ function renderTabBar() {
   const activeEl = tabBar.querySelector(".tab-item--active");
   if (activeEl) activeEl.scrollIntoView({ block: "nearest", inline: "nearest" });
 
+  _tabTipHide();
+  _tabTipInit();
   _updateTabScrollButtons();
   _workspaceScheduleAutoSave();
+}
+
+// A fülsáv görgethető (overflow), így a CSS ::after tooltipet levágná: fix pozíciós elem a body-ban
+var _tabTipEl = null; // var: a renderTabBar a deklaráció előtt is futhat (TDZ)
+function _tabTipHide() { _tabTipEl?.classList.remove("tab-tip--on"); }
+function _tabTipShow(btn) {
+  if (!_tabTipEl) {
+    _tabTipEl = document.createElement("div");
+    _tabTipEl.className = "tab-tip";
+    _tabTipEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(_tabTipEl);
+  }
+  _tabTipEl.textContent = btn.getAttribute("aria-label");
+  const r = btn.getBoundingClientRect();
+  const w = _tabTipEl.offsetWidth;
+  _tabTipEl.style.top = `${Math.round(r.bottom + 5)}px`;
+  _tabTipEl.style.left = `${Math.round(Math.max(4, Math.min(r.right - w, innerWidth - w - 4)))}px`;
+  _tabTipEl.classList.add("tab-tip--on");
+}
+function _tabTipInit() {
+  const bar = document.getElementById("tab-bar");
+  if (!bar || bar._tipBound) return;
+  bar._tipBound = true;
+  const pick = e => e.target.closest?.(".tab-close[aria-label], .tab-new-btn[aria-label]");
+  bar.addEventListener("pointerover", e => { const b = pick(e); if (b) _tabTipShow(b); else _tabTipHide(); });
+  bar.addEventListener("pointerleave", _tabTipHide);
+  bar.addEventListener("focusin", e => { const b = pick(e); if (b?.matches(":focus-visible")) _tabTipShow(b); });
+  bar.addEventListener("focusout", _tabTipHide);
+  bar.addEventListener("pointerdown", _tabTipHide);
+  bar.addEventListener("scroll", _tabTipHide, { passive: true });
 }
 
 function _updateTabScrollButtons() {
@@ -24219,7 +24321,8 @@ async function _saveSourceTab(tab, forceSaveAs = false, targetPath = "") {
     return;
   }
   const content = program.map(_blockToExpertSourceLine).join("\n") + "\n";
-  const res = await window.electronAPI?.saveAsmFile?.(targetPath || (forceSaveAs ? "" : tab.filePath), content);
+  const asmPath = targetPath || (forceSaveAs ? "" : tab.filePath);
+  const res = await window.electronAPI?.saveAsmFile?.(asmPath, content);
   if (!res || res.canceled) return;
   if (!res.ok) {
     if (emulatorStatus) emulatorStatus.textContent = res.error || t("projectSaveFailed");
@@ -24227,6 +24330,7 @@ async function _saveSourceTab(tab, forceSaveAs = false, targetPath = "") {
   }
   const name = res.filePath.replace(/\\/g, "/").split("/").pop();
   _setCurrentFile(name, name, res.filePath);
+  if (!asmPath) _studioRememberFile(res.filePath);
   if (emulatorStatus) emulatorStatus.textContent = `${t("projectSaved")}: ${res.filePath}`;
   markTabClean();
 }
@@ -24298,8 +24402,34 @@ async function saveProjectToFile({ forceSaveAs = false } = {}) {
 
 let _lastCompileErrors = [];
 
+// KickAssembler-only syntax (none of it builds in VMA or ACME): a failed VMA / ACME build of such a
+// source gets an R65 suggestion at the end of the error list. Not here: `.macro name(p) {` and
+// `.pc =` (VMA reads them too), VMA's `.for X, …` / `.while A != #0` (no parenthesis).
+const _KICK_SYNTAX_RES = [
+  /^\s*![A-Za-z_]*:/m,                                   // !: / !loop: multi labels
+  /^\s*[A-Za-z]{3}(?:\.\w+)?\s+![A-Za-z_]*[-+]+\s*(?:\/\/.*)?$/m,  // bne !- / jmp !loop+
+  /^\s*\.(?:for|while)\s*\(/m,
+  /^\s*\.if\s*\(.*\)\s*\{/m,
+  /\bBasicUpstart2?\s*\(/,
+  /^\s*#(?:import|importif|define|undef|if|elif|endif)\b/m,
+  /^\s*\.(?:eval|function|pseudocommand|filenamespace|segmentdef|importonce|lohifill|fillword)\b/m,
+  /\bLoad(?:Binary|Sid|Picture)\s*\(/,
+];
+function _looksLikeKickSyntax(text) {
+  const src = String(text || "");
+  return _KICK_SYNTAX_RES.some(re => re.test(src));
+}
+function _kickSyntaxHintNeeded() {
+  if (typeof expertMode === "undefined" || !expertMode) return false;
+  if (typeof ultimateBasicMode !== "undefined" && ultimateBasicMode) return false;
+  if (globalThis._oscActive?.()) return false;
+  if (_kickHighlightActive()) return false;  // R65 mode or a Kick project
+  try { return _looksLikeKickSyntax(_expertGetSourceText()); } catch (_) { return false; }
+}
+
 function showCompileErrorDialog(errors) {
   if (!compileErrorDialog || !compileErrorList) return;
+  if (errors?.length && _kickSyntaxHintNeeded()) errors = [...errors, { text: t("kickSyntaxHint") }];
   if (compileErrorTitle) compileErrorTitle.textContent = t("compileErrorTitle");
   _lastCompileErrors = errors;
   compileErrorList.innerHTML = errors.map((err, idx) => {
@@ -32185,6 +32315,34 @@ function _importMakeU64Palette(fileName) {
   };
 }
 
+function _importMakeUpicLoad(fileName) {
+  return {
+    ..._importMakeIncBin(fileName, "2000"),
+    mnemonic: "UPIC_LOAD",
+    incBinUpic: true,
+    validationError: (fileName || "").trim() ? "" : t("upicNeedsFile")
+  };
+}
+
+// UPIC_INIT (raw = the shift in cycles or empty) / UPIC_PALETTE / UPIC_SHOW
+function _importMakeUpic(mnemonic, raw) {
+  return {
+    id: crypto.randomUUID(), category: "Makrok", mnemonic,
+    operand: raw, rawOperand: raw, description: "",
+    addressingMode: "implied", base: "hex",
+    validationError: "", collapsed: true,
+    [mnemonic === "UPIC_INIT" ? "isUpicInitMacro" : mnemonic === "UPIC_SHOW" ? "isUpicShowMacro" : "isUpicPaletteMacro"]: true
+  };
+}
+
+// What the VMA's .upic_load takes: Upic 1.3, the same without header, the Hi-Res editor's data.
+function _upicIsPicture(bytes) {
+  if (bytes.length === 40960) return [0x55, 0x50, 0x49, 0x43, 1].every(function(v, i) { return bytes[456 + i] === v; });
+  return bytes.length === 49152 || (bytes.length === 49408 && bytes[0] === 0x55 && bytes[7] === 0xAE);
+}
+
+const _UPIC_MACRO_SIZE = { UPIC_PALETTE: 72, UPIC_INIT: 507, UPIC_SHOW: 3 };
+
 function _importMakeU64PalColor(raw) {
   return {
     id: crypto.randomUUID(), category: "Makrok", mnemonic: "U64_PALETTE_COLOR",
@@ -34973,6 +35131,7 @@ function getBlockDescription(block) {
   }
   if (block.isUciPaletteColorMacro) return block.validationError || `.u64_palette_color ${block.rawOperand || "?"}  (${_U64_PAL_COLOR_SIZE} byte)`;
   if (block.isUciPaletteResetMacro) return `.u64_palette_reset  (${_U64_PAL_RESET_SIZE} byte)`;
+  if (block.isUpicInitMacro || block.isUpicPaletteMacro || block.isUpicShowMacro) return `${_blockToExpertLine(block)}  (${_UPIC_MACRO_SIZE[block.mnemonic]} byte)`;
 
   if (block.isIncBinMacro) {
     const size = (block.incBinBytes || []).length;
@@ -35034,7 +35193,7 @@ function getBlockDescription(block) {
 
   if (block.isConstMacro) {
     const constVal = parseNumberByBase((block.rawOperand || "").replace(/^\$/, ""), block.base);
-    const formatted = constVal !== null ? formatOperand("absolute", constVal, block.base) : "?";
+    const formatted = constVal !== null ? formatOperand("absolute", constVal, block.base) : block.rawOperand || "?";
     return block.validationError || `CONST: ${block.constName || "?"} = ${formatted}`;
   }
 
@@ -35186,6 +35345,8 @@ function getBlockModeCaption(block) {
   if (block.isIncBinMacro && block.incBinU64Pal) return `$DF1C-$DF1F  (${_U64_PAL_SIZE} byte)`;
   if (block.isUciPaletteColorMacro) return `$DF1C-$DF1F  (${_U64_PAL_COLOR_SIZE} byte)`;
   if (block.isUciPaletteResetMacro) return `$DF1C-$DF1F  (${_U64_PAL_RESET_SIZE} byte)`;
+  if (block.isIncBinMacro && block.incBinUpic) return block.validationError || `UPIC "${block.incBinFileName || t("noFile")}" -> $2000-$BFFF`;
+  if (block.isUpicInitMacro || block.isUpicPaletteMacro || block.isUpicShowMacro) return `UPIC  (${_UPIC_MACRO_SIZE[block.mnemonic]} byte)`;
 
   if (block.isIncBinMacro) {
     const size = (block.incBinBytes || []).length;
@@ -35643,7 +35804,7 @@ function getCollapsedOperandText(block) {
 
   if (block.isConstMacro) {
     const constVal = parseNumberByBase((block.rawOperand || "").replace(/^\$/, ""), block.base);
-    const formatted = constVal !== null ? formatOperand("absolute", constVal, block.base) : "?";
+    const formatted = constVal !== null ? formatOperand("absolute", constVal, block.base) : block.rawOperand || "?";
     return `${block.constName || "?"} = ${formatted}`;
   }
 
@@ -36200,7 +36361,7 @@ function renderProgram(virtualScroll = false) {
               ${fileName && fileSize ? `<small style="color:var(--muted);font-size:0.7rem;">${fileSize} bytes</small>` : ""}
             </label>
           </div>
-          ${block.incBinU64Pal ? "" : `<div class="macro-grid single-macro-row">
+          ${block.incBinU64Pal || block.incBinUpic ? "" : `<div class="macro-grid single-macro-row">
             <label class="mini-field">
               <span>${t("fieldAddress")}</span>
               <input class="macro-address" data-address-field="incBinAddress" type="text" value="${block.incBinAddress || "$C000"}" placeholder="$C000">
@@ -37310,6 +37471,12 @@ function renderProgram(virtualScroll = false) {
       inlineField.hidden = false;
       operandField.value = block.assertExpr || block.rawOperand || "";
       operandField.placeholder = 'end - start <= 256, "message"';
+      operandField.addEventListener("input", (event) => updateProgramBlock(index, "rawOperand", event.target.value));
+    } else if (block.isUpicInitMacro) {
+      inlineField.querySelector("span").textContent = t("upicShiftOperand");
+      inlineField.hidden = false;
+      operandField.value = block.rawOperand || "";
+      operandField.placeholder = "0";
       operandField.addEventListener("input", (event) => updateProgramBlock(index, "rawOperand", event.target.value));
     } else if (block.isUciPaletteColorMacro) {
       inlineField.querySelector("span").textContent = t("u64PaletteColorOperand");
@@ -39404,6 +39571,11 @@ function loadSelectedSample() {
 
   if (sampleSelect.value === "ultimate-raster-sprites-demo") {
     loadSampleFromFile("ultimate-raster-sprites-demo");
+    return;
+  }
+
+  if (sampleSelect.value === "upic-demo") {
+    loadSampleFromFile("upic-demo");
     return;
   }
 
@@ -46994,6 +47166,11 @@ let _hgMulti = false;        // false = hi-res (320x200), true = multicolor (160
 let _hgBit    = null;        // Uint8Array(320*200) 0/1
 let _hgFgCell = null;        // Uint8Array(40*25) foreground colour per cell
 let _hgBgCell = null;        // Uint8Array(40*25) background colour per cell
+// UPIC (C64 Ultimate, 64 MHz): the third mode, any colour on every hires pixel; www/upic.js.
+// _hgUpicPal: the picture's own 16 colours (0xRRGGBB), null = the editor palette.
+var _hgUpic = false, _hgPixU = null, _hgUpicPal = null;
+function _hgMode() { return _hgUpic ? "upic" : _hgMulti ? "multi" : "hires"; }
+function _hgCol(i) { return _hgUpic && _hgUpicPal ? "#" + _hgUpicPal[i].toString(16).padStart(6, "0") : _CE_COLORS[i]; }
 let _hgPixMC  = null;        // Uint8Array(160*200) multicolor: free per-pixel colour
 let _hgColor = 1;            // selected color index (ink)
 let _hgPaper = 0;            // paper / background colour index (bit-0 in hi-res)
@@ -47040,7 +47217,7 @@ function _hgGridShade(col, strength) {
   const key = col * 2 + (strength === _HG_GRID_CELL ? 1 : 0);
   let shade = _hgGridShadeCache.get(key);
   if (!shade) {
-    const hex = _CE_COLORS[col];
+    const hex = _hgCol(col);
     const rgb = [1, 3, 5].map(function(i) { return parseInt(hex.slice(i, i + 2), 16); });
     const target = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) > 110 ? 0 : 255;
     shade = "rgb(" + rgb.map(function(v) { return Math.round(v + (target - v) * strength); }).join(",") + ")";
@@ -47051,12 +47228,14 @@ function _hgGridShade(col, strength) {
 
 function _hgGet(x, y) {
   if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return -1;
+  if (_hgUpic) return _hgPixU[y * 320 + x];
   if (_hgMulti) return _hgPixMC[y * 160 + x];
   const cell = (y >> 3) * 40 + (x >> 3);
   return _hgBit[y * 320 + x] ? _hgFgCell[cell] : _hgBgCell[cell];
 }
 function _hgSet(x, y, col) {
   if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return;
+  if (_hgUpic) { _hgPixU[y * 320 + x] = col; return; }
   if (_hgMulti) {
     if (!_hgMcCanPlace(x, y, col)) { _hgStatusFlash(t("hgMcCellFull")); return; }
     _hgPixMC[y * 160 + x] = col;
@@ -47116,12 +47295,13 @@ function _hgMcPaint(pixels) {
 // global paper, which may differ per cell).
 function _hgErase(x, y) {
   if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return;
+  if (_hgUpic) { _hgPixU[y * 320 + x] = _hgPaper; return; }
   if (_hgMulti) { _hgPixMC[y * 160 + x] = _hgPaper; return; }
   _hgBit[y * 320 + x] = 0;
 }
 // Hi-res "cell paper" tool: sets the lo nibble of the cell's screen-RAM byte.
 function _hgSetCellBg(x, y, col) {
-  if (_hgMulti || x < 0 || y < 0 || x >= 320 || y >= 200) return;
+  if (_hgMulti || _hgUpic || x < 0 || y < 0 || x >= 320 || y >= 200) return;
   _hgBgCell[(y >> 3) * 40 + (x >> 3)] = col;
 }
 
@@ -47130,7 +47310,7 @@ function _hgDrawPixelBuf(x, y) {
   const pw = _hgPxW(), ph = _hgPxH();
   const col = _hgGet(x, y);
   if (col < 0) return;   // a drag can leave the picture
-  _hgBufCtx.fillStyle = _CE_COLORS[col];
+  _hgBufCtx.fillStyle = _hgCol(col);
   _hgBufCtx.fillRect(x * pw, y * ph, pw, ph);
   if (!_hgPixelGridOn()) return;
   // Pixel grid: the top and left edge of every pixel is a grid line, stronger
@@ -47152,12 +47332,13 @@ function _hgDrawPixelBuf(x, y) {
 /* Redraw the whole 8x8 cell a pixel belongs to (hi-res clash may have
    recoloured neighbours); multicolor just redraws the single pixel. */
 function _hgRedrawCellBuf(x, y) {
-  if (_hgMulti) { _hgDrawPixelBuf(x, y); return; }
+  if (_hgMulti || _hgUpic) { _hgDrawPixelBuf(x, y); return; }
   const cx = (x >> 3) << 3, cy = (y >> 3) << 3;
   for (let yy = 0; yy < 8; yy++)
     for (let xx = 0; xx < 8; xx++) _hgDrawPixelBuf(cx + xx, cy + yy);
 }
 function _hgRenderBuf() {
+  _hgGridShadeCache.clear();   // the colours may have changed
   const W = _hgDispW(), H = _hgDispH();
   if (!_hgBuf) _hgBuf = document.createElement("canvas");
   if (_hgBuf.width !== W) { _hgBuf.width = W; _hgBuf.height = H; }
@@ -47229,7 +47410,7 @@ function _hgOverlays() {
         if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) continue;
         const px = cb.pixels[dy * cb.w + dx];
         if (_hgPasteTransparent && px === cb.transparentColor) continue;
-        _hgCtx.fillStyle = _CE_COLORS[px];
+        _hgCtx.fillStyle = _hgCol(px);
         _hgCtx.fillRect(x * pw, y * ph, pw, ph);
       }
     }
@@ -47280,13 +47461,29 @@ function _hgRenderAll() { _hgSyncModeTools(); _hgRenderBuf(); _hgBlit(); }
 // Multicolor has one shared $D021 background, so the per-cell paper tool is hi-res only.
 function _hgSyncModeTools() {
   _hgMixSync();
+  _hgUpicSync();
   const btn = document.querySelector('.hg-tool[data-tool="cellpaper"]');
   if (!btn) return;
-  btn.disabled = _hgMulti;
-  if (_hgMulti && _hgTool === "cellpaper") {
+  btn.disabled = _hgMulti || _hgUpic;
+  if (btn.disabled && _hgTool === "cellpaper") {
     _hgTool = "pencil";
     document.querySelectorAll(".hg-tool[data-tool]").forEach(function(b) { b.classList.toggle("hg-tool--active", b.dataset.tool === "pencil"); });
   }
+}
+
+// The mode checkboxes, the swatches, and what UPIC shows or turns off.
+function _hgUpicSync() {
+  const byId = function(id) { return document.getElementById(id); };
+  const set = function(id, key, v) { const el = byId(id); if (el) el[key] = v; };
+  set("hg-multicolor", "checked", _hgMulti);
+  set("hg-upic", "checked", _hgUpic);
+  set("hg-mix-bar", "hidden", _hgUpic);
+  set("hg-upic-bar", "hidden", !_hgUpic);
+  ["hg-export", "hg-export-koala", "hg-export-blocks", "hg-save-d64"].forEach(function(id) { set(id, "disabled", _hgUpic); });
+  ["hg-upic-save", "hg-upic-program", "hg-upic-run"].forEach(function(id) { set(id, "disabled", !_hgUpic); });
+  set("hg-upic-color", "value", _hgCol(_hgColor));
+  Array.from(byId("hg-palette")?.children || []).forEach(function(sw, i) { sw.style.background = _hgCol(i); });
+  _hgUpdatePaperSwatch();
 }
 
 /* ── Selection / clipboard ────────────────────────────────────────────────── */
@@ -47352,11 +47549,14 @@ function _hgStatusFlash(msg) {
 
 /* ── Undo / redo ── */
 function _hgSnapshot() {
+  if (_hgUpic) return { u: true, m: false, pix: _hgPixU.slice(0), pal: _hgUpicPal, paper: _hgPaper };
   if (_hgMulti) return { m: true, mc: _hgPixMC.slice(0), paper: _hgPaper };
   return { m: false, bit: _hgBit.slice(0), fg: _hgFgCell.slice(0), bg: _hgBgCell.slice(0), paper: _hgPaper };
 }
 function _hgRestore(s) {
-  if (s.m) { _hgPixMC.set(s.mc); }
+  _hgUpic = !!s.u;
+  if (s.u) { _hgPixU.set(s.pix); _hgUpicPal = s.pal; }
+  else if (s.m) { _hgPixMC.set(s.mc); }
   else { _hgBit.set(s.bit); _hgFgCell.set(s.fg); _hgBgCell.set(s.bg); }
   _hgPaper = s.paper;
   _hgUpdatePaperSwatch();
@@ -47626,7 +47826,7 @@ function _hgBuildPalette() {
   _CE_COLORS.forEach(function(hex, i) {
     const sw = document.createElement("div");
     sw.className = "hg-swatch" + (i === _hgColor ? " hg-swatch--sel" : "");
-    sw.style.background = hex;
+    sw.style.background = _hgCol(i);
     sw.title = "Color " + i + " — left-click: ink, right-click: paper";
     sw.addEventListener("click", function() { _hgSelectColor(i); });
     sw.addEventListener("contextmenu", function(e) { e.preventDefault(); _hgSetPaper(i); });
@@ -47638,15 +47838,17 @@ function _hgBuildPalette() {
 function _hgSelectColor(col) {
   _hgColor = col;
   document.querySelectorAll("#hg-palette .hg-swatch").forEach(function(s, j) { s.classList.toggle("hg-swatch--sel", j === col); });
+  if (_hgUpic) _hgUpicSync();
 }
 
 function _hgUpdatePaperSwatch() {
   const el = document.getElementById("hg-paper");
-  if (el) el.style.background = _CE_COLORS[_hgPaper];
+  if (el) el.style.background = _hgCol(_hgPaper);
 }
 
 function _hgSetPaper(col) {
   if (col !== _hgPaper && _hgBgCell) _hgPushUndo();
+  if (_hgUpic) { _hgPaper = col; _hgUpdatePaperSwatch(); return; }   // the border, and what the eraser paints
   if (_hgMulti && _hgPixMC) {
     // multicolor: $D021 colours every 00 pixel, and the old paper would take up
     // a colour slot in each cell if it stayed behind.
@@ -47722,7 +47924,7 @@ function _hgHiresFromRGB(rgbAt) {
  * is the already scaled RGBA picture (320×200 hires, 160×200 multicolor). */
 const _HG_PNG_DITHERS = ["none", "bayer4", "bayer8", "checker", "h2x4", "line2", "fs", "fs-wide", "atkinson", "sierra", "jarvis"];
 const _HG_PNG_DEFAULTS = {
-  palette: "editor", paletteV: 1, scale: "smooth", fit: "fit", dither: "checker", strength: 0.7, clamp: 0.1, serpentine: true,
+  palette: "editor", paletteV: 1, upicPalette: "optimal", scale: "smooth", fit: "fit", dither: "checker", strength: 0.7, clamp: 0.1, serpentine: true,
   brightness: 0, contrast: 1, saturation: 1, hue: 0, gamma: 1, sharpen: 0, blackPoint: 0, whitePoint: 0, matchRange: false
 };
 function _hgOklab(r, g, b) {
@@ -47740,6 +47942,53 @@ function _hgPngPalette(name) { return _C64_PALETTES[name] || _C64_PALETTES[_edit
 function _hgPngPaletteLab(name) {
   return _hgPngPalette(name).map(function(h) { return _hgOklab(h >> 16, (h >> 8) & 255, h & 255); });
 }
+function _hgOklabToRgb(l, a, b) {
+  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3, M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3, S = (l - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  const ch = function(v) { v = Math.max(0, Math.min(1, v)); return Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)); };
+  return (ch(4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S) << 16) | (ch(-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S) << 8) |
+    ch(-0.0041960863 * L - 0.7034186147 * M + 1.7076147010 * S);
+}
+// The 16 colours that fit the picture best (k-means in OKLab, darkest first) as 0xRRGGBB; a picture
+// of at most 16 colours keeps exactly those.
+function _hgBestPalette(L, A, B) {
+  const cells = new Map();
+  for (const bits of [4096, 64]) {
+    cells.clear();
+    for (let i = 0; i < L.length; i++) {
+      const key = (Math.round(L[i] * bits) * 8192 + Math.round((A[i] + 0.5) * bits)) * 8192 + Math.round((B[i] + 0.5) * bits);
+      const c = cells.get(key);
+      if (c) { c[0] += L[i]; c[1] += A[i]; c[2] += B[i]; c[3]++; } else cells.set(key, [L[i], A[i], B[i], 1]);
+    }
+    if (cells.size <= 16) break;
+  }
+  const pts = Array.from(cells.values(), function(c) { return [c[0] / c[3], c[1] / c[3], c[2] / c[3], c[3]]; });
+  const dist = function(p, q) { return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; };
+  let mid = pts.slice(0, 16);
+  if (pts.length > 16) {
+    // seeds: the most frequent colour, then always the one the picture misses most
+    mid = [pts.reduce(function(a, b) { return b[3] > a[3] ? b : a; })];
+    const far = pts.map(function(p) { return dist(p, mid[0]); });
+    while (mid.length < 16) {
+      let best = 0, bv = -1;
+      pts.forEach(function(p, i) { const v = far[i] * Math.sqrt(p[3]); if (v > bv) { bv = v; best = i; } });
+      mid.push(pts[best]);
+      pts.forEach(function(p, i) { far[i] = Math.min(far[i], dist(p, pts[best])); });
+    }
+    for (let round = 0; round < 16; round++) {
+      const sum = mid.map(function() { return [0, 0, 0, 0]; });
+      pts.forEach(function(p) {
+        let best = 0, bd = Infinity;
+        for (let k = 0; k < 16; k++) { const d = dist(p, mid[k]); if (d < bd) { bd = d; best = k; } }
+        const s = sum[best];
+        s[0] += p[0] * p[3]; s[1] += p[1] * p[3]; s[2] += p[2] * p[3]; s[3] += p[3];
+      });
+      mid = mid.map(function(m, k) { const s = sum[k]; return s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : m; });
+    }
+  }
+  const out = mid.sort(function(a, b) { return a[0] - b[0]; }).map(function(m) { return _hgOklabToRgb(m[0], m[1], m[2]); });
+  while (out.length < 16) out.push(0);
+  return out;
+}
 function _hgBayer(n) {
   let m = [[0]];
   while (m.length < n) {
@@ -47753,6 +48002,7 @@ function _hgBayer(n) {
   return function(x, y) { return (m[y % n][x % n] + 0.5) / (n * n); };
 }
 // rgba: Uint8(Clamped)Array of w×h pixels → { multi, bg, pix (indices, w×h) } after preprocessing
+// opts.upic: no cells, all 16 colours everywhere; `colors` = the picture's own ones (null: a C64 palette)
 function _hgPngConvert(rgba, w, h, multi, opts) {
   const o = Object.assign({}, _HG_PNG_DEFAULTS, opts || {});
   const n = w * h, L = new Float32Array(n), A = new Float32Array(n), B = new Float32Array(n);
@@ -47787,8 +48037,10 @@ function _hgPngConvert(rgba, w, h, multi, opts) {
     const a = A[i] * o.saturation, b = B[i] * o.saturation;
     L[i] = l; A[i] = a * cosH - b * sinH; B[i] = a * sinH + b * cosH;
   }
-  const pal = _hgPngPaletteLab(o.palette);
-  if (o.matchRange) {
+  const best = o.upic && o.upicPalette === "optimal", palName = o.upic ? o.upicPalette : o.palette;
+  const colors = best ? _hgBestPalette(L, A, B) : o.upic && palName !== "editor" ? _hgPngPalette(palName).slice() : null;
+  const pal = colors ? colors.map(function(v) { return _hgOklab(v >> 16, (v >> 8) & 255, v & 255); }) : _hgPngPaletteLab(palName);
+  if (o.matchRange && !best) {
     let lmin = Infinity, lmax = -Infinity, cmax = 0, plmin = Infinity, plmax = -Infinity, pcmax = 0;
     for (let i = 0; i < n; i++) { lmin = Math.min(lmin, L[i]); lmax = Math.max(lmax, L[i]); cmax = Math.max(cmax, Math.hypot(A[i], B[i])); }
     pal.forEach(function(p) { plmin = Math.min(plmin, p[0]); plmax = Math.max(plmax, p[0]); pcmax = Math.max(pcmax, Math.hypot(p[1], p[2])); });
@@ -47833,7 +48085,9 @@ function _hgPngConvert(rgba, w, h, multi, opts) {
   for (let c = 0; c < cells; c++) allPix.push(cellPix(c));
   const sets = new Array(cells);
   let bg = 0;
-  if (!multi) {
+  if (o.upic) {
+    sets.fill(Array.from({ length: 16 }, function(_, i) { return i; }));
+  } else if (!multi) {
     for (let c = 0; c < cells; c++) {
       let best = null, bc = Infinity;
       for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) {
@@ -47925,14 +48179,15 @@ function _hgPngConvert(rgba, w, h, multi, opts) {
       } else pix[i] = nearest(L[i], A[i], B[i], set);
     }
   }
-  return { multi: !!multi, bg: bg, pix: pix, sets: sets, w: w, h: h };
+  return { multi: !!multi, upic: !!o.upic, colors: colors, bg: bg, pix: pix, sets: sets, w: w, h: h };
 }
 
 /* ── Hi-Res editor: image import dialog (live preview, png2c64-style settings) ── */
 var _hgPng = { img: null, name: "", opts: null, timer: 0, result: null, seq: 0, view: 1 };
 const _HG_PNG_FIELDS = [
-  ["mode", "select", ["hires", "multi"]],
+  ["mode", "select", ["hires", "multi", "upic"]],
   ["palette", "select", ["editor", "colodore", "pepto", "vice", "deekay", "c64wiki", "custom"]],
+  ["upicPalette", "select", ["optimal", "editor", "colodore", "pepto", "vice", "deekay", "c64wiki", "custom"]],
   ["scale", "select", ["smooth", "pixel"]],
   ["fit", "select", ["fit", "fill", "stretch"]],
   ["-"],
@@ -47952,16 +48207,16 @@ const _HG_PNG_FIELDS = [
   ["matchRange", "check"]
 ];
 const _HG_PNG_LABELS = {
-  mode: "hgPngMode", palette: "hgPngPalette", scale: "hgPngScale", fit: "hgPngFit", dither: "hgPngDither",
+  mode: "hgPngMode", palette: "hgPngPalette", upicPalette: "hgPngPalette", scale: "hgPngScale", fit: "hgPngFit", dither: "hgPngDither",
   strength: "hgPngStrength", clamp: "hgPngClamp", serpentine: "hgPngSerpentine", brightness: "hgPngBrightness",
   contrast: "hgPngContrast", saturation: "hgPngSaturation", hue: "hgPngHue", gamma: "hgPngGamma",
   sharpen: "hgPngSharpen", blackPoint: "hgPngBlack", whitePoint: "hgPngWhite", matchRange: "hgPngMatch"
 };
 function _hgPngOptionText(key, value) {
-  const names = { hires: "hgPngHires", multi: "hgPngMulti", smooth: "hgPngSmooth", pixel: "hgPngPixel",
+  const names = { hires: "hgPngHires", multi: "hgPngMulti", upic: "hgPngUpic", optimal: "hgPngOptimal", smooth: "hgPngSmooth", pixel: "hgPngPixel",
     stretch: "hgPngStretch", fit: "hgPngFitIn", fill: "hgPngFill" };
   const palName = function(p) { return p === "custom" ? t("editorPaletteCustom") : _C64_PALETTE_NAMES[p] || p; };
-  if (key === "palette") return value === "editor" ? tf("hgPngPaletteEditor", { name: palName(_editorPalette) }) : palName(value);
+  if ((key === "palette" || key === "upicPalette") && value !== "optimal") return value === "editor" ? tf("hgPngPaletteEditor", { name: palName(_editorPalette) }) : palName(value);
   return names[value] ? t(names[value]) : value;
 }
 function _hgPngLoadOpts() {
@@ -47969,7 +48224,7 @@ function _hgPngLoadOpts() {
   try { saved = JSON.parse(localStorage.getItem("c64va-hg-png") || "{}") || {}; } catch (_) {}
   // saved before the editor palette existed: the old "pepto" default follows the editor palette
   if (!saved.paletteV) delete saved.palette;
-  return Object.assign({}, _HG_PNG_DEFAULTS, saved, { mode: _hgMulti ? "multi" : "hires" });
+  return Object.assign({}, _HG_PNG_DEFAULTS, saved, { mode: _hgMode() });
 }
 function _hgPngSaveOpts() {
   try { localStorage.setItem("c64va-hg-png", JSON.stringify(_hgPng.opts)); } catch (_) {}
@@ -47981,6 +48236,7 @@ function _hgPngBuildSettings() {
   _HG_PNG_FIELDS.forEach(function(f) {
     if (f[0] === "-") { const sep = document.createElement("div"); sep.className = "hg-png-sep"; box.appendChild(sep); return; }
     const key = f[0], id = "hg-png-" + key;
+    if (key === (_hgPng.opts.mode === "upic" ? "palette" : "upicPalette")) return;
     const label = document.createElement("label");
     label.htmlFor = id;
     label.textContent = t(_HG_PNG_LABELS[key]);
@@ -47989,7 +48245,11 @@ function _hgPngBuildSettings() {
       ctl = document.createElement("select");
       f[2].forEach(function(v) { const o = document.createElement("option"); o.value = v; o.textContent = _hgPngOptionText(key, v); ctl.appendChild(o); });
       ctl.value = _hgPng.opts[key];
-      ctl.addEventListener("change", function() { _hgPng.opts[key] = ctl.value; _hgPngChanged(); });
+      ctl.addEventListener("change", function() {
+        _hgPng.opts[key] = ctl.value;
+        if (key === "mode") { _hgPngBuildSettings(); document.getElementById(id)?.focus(); }   // the palette list depends on it
+        _hgPngChanged();
+      });
     } else if (f[1] === "range") {
       ctl = document.createElement("input");
       ctl.type = "range"; ctl.min = f[2]; ctl.max = f[3]; ctl.step = f[4]; ctl.value = _hgPng.opts[key];
@@ -48038,7 +48298,7 @@ function _hgPngRender() {
   const r = _hgPng.result, cv = document.getElementById("hg-png-canvas");
   if (!r || !cv) return;
   const ctx = cv.getContext("2d"), out = ctx.createImageData(320, 200);
-  const pal = _hgPngPalette(_hgPng.opts.palette);
+  const pal = r.colors || _hgPngPalette(r.upic ? "editor" : _hgPng.opts.palette);
   for (let y = 0; y < 200; y++) for (let x = 0; x < 320; x++) {
     const c = pal[r.pix[y * r.w + (r.multi ? x >> 1 : x)]], i = (y * 320 + x) * 4;
     out.data[i] = c >> 16; out.data[i + 1] = (c >> 8) & 255; out.data[i + 2] = c & 255; out.data[i + 3] = 255;
@@ -48057,7 +48317,7 @@ function _hgPngRun() {
   setTimeout(function() {
     if (seq !== _hgPng.seq) return;
     const multi = _hgPng.opts.mode === "multi";
-    _hgPng.result = _hgPngConvert(_hgPngScaled(), multi ? 160 : 320, 200, multi, _hgPng.opts);
+    _hgPng.result = _hgPngConvert(_hgPngScaled(), multi ? 160 : 320, 200, multi, Object.assign({}, _hgPng.opts, { upic: _hgPng.opts.mode === "upic" }));
     _hgPngRender();
     _hgPngStatus(multi ? tf("hgPngBg", { c: _hgPng.result.bg }) : "");
   }, 16);
@@ -48086,7 +48346,20 @@ function _hgPngApply() {
   const r = _hgPng.result;
   if (!r) return;
   _hgPushUndo();
-  if (r.multi) {
+  if (r.upic) globalThis._upicSetName?.(_hgPng.name || "picture");
+  _hgApplyConverted(r);
+  _hgRenderAll();
+  document.getElementById("hg-png-dialog")?.close();
+}
+// A _hgPngConvert result into the editor, with its mode.
+function _hgApplyConverted(r) {
+  _hgUpic = !!r.upic;
+  if (r.upic) {
+    _hgMulti = false;
+    _hgPixU.set(r.pix);
+    _hgUpicPal = r.colors;
+    _hgPaper = 0;
+  } else if (r.multi) {
     _hgMulti = true;
     _hgPaper = r.bg;
     _hgUpdatePaperSwatch();
@@ -48103,10 +48376,6 @@ function _hgPngApply() {
       }
     }
   }
-  const mc = document.getElementById("hg-multicolor");
-  if (mc) mc.checked = _hgMulti;
-  _hgRenderAll();
-  document.getElementById("hg-png-dialog")?.close();
 }
 // Magnifies the preview inside its scrolling view; the point under the cursor
 // (or the centre) stays in place.
@@ -48156,7 +48425,10 @@ function _hgImportImage(img) {
   tc.drawImage(img, 0, 0, W, H);
   const d = tc.getImageData(0, 0, W, H).data;
   _hgPushUndo();
-  if (_hgMulti) {
+  if (_hgUpic) {
+    for (let i = 0; i < W * H; i++) _hgPixU[i] = _hgNearestColor(d[i*4], d[i*4+1], d[i*4+2]);
+    _hgUpicPal = null;
+  } else if (_hgMulti) {
     for (let i = 0; i < W * H; i++) _hgPixMC[i] = _hgNearestColor(d[i*4], d[i*4+1], d[i*4+2]);
   } else {
     _hgHiresFromRGB(function(x, y) { const i = (y * W + x) * 4; return [d[i], d[i+1], d[i+2]]; });
@@ -48165,7 +48437,7 @@ function _hgImportImage(img) {
 }
 
 function _hgIsBinFile(file) {
-  return /\.(bin|prg|raw|koa|kla)$/i.test(file.name) || file.type === "application/octet-stream";
+  return /\.(bin|prg|raw|koa|kla|upic|pi1|neo)$/i.test(file.name) || file.type === "application/octet-stream";
 }
 
 function _hgIsImageFile(file) {
@@ -48216,6 +48488,7 @@ function _hgExportBytes() {
    matches the file (fixes images loading at the wrong resolution). */
 function _hgImportBytes(src) {
   _hgPushUndo();
+  _hgUpic = false;
   const len = src.length;
   if (len === 32000) {
     // Multicolor raw per-pixel
@@ -48282,6 +48555,7 @@ function _hgInit() {
   _hgFgCell = new Uint8Array(40 * 25).fill(1);
   _hgBgCell = new Uint8Array(40 * 25).fill(_hgPaper);
   _hgPixMC  = new Uint8Array(160 * 200).fill(_hgPaper);
+  _hgPixU   = new Uint8Array(320 * 200).fill(_hgPaper);
   _hgCanvas = document.getElementById("hg-canvas");
   _hgCtx = _hgCanvas.getContext("2d");
   _hgBuf = document.createElement("canvas");
@@ -48524,7 +48798,8 @@ function setupHiresEditor() {
   });
   document.getElementById("hg-clear")?.addEventListener("click", function() {
     _hgPushUndo();
-    if (_hgMulti) { _hgPixMC.fill(_hgPaper); }
+    if (_hgUpic) { _hgPixU.fill(_hgPaper); }
+    else if (_hgMulti) { _hgPixMC.fill(_hgPaper); }
     else { _hgBit.fill(0); _hgFgCell.fill(1); _hgBgCell.fill(_hgPaper); }
     _hgRenderAll();
   });
@@ -48559,6 +48834,7 @@ function setupHiresEditor() {
 
   document.getElementById("hg-multicolor")?.addEventListener("change", function(e) {
     const toMulti = !!e.target.checked;
+    if (_hgUpic) { globalThis._upicSetMode?.("multi"); return; }
     if (toMulti === _hgMulti) { _hgRenderAll(); return; }
     _hgPushUndo();
     if (toMulti) {
@@ -48610,6 +48886,7 @@ function setupHiresEditor() {
       const reader = new FileReader();
       reader.onload = function() {
         const bytes = new Uint8Array(reader.result);
+        if (globalThis._upicImportBytes?.(bytes, file.name)) return;
         if (!_hgImportKoala(bytes)) _hgImportBytes(bytes);
       };
       reader.readAsArrayBuffer(file);
@@ -48782,7 +49059,7 @@ function setupHiresEditor() {
       const pw = _hgPxW(), ph = _hgPxH();
       const draw = function(x, y) {
         if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return;
-        _hgCtx.fillStyle = _CE_COLORS[_hgInkAt(ink, x, y)];
+        _hgCtx.fillStyle = _hgCol(_hgInkAt(ink, x, y));
         _hgCtx.fillRect(x * pw, y * ph, pw, ph);
       };
       _hgPreviewShape(_hgStart, p, draw);

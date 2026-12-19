@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 2.9.9**
+**Version 3.0.0**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.0 Highlights](#version-300-highlights)
 - [Version 2.9.9 Highlights](#version-299-highlights)
 - [Version 2.9.8 Highlights](#version-298-highlights)
 - [Version 2.9.6 Highlights](#version-296-highlights)
@@ -178,6 +179,19 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.0 Highlights
+
+- **Hi-Res Editor, UPIC mode** — pictures for the C64 Ultimate and the Ultimate 64 Elite-II: 320×200 with any of 16 colours on every pixel, and your own RGB colours. Image import computes the best 16 colours for a picture, with dithering; Atari ST `.pi1` / `.neo` pictures load pixel for pixel; `.upic` files are in the Upic 1.3 format of Aleksi Eeben. **UPIC program…** writes the cycle-exact viewer as a complete VMA source with the VMA macros (PAL and NTSC), **UPIC for UltimateBasic…** the same as an UltimateBasic program, and **Run UPIC on C64 Ultimate** shows the picture on the machine or in the Ultimate emulator. Sample: **UPIC picture**.
+- **UPIC macros in VMA 2.7** — `.upic_load "picture.upic"`, `.upic_palette`, `.upic_init` and `.upic_show` put a UPIC picture into your own program, in the source and in the block editor.
+- **UltimateBasic 1.7.0** — the same pictures in BASIC: `upic load "picture.upic"`, `upic on`, `upic show`, `upic off`. Arrays no longer overwrite code that `org` puts at `$C000`.
+- **Your own skills for the AI assistant** — Settings → AI → **Add skill folder…**: folders with `SKILL.md` files, your own instructions that the assistant reads when a request fits them. They work with every provider.
+- **C library for the Ultimate** — [ultimate-uci-oscar64](https://github.com/xahmol/ultimate-uci-oscar64) 1.4.6 comes with the app and is on the include path of every C program: files, network, REU and palette through the Ultimate Command Interface, turbo, Ultimate Audio, MOD player and Upic pictures, with code completion. New C template: **UPIC picture (Ultimate)**. The library is GPLv3, and so is a program that includes it, when you distribute it.
+- **C editor** — the text no longer slips away from the cursor at the end of a file with long lines.
+- **KickAssembler sources** — when a build in VMA or ACME mode fails on KickAssembler-only syntax, the error list suggests R65 mode; completion and the formatter write lowercase mnemonics in R65 mode.
+- **Tab bar** — the tooltips of the close and new-tab buttons are no longer cut off.
 
 ---
 
@@ -1084,7 +1098,7 @@ If the program contains the SID Editor's exported player (`sid_` labels), the pl
 | Section | Built-in templates |
 |---|---|
 | **UltimateBasic** | Empty program, Empty game (same state machine in UB), Hires bitmap (`line` / `rect` / `circle` with `color pen`), Raster IRQ (a `sub` called every frame from the raster interrupt), Sprite multiplexer (64 sprites: eight rows of eight multicolour balls on a turning cylinder, the raster interrupt is a UB `sub`) |
-| **C (Oscar64)** | Hello C64, Raster bars, Sprite and joystick, Text screen, Sprite multiplexer (16 virtual sprites with the Oscar64 `vspr_*` library), Sprite multiplexer (64 sprites, one raster interrupt per row) |
+| **C (Oscar64)** | Hello C64, Raster bars, Sprite and joystick, Text screen, Sprite multiplexer (16 virtual sprites with the Oscar64 `vspr_*` library), Sprite multiplexer (64 sprites, one raster interrupt per row), UPIC picture (Ultimate) |
 | **Visual Assembler** | Empty program, Hello World (the `.print` macro and a CHROUT loop), Empty game (title / play / game over states, joystick, player sprite), Hires bitmap, Multicolor bitmap, Sprite multiplexer (16 sprites sorted by Y every frame, shown by a raster IRQ chain) |
 | **ACME** | Empty ACME project, Hello World, Raster IRQ, Sprite multiplexer (16 sprites) |
 
@@ -1365,7 +1379,7 @@ Visual Assembler writes C programs too, with [Oscar64](https://github.com/drmort
 ### C editor tools
 
 - **Highlighting** of C, the preprocessor and `__asm { }` blocks (their 6502 mnemonics too); line numbers, zoom (Ctrl + wheel), minimap.
-- **Completion** (Ctrl+Space, or switched on in the toolbar): keywords, types, and the functions (with their parameters), macros, types, enum constants and variables of the file and of the headers it includes, three levels deep — from the file's folder, the project's include folders and the Oscar64 `include` folder. Not inside comments and strings.
+- **Completion** (Ctrl+Space, or switched on in the toolbar): keywords, types, and the functions (with their parameters), macros, types, enum constants and variables of the file and of the headers it includes, three levels deep — from the file's folder, the project's include folders the Oscar64 `include` folder and the bundled [Ultimate library](#the-ultimate-library). Not inside comments and strings.
 - **Format C source** indents by brace depth (4 spaces), `case` / `default` one level out, the body of `if` / `for` / `while` / `else` without braces one level in; comments and `#` lines stay as they are.
 - **Cycle counts** next to every line that has code, from the debug information of the last build.
 - **Find** (Ctrl+F), **Go to line** (Ctrl+G), **bookmarks** (Ctrl+F2 sets, F2 / Shift+F2 jumps), **Build info** (address, size, symbols), **Save** (Ctrl+S) and **Save as**.
@@ -1395,6 +1409,26 @@ A folder with a `build.sh`, `make.bat` or `makefile` but no Oscar64 `.proj` beco
 
 A C program runs in every Run mode — VICE, D64, built-in C64, C64 Ultimate, Ultimate emulator, Kung Fu Flash 2 — and shows in the memory map. **Debug** starts the source-level debugger, see [Source-level debugging](#source-level-debugging-c-and-ultimatebasic).
 
+### The Ultimate library
+
+[ultimate-uci-oscar64](https://github.com/xahmol/ultimate-uci-oscar64) 1.4.6 by Xander Mol comes with the app, for the Ultimate 64, C64 Ultimate and Ultimate II+. Its headers are on the include path of every C build, after the project's own include folders (a project with its own copy uses that one), and completion knows its functions:
+
+```c
+#include "ultimate_common_lib.h"
+#include "ultimate_turbo_lib.h"
+```
+
+| Header | For |
+|---|---|
+| `ultimate_common_lib.h` | Ultimate Command Interface, detection, palette |
+| `ultimate_dos_lib.h` | Files and folders, REU transfer, drives |
+| `ultimate_network_lib.h`, `ultimate_http_lib.h`, `ultimate_time_lib.h`, `ultimate_softiec_lib.h` | TCP / UDP, HTTP, clock, SoftIEC |
+| `ultimate_turbo_lib.h` | Turbo speed |
+| `ultimate_audio_lib.h`, `ultimate_modplay_lib.h`, `ultimate_hbplay_lib.h` | Ultimate Audio, MOD player, Heartbeat Soundtracker player |
+| `ultimate_upic_lib.h` | Upic pictures (384×256, 16 colours) at 48 and 64 MHz |
+
+The **UPIC picture (Ultimate)** template shows a `.upic` picture saved by the Hi-Res Editor, from the Ultimate's USB drive. The AI assistant finds the library's manuals in its knowledge base. The library is under the GPL-3.0: a program that includes it is too, when you distribute it. Programs that do not include it are not affected.
+
 ## AI Assistant
 
 The AI assistant is a chat window that works inside Visual Assembler. Tell it what to build or ask about your code or the C64: it reads your project and the knowledge base, writes the program into the project's files, builds it, runs it in the built-in C64 and checks the screen — and fixes what it finds. It uses **your own API key**: the requests go from VA straight to the provider (Anthropic, OpenAI or DeepSeek) and are billed to your account there. If the **Claude Code CLI** is installed on your computer, the assistant can use that instead, without an API key. It needs the desktop app.
@@ -1411,6 +1445,19 @@ For an API key open **Settings → AI**. Under *Providers and API keys* paste th
 - **Continue a cut-off answer automatically** — how many times an answer that hit the output limit is continued (default 3).
 - **Image model (OpenAI)** — the model of the `generate_image` tool; it always uses the OpenAI key, and every picture is billed.
 - **Knowledge base folder** — empty = the built-in one.
+- **Your skills** — folders with your own instructions for the assistant. **Add skill folder…** adds a folder, **×** takes it off the list (the files stay). The line below shows the skills VA has found.
+
+A **skill** is a folder with a `SKILL.md` file; you can add such a folder itself, or a folder that has several of them inside. Claude Code skills work as they are:
+
+```
+---
+name: my-raster-style
+description: How I write raster interrupts. Use it for any raster effect.
+---
+Always ack with ASL $D019. Put the IRQ code at $C000 ...
+```
+
+The assistant sees the name and the description of every skill with each request, and reads the `SKILL.md` (and the other text files of the folder, when the skill mentions them) when one fits or when you name it. A skill is only text for the model: VA does not run the scripts in it, and the approvals before a file is changed stay. The text it reads goes to the chosen AI provider, like the rest of the chat.
 
 ### Chatting
 
@@ -2140,6 +2187,35 @@ Pixel-level bitmap editor with both 320×200 hi-res and 160×200 multicolor mode
 | Import image | PNG/JPEG/GIF dropped into the canvas auto-quantizes to the 16-color C64 palette. |
 | Export blocks | Appends a loader to the program: it loads the file `HIRES` from disk to `$2000`, copies screen RAM to `$0400` (and in multicolor color RAM to `$D800`), then switches on the bitmap mode. The picture is not in the blocks: add it to the disk with **Save to D64**. |
 | Export `.bin` | Saves the native multicolor format (10000 bytes: 8000 bitmap + 1000 screen + 1000 color) ready for LOADFILE to $2000. |
+
+**UPIC mode (C64 Ultimate)** — the **UPIC** switch turns the editor into a 320×200 one where every pixel can have any of 16 colours: no cells, no colour clash. The VIC-II has no such mode. The display is switched off, and the CPU writes the border colour once a pixel, at 64 MHz, as the beam passes. It needs a **C64 Ultimate** or an **Ultimate 64 Elite-II** with *U64 Specific Settings → Turbo Control* set to the turbo registers; VICE and the Built-in C64 cannot show it. The Ultimate emulator (ue2emu 0.7.2 or later) can.
+
+| Feature | Description |
+|---|---|
+| Picture colours | The picture can have its own 16 RGB colours: select a swatch and change it with the colour field, load or save a palette (`.vpl`, `.gpl`, `.act`), or go back to the **C64 colours**. Own colours are sent through the Ultimate Command Interface, like `.u64_palette`; without it the picture shows in the machine's colours. **PAPER** is the border. |
+| Image import | **Mode: UPIC** in the import window; **Palette: 16 colours made for the picture** computes the best 16, with every dither and adjustment of the other modes. |
+| Load UPIC / Atari ST picture… | `.upic`, and uncompressed low resolution Atari ST pictures (Degas `.pi1`, NEOchrome `.neo`), pixel for pixel with their own colours. They can also be dropped on the canvas, and open from the project tree. |
+| Save UPIC… | The picture as an Upic 1.3 `.upic` file, the format of Aleksi Eeben's Upic (384×256, with the colours). The 320×200 picture sits where the C64's own window is, the rest is the border colour. Loading keeps that 320×200 part of a full-size `.upic` and says so when something is lost. |
+| UPIC program… | Saves the picture as a 40960-byte `.bin` for the viewer (it loads to `$2000`–`$BFFF`: one page per byte column, the low nibble is the left pixel) and next to it a complete VMA source that shows it, and opens the source. It uses the four macros below and has a main loop for your own code (about 105 raster lines a frame on PAL, 55 on NTSC). A number after `.upic_init` moves the picture sideways, 8 for one pixel. |
+| UPIC for UltimateBasic… | The same as an UltimateBasic program: the picture as `.upic` and a `.ub` source with the commands of UltimateBasic 1.7.0: `upic load "picture.upic"`, `upic on`, `upic show` every frame, `upic off`; `upic()` is 1 when the 64 MHz are there. Zero page, ROMs and interrupts are given back after each command, so `inkey()` works between frames. The main program must stay below `$1000`; the subs and then the arrays go to `$C000`. |
+| Run UPIC on C64 Ultimate | Builds the viewer and sends it to the machine set in the Settings, or to the Ultimate emulator in its run mode. After a reset the firmware keeps 1 MHz for some seconds, so the picture appears a little later. |
+
+In your own program the four **UPIC macros** are the short way (VMA 2.7, also as blocks; they take the saved `.upic` and the `.bin` too):
+
+```
+        .upic_palette           ; the picture's colours
+        .upic_init              ; 64 MHz and the display code; C = 1: not available
+        bcs no_turbo
+main:   .upic_show              ; one frame, then your own code
+        jmp main
+no_turbo:
+        rts
+        .upic_load "picture.upic"
+```
+
+The memory they use and the other details are in the VMA manual, under *UPIC_LOAD / UPIC_PALETTE / UPIC_INIT / UPIC_SHOW*.
+
+Sample: **UPIC picture** (`samples/upic-demo.asm`). In C, the bundled [Ultimate library](#the-ultimate-library) loads and shows the saved `.upic` files, also on 48 MHz machines.
 
 ### Sprite Editor
 

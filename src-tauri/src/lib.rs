@@ -5900,6 +5900,8 @@ pub fn run() {
             ai_kb::ai_kb_index,
             ai_kb::ai_kb_search,
             ai_kb::ai_kb_read,
+            ai_kb::ai_skills_list,
+            ai_kb::ai_skill_read,
             ai_kb::ai_fs_list,
             ai_kb::ai_fs_read,
             ai_kb::ai_fs_search,

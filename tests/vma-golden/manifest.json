@@ -704,6 +704,30 @@
   "error": null
  },
  {
+  "id": "samples-hires",
+  "caseId": "samples-hires",
+  "kind": "text",
+  "file": "samples/hires.asm",
+  "baseDir": "samples",
+  "basicStub": true,
+  "ok": false,
+  "size": 0,
+  "sha256": null,
+  "error": "29: Unknown directive: .for 41: Unknown directive: .for"
+ },
+ {
+  "id": "samples-hires@nostub",
+  "caseId": "samples-hires",
+  "kind": "text",
+  "file": "samples/hires.asm",
+  "baseDir": "samples",
+  "basicStub": false,
+  "ok": false,
+  "size": 0,
+  "sha256": null,
+  "error": "29: Unknown directive: .for 41: Unknown directive: .for"
+ },
+ {
   "id": "samples-if-else-blocks",
   "caseId": "samples-if-else-blocks",
   "kind": "blocks",
@@ -2832,6 +2856,40 @@
    "sym": "c4937218d0dc82129021df5e970b873d6554a1616b57a1450a51bbd4d59e0b33",
    "vs": "98bfc2d5f93a758de5c7e3334d75092cd799e4f28114b0a5120916f09a343680",
    "dbg": "04d4e0f18c7082c8d1e5740235889f94f788250e2e12fdaf109bade5abe0d285"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-upic-demo",
+  "caseId": "samples-upic-demo",
+  "kind": "text",
+  "file": "samples/upic-demo.asm",
+  "baseDir": "samples",
+  "basicStub": true,
+  "ok": true,
+  "size": 47105,
+  "sha256": "b032066ac1114ebbfe2bc9c7bf0ee23237a3eebf23d98618589f8b8019d61561",
+  "debug": {
+   "sym": "ed684c527e92e62d8159077fcb6afa5b9064ca29b1db1e6b7705196ccd7099fa",
+   "vs": "928aadc5a7bc31e74793c06f8b646d3d6cd5cf3d0aefa875e65081f8aa383df1",
+   "dbg": "bde317679bdcc93304cacd25dc1432224a221e1038fd5602c2a0821ce1c0038a"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-upic-demo@nostub",
+  "caseId": "samples-upic-demo",
+  "kind": "text",
+  "file": "samples/upic-demo.asm",
+  "baseDir": "samples",
+  "basicStub": false,
+  "ok": true,
+  "size": 47105,
+  "sha256": "58d1dd98edf40012abb11283382731e93428c8ca9326d454f196d4d1f7f8c84b",
+  "debug": {
+   "sym": "83bbe43c6569a877a9b57901362e4f388d82ae2207913b136943ab390dd76f18",
+   "vs": "1a7cae55fc25ec2b9812af8440bec2dc3960999f6c71b3938a4e9b84c8d82098",
+   "dbg": "4f6cade594b563780a5c95728600ef2be00a2cf5dc5570eedd4dea3685ede6d8"
   },
   "error": null
  },
@@ -5012,6 +5070,142 @@
   "error": null
  },
  {
+  "id": "macro-UPIC_LOAD",
+  "caseId": "macro-UPIC_LOAD",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": true,
+  "ok": true,
+  "size": 47105,
+  "sha256": "d3002d6247a03b53b7f8baa46ad5b0498b9e44edff90c69017b646fd9c1a6ae3",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "74bbd04d5aa8aa95cfa250812305935d1f102dc1577e77027f53329536ce80c9"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_LOAD@nostub",
+  "caseId": "macro-UPIC_LOAD",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": false,
+  "ok": true,
+  "size": 45058,
+  "sha256": "7a29c8091044556699fd5ac5c78211eb490a9fff8d95008de9b0d8c9e8d15cc6",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "74bbd04d5aa8aa95cfa250812305935d1f102dc1577e77027f53329536ce80c9"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_PALETTE",
+  "caseId": "macro-UPIC_PALETTE",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": true,
+  "ok": true,
+  "size": 2122,
+  "sha256": "83ae673ca0fe3ab5c0ad7249d4e70ddee8d09ca26379c55e986e345458817226",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "f1dceca8685cdbafe049e1b25ec8737ed3fd7587e6afad1ad036fbe0ea6ce67c"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_PALETTE@nostub",
+  "caseId": "macro-UPIC_PALETTE",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": false,
+  "ok": true,
+  "size": 75,
+  "sha256": "64181a4b136187f4a57db9aafce0a2fb2f013a22d5ed6b15ba932be292c3b29e",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "f1dceca8685cdbafe049e1b25ec8737ed3fd7587e6afad1ad036fbe0ea6ce67c"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_INIT",
+  "caseId": "macro-UPIC_INIT",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": true,
+  "ok": true,
+  "size": 765,
+  "sha256": "492632b9dc8b2e0bc53d863a2f66f607edc9a2bf198076107c46be1aa252e672",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "1e0b2bb986a2fbd4ed8b4b9d4b02e5154f52d8b8f0b820560bfd598447a2d860"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_INIT@nostub",
+  "caseId": "macro-UPIC_INIT",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": false,
+  "ok": true,
+  "size": 510,
+  "sha256": "b674b56fda889b8631d5f952d6429646ba6d9748b1544bfbfabda75495edf871",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "60850c57880db8f649a09a9132e7aab0f5604578f97cba8df3172d359dd5a51c"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_SHOW",
+  "caseId": "macro-UPIC_SHOW",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": true,
+  "ok": true,
+  "size": 768,
+  "sha256": "b2a8c9d829c50c297276f5200521aa61ae38d57e32a4610d9e3ba53a99560077",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "7523ccc4e408b8f0f4ffaa21a118c89190d027359e3ee69d23a33593a70715fa"
+  },
+  "error": null
+ },
+ {
+  "id": "macro-UPIC_SHOW@nostub",
+  "caseId": "macro-UPIC_SHOW",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": false,
+  "ok": true,
+  "size": 513,
+  "sha256": "f1fd9f5d1230c75a7c7489bb402bf6ba8da011ba914252b238a77d38e97389c9",
+  "debug": {
+   "sym": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "vs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "dbg": "49229b1536204e613051725f425ebbd4cb41d26b49817e9b62ebc78a90bc3c5b"
+  },
+  "error": null
+ },
+ {
   "id": "macro-TURBO_CHECK",
   "caseId": "macro-TURBO_CHECK",
   "kind": "text",
@@ -7082,6 +7276,40 @@
    "sym": "0a68c8670a01fd388a91cff5c5731923414c3d284840a4abdeb77c16d78927db",
    "vs": "b16f844bccdf10736545b35d8312d1b2d3cd787d67146c87e0eeadbeca5484ed",
    "dbg": "ece3485de87412ce80287bf861d881be62f6251dea378584d656afe4fada1cf2"
+  },
+  "error": null
+ },
+ {
+  "id": "var-upic-macros",
+  "caseId": "var-upic-macros",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": true,
+  "ok": true,
+  "size": 47693,
+  "sha256": "bf313d9fa58f67a5bd05121433bd3eaf5ea914b8a1dca0963d8b2f5243a85b4f",
+  "debug": {
+   "sym": "10383c68b408f9cae68a4e190aa71e11da4ed2178d1018b9ad5960330d38848b",
+   "vs": "2cbe6e07146ae8b1f4900caa1004de16ab10a598308f0fd801651e952101855d",
+   "dbg": "a5a29046cdfee892e126cf64671e8d088a62356900205ccf259895fa75dc5b5a"
+  },
+  "error": null
+ },
+ {
+  "id": "var-upic-macros@nostub",
+  "caseId": "var-upic-macros",
+  "kind": "text",
+  "file": null,
+  "baseDir": "tests/vma-golden/files",
+  "basicStub": false,
+  "ok": true,
+  "size": 41550,
+  "sha256": "ee6bc1b871112a836c4fd862ffe00b1e85022f5efc53fcf52577b52578dff858",
+  "debug": {
+   "sym": "10383c68b408f9cae68a4e190aa71e11da4ed2178d1018b9ad5960330d38848b",
+   "vs": "2cbe6e07146ae8b1f4900caa1004de16ab10a598308f0fd801651e952101855d",
+   "dbg": "a5a29046cdfee892e126cf64671e8d088a62356900205ccf259895fa75dc5b5a"
   },
   "error": null
  },

@@ -127,12 +127,18 @@ function languages(stats) {
   // the C64 side of the library: no other machines (c128, cx16, nes, plus4, vic20)
   const headers = inc ? listFiles(inc, (n) => n.endsWith(".h")).filter((f) => !/^(c128|cx16|nes|plus4|vic20|new|opp)\//.test(f)) : [];
   for (const f of headers) writeOut(`languages/oscar64/include/${f}.md`, asMarkdown(`Oscar64 header <${f}>`, "c", fs.readFileSync(path.join(inc, f), "utf8")), stats);
+  const uci = path.join(root, "tools", "ultimate-uci");
+  const uciHeaders = fs.existsSync(uci) ? listFiles(path.join(uci, "include"), (n) => n.endsWith(".h")) : [];
+  for (const f of uciHeaders) writeOut(`languages/oscar64/ultimate-uci/${f}.md`, asMarkdown(`ultimate-uci-oscar64 header "${f}"`, "c", fs.readFileSync(path.join(uci, "include", f), "utf8")), stats);
+  const uciDocs = uciHeaders.length ? listFiles(path.join(uci, "docs"), (n) => n.endsWith(".md")) : [];
+  for (const f of uciDocs) writeOut(`languages/oscar64/ultimate-uci/${f}`, fs.readFileSync(path.join(uci, "docs", f), "utf8"), stats);
   const ctpl = listFiles(path.join(root, "templates"), (n) => /\.c$/i.test(n));
   for (const f of ctpl) writeOut(`languages/oscar64/templates/${f}.md`, asMarkdown(`Oscar64 C template (VA): ${f}`, "c", fs.readFileSync(path.join(root, "templates", f), "utf8")), stats);
   lines.push(
     "### Oscar64 C (.c / .h)",
     "- **Help:** `knowledge/languages/oscar64/Oscar64 C Help.md` (types, options, C64 library, __asm, pragmas, #embed, memory layout)" + (fs.existsSync(upstream) ? "; full upstream manual `knowledge/languages/oscar64/oscar64.md`" : ""),
     `- **Library headers:** \`knowledge/languages/oscar64/include/\` (${headers.length} headers: c64/vic.h, c64/sprites.h, c64/rasterirq.h, c64/joystick.h, c64/memmap.h, gfx/bitmap.h, audio/sidfx.h …) — the exact function signatures`,
+    ...(uciHeaders.length ? ["- **Ultimate library (ultimate-uci-oscar64, bundled, on the include path):** `knowledge/languages/oscar64/ultimate-uci/` — UCI files / network / REU / palette, turbo, Ultimate Audio, MOD player, Upic pictures on the Ultimate 64 and C64 Ultimate: manuals and headers (`#include \"ultimate_common_lib.h\"` …)"] : []),
     "- **Templates:** `knowledge/languages/oscar64/templates/`",
     "- **Use when:** writing C for Oscar64; check a library function's header before calling it",
     "");

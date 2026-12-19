@@ -390,7 +390,7 @@ dependencies = [
 
 [[package]]
 name = "c64-visual-assembler"
-version = "2.9.9"
+version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "emulator_6502",
@@ -4769,8 +4769,8 @@ dependencies = [
 
 [[package]]
 name = "ultimate-basic"
-version = "1.6.9"
-source = "git+https://github.com/zstarczali/UltimateBasic.git?rev=d19117667ad516c11377461cc30a978aaf71f0c8#249872579f9f2ad720de1374932192661ece9ef5"
+version = "1.7.0"
+source = "git+https://github.com/zstarczali/UltimateBasic.git?rev=5b1ceaf7f9c1d4333e88d0a07e821d3af213caa3#5b1ceaf7f9c1d4333e88d0a07e821d3af213caa3"
 dependencies = [
  "winresource",
 ]
@@ -4888,8 +4888,8 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vma"
-version = "2.6.2"
-source = "git+https://github.com/zstarczali/VMA.git?rev=98e8d870accf219b472107d69b6cc4b32a14708e#98e8d870accf219b472107d69b6cc4b32a14708e"
+version = "2.7.0"
+source = "git+https://github.com/zstarczali/VMA.git?rev=a9aa654ae6b95a0b82ac66d2903f2ec80e81bc8d#a9aa654ae6b95a0b82ac66d2903f2ec80e81bc8d"
 dependencies = [
  "embed-resource",
  "regex",

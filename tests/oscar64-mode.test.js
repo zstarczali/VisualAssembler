@@ -314,3 +314,28 @@ test("C project settings write optimize, defines and include folders to the .pro
   assert.equal(written.data.optLevel, undefined);
   assert.equal(written.data.defines, undefined);
 });
+
+test("the highlighted text is moved with the textarea, not scrolled", () => {
+  const body = /function _oscSyncScroll\(\) \{[\s\S]*?\n\}/.exec(oscJs.replace(/\r\n/g, "\n"))[0];
+  const code = { style: {} };
+  const els = { "osc-editor": { scrollTop: 1010, scrollLeft: 30 }, "osc-highlight-code": code, "osc-line-numbers-content": { style: {} } };
+  vm.runInNewContext(`${body}; _oscSyncScroll();`, { _oscEl: (id) => els[id] });
+  // a <pre> without a scrollbar stops 10px short of the textarea's last position
+  assert.equal(code.style.transform, "translate(-30px, -1010px)");
+  assert.equal(code.style.display, "block");
+});
+
+const uci = path.join(__dirname, "..", "tools", "ultimate-uci", "include");
+const noUci = (!fs.existsSync(oscar) && "no bundled oscar64") || (!fs.existsSync(uci) && "no bundled ultimate-uci");
+test("the UPIC template builds with the bundled Ultimate library and its @defines", { skip: noUci }, () => {
+  const src = fs.readFileSync(path.join(__dirname, "..", "templates", "c-ultimate-upic.c"), "utf8");
+  const defines = /^\/\/ @defines (.+)$/m.exec(src)[1].trim().split(/\s+/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "va-uci-"));
+  fs.writeFileSync(path.join(dir, "main.c"), src);
+  for (const level of ["-O0", "-O2"]) { // Debug builds with -O0
+    const prg = path.join(dir, `out${level}.prg`);
+    execFileSync(oscar, [level, "-n", `-o=${prg}`, `-i=${uci}`, ...defines.map((d) => `-d${d}`), path.join(dir, "main.c")], { cwd: dir, stdio: "pipe" });
+    assert.deepEqual([...fs.readFileSync(prg).subarray(0, 2)], [0x01, 0x08]);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});

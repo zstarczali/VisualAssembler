@@ -2,7 +2,8 @@
 // Builds the command line tools bundled with the app into tools/<name>/:
 //   tools/oscar64/bin/oscar64[.exe] + tools/oscar64/include/   (Oscar64 looks for include/ next to bin/)
 //   tools/acme/bin/acme[.exe]
-// Usage: node scripts/build-tools.mjs [--target <rust triple>] [--only oscar64|acme]
+//   tools/ultimate-uci/include/   (C library for the Ultimate, on every Oscar64 build's include path)
+// Usage: node scripts/build-tools.mjs [--target <rust triple>] [--only oscar64|acme|ultimate-uci]
 // Oscar64 on Windows: the official release build; elsewhere built from the same tag (c++).
 // ACME is built from source everywhere; Windows needs the MSVC environment (cl, for arm64 amd64_arm64).
 import { execFileSync } from "node:child_process";
@@ -15,6 +16,9 @@ const OSCAR64_TAG = "v1.32.273";
 const OSCAR64_REPO = "https://github.com/drmortalwombat/oscar64.git";
 const OSCAR64_RELEASE = `https://github.com/drmortalwombat/oscar64/releases/download/${OSCAR64_TAG}`;
 const OSCAR64_RAW = `https://raw.githubusercontent.com/drmortalwombat/oscar64/${OSCAR64_TAG}`;
+const UCI_TAG = "v1.4.6";
+const UCI_COMMIT = "2def4db0d617cdfdec722f526cdc32600c31001a";
+const UCI_REPO = "https://github.com/xahmol/ultimate-uci-oscar64.git";
 const ACME_SVN = "https://svn.code.sf.net/p/acme-crossass/code-0/!svn/bc/517/trunk";
 const ACME_SOURCES = ["acme", "alu", "cliargs", "cpu", "dynabuf", "encoding", "flow", "global", "input", "macro",
   "mnemo", "output", "platform", "pseudoopcodes", "section", "symbol", "tree", "typesystem"];
@@ -112,6 +116,21 @@ async function fetchText(url) {
   return Buffer.from(await res.arrayBuffer());
 }
 
+function buildUltimateUci() {
+  const src = path.join(work, "ultimate-uci");
+  fs.mkdirSync(src);
+  run("git", ["init", "-q"], src);
+  run("git", ["fetch", "-q", "--depth", "1", UCI_REPO, `refs/tags/${UCI_TAG}`], src);
+  run("git", ["checkout", "-q", "FETCH_HEAD"], src);
+  const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: src, encoding: "utf8" }).trim();
+  if (commit !== UCI_COMMIT) throw new Error(`ultimate-uci ${UCI_TAG} is ${commit}, expected ${UCI_COMMIT}`);
+  const dest = path.join(toolsDir, "ultimate-uci");
+  fs.rmSync(dest, { recursive: true, force: true });
+  for (const dir of ["include", "docs"]) copyDir(path.join(src, dir), path.join(dest, dir));
+  for (const file of ["LICENSE", "NOTICE.md", "README.md"]) fs.copyFileSync(path.join(src, file), path.join(dest, file));
+  fs.writeFileSync(path.join(dest, "VERSION"), `${UCI_TAG.replace(/^v/, "")}\n${UCI_REPO} ${UCI_TAG} ${UCI_COMMIT}\n`);
+}
+
 async function buildAcme() {
   const src = path.join(work, "acme");
   fs.mkdirSync(src);
@@ -137,6 +156,7 @@ async function buildAcme() {
 try {
   if (!only || only === "oscar64") await buildOscar64();
   if (!only || only === "acme") await buildAcme();
+  if (!only || only === "ultimate-uci") buildUltimateUci();
   console.log(`tools built into ${toolsDir}`);
 } finally {
   fs.rmSync(work, { recursive: true, force: true });

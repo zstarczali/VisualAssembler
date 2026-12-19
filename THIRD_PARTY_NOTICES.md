@@ -33,6 +33,11 @@ source. A compiler chosen in Settings replaces the bundled one.
   same tag by `scripts/build-tools.mjs`. The `include/` runtime library is copied
   from the same release. Programs built with Oscar64 contain parts of this runtime;
   see the Oscar64 license for the terms that apply to them.
+- **ultimate-uci-oscar64** 1.4.6 by Xander Mol, with Scott Hutter, Francesco Sblendorio,
+  Christian Gleissner and Aleksi Eeben (Upic, Heartbeat Soundtracker player), GPL-3.0:
+  https://github.com/xahmol/ultimate-uci-oscar64, tag `v1.4.6`, unmodified C source in
+  `tools/ultimate-uci/` with its `LICENSE` and `NOTICE.md`. It is compiled only into C
+  programs that include its headers; such a program is under the GPL-3.0 when distributed.
 - **ACME** cross assembler 0.97 by Marco Baye, GPL-2.0-or-later:
   https://sourceforge.net/projects/acme-crossass, SVN `trunk` revision 517, built
   unmodified from source by `scripts/build-tools.mjs`.

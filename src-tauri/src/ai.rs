@@ -107,6 +107,7 @@ pub fn ai_get_settings(app: AppHandle) -> Value {
         "maxOutput": ai["maxOutput"].as_u64().unwrap_or(0),
         "autoContinue": ai["autoContinue"].as_u64().unwrap_or(3),
         "knowledgePath": ai["knowledgePath"].as_str().unwrap_or(""),
+        "skillDirs": if ai["skillDirs"].is_array() { ai["skillDirs"].clone() } else { json!([]) },
         "imageModel": ai["imageModel"].as_str().unwrap_or(""),
         "cliPath": ai["cliPath"].as_str().unwrap_or(""),
         "cliFound": cli.map(|c| c.to_string_lossy().to_string()).unwrap_or_default(),
@@ -159,6 +160,15 @@ pub fn ai_set_settings(app: AppHandle, settings: Value) -> Value {
     if let Some(k) = settings["knowledgePath"].as_str() {
         ai["knowledgePath"] = json!(k.trim());
         crate::ai_kb::forget();
+    }
+    if let Some(dirs) = settings["skillDirs"].as_array() {
+        let mut list: Vec<&str> = Vec::new();
+        for d in dirs.iter().filter_map(Value::as_str).map(str::trim).filter(|d| !d.is_empty()) {
+            if !list.contains(&d) {
+                list.push(d);
+            }
+        }
+        ai["skillDirs"] = json!(list);
     }
     cfg["ai"] = ai;
     write_config(&app, &cfg);

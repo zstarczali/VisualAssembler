@@ -640,3 +640,21 @@ test("the agent can close the built-in C64 when it no longer needs it", async ()
   assert.match(app.run("_aiSystemPrompt()"), /close it with close_c64/);
   assert.ok(app.run("_AI_TOOLS.some((t) => t.name === 'close_c64')"));
 });
+
+test("the user's skills: listed in the system prompt, read with read_skill, for every provider", async () => {
+  const app = load((req, n) => n === 1
+    ? { ok: true, provider: "anthropic", raw: [], content: [{ type: "tool_use", id: "s1", name: "read_skill", input: { name: "raster" } }], stopReason: "tool_use", usage: {} }
+    : { ok: true, provider: "anthropic", raw: [], content: [{ type: "text", text: "done" }], stopReason: "end_turn", usage: {} });
+  assert.ok(!app.run("_aiTools().some((t) => t.name === 'read_skill')"));
+  const read = [];
+  app.ctx.window.electronAPI.aiSkillsList = async () => [{ name: "raster", description: "My raster\nstyle.", dir: "/s/raster" }];
+  app.ctx.window.electronAPI.aiSkillRead = async (...a) => { read.push(a); return { path: "SKILL.md", from: 1, to: 1, total: 1, text: "1\tASL $D019", files: ["notes.md"] }; };
+  app.run('_ai.messages = [{ role: "user", content: [{ type: "text", text: "a raster bar" }] }]');
+  await app.run("_aiRun()");
+  assert.match(app.calls[0].system, /# Skills[\s\S]*- raster: My raster style\./);
+  assert.ok(app.calls[0].tools.some((t) => t.name === "read_skill"));
+  assert.deepEqual(read, [["raster", "", 1, 400]]);
+  const result = JSON.stringify(app.calls[1].messages.at(-1));
+  assert.match(result, /ASL \$D019/);
+  assert.match(result, /notes\.md/);
+});

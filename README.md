@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v2.9.9-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.0-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,20 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v2.9.9**
+**Current version: v3.0.0**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v3.0.0
+
+- **Hi-Res Editor, UPIC mode** — pictures for the C64 Ultimate and the Ultimate 64 Elite-II: 320×200 with any of 16 colours on every pixel, and your own RGB colours. Image import computes the best 16 colours for a picture, with dithering; Atari ST `.pi1` / `.neo` pictures load pixel for pixel; `.upic` files are in the Upic 1.3 format of Aleksi Eeben. **UPIC program…** writes the cycle-exact viewer as a complete VMA source with the VMA macros (PAL and NTSC), **UPIC for UltimateBasic…** the same as an UltimateBasic program, and **Run UPIC on C64 Ultimate** shows the picture on the machine or in the Ultimate emulator. Sample: **UPIC picture**.
+- **UPIC macros in VMA 2.7** — `.upic_load "picture.upic"`, `.upic_palette`, `.upic_init` and `.upic_show` put a UPIC picture into your own program, in the source and in the block editor.
+- **UltimateBasic 1.7.0** — the same pictures in BASIC: `upic load "picture.upic"`, `upic on`, `upic show`, `upic off`. Arrays no longer overwrite code that `org` puts at `$C000`.
+- **Your own skills for the AI assistant** — Settings → AI → **Add skill folder…**: folders with `SKILL.md` files, your own instructions that the assistant reads when a request fits them. They work with every provider.
+- **C library for the Ultimate** — [ultimate-uci-oscar64](https://github.com/xahmol/ultimate-uci-oscar64) 1.4.6 comes with the app and is on the include path of every C program: files, network, REU and palette through the Ultimate Command Interface, turbo, Ultimate Audio, MOD player and Upic pictures, with code completion. New C template: **UPIC picture (Ultimate)**. The library is GPLv3, and so is a program that includes it, when you distribute it.
+- **C editor** — the text no longer slips away from the cursor at the end of a file with long lines.
+- **KickAssembler sources** — when a build in VMA or ACME mode fails on KickAssembler-only syntax, the error list suggests R65 mode; completion and the formatter write lowercase mnemonics in R65 mode.
+- **Tab bar** — the tooltips of the close and new-tab buttons are no longer cut off.
 
 ## What's New in v2.9.9
 

@@ -1,6 +1,7 @@
 C64 Visual Assembler - Installation Guide
-Version 2.9.9
+Version 3.0.0
 
+3.0.0: Hi-Res Editor - UPIC mode for the C64 Ultimate (any of 16 colours on every pixel, your own RGB colours, image import, .upic and Atari ST files, a generated viewer program), UPIC macros in VMA 2.7 and upic commands in UltimateBasic 1.7.0; AI assistant - add your own skill folders; C - the ultimate-uci-oscar64 library for the Ultimate is built in, and the text no longer slips away from the cursor in files with long lines; KickAssembler sources - a failed build suggests R65 mode.
 2.9.9: AI assistant - works with the Claude Code CLI installed on your computer, without an API key; AI settings - the providers open one at a time, so the Settings window is shorter; a narrow AI window keeps every button of its header visible.
 2.9.8: SID Editor - the buttons of the open windows are highlighted, and the virtual keyboard button closes the keyboard too.
 2.9.7: SID Editor - a new look (panels, larger knobs, pill switches, dot-matrix LCDs, a light tracker in the light themes), the song on an LCD with a dial, SID 1 / SID 2 volumes always shown, a truer .sid import.

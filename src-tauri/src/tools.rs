@@ -75,6 +75,12 @@ pub(crate) fn first_version(text: &str) -> Option<String> {
     None
 }
 
+/// C libraries shipped for Oscar64 programs, after the program's own include folders (a project
+/// with its own copy of the library uses that one).
+fn library_includes(app: &AppHandle) -> Vec<PathBuf> {
+    resolve_resource_file(app, "tools/ultimate-uci/include").ok().filter(|p| p.is_dir()).into_iter().collect()
+}
+
 fn tool_info(app: &AppHandle, cfg: &serde_json::Value, tool: &str) -> serde_json::Value {
     let custom = cfg[config_key(tool)].as_str().unwrap_or("").trim().to_string();
     let bundled = bundled_tool(app, tool).map(|p| p.to_string_lossy().to_string()).unwrap_or_default();
@@ -92,7 +98,7 @@ fn tool_info(app: &AppHandle, cfg: &serde_json::Value, tool: &str) -> serde_json
 #[tauri::command]
 pub fn get_tools_info(app: AppHandle) -> serde_json::Value {
     let cfg = read_config(&app);
-    serde_json::json!({ "acme": tool_info(&app, &cfg, "acme"), "oscar64": tool_info(&app, &cfg, "oscar64") })
+    serde_json::json!({ "acme": tool_info(&app, &cfg, "acme"), "oscar64": tool_info(&app, &cfg, "oscar64"), "libIncludes": library_includes(&app) })
 }
 
 #[tauri::command]
@@ -243,8 +249,9 @@ pub async fn build_oscar64_prg(app: AppHandle, payload: Oscar64BuildPayload) -> 
     if payload.debug.unwrap_or(true) {
         command.arg("-g");
     }
-    let include_dirs: Vec<String> =
+    let mut include_dirs: Vec<String> =
         payload.include_dirs.unwrap_or_default().iter().map(|d| d.trim().to_string()).filter(|d| !d.is_empty()).collect();
+    include_dirs.extend(library_includes(&app).iter().map(|p| p.to_string_lossy().to_string()));
     for dir in &include_dirs {
         command.arg(format!("-i={dir}"));
     }
