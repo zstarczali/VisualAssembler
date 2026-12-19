@@ -1058,10 +1058,12 @@ function _oscRenderSymbols() {
 
 function _oscSyncScroll() {
   const ed = _oscEl("osc-editor");
-  const hl = _oscEl("osc-highlight");
+  const code = _oscEl("osc-highlight-code");
   const gutter = _oscEl("osc-line-numbers-content");
   if (!ed) return;
-  if (hl) { hl.scrollTop = ed.scrollTop; hl.scrollLeft = ed.scrollLeft; }
+  // moved, not scrolled: with scrollbars the textarea scrolls further than the <pre> can, and the
+  // text would stop short of the caret at the end of the file
+  if (code) { code.style.display = "block"; code.style.transform = `translate(${-ed.scrollLeft}px, ${-ed.scrollTop}px)`; }
   if (gutter) gutter.style.transform = `translateY(${-ed.scrollTop}px)`;
 }
 
@@ -2121,12 +2123,13 @@ function _oscDeclarations(text) {
   return out;
 }
 
-const _oscAc = { active: -1, items: [], headers: new Map(), sysInclude: null, fileList: null, pending: new Set() };
+const _oscAc = { active: -1, items: [], headers: new Map(), sysInclude: null, libIncludes: [], fileList: null, pending: new Set() };
 
 async function _oscAcSysInclude() {
   if (_oscAc.sysInclude !== null) return _oscAc.sysInclude;
   const info = await _oscToolsInfo();
   const bin = info?.oscar64?.path || "";
+  _oscAc.libIncludes = info?.libIncludes || []; // the bundled C libraries (tools/ultimate-uci)
   _oscAc.sysInclude = bin ? _oscJoin(_oscDir(_oscDir(bin)), "include") : "";
   return _oscAc.sysInclude;
 }
@@ -2151,13 +2154,14 @@ function _oscAcHeader(path) {
 const _oscIncludes = (text) => [...String(text).matchAll(/^[ \t]*#[ \t]*include[ \t]*([<"])([^>"]+)[>"]/gm)].map((m) => ({ sys: m[1] === "<", name: m[2].trim() }));
 
 // The header an include line names: the including file's folder, the project include folders,
-// Oscar64's include folder; the first one already read wins.
+// Oscar64's include folder, the bundled libraries; the first one already read wins.
 function _oscAcResolve(inc, fromDir, sys) {
   const dirs = [];
   if (!inc.sys) dirs.push(fromDir);
   dirs.push(...(_osc.proj.includeDirs || []).map(_oscProjAbs));
   if (_osc.root) dirs.push(_osc.root);
   if (sys) dirs.push(sys);
+  dirs.push(..._oscAc.libIncludes);
   for (const d of dirs.filter(Boolean)) {
     const h = _oscAcHeader(_oscJoin(d, inc.name));
     if (h && !h.missing) return h;
@@ -2194,8 +2198,12 @@ async function _oscAcFileList() {
     return out;
   };
   const sys = await _oscAcSysInclude();
-  const res = sys ? await window.electronAPI?.oscarListDir?.(sys) : null;
-  _oscAc.fileList = { sys: res?.ok ? flat(res.entries, "", []) : [] };
+  const names = [];
+  for (const dir of [sys, ..._oscAc.libIncludes].filter(Boolean)) {
+    const res = await window.electronAPI?.oscarListDir?.(dir);
+    if (res?.ok) flat(res.entries, "", names);
+  }
+  _oscAc.fileList = { sys: names };
   return _oscAc.fileList;
 }
 

@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 2.9.9**
+**Verzió: 3.0.0**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.0 verzió újdonságai](#a-300-verzió-újdonságai)
 - [A 2.9.9 verzió újdonságai](#a-299-verzió-újdonságai)
 - [A 2.9.8 verzió újdonságai](#a-298-verzió-újdonságai)
 - [A 2.9.6 verzió újdonságai](#a-296-verzió-újdonságai)
@@ -180,6 +181,18 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.0 verzió újdonságai
+
+- **Hi-Res szerkesztő, UPIC mód** — képek a C64 Ultimate-re és az Ultimate 64 Elite-II-re: 320×200, minden pixelen a 16 szín bármelyike, saját RGB-színekkel. A képimport a képhez számolja ki a legjobb 16 színt, ditherrel; az Atari ST `.pi1` / `.neo` képek pixelpontosan töltődnek be; a `.upic` fájlok Aleksi Eeben Upic 1.3 formátumában készülnek. A **UPIC program…** a cikluspontos megjelenítőt teljes VMA-forrásként írja ki (PAL és NTSC, REU-rutinokkal), a **UPIC futtatása C64 Ultimate-en** a gépen vagy az Ultimate emulátorban mutatja meg a képet. Minta: **UPIC kép**.
+- **UPIC-makrók a VMA 2.7-ben** — az `.upic_load "kep.upic"`, `.upic_palette`, `.upic_init` és `.upic_show` a saját programodba tesz UPIC-képet, a forrásban és a blokkszerkesztőben is.
+- **Saját skillek az AI asszisztensnek** — Beállítások → AI → **Skill mappa hozzáadása…**: `SKILL.md` fájlokat tartalmazó mappák, saját utasításokkal, amelyeket az asszisztens elolvas, ha a kérés illik rájuk. Minden szolgáltatóval működnek.
+- **C könyvtár az Ultimate-hez** — az [ultimate-uci-oscar64](https://github.com/xahmol/ultimate-uci-oscar64) 1.4.6 az appal érkezik, és minden C program include útvonalán ott van: fájlok, hálózat, REU és paletta az Ultimate Command Interface-en át, turbó, Ultimate Audio, MOD-lejátszó és Upic képek, kódkiegészítéssel. Új C sablon: **UPIC kép (Ultimate)**. A könyvtár GPLv3-as, így terjesztéskor az őt használó program is az.
+- **C szerkesztő** — hosszú sorokat tartalmazó fájl végén a szöveg már nem csúszik el a kurzortól.
+- **KickAssembler források** — ha a fordítás VMA vagy ACME módban csak a KickAssemblerben létező szintaxison akad el, a hibalista az R65 módot ajánlja; R65 módban a kiegészítés és a formázó kisbetűs mnemonikokat ír.
+- **Fülsáv** — a bezárás és az új fül gomb súgószövege már nem vágódik le.
 
 ---
 
@@ -1076,7 +1089,7 @@ Az **Új → Sablonból…**, a **Menu → File → Új projekt…** vagy az Ind
 | Szekció | Beépített sablonok |
 |---|---|
 | **UltimateBasic** | Üres program, Üres játék (ugyanaz az állapotgép UB-ben), Hires bitmap (`line` / `rect` / `circle` `color pen`-nel), Raszter IRQ (egy `sub`, amit a raszter megszakítás minden képkockában meghív), Sprite multiplexer (64 sprite: nyolc sor, soronként nyolc többszínű labda egy forgó hengeren, a raszter megszakítás egy UB `sub`) |
-| **C (Oscar64)** | Hello C64, Raszter csíkok, Sprite és joystick, Szöveges képernyő, Sprite multiplexer (16 virtuális sprite az Oscar64 `vspr_*` könyvtárával), Sprite multiplexer (64 sprite, soronként egy raszter megszakítás) |
+| **C (Oscar64)** | Hello C64, Raszter csíkok, Sprite és joystick, Szöveges képernyő, Sprite multiplexer (16 virtuális sprite az Oscar64 `vspr_*` könyvtárával), Sprite multiplexer (64 sprite, soronként egy raszter megszakítás), UPIC kép (Ultimate) |
 | **Visual Assembler** | Üres program, Hello World (a `.print` makró és egy CHROUT ciklus), Üres játék (cím / játék / vége állapotok, joystick, játékos sprite), Hires bitmap, Multicolor bitmap, Sprite multiplexer (16 sprite, képkockánként Y szerint rendezve, raszter IRQ-lánccal megjelenítve) |
 | **ACME** | Üres ACME projekt, Hello World, Raszter IRQ, Sprite multiplexer (16 sprite) |
 
@@ -1357,7 +1370,7 @@ A Visual Assemblerben C programot is írhatsz, az [Oscar64](https://github.com/d
 ### A C szerkesztő eszközei
 
 - **Kiemelés**: C, előfeldolgozó és `__asm { }` blokkok (bennük a 6502 mnemonikok is); sorszámok, nagyítás (Ctrl + görgő), minimap.
-- **Kódkiegészítés** (Ctrl+Space, vagy bekapcsolva az eszköztáron): kulcsszavak, típusok, és a fájl, valamint az általa beinclude-olt fejlécek függvényei (paraméterekkel), makrói, típusai, enum-konstansai és változói, három szint mélyen — a fájl mappájából, a projekt include mappáiból és az Oscar64 `include` mappájából. Kommentben és sztringben nem.
+- **Kódkiegészítés** (Ctrl+Space, vagy bekapcsolva az eszköztáron): kulcsszavak, típusok, és a fájl, valamint az általa beinclude-olt fejlécek függvényei (paraméterekkel), makrói, típusai, enum-konstansai és változói, három szint mélyen — a fájl mappájából, a projekt include mappáiból az Oscar64 `include` mappájából és a beépített [Ultimate könyvtárból](#az-ultimate-könyvtár). Kommentben és sztringben nem.
 - A **C forrás formázása** kapcsos-zárójel mélység szerint húz be (4 szóköz), a `case` / `default` egy szinttel kijjebb, a kapcsos nélküli `if` / `for` / `while` / `else` törzse egy szinttel beljebb; a kommentek és a `#` sorok változatlanok.
 - **Ciklusszámok** minden kódot adó sor mellett, a legutóbbi fordítás debug-információjából.
 - **Keresés** (Ctrl+F), **Ugrás sorra** (Ctrl+G), **könyvjelzők** (Ctrl+F2 tesz, F2 / Shift+F2 ugrik), **Build info** (cím, méret, szimbólumok), **Mentés** (Ctrl+S) és **Mentés másként**.
@@ -1387,6 +1400,26 @@ A **Build** (Ctrl+B) az Oscar64-gyel fordítja az indítófájlt (vagy a nyitott
 
 A C program minden futtatási módban fut — VICE, D64, beépített C64, C64 Ultimate, Ultimate emulátor, Kung Fu Flash 2 —, és megjelenik a memóriatérképen. A **Debug** a forrásszintű debuggert indítja, lásd: [Forrásszintű hibakeresés](#forrásszintű-hibakeresés-c-és-ultimatebasic).
 
+### Az Ultimate könyvtár
+
+Xander Mol [ultimate-uci-oscar64](https://github.com/xahmol/ultimate-uci-oscar64) 1.4.6 könyvtára az appal érkezik, Ultimate 64-hez, C64 Ultimate-hez és Ultimate II+-hoz. A fejlécei minden C fordítás include útvonalán ott vannak, a projekt saját include mappái után (ha a projektnek saját példánya van, az érvényes), és a kódkiegészítés ismeri a függvényeit:
+
+```c
+#include "ultimate_common_lib.h"
+#include "ultimate_turbo_lib.h"
+```
+
+| Fejléc | Mire való |
+|---|---|
+| `ultimate_common_lib.h` | Ultimate Command Interface, felismerés, paletta |
+| `ultimate_dos_lib.h` | Fájlok és mappák, REU-átvitel, meghajtók |
+| `ultimate_network_lib.h`, `ultimate_http_lib.h`, `ultimate_time_lib.h`, `ultimate_softiec_lib.h` | TCP / UDP, HTTP, óra, SoftIEC |
+| `ultimate_turbo_lib.h` | Turbó sebesség |
+| `ultimate_audio_lib.h`, `ultimate_modplay_lib.h`, `ultimate_hbplay_lib.h` | Ultimate Audio, MOD-lejátszó, Heartbeat Soundtracker lejátszó |
+| `ultimate_upic_lib.h` | Upic képek (384×256, 16 szín) 48 és 64 MHz-en |
+
+A **UPIC kép (Ultimate)** sablon a Hi-Res szerkesztővel mentett `.upic` képet mutatja meg az Ultimate USB-meghajtójáról. Az AI asszisztens a tudásbázisában megtalálja a könyvtár kézikönyveit. A könyvtár GPL-3.0 licencű: az őt használó program terjesztéskor szintén az. Az őt nem használó programokat ez nem érinti.
+
 ## AI asszisztens
 
 Az AI asszisztens egy chat ablak, amely a Visual Assembleren belül dolgozik. Mondd meg, mit készítsen, vagy kérdezz a kódodról vagy a C64-ről: olvassa a projektet és a tudásbázist, a programot a projekt fájljaiba írja, lefordítja, a beépített C64-en futtatja és megnézi a képernyőt — és kijavítja, amit talál. **A saját API-kulcsoddal** dolgozik: a kérések a VA-ból közvetlenül a szolgáltatóhoz (Anthropic, OpenAI vagy DeepSeek) mennek, a költség a te fiókodon jelentkezik. Ha a gépeden telepítve van a **Claude Code CLI**, az asszisztens API-kulcs nélkül azt is használhatja. Az asztali app kell hozzá.
@@ -1403,6 +1436,19 @@ API-kulcshoz nyisd meg a **Beállítások → AI** fület. A *Szolgáltatók és
 - **Elvágott válasz automatikus folytatása** — a kimeneti korlátba ütköző választ hányszor folytassa (alapból 3).
 - **Képmodell (OpenAI)** — a `generate_image` eszköz modellje; mindig az OpenAI kulcsot használja, és minden kép fizetős.
 - **Tudásbázis mappa** — üres = a beépített.
+- **Saját skillek** — mappák a saját utasításaiddal az asszisztensnek. A **Skill mappa hozzáadása…** felvesz egy mappát, a **×** leveszi a listáról (a fájlok megmaradnak). Az alatta lévő sor a megtalált skilleket mutatja.
+
+A **skill** egy mappa `SKILL.md` fájllal; hozzáadhatsz egy ilyen mappát, vagy olyat, amelyben több is van. A Claude Code skilljei változtatás nélkül működnek:
+
+```
+---
+name: raszter-stilusom
+description: Így írok raszter-megszakítást. Minden raszter-effekthez használd.
+---
+A nyugtázás mindig ASL $D019. Az IRQ kódja a $C000-ra kerül ...
+```
+
+Az asszisztens minden kérésnél látja a skillek nevét és leírását, a `SKILL.md`-t (és a mappa többi szöveges fájlját, ha a skill hivatkozik rájuk) pedig akkor olvassa el, ha illik a kéréshez, vagy ha megnevezed. A skill csak szöveg a modellnek: a benne lévő szkripteket a VA nem futtatja, és a fájlok módosítása előtti jóváhagyás is megmarad. Az elolvasott szöveg a választott AI-szolgáltatóhoz kerül, mint a chat többi része.
 
 ### Csevegés
 
@@ -2126,6 +2172,35 @@ Pixel-szintű bitmap szerkesztő 320×200 hi-res és 160×200 multicolor módokk
 | Kép importja | A canvas-ra dobott PNG/JPEG/GIF automatikusan a 16 színes C64 palettára kvantálódik. |
 | Export blokkok | Betöltőt fűz a programhoz: a `HIRES` fájlt lemezről a `$2000`-re tölti, a screen RAM-ot a `$0400`-ra (multicolorban a color RAM-ot a `$D800`-ra) másolja, majd bekapcsolja a bitmap módot. A kép nincs a blokkokban: a **Save to D64** teszi a lemezre. |
 | Export `.bin` | A natív multicolor formátumot menti (10000 byte: 8000 bitmap + 1000 screen + 1000 color), készen a $2000-re való LOADFILE-hoz. |
+
+**UPIC mód (C64 Ultimate)** — az **UPIC** kapcsolóval a szerkesztő 320×200-as, és minden pixel a 16 szín bármelyike lehet: nincs cella, nincs színütközés. Ilyen módja a VIC-II-nek nincs. A kijelző ki van kapcsolva, és a CPU 64 MHz-en, a sugárral együtt haladva pixelenként írja a keretszínt. **C64 Ultimate** vagy **Ultimate 64 Elite-II** kell hozzá, a *U64 Specific Settings → Turbo Control* a turbóregiszterekre állítva; a VICE és a beépített C64 nem tudja megjeleníteni. Az Ultimate emulátor (ue2emu 0.7.2 vagy újabb) igen.
+
+| Funkció | Leírás |
+|---|---|
+| A kép színei | A képnek saját 16 RGB-színe lehet: válassz egy színmintát, és írd át a színmezővel, tölts be vagy ments palettát (`.vpl`, `.gpl`, `.act`), vagy térj vissza a **C64 színek** gombbal. A saját színek az Ultimate Command Interface-en mennek ki, mint az `.u64_palette`-nél; nélküle a kép a gép színeivel látszik. A **PAPER** a keret. |
+| Képimport | Az importablakban **Mode: UPIC**; a **Paletta: A képhez számolt 16 szín** a legjobb 16 színt keresi meg, a többi mód minden ditherével és korrekciójával. |
+| UPIC / Atari ST kép betöltése… | `.upic`, valamint tömörítetlen, alacsony felbontású Atari ST képek (Degas `.pi1`, NEOchrome `.neo`), pixelre pontosan, a saját színeikkel. A vászonra is dobhatók, és a projektfából is megnyílnak. |
+| UPIC mentése… | A kép Upic 1.3-as `.upic` fájlként, Aleksi Eeben Upic programjának formátumában (384×256, a színekkel). A 320×200-as kép a C64 saját ablakának helyén van, a többi a keretszín. Teljes méretű `.upic` betöltésekor ez a 320×200-as rész marad meg, és a szerkesztő jelzi, ha valami elveszett. |
+| UPIC program… | Elmenti a képet a megjelenítőnek 40960 bájtos `.bin`-ként (a `$2000`–`$BFFF` területre töltődik: bájtoszloponként egy lap, az alsó nibble a bal pixel) és mellé egy teljes VMA-forrást, amely megjeleníti, majd megnyitja a forrást: sebességteszt, paletta, PAL / NTSC, cikluspontos sorrutin és főciklus a saját kódodnak (képenként kb. 105 rasztersor PAL-on, 55 NTSC-n). Az `UPIC_SHIFT` oldalra tolja a képet, 8 = egy pixel. |
+| Több kép a REU-ból | A forrás `upic_reu_load` rutinja az A-adik képet (40960 bájt egyenként) kb. két képkocka alatt hozza be a REU-ból; az `upic_reu_save` eltárol egyet. A képek az első színeit használják. |
+| UPIC futtatása C64 Ultimate-en | Lefordítja a megjelenítőt, és a Beállításokban megadott gépre küldi, vagy az Ultimate emulátorra, ha az a futtatási mód. Reset után a firmware néhány másodpercig 1 MHz-en tartja a gépet, ezért a kép kicsit később jelenik meg. |
+
+A saját programodban a négy **UPIC-makró** a rövid út (VMA 2.7, blokként is; a mentett `.upic`-ot és a `.bin`-t is elfogadják):
+
+```
+        .upic_palette           ; a kép színei
+        .upic_init              ; 64 MHz és a megjelenítő; C = 1: nem elérhető
+        bcs no_turbo
+main:   .upic_show              ; egy képkocka, utána a saját kódod
+        jmp main
+no_turbo:
+        rts
+        .upic_load "kep.upic"
+```
+
+A használt memória és a többi részlet a VMA kézikönyvében van, az *UPIC_LOAD / UPIC_PALETTE / UPIC_INIT / UPIC_SHOW* szakaszban.
+
+Minta: **UPIC kép** (`samples/upic-demo.asm`). C-ben a beépített [Ultimate könyvtár](#az-ultimate-könyvtár) tölti be és jeleníti meg a mentett `.upic` fájlokat, 48 MHz-es gépeken is.
 
 ### Sprite Editor
 

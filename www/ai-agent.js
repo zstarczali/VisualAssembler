@@ -467,6 +467,34 @@ const _AI_TOOLS = [
     },
   },
 ];
+// Only when the user's skill folders (Settings → AI) have a skill.
+const _AI_SKILL_TOOL = {
+  name: "read_skill",
+  description: "Read one of the user's skills listed under # Skills: without path its SKILL.md (the instructions) and the list of its other files, with path one of those files. With line numbers; page with from / lines.",
+  input_schema: {
+    type: "object",
+    properties: { name: { type: "string", description: "The skill's name from the list." }, path: { type: "string", description: "A file of the skill; default SKILL.md." }, from: { type: "integer" }, lines: { type: "integer", description: "Max 1000, default 400." } },
+    required: ["name"],
+    additionalProperties: false,
+  },
+};
+
+async function _aiLoadSkills() {
+  try { _ai.skills = (await _aiApi()?.aiSkillsList?.()) || []; } catch (_) { _ai.skills = []; }
+  return _ai.skills;
+}
+
+function _aiTools() { return _ai.skills?.length ? [..._AI_TOOLS, _AI_SKILL_TOOL] : _AI_TOOLS; }
+
+function _aiSkillsPrompt() {
+  if (!_ai.skills?.length) return "";
+  return `
+
+# Skills
+The user added these skills: their own instructions for certain kinds of work. When a request fits one, or the user names it, read it with read_skill before you start, and follow it. VA's approvals stay as they are.
+${_ai.skills.map((k) => `- ${k.name}${k.description ? `: ${k.description.replace(/\s+/g, " ")}` : ""}`).join("\n")}`;
+}
+
 const _AI_WRITE_TOOLS = new Set(["edit_file", "write_file", "make_sprites", "make_charset", "make_bitmap", "make_music", "make_screen", "make_level", "delete_file", "new_project", "generate_image"]);
 
 function _aiClip(s) {
@@ -528,6 +556,11 @@ async function _aiRunTool(name, input) {
     case "kb_read": {
       const v = await api.aiKbRead(String(input.path || ""), input.from || 1, input.lines || 200);
       return _aiClip(`${v.path} — lines ${v.from}-${v.to} of ${v.total}\n\n${v.text}`);
+    }
+    case "read_skill": {
+      const v = await api.aiSkillRead(String(input.name || ""), String(input.path || ""), input.from || 1, input.lines || 400);
+      const files = v.files?.length ? `\n\nOther files of the skill (read_skill with path):\n${v.files.join("\n")}` : "";
+      return _aiClip(`${input.name}/${v.path} — lines ${v.from}-${v.to} of ${v.total}\n\n${v.text}${files}`);
     }
     case "kb_index":
       return _aiClip(await api.aiKbIndex());
@@ -594,6 +627,7 @@ function _aiToolLabel(name, input) {
   switch (name) {
     case "read_file": return `${name} ${i.path || ""}${i.from ? ` @${i.from}` : ""}`;
     case "kb_read": return `${name} ${i.path || ""}${i.from ? ` @${i.from}` : ""}`;
+    case "read_skill": return `${name} ${i.name || ""}${i.path ? `/${i.path}` : ""}`;
     case "search_files": case "kb_search": return `${name} “${i.query || ""}”`;
     case "edit_file": case "write_file": case "make_sprites": case "make_charset": case "make_bitmap": case "make_music": case "generate_image": case "make_screen": case "make_level": case "delete_file": case "lint": case "read_asset": return `${name} ${i.path || ""}`;
     case "new_project": return `${name} ${i.name || ""}`;
@@ -2117,6 +2151,7 @@ function _aiRenderSettings() {
   if (kbPath) kbPath.value = s.knowledgePath || "";
   _aiFillImageModels();
   _aiRenderKbStatus();
+  _aiRenderSkills();
   // the CLI's list would start a process: only when it is the one in use
   for (const p of _AI_PROVIDERS) if (s.hasKey?.[p] && !_ai.models[p] && (p !== _AI_CLI || p === _aiProvider())) _aiFetchModels(p);
   if (s.hasKey?.openai && !_ai.imageModels) _aiFetchImageModels();
@@ -2188,6 +2223,28 @@ async function _aiRenderKbStatus() {
   el.classList.toggle("ai-kb-status--missing", !_ai.kb?.available);
 }
 
+async function _aiRenderSkills() {
+  const list = _aiEl("ai-skill-dirs"), el = _aiEl("ai-skills-status");
+  if (!list || !el) return;
+  const dirs = _ai.settings?.skillDirs || [];
+  list.innerHTML = dirs.map((d, i) => `<li><span class="ai-skill-dir">${_aiEsc(d)}</span><button type="button" class="ai-link" data-skill-del="${i}" aria-label="${_aiEsc(t("aiSkillRemove"))}">×</button></li>`).join("");
+  await _aiLoadSkills();
+  el.textContent = !dirs.length ? t("aiSkillsNote") : _ai.skills.length ? tf("aiSkillsFound", { count: _ai.skills.length, names: _ai.skills.map((k) => k.name).join(", ") }) : t("aiSkillsNone");
+  el.classList.toggle("ai-kb-status--missing", dirs.length > 0 && !_ai.skills.length);
+}
+
+// Saved at once: the folder list is not a field of the form.
+async function _aiSetSkillDirs(dirs) {
+  _ai.settings = await _aiApi().aiSetSettings({ skillDirs: dirs });
+  await _aiRenderSkills();
+}
+
+async function _aiAddSkillDir() {
+  const dirs = _ai.settings?.skillDirs || [];
+  const res = await window.electronAPI?.oscarChooseFolder?.(dirs[dirs.length - 1] || "");
+  if (res?.path) await _aiSetSkillDirs([...dirs, res.path]);
+}
+
 async function _aiSaveSettings(extra = {}) {
   const api = _aiApi();
   if (!api) return;
@@ -2205,6 +2262,7 @@ async function _aiSaveSettings(extra = {}) {
     maxOutput: Math.max(0, Number(_aiEl("ai-max-output")?.value) || 0),
     autoContinue: Math.max(0, Math.min(10, Number(_aiEl("ai-auto-continue")?.value ?? 3) | 0)),
     knowledgePath: _aiEl("ai-kb-path")?.value || "",
+    skillDirs: _ai.settings?.skillDirs || [],
     imageModel: _aiEl("ai-image-model")?.value || "",
     cliPath: document.querySelector("#ai-settings-providers .ai-cli-path")?.value || "",
     ...extra,
@@ -2624,6 +2682,7 @@ async function _aiRun() {
   _ai.run = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, steps: 0 };
   let continued = 0;
   try {
+    await _aiLoadSkills();
     for (let step = 1; step <= maxSteps; step++) {
       _ai.turnId = crypto.randomUUID();
       if (_ai.progress) Object.assign(_ai.progress, { step, max: maxSteps, chars: 0 });
@@ -2633,9 +2692,9 @@ async function _aiRun() {
         id: _ai.turnId,
         provider: _aiProvider(),
         model: _aiModel(),
-        system: _aiSystemPrompt(),
+        system: _aiSystemPrompt() + _aiSkillsPrompt(),
         messages: _aiRequestMessages(),
-        tools: _AI_TOOLS,
+        tools: _aiTools(),
       });
       if (!res?.ok) {
         _aiLiveEnd(null);
@@ -2903,6 +2962,8 @@ function _aiApplyTranslations() {
   set("ai-image-model-label", "aiImageModel");
   set("ai-image-note", "aiImageNote");
   set("ai-kb-label", "aiKbPath");
+  set("ai-skills-label", "aiSkills");
+  set("ai-skill-add", "aiSkillAdd");
   set("ai-settings-note", "aiSettingsNote");
   set("ai-viewer-close", "aiClose", "aria-label");
   const eff = _aiEl("ai-effort");
@@ -2983,6 +3044,11 @@ function setupAiAgent() {
   });
   for (const id of ["ai-effort", "ai-max-steps", "ai-max-output", "ai-auto-continue", "ai-kb-path", "ai-image-model"]) _aiEl(id)?.addEventListener("change", () => _aiSaveSettings());
 
+  _aiEl("ai-skill-add")?.addEventListener("click", _aiAddSkillDir);
+  _aiEl("ai-skill-dirs")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-skill-del]");
+    if (b) _aiSetSkillDirs((_ai.settings?.skillDirs || []).filter((_, i) => i !== +b.dataset.skillDel));
+  });
   _aiEl("ai-settings-providers")?.addEventListener("click", async (e) => {
     const fs = e.target.closest(".ai-prov");
     if (!fs) return;

@@ -9918,6 +9918,9 @@ body.lv-dragging, body.lv-dragging * { cursor: grabbing !important; }
 .hg-mix-cols { display: flex; gap: 3px; }
 .hg-mix-col { min-height: 0; padding: 0; border: 2px solid var(--panel-border); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
 .hg-mix-select { width: auto; flex: 0 0 auto; height: 28px; min-height: 0; padding: 3px 26px 3px 8px; font-size: 0.76rem; background-position: calc(100% - 8px) 50%; }
+.hg-toolbar[hidden] { display: none; }
+.hg-upic-color { width: 34px; height: 24px; min-height: 0; padding: 1px; border-radius: 2px; cursor: pointer; }
+.hg-upic-btn { height: 26px; min-height: 0; padding: 2px 10px; font-size: 0.74rem; }
 .hg-mix-hint { font-size: 0.72rem; color: var(--secondary); font-style: italic; }
 
 /* Canvas area */
@@ -13760,7 +13763,7 @@ dialog.dlg-active[open]:not(:modal) > :first-child > :first-child,
 .w64-led::after { content: ""; position: absolute; inset: 0; background: #22c55e; opacity: var(--w64-led, 0); }
 .w64-drive--error { color: #ef4444; font-weight: 700; }
 .w64-drive--error .w64-led::after { background: #ef4444; }
-.w64-hdr .ed-file-menu button:disabled { opacity: 0.45; cursor: default; }
+.ed-file-menu button:disabled { opacity: 0.45; cursor: default; }
 .w64-dialog--full .w64-statusbar { display: none; }
 .w64-toolbar .cg-tool:disabled { opacity: 0.35; cursor: default; background: transparent; }
 .w64-joy { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.74rem; color: var(--secondary); }
@@ -14353,6 +14356,10 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .ai-key-status--ok { color: #3a9a4a; }
 .ai-key-status--bad { color: #d04848; }
 .ai-dialog .ai-link, #hw-settings-ai .ai-link { background: none; border: none; color: var(--primary); padding: 0 2px; cursor: pointer; text-decoration: underline; box-shadow: none; }
+.ai-skill-dirs { margin: 0; padding: 0; list-style: none; }
+.ai-skill-dirs li { display: flex; align-items: center; gap: 8px; font-size: .78rem; }
+.ai-skill-dir { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ai-skill-dirs .ai-link { min-height: 0; }
 .ai-kb-status { margin: 0; font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
 .ai-kb-status--missing { color: #e05555; }
 

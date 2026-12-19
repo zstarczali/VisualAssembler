@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=2.9.9">
-  <link rel="stylesheet" href="sid-editor.css?v=2.9.9">
+  <link rel="stylesheet" href="style.css?v=3.0.0">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.0">
 </head>
 
 <body>
@@ -126,6 +126,7 @@
                     <option value="sprite-colors-demo">Sprite színek frame-enként</option>
                     <option value="ultimate-softsprite-demo">Ultimate szoftveres sprite-ok (100 golyó)</option>
                     <option value="ultimate-raster-sprites-demo">Ultimate raszteres sprite-színek</option>
+                    <option value="upic-demo">UPIC kép (16 szín pixelenként)</option>
                   </select>
                 </label>
                 <button id="load-sample" class="secondary" type="button">Példák…</button>
@@ -1969,6 +1970,7 @@ PRINTABLE CHARACTERS
           <p class="about-sid-credit" id="about-vice-credit"><span id="about-vice-credit-label">Built-in C64: VICE 3.10 x64sc (WebAssembly). Website:</span> <a href="https://vice-emu.sourceforge.io/" target="_blank" rel="noopener noreferrer">https://vice-emu.sourceforge.io/</a><br><span id="about-vice-credit-license">License:</span> <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GNU General Public License v2 or later</a></p>
           <p class="about-sid-credit" id="about-ue2-credit"><span id="about-ue2-credit-label">Ultimate emulator: UE2-C64U-Emulator by Jondalar. GitHub repository:</span> <a href="https://github.com/Jondalar/UE2-C64U-Emulator" target="_blank" rel="noopener noreferrer">https://github.com/Jondalar/UE2-C64U-Emulator</a><br><span id="about-ue2-credit-license">License:</span> <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a></p>
           <p class="about-sid-credit" id="about-oscar64-credit"><span id="about-oscar64-credit-label">C compiler: Oscar64 by Martin Lemke (bundled, v1.32.273). GitHub repository:</span> <a href="https://github.com/drmortalwombat/oscar64" target="_blank" rel="noopener noreferrer">https://github.com/drmortalwombat/oscar64</a><br><span id="about-oscar64-credit-license">License:</span> <a href="https://github.com/drmortalwombat/oscar64/blob/v1.32.273/LICENSE" target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a></p>
+          <p class="about-sid-credit" id="about-uci-credit"><span id="about-uci-credit-label">C library for the Ultimate: ultimate-uci-oscar64 by Xander Mol (bundled, 1.4.6). GitHub repository:</span> <a href="https://github.com/xahmol/ultimate-uci-oscar64" target="_blank" rel="noopener noreferrer">https://github.com/xahmol/ultimate-uci-oscar64</a><br><span id="about-uci-credit-license">License:</span> <a href="https://github.com/xahmol/ultimate-uci-oscar64/blob/v1.4.6/LICENSE" target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a></p>
           <p class="about-sid-credit" id="about-acme-credit"><span id="about-acme-credit-label">Assembler: ACME by Marco Baye (bundled, 0.97). Website:</span> <a href="https://sourceforge.net/projects/acme-crossass/" target="_blank" rel="noopener noreferrer">https://sourceforge.net/projects/acme-crossass/</a><br><span id="about-acme-credit-license">License:</span> <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener noreferrer">GNU General Public License v2 or later</a></p>
         </div>
       </div>
@@ -1979,7 +1981,31 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v2.9.9</p>
+      <p class="whats-new-version">v3.0.0</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>Hi-Res Editor, UPIC mode:</strong> pictures for the C64 Ultimate and the Ultimate 64 Elite-II: 320×200 with any of 16 colours on every pixel, and your own RGB colours. Image import computes the best 16 colours for a picture, with dithering; Atari ST <code>.pi1</code> / <code>.neo</code> pictures load pixel for pixel; <code>.upic</code> files are in the Upic 1.3 format of Aleksi Eeben. <strong>UPIC program…</strong> writes the cycle-exact viewer as a complete VMA source (PAL and NTSC, with REU routines), and <strong>Run UPIC on C64 Ultimate</strong> shows the picture on the machine or in the Ultimate emulator. Sample: <strong>UPIC picture</strong>.
+        </li>
+        <li>
+          <strong>UPIC macros in VMA 2.7:</strong> <code>.upic_load "picture.upic"</code>, <code>.upic_palette</code>, <code>.upic_init</code> and <code>.upic_show</code> put a UPIC picture into your own program, in the source and in the block editor.
+        </li>
+        <li>
+          <strong>Your own skills for the AI assistant:</strong> Settings → AI → <strong>Add skill folder…</strong>: folders with <code>SKILL.md</code> files, your own instructions that the assistant reads when a request fits them. They work with every provider.
+        </li>
+        <li>
+          <strong>C library for the Ultimate:</strong> ultimate-uci-oscar64 1.4.6 comes with the app and is on the include path of every C program: files, network, REU and palette through the Ultimate Command Interface, turbo, Ultimate Audio, MOD player and Upic pictures, with code completion. New C template: <strong>UPIC picture (Ultimate)</strong>. The library is GPLv3, and so is a program that includes it, when you distribute it.
+        </li>
+        <li>
+          <strong>C editor:</strong> the text no longer slips away from the cursor at the end of a file with long lines.
+        </li>
+        <li>
+          <strong>KickAssembler sources:</strong> when a build in VMA or ACME mode fails on KickAssembler-only syntax, the error list suggests R65 mode; completion and the formatter write lowercase mnemonics in R65 mode.
+        </li>
+        <li>
+          <strong>Tab bar:</strong> the tooltips of the close and new-tab buttons are no longer cut off.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v2.9.9</p>
       <ul class="whats-new-list">
         <li>
           <strong>AI assistant with the Claude Code CLI:</strong> if Claude Code is installed on your computer, the assistant can use it without an API key, with the CLI's own sign-in: VA finds the <code>claude</code> program by itself, choose <em>Claude Code CLI</em> in the chat window's header. It works with VA's tools like the other providers.
@@ -2891,6 +2917,12 @@ PRINTABLE CHARACTERS
             <button id="hg-import-png" type="button">Image import…</button>
             <button id="hg-import" type="button">Import image / .bin…</button>
             <button id="hg-import-koala" type="button">Import Koala (.koa)…</button>
+            <button id="hg-upic-load" type="button">Load UPIC / Atari ST picture…</button>
+            <div class="ed-file-sep"></div>
+            <button id="hg-upic-save" type="button">Save UPIC (.upic)…</button>
+            <button id="hg-upic-program" type="button">UPIC program (.bin + .asm)…</button>
+            <button id="hg-upic-ub" type="button">UPIC for UltimateBasic (.bin + .ub)…</button>
+            <button id="hg-upic-run" type="button">Run UPIC on C64 Ultimate</button>
             <div class="ed-file-sep"></div>
             <button id="hg-export" type="button">Export (.bin)…</button>
             <button id="hg-export-koala" type="button">Export Koala (.koa)…</button>
@@ -2974,11 +3006,14 @@ PRINTABLE CHARACTERS
           </button>
         </div>
         <label class="hg-check" aria-label="Multi-Color mode (160×200)"><input type="checkbox" id="hg-multicolor"> <span id="hg-multicolor-label">Multi-Color</span></label>
+        <label class="hg-check" id="hg-upic-wrap" aria-label="UPIC: any of 16 colours on every pixel (C64 Ultimate, 64 MHz)"><input type="checkbox" id="hg-upic"> <span>UPIC</span></label>
         <label class="hg-check" aria-label="Show the character-cell grid (plus the pixel grid from 4× zoom)"><input type="checkbox" id="hg-grid"> <span id="hg-grid-label">Grid</span></label>
         <label class="hg-check"><input type="checkbox" id="hg-raster"> <span id="hg-raster-label">Raster</span></label>
+        <input type="file" id="hg-upic-file" accept=".upic,.pi1,.neo" hidden>
+        <input type="file" id="hg-upic-pal-file" accept=".vpl,.gpl,.act,.txt,.hex" hidden>
         <input type="file" id="hg-koala-file" accept=".koa,.kla,.prg,application/octet-stream" hidden>
         <input type="file" id="hg-image-file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif,.png,.jpg,.jpeg,.webp,.bmp,.gif" hidden>
-        <input type="file" id="hg-import-file" accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp,.bin,.koa,.kla,application/octet-stream" hidden>
+        <input type="file" id="hg-import-file" accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp,.bin,.koa,.kla,.upic,.pi1,.neo,application/octet-stream" hidden>
       </div>
       <div class="hg-toolbar hg-toolbar--2">
         <span class="hg-color-lbl" id="hg-color-lbl">COLOR:</span>
@@ -2999,6 +3034,14 @@ PRINTABLE CHARACTERS
         </div>
         <select id="hg-mix-pattern" class="hg-mix-select" aria-label="Pattern"></select>
         <span id="hg-mix-hint" class="hg-mix-hint">Multicolor only</span>
+      </div>
+      <div class="hg-toolbar hg-toolbar--mix" id="hg-upic-bar" hidden>
+        <span class="hg-color-lbl" id="hg-upic-lbl">PICTURE COLOURS:</span>
+        <input type="color" id="hg-upic-color" class="hg-upic-color" aria-label="RGB value of the selected colour">
+        <button id="hg-upic-pal-load" class="hg-upic-btn" type="button">Load palette…</button>
+        <button id="hg-upic-pal-save" class="hg-upic-btn" type="button">Save .vpl…</button>
+        <button id="hg-upic-pal-reset" class="hg-upic-btn" type="button">C64 colours</button>
+        <span id="hg-upic-hint" class="hg-mix-hint">C64 Ultimate, 64 MHz</span>
       </div>
       <div class="hg-canvas-wrap" id="hg-canvas-wrap">
         <div id="hg-canvas-sizer" class="hg-canvas-sizer"><canvas id="hg-canvas" class="hg-canvas"></canvas></div>
@@ -4848,6 +4891,10 @@ PRINTABLE CHARACTERS
             <label class="ai-field"><span id="ai-kb-label">Knowledge base folder</span>
               <input id="ai-kb-path" type="text" spellcheck="false" placeholder="(built-in)"></label>
             <p id="ai-kb-status" class="ai-kb-status"></p>
+            <h3 class="hw-settings-section-label" id="ai-skills-label">Your skills</h3>
+            <ul id="ai-skill-dirs" class="ai-skill-dirs"></ul>
+            <div class="ai-key-row"><button id="ai-skill-add" type="button" class="secondary">Add skill folder…</button></div>
+            <p id="ai-skills-status" class="ai-kb-status"></p>
           </section>
         </div>
       </div>
@@ -4941,12 +4988,13 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=2.9.9"></script>
-  <script src="i18n.js?v=2.9.9"></script>
-  <script src="tutorial-data.js?v=2.9.9"></script>
-  <script src="app.js?v=2.9.9"></script>
-  <script src="oscar64.js?v=2.9.9"></script>
-  <script src="ai-agent.js?v=2.9.9"></script>
+  <script src="tauri-bridge.js?v=3.0.0"></script>
+  <script src="i18n.js?v=3.0.0"></script>
+  <script src="tutorial-data.js?v=3.0.0"></script>
+  <script src="app.js?v=3.0.0"></script>
+  <script src="upic.js?v=3.0.0"></script>
+  <script src="oscar64.js?v=3.0.0"></script>
+  <script src="ai-agent.js?v=3.0.0"></script>
 
 </body>
 

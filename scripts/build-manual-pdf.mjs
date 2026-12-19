@@ -4,7 +4,7 @@
 //   Visual Assembler Manual.hu.md -> docs/Visual Assembler Manual.hu.pdf
 // The Markdown is turned into HTML here (no dependencies; the subset the manuals use, with line breaks
 // kept as in the VS Code Markdown PDF extension's "breaks" mode) and styled by manual.css.
-// Usage: node scripts/build-manual-pdf.mjs [en|hu ...]   Browser: MANUAL_PDF_BROWSER=<path> overrides the search.
+// Usage: node scripts/build-manual-pdf.mjs [en|hu|vma-en|vma-hu ...]   Browser: MANUAL_PDF_BROWSER=<path> overrides the search.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,6 +15,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANUALS = {
   en: ["Visual Assembler Manual.md", "docs/Visual Assembler Manual.pdf"],
   hu: ["Visual Assembler Manual.hu.md", "docs/Visual Assembler Manual.hu.pdf"],
+  // only when named: the VMA manual in its own repository next to this one
+  "vma-en": ["../VMA/docs/VMA-Manual.md", "../VMA/docs/VMA-Manual.pdf"],
+  "vma-hu": ["../VMA/docs/VMA-Manual.hu.md", "../VMA/docs/VMA-Manual.hu.pdf"],
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -185,7 +188,7 @@ function build(lang, browser) {
   if (broken.length) console.warn(`${src}: links to missing headings: ${broken.map((b) => "#" + b).join(", ")}`);
   const css = fs.readFileSync(path.join(ROOT, "manual.css"), "utf8");
   const html = `<!DOCTYPE html>
-<html lang="${lang}"><head><meta charset="utf-8"><title>${esc(src)}</title>
+<html lang="${lang.replace("vma-", "")}"><head><meta charset="utf-8"><title>${esc(path.basename(src))}</title>
 <style>
 @page { size: A4; margin: 15mm 12mm 15mm 12mm; }
 body { padding: 0 12px; }
@@ -212,9 +215,9 @@ ${body}
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const langs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(MANUALS);
+  const langs = process.argv.slice(2).length ? process.argv.slice(2) : ["en", "hu"];
   const bad = langs.filter((l) => !MANUALS[l]);
-  if (bad.length) { console.error(`unknown manual: ${bad.join(", ")} (en, hu)`); process.exit(2); }
+  if (bad.length) { console.error(`unknown manual: ${bad.join(", ")} (${Object.keys(MANUALS).join(", ")})`); process.exit(2); }
   const browser = findBrowser();
   if (!browser) { console.error("No Chromium browser found (Edge, Chrome, Chromium or Brave); set MANUAL_PDF_BROWSER."); process.exit(1); }
   for (const lang of langs) build(lang, browser);

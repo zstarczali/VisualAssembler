@@ -244,10 +244,12 @@ const MACRO_CONTEXT = {
   ASSERT: ["start:\n    nop\nend:", ""],
   IRQ_SETUP: ["", "my_irq:\n    jmp $EA31"],
   SID_PLAYER: ['.sid "Mad_Ikari.sid"', ""],
+  UPIC_INIT: ["* = $0900", ""], UPIC_SHOW: ["* = $0900\n    .upic_init", ""],
   LEVEL_ROW: ['.level "level.bin"\n.const dst_ptr = $FB\n.const view_col = $FD', ""]
 };
 // Palette lines that name a file the corpus does not have.
 const MACRO_LINE = {
+  UPIC_LOAD: '.upic_load "../../../samples/upic-demo.bin"',
   U64_PALETTE: '.u64_palette "u64-palette-sunset.vpl"',
   INCBIN: '.incbin "demo-colors.bin"', SID: '.sid "Mad_Ikari.sid"', INCLUDE: '.include "include-library-old.json"'
 };
@@ -275,6 +277,7 @@ const VARIANTS = {
   "joystick-sprite": "* = $1000\n    .joystick 2, 0\n    .joystick 1, 3\n    rts\n",
   "koala-6000": '* = $1000\n    .koala "picture.koa", $6000\n    rts\n',
   "u64-palette": '.const BLUE = 6\n* = $1000\n    .u64_palette "u64-palette-sunset.vpl"\n    .u64_palette_color BLUE, $3050C0\n    .u64_palette_reset\n    rts\n',
+  "upic-macros": '.const SHIFT = 8\n* = $C000\n    .upic_palette\n    .upic_init SHIFT\n    bcs out\nl:\n    .upic_show\n    jmp l\nout:\n    rts\n    .upic_load "../../../samples/upic-demo.bin"\n',
   "level-2000": '* = $1000\n    .level "level.bin", $2000\n    rts\n',
   "level-row-color": '.const dst_ptr = $FB\n.const view_col = $FD\n* = $1000\n    .level "level.bin", $2000\n    .level_row dst_ptr, view_col, color\n    rts\n',
   "fill-expr": "* = $1000\n    .fill 8, i*2\n    .fill 4, round(127.5*sin(i))\n    rts\n",

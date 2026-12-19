@@ -57,6 +57,8 @@
     aiKbIndex: () => invoke("ai_kb_index"),
     aiKbSearch: (query, limit) => invoke("ai_kb_search", { query, limit }),
     aiKbRead: (path, from, lines) => invoke("ai_kb_read", { path, from, lines }),
+    aiSkillsList: () => invoke("ai_skills_list"),
+    aiSkillRead: (name, path, from, lines) => invoke("ai_skill_read", { name, path, from, lines }),
     aiFsList: (root) => invoke("ai_fs_list", { root }),
     aiFsRead: (root, path, from, lines) => invoke("ai_fs_read", { root, path, from, lines }),
     aiFsSearch: (root, query) => invoke("ai_fs_search", { root, query }),

@@ -247,6 +247,116 @@ pub async fn ai_kb_read(app: AppHandle, path: String, from: Option<usize>, lines
     Ok(v)
 }
 
+// ── the user's skills ─────────────────────────────────────────────────────────
+// A skill is a folder with a SKILL.md: instructions, with `name:` and `description:` in its front
+// matter. The settings hold folders (ai.skillDirs); each is a skill itself or has skills inside.
+
+const SKILL_FILE: &str = "SKILL.md";
+const SKILLS_MAX: usize = 100;
+
+struct Skill {
+    name: String,
+    description: String,
+    dir: PathBuf,
+}
+
+/// `name` and `description` of the front matter (also a folded `>` / `|` description).
+fn skill_head(text: &str) -> (String, String) {
+    let mut head = [String::new(), String::new()];
+    let mut lines = text.trim_start_matches('\u{feff}').lines();
+    if lines.next().map(str::trim) != Some("---") {
+        return Default::default();
+    }
+    let mut current: Option<usize> = None;
+    for line in lines.take_while(|l| l.trim() != "---") {
+        if line.starts_with([' ', '\t']) {
+            if let Some(i) = current {
+                head[i] = format!("{} {}", head[i], line.trim()).trim().to_string();
+            }
+            continue;
+        }
+        let (key, value) = line.split_once(':').unwrap_or((line, ""));
+        current = match key.trim() {
+            "name" => Some(0),
+            "description" => Some(1),
+            _ => None,
+        };
+        if let Some(i) = current {
+            let v = value.trim();
+            head[i] = if [">", "|", ">-", "|-"].contains(&v) { String::new() } else { v.trim_matches(['"', '\'']).to_string() };
+        }
+    }
+    let [name, description] = head;
+    (name, description)
+}
+
+fn find_skills(dir: &Path, depth: usize, out: &mut Vec<Skill>) {
+    if out.len() >= SKILLS_MAX {
+        return;
+    }
+    if let Ok(bytes) = fs::read(dir.join(SKILL_FILE)) {
+        let (name, description) = skill_head(&String::from_utf8_lossy(&bytes));
+        let name = if name.is_empty() { dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default() } else { name };
+        // the same name twice: the first folder of the list wins
+        if !name.is_empty() && !out.iter().any(|s| s.name == name) {
+            out.push(Skill { name, description: description.chars().take(1000).collect(), dir: dir.to_path_buf() });
+        }
+        return;
+    }
+    if depth == 0 {
+        return;
+    }
+    let Ok(rd) = fs::read_dir(dir) else { return };
+    let mut dirs: Vec<PathBuf> = rd.flatten().filter(|e| e.path().is_dir() && !skip_dir(&e.file_name().to_string_lossy())).map(|e| e.path()).collect();
+    dirs.sort();
+    for d in dirs {
+        find_skills(&d, depth - 1, out);
+    }
+}
+
+fn skills(app: &AppHandle) -> Vec<Skill> {
+    let cfg = read_config(app);
+    let mut out = Vec::new();
+    for dir in cfg["ai"]["skillDirs"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+        find_skills(Path::new(dir), 3, &mut out);
+    }
+    out
+}
+
+/// [{name, description, dir}]
+#[tauri::command]
+pub async fn ai_skills_list(app: AppHandle) -> Vec<Value> {
+    skills(&app).iter().map(|s| json!({ "name": s.name, "description": s.description, "dir": s.dir.to_string_lossy() })).collect()
+}
+
+/// A skill's SKILL.md (with the list of its other files), or one of those files.
+#[tauri::command]
+pub async fn ai_skill_read(app: AppHandle, name: String, path: Option<String>, from: Option<usize>, lines: Option<usize>) -> Result<Value, String> {
+    let skill = skills(&app).into_iter().find(|s| s.name == name).ok_or(format!("no such skill: {name}"))?;
+    read_skill(&skill.dir, path.as_deref().unwrap_or("").trim(), from, lines)
+}
+
+fn read_skill(dir: &Path, path: &str, from: Option<usize>, lines: Option<usize>) -> Result<Value, String> {
+    let path = if path.is_empty() { SKILL_FILE } else { path };
+    let file = inside(dir, path)?;
+    let meta = fs::metadata(&file).map_err(|e| e.to_string())?;
+    if !meta.is_file() || meta.len() > MAX_FILE {
+        return Err(format!("not a readable file: {path}"));
+    }
+    let bytes = fs::read(&file).map_err(|e| e.to_string())?;
+    if bytes.iter().take(8000).any(|&b| b == 0) {
+        return Err(format!("binary file, {} bytes", bytes.len()));
+    }
+    let mut v = numbered(&String::from_utf8_lossy(&bytes), from.unwrap_or(1), lines.unwrap_or(400).clamp(1, 1000));
+    v["path"] = json!(path);
+    if path == SKILL_FILE {
+        let mut files = Vec::new();
+        walk(dir, dir, 0, &mut files, &|n| n != SKILL_FILE, 200);
+        v["files"] = json!(files.iter().map(|f| rel_of(f, dir)).collect::<Vec<_>>());
+    }
+    Ok(v)
+}
+
 // ── project folder ───────────────────────────────────────────────────────────
 
 fn text_like(name: &str) -> bool {
@@ -484,6 +594,26 @@ mod tests {
             assert!(!r.is_empty());
         }
         println!("{} files, 4 searches in {:?}", docs.len(), start.elapsed());
+    }
+
+    #[test]
+    fn skills_are_found_and_read_inside_their_folder() {
+        let dir = std::env::temp_dir().join(format!("va-ai-skills-{}", std::process::id()));
+        fs::create_dir_all(dir.join("pack/raster/notes")).unwrap();
+        fs::create_dir_all(dir.join("plain")).unwrap();
+        fs::write(dir.join("pack/raster/SKILL.md"), "---\r\nname: \"raster-bars\"\r\ndescription: >\r\n  Raster bars\r\n  my way.\r\nversion: 1\r\n---\r\nUse $D012.\r\n").unwrap();
+        fs::write(dir.join("pack/raster/notes/a.md"), "note").unwrap();
+        fs::write(dir.join("plain/SKILL.md"), "No front matter.").unwrap();
+        fs::write(dir.join("secret.txt"), "x").unwrap();
+        let mut found = Vec::new();
+        find_skills(&dir, 3, &mut found);
+        assert_eq!(found.iter().map(|s| (s.name.as_str(), s.description.as_str())).collect::<Vec<_>>(), [("raster-bars", "Raster bars my way."), ("plain", "")]);
+        let v = read_skill(&found[0].dir, "", None, None).unwrap();
+        assert!(v["text"].as_str().unwrap().contains("Use $D012."));
+        assert_eq!(v["files"], json!(["notes/a.md"]));
+        assert!(read_skill(&found[0].dir, "notes/a.md", None, None).is_ok());
+        assert!(read_skill(&found[0].dir, "../../secret.txt", None, None).is_err());
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]

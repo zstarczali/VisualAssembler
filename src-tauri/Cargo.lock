@@ -390,7 +390,7 @@ dependencies = [
 
 [[package]]
 name = "c64-visual-assembler"
-version = "2.9.9"
+version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "emulator_6502",
@@ -4888,8 +4888,8 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vma"
-version = "2.6.2"
-source = "git+https://github.com/zstarczali/VMA.git?rev=98e8d870accf219b472107d69b6cc4b32a14708e#98e8d870accf219b472107d69b6cc4b32a14708e"
+version = "2.7.0"
+source = "git+https://github.com/zstarczali/VMA.git?rev=d1dc9bcb552a8299e6b58e2405d2b8ba39335bd4#d1dc9bcb552a8299e6b58e2405d2b8ba39335bd4"
 dependencies = [
  "embed-resource",
  "regex",
