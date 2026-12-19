@@ -415,7 +415,7 @@ A VMA fordító Rust portja **külön repóban** van: **https://github.com/zstar
 [VMA-RUST-PLAN.md](VMA-RUST-PLAN.md).
 
 - **Függőség:** `src-tauri/Cargo.toml` → `vma = { git = "https://github.com/zstarczali/VMA.git", rev = "<sha>" }`
-  (commit SHA-ra kötve; jelenleg VMA 2.7.0 = `d1dc9bc`, a `main` merge commitja). VMA-módosítás után ott commit + push a
+  (commit SHA-ra kötve; jelenleg VMA 2.7.0 = `a9aa654`, a `main` merge commitja). VMA-módosítás után ott commit + push a
   main-be, majd a VA-ban a `rev` cseréje + `cargo update -p vma`. Egyszerre fejlesztéshez ideiglenesen
   `[patch."https://github.com/zstarczali/VMA.git"] vma = { path = "../../VMA" }` (ezt ne commitold).
 - **Egyetlen fordító: a Rust VMA.** A JS fordító (layout, `compileBlock`, `assembleProgramToPrg`, motorválasztó
