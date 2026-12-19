@@ -2201,7 +2201,7 @@ no_turbo:
 
 A használt memória és a többi részlet a VMA kézikönyvében van, az *UPIC_LOAD / UPIC_PALETTE / UPIC_INIT / UPIC_SHOW* szakaszban.
 
-Minta: **UPIC kép** (`samples/upic-demo.asm`). C-ben a beépített [Ultimate könyvtár](#az-ultimate-könyvtár) tölti be és jeleníti meg a mentett `.upic` fájlokat, 48 MHz-es gépeken is.
+Minta: **UPIC kép** (`samples/upic-demo.asm`). Minta: **UPIC + szoftveres sprite-ok** (`samples/upic-sprites-demo.asm`) — UPIC kép fölött a VIC sprite-jai nem látszanak, ezért a golyók a kép bájtjaiba rajzolódnak, és az alattuk lévő bájtok visszaállnak, a `.upic_show` után, amíg a sugár a keretben jár. A golyók lefordított sprite-ok (bájtonként egy írás, ciklus nélkül). PAL-on 60, NTSC-n 35 golyóval indul; a `+` / `-` billentyű 5-tel változtatja a számukat, a lenti FPS a golyók másodpercenkénti frissítése. A keretidőbe bele nem férő frissítés félig újrarajzolt golyókat mutatna (villogás), ezért a golyók számát a beleférőre csökkenti, és onnantól ez a legtöbb (lent MAX): PAL-on kb. 70, NTSC-n kb. 40 golyó. C-ben a beépített [Ultimate könyvtár](#az-ultimate-könyvtár) tölti be és jeleníti meg a mentett `.upic` fájlokat, 48 MHz-es gépeken is.
 
 ### Sprite Editor
 

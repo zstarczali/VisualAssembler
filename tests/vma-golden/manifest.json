@@ -2894,6 +2894,40 @@
   "error": null
  },
  {
+  "id": "samples-upic-sprites-demo",
+  "caseId": "samples-upic-sprites-demo",
+  "kind": "text",
+  "file": "samples/upic-sprites-demo.asm",
+  "baseDir": "samples",
+  "basicStub": true,
+  "ok": true,
+  "size": 50974,
+  "sha256": "be729d69a1d407c999e909abf120c0c5344c4c4ac0d5961a05f789e0966c3725",
+  "debug": {
+   "sym": "4125025347384419b4b31922c5d13d4d44f007346987ac5e6cec192de906e52c",
+   "vs": "8b6ed177ebe420328df6f16ebd353258e71fcdb33b2c827fc515bb5fbf9ab79b",
+   "dbg": "ac7a9a86b52d9737badf5589348367da0cdbbde99e1203ca1a52fd5967370893"
+  },
+  "error": null
+ },
+ {
+  "id": "samples-upic-sprites-demo@nostub",
+  "caseId": "samples-upic-sprites-demo",
+  "kind": "text",
+  "file": "samples/upic-sprites-demo.asm",
+  "baseDir": "samples",
+  "basicStub": false,
+  "ok": true,
+  "size": 50974,
+  "sha256": "606d4fd8af55f2cfebb6f64a86d6ca925bbb0e9a0ae067488306ffe3d0dca3ea",
+  "debug": {
+   "sym": "ec54cc0c4da8d95bebb8de13fcf56429df92c1e52cad349c67abdc215bdabd68",
+   "vs": "930441ca030cba3c5f23f2d391b565b9395dd898d7b91ae0892288f0403f02f9",
+   "dbg": "6594c83f8281cedbc58ddb371f32fcd99cdd465ce7ef3486865bcc62fa9178fc"
+  },
+  "error": null
+ },
+ {
   "id": "samples-user-macro-demo-blocks",
   "caseId": "samples-user-macro-demo-blocks",
   "kind": "blocks",

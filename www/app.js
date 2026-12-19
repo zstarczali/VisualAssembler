@@ -4295,6 +4295,7 @@ function applyTranslations() {
   if (sampleOptions[41]) sampleOptions[41].textContent = t("sampleUltimateSoftSpriteDemo");
   if (sampleOptions[42]) sampleOptions[42].textContent = t("sampleUltimateRasterSpritesDemo");
   if (sampleOptions[43]) sampleOptions[43].textContent = t("sampleUpicDemo");
+  if (sampleOptions[44]) sampleOptions[44].textContent = t("sampleUpicSpritesDemo");
 
   updateThemeToggleLabel();
   refreshCategoryOptions();
@@ -17910,7 +17911,7 @@ const _SAMPLE_CATEGORIES = [
   ["sampleCatSprites", ["sprite-demo", "sprite-macro-demo", "sprite-colors-demo", "joystick-demo", "mouse-demo", "collision-demo"]],
   ["sampleCatFiles", ["incbin-demo", "loadfile-demo", "exo-multicolor-demo", "include-demo"]],
   ["sampleCatMusic", ["sid-demo", "sid-direct-demo"]],
-  ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "ultimate-softsprite-demo", "ultimate-raster-sprites-demo", "upic-demo", "u64-palette-demo"]]
+  ["sampleCatHardware", ["irq-demo", "overlapping-raster-demo", "memory-overlap-demo", "reu-demo", "ultimate-turbo-demo", "ultimate-box-demo", "ultimate-softsprite-demo", "ultimate-raster-sprites-demo", "upic-demo", "upic-sprites-demo", "u64-palette-demo"]]
 ];
 let _sampleDlgSelected = "";
 
@@ -39576,6 +39577,11 @@ function loadSelectedSample() {
 
   if (sampleSelect.value === "upic-demo") {
     loadSampleFromFile("upic-demo");
+    return;
+  }
+
+  if (sampleSelect.value === "upic-sprites-demo") {
+    loadSampleFromFile("upic-sprites-demo");
     return;
   }
 
