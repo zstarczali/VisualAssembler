@@ -1,19 +1,17 @@
 // UPIC (www/upic.js): the .upic / Atari ST formats, the converter without cells, the editor mode, and the
-// viewer run cycle by cycle: which colour is on $D020 at which cycle of which raster line.
+// programs it writes (VMA and UltimateBasic) run cycle by cycle.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const loadApp = require("./helpers/load-app.js");
-const { cpu } = require("./mini6502.js");
-const { compileText, labelOf, loadPrg, vmaTest } = require("./helpers/vma-cli.js");
+const { compileText, vmaTest } = require("./helpers/vma-cli.js");
+const { upicMachine, checkFrame } = require("./helpers/upic-machine.js");
 
 const root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const app = loadApp();
 app.run(read("www/upic.js"));
-const CYC = Array.from(app.run("_OP_CYCLES")), PENALTY = new Set(Array.from(app.run("_OP_PAGE_PENALTY")));
-const FIRST = app.run("_UPIC_FIRST_WRITE");
 
 const pix = new Uint8Array(64000);
 for (let i = 0; i < 64000; i++) pix[i] = (i * 7 + ((i / 320) | 0) * 3) & 15;
@@ -83,99 +81,55 @@ test("the converter has no cells in UPIC, and keeps a picture of 16 colours exac
   assert.equal(app.run('_hgPngConvert(rgba, 320, 200, false, { upic: true, upicPalette: "editor", dither: "fs" }).colors'), null);
 });
 
-// The viewer on a machine with a cycle clock: `line` cycles a raster line, `lines` a frame; $D012, $D011
-// bit 7 and CIA 2 timer A (one count per 63 cycles) come from it. Returns the $D020 writes of one
-// upic_show started `phase` cycles into raster line 10.
-function machine(line, lines, { mhz = 64, own = false } = {}) {
-  const build = compileText(app.run('_upicProgramAsm("p.upic")'), { files: { "p.upic": file(own) } });
-  assert.ok(build.ok, build.error);
-  const { mem } = loadPrg(build.bytes);
-  const at = n => labelOf(build, n);
-  let now = 0, acc = 0, timer0 = 0, timer = 0, rec = null;
-  const uci = [];
-  const ras = () => Math.floor(acc / line) % lines;
-  const ram = new Proxy(mem, {
-    get(t, k) {
-      const a = typeof k === "string" ? +k : NaN;
-      if (a >= 0xD000 && a < 0xE000) {
-        if (a === 0xD012) return ras() & 255;
-        if (a === 0xD011) return (t[a] & 0x7F) | (ras() > 255 ? 0x80 : 0);
-        if (a === 0xDD04) return (0xFFFF - timer) & 255;
-        if (a === 0xDD05) return (0xFFFF - timer) >> 8;
-        if (a === 0xDF1D) return 0xC9;
-        if (a === 0xDF1C) return 0;
-      }
-      return t[k];
-    },
-    set(t, k, v) {
-      const a = +k;
-      if (a === 0xDD0E) { if (v & 1) timer0 = acc; else timer = Math.round((acc - timer0) / 63 * 64 / mhz); }
-      if (a === 0xDF1D) uci.push(v);
-      if (a === 0xD020 && rec) rec.push([Math.floor(acc / line) % lines, acc % line, v & 15]);
-      t[k] = v;
-      return true;
-    }
-  });
-  const c = cpu(ram);
-  const step = () => {
-    const op = mem[c.pc], pc = c.pc;
-    let n = CYC[op];
-    if (PENALTY.has(op)) {
-      const izy = (op & 0x1F) === 0x11, zp = mem[pc + 1];
-      const lo = izy ? mem[zp] : zp, idx = izy || (op & 0x1F) === 0x19 || op === 0xBE ? c.y : c.x;
-      if (lo + idx > 255) n++;
-    }
-    acc = now + n;                    // the access is the instruction's last cycle
-    c.step();
-    if ((op & 0x1F) === 0x10 && c.pc !== pc + 2) n += (c.pc ^ (pc + 2)) & 0xFF00 ? 2 : 1;
-    now += n;
-  };
-  const call = name => {
-    const sp = c.sp;
-    mem[0x100 + c.sp] = 0xFF; mem[0x100 + c.sp - 1] = 0xEF; c.sp -= 2;
-    c.pc = at(name);
-    for (let k = 0; k < 8e6; k++) { if (c.sp === sp) return; step(); }
-    assert.fail(name + " did not return");
-  };
-  return {
-    c, mem, uci, call, at,
-    frame(phase) { now = line * 10 + phase; rec = []; call("upic_show"); const r = rec; rec = null; return { writes: r, end: now / line }; }
-  };
-}
+vmaTest("the UPIC program uses VMA's macros and draws the picture", () => {
+  const asm = app.run('_upicProgramAsm("p.bin")');
+  for (const m of [".upic_palette", ".upic_init", ".upic_show", '.upic_load "p.bin"']) assert.ok(asm.includes("\n    " + m) || asm.includes("\n" + m), m);
+  const m = upicMachine(compileText(asm, { files: { "p.bin": file(true) } }), 3969, 312);
+  m.run(0x080D, m.at("main"));
+  checkFrame(m.frame(3, m.at("main"), m.at("main") + 3), pix, 6);
+});
 
-for (const [name, line, lines, mem02] of [["PAL", 63 * 63, 312, 1], ["NTSC", 65 * 63, 263, 0]]) {
-  vmaTest(`${name}: every pixel reaches $D020 in its own 8 cycles, whatever phase the sync starts in`, () => {
-    const m = machine(line, lines);
-    m.call("upic_init");
-    // $02: 0 = PAL
-    assert.equal(m.mem[2] === 0 ? 1 : 0, mem02);
-    for (let phase = 0; phase < 14; phase++) {
-      const { writes, end } = m.frame(phase);
-      assert.equal(writes.length, 200 * 321);
-      assert.ok(end < 252, "done right after the last row");
-      for (let y = 0; y < 200; y++) for (let x = 0; x <= 320; x++) {
-        const [row, cyc, col] = writes[y * 321 + x];
-        if (row !== 51 + y) assert.fail(`phase ${phase} row ${y} pixel ${x}: raster line ${row}`);
-        if (x === 320) { assert.equal(col, 6, "the border colour after the row"); continue; }
-        const late = cyc - (FIRST + (x >> 3) * 63 + (x & 7) * 8);
-        if (late > 0 || late < -1) assert.fail(`phase ${phase} row ${y} pixel ${x}: ${late} cycles off`);
-        if (col !== pix[y * 320 + x]) assert.fail(`row ${y} pixel ${x}: colour ${col}`);
-      }
-    }
+const driver = () => compileText(app.run('_upicDriverAsm("p.bin")'), { basicStub: false, files: { "p.bin": file(true) } });
+
+for (const [name, line, lines] of [["PAL", 3969, 312], ["NTSC", 4095, 263]]) {
+  vmaTest(`UltimateBasic's driver, ${name}: cycle-exact, and it gives the machine back`, () => {
+    const m = upicMachine(driver(), line, lines), { c, mem } = m;
+    for (let a = 2; a < 256; a++) mem[a] = a ^ 0x5A;
+    mem[1] = 0x37;
+    const zp = () => Array.from(mem.slice(1, 256)).join();
+    const before = zp();
+    const call = (entry, frame) => {
+      const sp = c.sp;
+      mem[0x100 + sp] = 0xC0; mem[0x100 + sp - 1] = 0xFF; c.sp -= 2;      // returns to $C100
+      const r = frame === undefined ? m.run(entry, 0xC100) : m.frame(frame, entry, 0xC100);
+      assert.equal(c.sp, sp);
+      assert.equal(zp(), before, "zero page and $01");
+      return r;
+    };
+    call(0x1B06);                                                          // before upic_init: nothing
+    call(0x1B00);
+    assert.equal(m.uci.length, 50);
+    call(0x1B03);
+    assert.equal(mem[0x1B0C], 1);
+    for (const phase of [0, 5, 11]) checkFrame(call(0x1B06, phase), pix, 6);
+    call(0x1B09);
+    assert.deepEqual([mem[0x1B0C], mem[0xD031], mem[0xD011] & 0x7F], [0, 0, 0x1B]);
   });
 }
 
-vmaTest("the speed test passes at 64 MHz only; the colours go to the command interface", () => {
-  for (const [mhz, carry] of [[64, 0], [48, 1], [1, 1]]) {
-    const m = machine(3969, 312, { mhz });
-    if (mhz === 1) m.mem[m.at("speed_try") + 1] = 3;
-    m.call("upic_speed");
-    assert.equal(m.c.cf, carry, mhz + " MHz");
-  }
-  const m = machine(3969, 312, { own: true });
-  m.call("upic_palette");
-  const want = Array.from(app.run("_C64_PALETTES.pepto")).flatMap(v => [v >> 16, (v >> 8) & 255, v & 255]);
-  assert.deepEqual(m.uci, [4, 0x52, ...want]);
+vmaTest("UltimateBasic's data file: zeros from $1000, the driver at $1B00, the picture at $2000", () => {
+  const b = driver();
+  assert.ok(b.ok, b.error);
+  app.p = Array.from(b.bytes);
+  const d = app.run("_upicUbData(p)");
+  assert.equal(d.length, 0xB000);
+  assert.ok(d.slice(0, 0xB00).every(v => v === 0));
+  assert.equal(d[0xB00], 0x4C);
+  const pic = file(true);
+  assert.ok(pic.every((v, i) => d[0x1000 + i] === v));
+  const ub = app.run('_upicProgramUb("p-ub.bin")');
+  assert.match(ub, /incbin "p-ub\.bin", \$1000\norg \$C000/);
+  for (const [n, at] of [["palette", "1B00"], ["init", "1B03"], ["show", "1B06"], ["off", "1B09"], ["ok", "1B0C"]]) assert.ok(ub.includes(`const upic_${n} = $${at} `), n);
 });
 
 vmaTest("the sample: .vas and .asm agree, it builds, and the menu has it", () => {
@@ -202,4 +156,13 @@ test("switching modes: to UPIC keeps the picture, the undo brings the mode back"
   assert.deepEqual(Array.from(r.free), Array.from({ length: 16 }, (_, i) => i));
   assert.equal(r.mode, "hires");
   assert.equal(r.back, 2);
+});
+
+vmaTest("a constant made of an expression keeps its text through the blocks", () => {
+  app.s = ".const LEN = 754 + 2\n.const N = (LEN - 6) / 5\n* = $C000\n    LDX #N\n";
+  const out = app.run("_vmaBlocksSource(parseExpertText(s)).text");
+  assert.match(out, /\.const LEN = 754 \+ 2\n\.const N = \(LEN - 6\) \/ 5/);
+  const r = compileText(out, { basicStub: false });
+  assert.ok(r.ok, r.error);
+  assert.deepEqual(Array.from(r.bytes).slice(2), [0xA2, 150]);
 });
