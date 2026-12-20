@@ -502,6 +502,17 @@ function _aiClip(s) {
   return s.length > _AI_RESULT_MAX ? s.slice(0, _AI_RESULT_MAX) + `\n… [cut at ${_AI_RESULT_MAX} characters]` : s;
 }
 
+// One tool at a time: the assistant's calls and those of the MCP clients (mcp-server.js) share the editors.
+let _aiToolChain = Promise.resolve();
+function _aiToolTurn(fn) {
+  const run = _aiToolChain.then(fn);
+  _aiToolChain = run.catch(() => {});
+  return run;
+}
+
+// The MCP call that runs now, or null while the tool is the assistant's.
+function _aiMcpCall() { return typeof _mcp !== "undefined" ? _mcp.call : null; }
+
 async function _aiRunTool(name, input) {
   const api = _aiApi();
   const root = _aiRoot();
@@ -653,7 +664,13 @@ function _aiCountDiff(oldText, newText) {
 // The approval card in the thread; resolves to true (accept) or false (reject, or Stop).
 // Tests replace it.
 function _aiConfirmChange(change) {
-  if (_ai.autoApprove) return Promise.resolve(true);
+  const mcp = _aiMcpCall();
+  if (mcp?.cancelled) return Promise.resolve(false);
+  if (mcp && _mcp.autoApprove) {
+    showViceToast(tf("mcpAutoApplied", { tool: mcp.name, path: change.path }), false, true);
+    return Promise.resolve(true);
+  }
+  if (!mcp && _ai.autoApprove) return Promise.resolve(true);
   const card = document.createElement("div");
   card.className = "ai-approve";
   const body = change.preview !== undefined
@@ -671,15 +688,18 @@ function _aiConfirmChange(change) {
   const note = card.querySelector(".ai-approve-note");
   note.textContent = change.unsaved ? t("aiApproveUnsaved") : "";
   note.hidden = !change.unsaved;
-  card.querySelector(".ai-approve-all span").textContent = t("aiApproveAll");
+  card.querySelector(".ai-approve-all span").textContent = t(mcp ? "mcpApproveAll" : "aiApproveAll");
   card.querySelector(".ai-approve-no").textContent = t("aiReject");
   card.querySelector(".ai-approve-yes").textContent = t("aiApprove");
-  _aiAppend(card);
-  _aiStatus(t("aiAwaitApproval"));
+  if (!mcp) {
+    _aiAppend(card);
+    _aiStatus(t("aiAwaitApproval"));
+  }
   return new Promise((resolve) => {
     const done = (ok) => {
-      _ai.pending = null;
-      if (ok && card.querySelector(".ai-approve-all input")?.checked) _ai.autoApprove = true;
+      const all = ok && !!card.querySelector(".ai-approve-all input")?.checked;
+      if (mcp) { _mcpHideApproval(mcp); if (all) _mcp.autoApprove = true; }
+      else { _ai.pending = null; if (all) _ai.autoApprove = true; }
       const bar = card.querySelector(".ai-approve-bar");
       bar.innerHTML = `<span class="ai-approve-result"></span>`;
       bar.firstChild.textContent = ok ? t("aiApplied") : t("aiRejected");
@@ -687,7 +707,8 @@ function _aiConfirmChange(change) {
       card._aiBar = bar;
       resolve(ok);
     };
-    _ai.pending = done;
+    if (mcp) _mcpShowApproval(card, mcp, () => done(false));
+    else _ai.pending = done;
     card.querySelector(".ai-approve-yes").addEventListener("click", () => done(true));
     card.querySelector(".ai-approve-no").addEventListener("click", () => done(false));
     change.card = card;
@@ -1953,7 +1974,8 @@ async function _aiRunProgram(seconds) {
   if (!(await _w64StartPrg(Uint8Array.from(prg.bytes)))) return { text: "The built-in C64 could not start the program.", isError: true };
   globalThis._w64SyncButtons?.();
   const end = Date.now() + wait * 1000;
-  while (Date.now() < end && !_ai.stop) await new Promise((r) => setTimeout(r, 100));
+  const mcp = _aiMcpCall();
+  while (Date.now() < end && !(mcp ? mcp.cancelled : _ai.stop)) await new Promise((r) => setTimeout(r, 100));
   return _aiC64View(`${_aiPrgSummary(prg)} Ran it in the built-in C64 for ${wait} s; it keeps running.`);
 }
 
@@ -2746,7 +2768,9 @@ async function _aiRun() {
         else if (u.invalid) { out = "The tool input was not valid JSON (possibly cut off). Call the tool again with valid, complete arguments."; isError = true; }
         else {
           _aiStatus(tf("aiCallingTool", { name: u.name }));
-          try { out = await _aiRunTool(u.name, u.input || {}); }
+          try {
+            out = await _aiToolTurn(() => _ai.stop ? { text: "Stopped by the user.", isError: true } : _aiRunTool(u.name, u.input || {}));
+          }
           catch (e) { out = String(e?.message || e); isError = true; }
         }
         let images;
@@ -2975,6 +2999,7 @@ function _aiApplyTranslations() {
   if (th) th.dataset.empty = t("aiEmpty");
   if (_ai.settings) _aiRenderHeader();
   if (_aiEl("hw-settings-ai") && !_aiEl("hw-settings-ai").hidden) _aiRenderSettings();
+  globalThis._mcpApplyTranslations?.();
 }
 
 function setupAiAgent() {

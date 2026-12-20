@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.0**
+**Version 3.0.1**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.1 Highlights](#version-301-highlights)
 - [Version 3.0.0 Highlights](#version-300-highlights)
 - [Version 2.9.9 Highlights](#version-299-highlights)
 - [Version 2.9.8 Highlights](#version-298-highlights)
@@ -120,6 +121,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [What it can do](#what-it-can-do)
   - [Changes, approval and undo](#changes-approval-and-undo)
   - [History, tokens and limits](#history-tokens-and-limits)
+  - [MCP server (Claude Code, Claude Desktop and other programs)](#mcp-server-claude-code-claude-desktop-and-other-programs)
 - [6. Expert Mode](#6-expert-mode)
   - [Switching modes](#switching-modes)
   - [Editor layout](#editor-layout)
@@ -179,6 +181,15 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.1 Highlights
+
+- **MCP server** — Claude Code, Claude Desktop and other AI programs can work in the running VA: they read and edit the open project, build it, run it in the built-in C64 and see the screen. You approve every file change in VA. Off by default: Settings → AI → **MCP server**, with the text to copy into the client.
+- **UPIC with software sprites** — new sample **UPIC + software sprites** (Hardware samples): dozens of balls move over a UPIC picture at full frame rate on the C64 Ultimate, drawn with compiled sprites; `+` / `-` changes their number.
+- **UPIC in UltimateBasic** — the UPIC export of the Hi-Res Editor writes a `.upic` picture and a `.ub` program with the `upic load` / `on` / `show` / `off` commands of UltimateBasic 1.7.0; they have highlighting, completion and a command reference.
+- **AI assistant, open files** — on Windows a file changed by the assistant was saved, but its open tab kept the old text, and Build compiled that. The tab now follows, and new files get into the project with a relative path.
 
 ---
 
@@ -1483,6 +1494,23 @@ Every file the assistant writes is shown as a diff first: **Accept** saves it, *
 Each chat is saved in VA's config folder (`ai-chats`). **New chat** starts a fresh one; the clock button lists the earlier chats — click one to open it, × deletes it. The header shows the tokens of the open chat (in / out and the context of the last request; hover for the cache details), and every answer shows what it cost.
 
 The assistant can be wrong. Check what it writes, keep your project under version control, and watch the cost of the model you choose.
+
+### MCP server (Claude Code, Claude Desktop and other programs)
+
+VA can offer the assistant's tools to other AI programs over **MCP** (Model Context Protocol): Claude Code, Claude Desktop, or any other MCP client then works in the running VA, with the project that is open there.
+
+1. Turn it on in **Settings → AI → MCP server**. It is off by default, and the setting is kept.
+2. Add VA to the client. The settings show the text ready to copy:
+   - **Claude Code** — run the shown `claude mcp add …` command once in a terminal.
+   - **Claude Desktop and other clients** — paste the shown JSON into the client's MCP settings.
+   - **Direct HTTP** — the address and the token, for clients that connect by URL.
+3. Start VA before you ask the client for something. If VA is not running, the tools say so.
+
+The client gets all the tools listed under *What it can do*, and two more: `language_guide` (the essentials of VMA, UltimateBasic or Oscar64 C) and `open_project` (opens an existing `.proj`). Its calls and the assistant's run one after the other.
+
+**Approval** — every change (writing or deleting a file, a new asset, creating or opening a project) opens a window in VA with the diff or the preview; nothing is written until you accept it. **Accept all until VA closes** skips the question for the MCP clients; a short message still shows each change. If the client gives up waiting, the window closes and nothing is written. `generate_image` uses your OpenAI key, as in the assistant.
+
+The server listens only on your own computer (port 6510 by default) and asks for a token, which VA creates and keeps in its config file. The files the client reads go to that program's AI provider. Moving the app to another folder changes the command: add it to the client again.
 
 ## 6. Expert Mode
 

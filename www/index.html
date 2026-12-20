@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.0">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.0">
+  <link rel="stylesheet" href="style.css?v=3.0.1">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.1">
 </head>
 
 <body>
@@ -1559,6 +1559,11 @@ PRINTABLE CHARACTERS
     </div>
   </dialog>
 
+  <dialog id="mcp-approve-dialog" class="mcp-approve-dialog" aria-labelledby="mcp-approve-title">
+    <div id="mcp-approve-title" class="mcp-approve-title"></div>
+    <div id="mcp-approve-body"></div>
+  </dialog>
+
   <dialog id="ai-dialog" class="ai-dialog" aria-labelledby="ai-title">
     <div class="ai-card">
       <div class="ai-hdr">
@@ -1982,7 +1987,22 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.0</p>
+      <p class="whats-new-version">v3.0.1</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>MCP server:</strong> Claude Code, Claude Desktop and other AI programs can work in the running VA: they read and edit the open project, build it, run it in the built-in C64 and see the screen. You approve every file change in VA. Off by default: Settings → AI → <strong>MCP server</strong>, with the text to copy into the client.
+        </li>
+        <li>
+          <strong>UPIC with software sprites:</strong> new sample <strong>UPIC + software sprites</strong> (Hardware samples): dozens of balls move over a UPIC picture at full frame rate on the C64 Ultimate, drawn with compiled sprites; <code>+</code> / <code>-</code> changes their number.
+        </li>
+        <li>
+          <strong>UPIC in UltimateBasic:</strong> the UPIC export of the Hi-Res Editor writes a <code>.upic</code> picture and a <code>.ub</code> program with the <code>upic load</code> / <code>on</code> / <code>show</code> / <code>off</code> commands of UltimateBasic 1.7.0; they have highlighting, completion and a command reference.
+        </li>
+        <li>
+          <strong>AI assistant, open files:</strong> on Windows a file changed by the assistant was saved, but its open tab kept the old text, and Build compiled that. The tab now follows, and new files get into the project with a relative path.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.0</p>
       <ul class="whats-new-list">
         <li>
           <strong>Hi-Res Editor, UPIC mode:</strong> pictures for the C64 Ultimate and the Ultimate 64 Elite-II: 320×200 with any of 16 colours on every pixel, and your own RGB colours. Image import computes the best 16 colours for a picture, with dithering; Atari ST <code>.pi1</code> / <code>.neo</code> pictures load pixel for pixel; <code>.upic</code> files are in the Upic 1.3 format of Aleksi Eeben. <strong>UPIC program…</strong> writes the cycle-exact viewer as a complete VMA source with the VMA macros (PAL and NTSC), <strong>UPIC for UltimateBasic…</strong> the same as an UltimateBasic program, and <strong>Run UPIC on C64 Ultimate</strong> shows the picture on the machine or in the Ultimate emulator. Sample: <strong>UPIC picture</strong>.
@@ -2028,151 +2048,7 @@ PRINTABLE CHARACTERS
         </li>
         <li>
           <strong>Virtual keyboard:</strong> the button also closes the keyboard; it could only open it.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.7</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>SID Editor, a new look:</strong> rounded panels, larger knobs with the name above and the value below, pill-shaped switches, square transport buttons, a wider window with the master volume in its header, and previous / next instrument buttons. The Black theme has orange controls; in Light, Starlight and Beige the tracker is light. The LCDs (the song, the position, the instrument on VA-VK) are dot-matrix displays, the same in every theme: yellow-green with dark characters, or black with red ones.
-        </li>
-        <li>
-          <strong>Song LCD with a dial:</strong> the song is one line however long it is: an LCD shows the steps around the selected one, and a dial (drag, mouse wheel or keys) steps through them; during playback it follows the playing step.
-        </li>
-        <li>
-          <strong>SID volumes:</strong> the <strong>SID 1</strong> and <strong>SID 2</strong> volume knobs and the second SID's address always show, disabled with one SID; the position LCD is at the right end of the Play / Stop row.
-        </li>
-        <li>
-          <strong>Import .sid:</strong> follows the original more closely: slides (portamento) become <code>U</code> / <code>D</code> effects, slow arpeggios wave tables, a tune with an off-pitch note table is retuned, and the rows follow the tune's tempo better.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.6</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>AI assistant with OpenAI:</strong> VA now talks to OpenAI over the Responses API, so the GPT-5 / GPT-6 reasoning models work with the assistant's tools (Chat Completions refused tools with reasoning), as do the pro and codex models that exist only there. The reasoning summary shows in the chat, and VA waits up to 15 minutes for a slow pro model.
-        </li>
-        <li>
-          <strong>Only usable models:</strong> the model lists show only the OpenAI models the assistant can drive (no audio, image, embedding, completions-only, search or old small-context models). A model that fails for good is dropped from the list, and the choice falls back to the default.
-        </li>
-        <li>
-          <strong>VMA 2.6.2:</strong> an empty text macro argument produces no bytes.
-        </li>
-        <li>
-          <strong>Windows MSI:</strong> the bundled knowledge base no longer breaks the MSI build with non-ASCII file names.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.5</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>AI assistant:</strong> a chat window (the sparkle button on the toolbar) that works in VA with your own API key (Anthropic Claude, OpenAI or DeepSeek): it creates projects, reads and writes your files (every change is a diff you accept or reject, and can revert), builds, runs the program in the built-in C64 and looks at the screen, and makes sprites, charsets, bitmaps, screens, levels and SID tunes. Keys, models and limits are in Settings → AI.
-        </li>
-        <li>
-          <strong>Knows VA's languages:</strong> VMA, ACME, UltimateBasic and Oscar64 C, from the bundled C64 Assembly Expert knowledge base and the language manuals; VA adds the best matches to every request, and <code>lint</code> checks VMA, ACME, UltimateBasic and C sources.
-        </li>
-        <li>
-          <strong>Chats:</strong> saved and reopened from the history (clock button), each with its own token counter; progress round the input box, messages can be sent while it works, a copy button on every message.
-        </li>
-        <li>
-          <strong>Sprite Editor .bin:</strong> <strong>Save .bin</strong> saves every frame again (it saved only the current one).
-        </li>
-        <li>
-          <strong>Christmas theme:</strong> a pressed toolbar toggle is lit in its own colour instead of a white block.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.4</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>TURBO_CHECK macro:</strong> <code>.turbo_check</code> checks the turbo of an Ultimate 64 / C64 Ultimate: are the turbo registers on (<code>$D031</code> reads back), and does the speed set with <code>.turbo_set</code> really run yet (after a start the firmware keeps the CPU at 1 MHz for about a second; it waits ~5 s at most). A=1, Z=0 → running (<code>BNE</code>), A=0, Z=1 → no (<code>BEQ</code>); 83 bytes. In the palette, the Expert editor and the block preview. See <a href="https://github.com/zstarczali/VMA/blob/main/docs/VMA-Manual.md#turbo_check">TURBO_CHECK</a>.
-        </li>
-        <li>
-          <strong>New sample: Ultimate software sprites (100 balls):</strong> Samples → IRQ & hardware: up to 100 multicolor balls drawn into a double-buffered multicolor bitmap, not VIC sprites. Two colour slots per cell, so two balls of different colours share a cell without a clash; the bytes under the balls are restored exactly. Starts at 40 MHz; <strong>+ / −</strong> = 10 balls more / less, <strong>SPACE</strong> = next speed (1–64 MHz), the bottom line shows MHz, frames per second and balls.
-        </li>
-        <li>
-          <strong>New sample: Ultimate raster sprite colours:</strong> Samples → IRQ & hardware: 8 hardware sprites, two per ball (a multicolor body under a hires outline), and the IRQ rewrites all 4 colours on every raster line from colour ramps: up to 12 colours in one ball, all 16 on the screen. Runs at 8 MHz through <code>.turbo_set</code>.
-        </li>
-        <li>
-          <strong>Sprite Editor colour row:</strong> the Sprite colour swatch, the frame number in its label and the <strong>All</strong> button follow the current frame; <strong>All</strong> is a text button, disabled with a single frame.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.3</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>D71 and D81 in the Disk Editor:</strong> besides D64, the D64 Editor creates, opens, edits and runs 1571 (<code>.d71</code>) and 1581 (<code>.d81</code>) disk images; the Block Editor knows their geometry and BAM, and VICE starts with the matching drive.
-        </li>
-        <li>
-          <strong>Open recent:</strong> the File menu's Open recent lists the recently opened source files as well, below the projects; the Disk Editor's Files menu lists the recent disk images.
-        </li>
-        <li>
-          <strong>Directory art editor:</strong> edit the directory as <code>LOAD"$",8</code> lists it, character by character in the PETSCII font BESCII: disk name and ID, file names, art lines (DEL entries), block counts and types, with a PETSCII palette, drawing tools (pen, line, box, fill), line tools (duplicate, center, scroll), text paste and undo. A <strong>PETSCII view</strong> toggle shows the directory table in the same font.
-        </li>
-        <li>
-          <strong>Sprite colour per frame:</strong> every frame of the Sprite Editor has its own sprite colour (<code>$D027+n</code>); pick it in the palette with the Sprite colour slot. The button next to it gives the current frame's colour to every frame. Multicolor 1 / 2, the background and the overlay colour stay shared, as on the VIC-II. New, duplicated and pasted frames take the colour along.
-        </li>
-        <li>
-          <strong>Colours in the .bin:</strong> <strong>Save .bin</strong> writes each frame's colour into the unused 64th byte of the sprite (bits 0–3, bit 7 = multicolor), as SpritePad does, so the file stays the same size for <code>.incbin</code>. Loading it brings back the colours and the mode; an older file keeps the current colours.
-        </li>
-        <li>
-          <strong>UltimateBasic export:</strong> when the frames have different colours, the animation steps <code>$D027</code> with the sprite pointer.
-        </li>
-        <li>
-          <strong>New sample: Sprite colours per frame:</strong> Samples → Sprites: eight sprites play a pulsing disc, reading each frame's colour from the 64th byte and setting <code>$07F8+n</code> and <code>$D027+n</code> with every step. The same in UltimateBasic: <strong>New → From template… → UltimateBasic → Sprite colours per frame</strong>.
-        </li>
-        <li>
-          <strong>Welcome message:</strong> the startup message shows again after an update.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.2</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>SID Player subtunes from the start:</strong> a tune with several subtunes starts from its first subtune when you pick it again (in the playlist, with Next / Previous, or as an HVSC result), also when its subtunes had played on or the file names a later start song.
-        </li>
-        <li>
-          <strong>First / Last subtune:</strong> <strong>|‹</strong> and <strong>›|</strong> buttons next to the subtune counter jump to the first and the last subtune of the file.
-        </li>
-        <li>
-          <strong>No click at the start with VA SID Core:</strong> the note previews, Play in the SID Editor and the SID Player no longer click at the start of a tune when VA SID Core is the SID engine; with reSID on the 6581 the SID Player starts without its thump too. Switching to another tune fades the old one out in 40 ms instead of cutting it off mid-wave, which clicked on the 6581.
-        </li>
-        <li>
-          <strong>Subtune buttons while a tune starts:</strong> a click in the first moments of a tune restarts it on the new subtune; before, only the number changed and the old subtune played on.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.1</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>MIDI controllers in the SID Editor:</strong> the MIDI device is remembered and connected by itself the next time (also when it is plugged in later). Right-click a knob → <strong>MIDI Learn</strong> and turn a knob or fader on your controller; right-click Play, Pause, Stop, Record, Undo or Redo and press a button or pad. The mappings are saved in the settings.
-        </li>
-        <li>
-          <strong>MIDI files:</strong> Files → <strong>Export MIDI (.mid)</strong> writes the song with one track per SID voice and the song's tempo; <strong>Import MIDI (.mid)</strong> turns a MIDI file into a song: pick the tracks, the rows per beat and an instrument per track. The import can be undone.
-        </li>
-        <li>
-          <strong>ACME built in</strong> like Oscar64 (<strong>Use bundled</strong> in Settings), and ACME switches in Settings → Compilers: verbose output, strict mode, type checks, no label-indent warnings. A VMA section shows the built-in assembler's version.
-        </li>
-        <li>
-          <strong>Build info → Build:</strong> the compiler and its version, the switches, the result, the PRG's size and address, the BASIC stub, the debug files and Exomizer, plus the compiler's own output. <strong>VMA 2.5.0</strong>: <em>Settings → Compilers → VMA → Verbose build report</em> lists source lines, symbols, segments and the PRG there.
-        </li>
-        <li>
-          <strong>Clear recent</strong> at the bottom of the Recent menu; the <strong>Blocks</strong> button is disabled in a project set to Expert mode only. <strong>UltimateBasic 1.6.9</strong>: <code>let</code> works like <code>var</code>.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v2.9.0</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>Visual Assembler Studio:</strong> assembly (VMA, ACME, R65), blocks, UltimateBasic and C in one window. Every open file is a tab of one tab bar with a language badge (BLK / ASM / UB / C); an assembly tab switches between <strong>Blocks</strong> and <strong>Source</strong>. A file opens in the editor of its own language.
-        </li>
-        <li>
-          <strong>C with Oscar64:</strong> a C editor with the Oscar64 compiler built in (and ACME too, nothing to install): highlighting, completion of the included headers, formatter, cycle counts, Disassembly / Monitor / Map views, project tree with startup file, projects from <code>build.sh</code> / <code>make.bat</code> / makefile. A C program runs in every Run mode.
-        </li>
-        <li>
-          <strong>Source-level debugging in C and UltimateBasic:</strong> breakpoints on source lines, stepping one C line at a time, a <strong>Variables</strong> panel (C globals, parameters and locals by type; UltimateBasic variables) and a <strong>Call stack</strong>, in the built-in C64 and in the VICE / Ultimate emulator debugger.
-        </li>
-        <li>
-          <strong>Start window, New and Tools menus:</strong> recent projects, new project from a template, open a project or a C folder. <strong>New</strong> opens a file in any language, <strong>Tools</strong> holds the editors in groups (Graphics, Sound, Data and disk, Machine), and a <strong>Git</strong> menu sits on the toolbar.
-        </li>
-        <li>
-          <strong>Projects:</strong> a project has one language and opens all its source files as tabs. The open tabs, the view, the breakpoints and the cursor are kept in <code>&lt;name&gt;.proj.user</code> next to the project (it replaces workspaces). A tab counts as unsaved only when it differs from the saved file. The project panel can be resized.
-        </li>
-        <li>
-          <strong>Memory map in its own window</strong> (Tools → Machine), new templates (Hello World for VMA and ACME, 16- and 64-sprite multiplexers in C and UltimateBasic) and <strong>UltimateBasic 1.6.8</strong> (<code>sprite multicolor</code>, clear errors instead of a crash).
-        </li>
+        </li>      
       </ul>
       <button id="whats-new-close" class="primary" type="button">OK</button>
     </div>
@@ -4871,6 +4747,25 @@ PRINTABLE CHARACTERS
             <p id="ai-settings-note" class="menu-note"></p>
             <div id="ai-settings-providers" class="ai-settings-providers"></div>
           </section>
+          <section class="hw-settings-section">
+            <h3 class="hw-settings-section-label" id="mcp-label">MCP server</h3>
+            <label class="menu-checkbox-label">
+              <input type="checkbox" id="mcp-enable">
+              <span id="mcp-enable-label">MCP server for other AI programs</span>
+            </label>
+            <p id="mcp-note" class="menu-note"></p>
+            <label class="ai-field"><span id="mcp-port-label">Port</span>
+              <input id="mcp-port" type="number" min="1024" max="65535" value="6510"></label>
+            <p id="mcp-status" class="ai-kb-status"></p>
+            <div id="mcp-clients" class="mcp-clients" hidden>
+              <div class="mcp-client-hdr"><span id="mcp-claude-code-label"></span><button type="button" class="ai-link" data-mcp-copy="mcp-claude-code"></button></div>
+              <pre id="mcp-claude-code"></pre>
+              <div class="mcp-client-hdr"><span id="mcp-json-label"></span><button type="button" class="ai-link" data-mcp-copy="mcp-json"></button></div>
+              <pre id="mcp-json"></pre>
+              <div class="mcp-client-hdr"><span id="mcp-http-label"></span><button type="button" class="ai-link" data-mcp-copy="mcp-http"></button></div>
+              <pre id="mcp-http"></pre>
+            </div>
+          </section>
         </div>
         <div class="hw-settings-col">
           <section class="hw-settings-section">
@@ -4992,13 +4887,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.0"></script>
-  <script src="i18n.js?v=3.0.0"></script>
-  <script src="tutorial-data.js?v=3.0.0"></script>
-  <script src="app.js?v=3.0.0"></script>
-  <script src="upic.js?v=3.0.0"></script>
-  <script src="oscar64.js?v=3.0.0"></script>
-  <script src="ai-agent.js?v=3.0.0"></script>
+  <script src="tauri-bridge.js?v=3.0.1"></script>
+  <script src="i18n.js?v=3.0.1"></script>
+  <script src="tutorial-data.js?v=3.0.1"></script>
+  <script src="app.js?v=3.0.1"></script>
+  <script src="upic.js?v=3.0.1"></script>
+  <script src="oscar64.js?v=3.0.1"></script>
+  <script src="ai-agent.js?v=3.0.1"></script>
+  <script src="mcp-server.js?v=3.0.1"></script>
 
 </body>
 

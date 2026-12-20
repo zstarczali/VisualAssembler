@@ -460,6 +460,13 @@ pub(crate) fn inside_new(root: &Path, rel: &str) -> Result<PathBuf, String> {
     Ok(full)
 }
 
+/// The written file's path in the form the frontend knows the project by: `inside_new` gives the canonical one
+/// (`\\?\C:\…` on Windows, a symlink's target), which matches no open tab.
+fn named(root: &str, rel: &str) -> String {
+    let rel = rel.trim().replace('\\', "/");
+    format!("{}/{}", root.replace('\\', "/").trim_end_matches('/'), rel.trim_start_matches("./"))
+}
+
 /// The whole text of a project file (for a diff), or null when it does not exist.
 #[tauri::command]
 pub async fn ai_fs_get(root: String, path: String) -> Result<Value, String> {
@@ -482,13 +489,12 @@ pub async fn ai_fs_get(root: String, path: String) -> Result<Value, String> {
 /// Writes a text file of the project (the user approved the change in VA); the folders are made.
 #[tauri::command]
 pub async fn ai_fs_write(root: String, path: String, content: String) -> Result<String, String> {
-    let root = PathBuf::from(root);
-    let file = inside_new(&root, &path)?;
+    let file = inside_new(Path::new(&root), &path)?;
     if let Some(dir) = file.parent() {
         fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
     fs::write(&file, content).map_err(|e| e.to_string())?;
-    Ok(file.to_string_lossy().into_owned())
+    Ok(named(&root, &path))
 }
 
 /// The bytes of a project file (an asset), or null when it does not exist; max 1 MB.
@@ -508,12 +514,12 @@ pub async fn ai_fs_bin_get(root: String, path: String) -> Result<Option<Vec<u8>>
 /// Writes a binary project file (an asset the user approved); the folders are made.
 #[tauri::command]
 pub async fn ai_fs_bin_write(root: String, path: String, bytes: Vec<u8>) -> Result<String, String> {
-    let file = inside_new(&PathBuf::from(root), &path)?;
+    let file = inside_new(Path::new(&root), &path)?;
     if let Some(dir) = file.parent() {
         fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
     fs::write(&file, bytes).map_err(|e| e.to_string())?;
-    Ok(file.to_string_lossy().into_owned())
+    Ok(named(&root, &path))
 }
 
 /// Deletes one project file (not a folder, not the project file itself).
@@ -621,5 +627,19 @@ mod tests {
         let v = numbered("a\nb\nc\nd", 2, 2);
         assert_eq!(v["text"], "2| b\n3| c");
         assert_eq!(v["total"], 4);
+    }
+
+    #[test]
+    fn written_files_keep_the_projects_path() {
+        let dir = std::env::temp_dir().join(format!("va-ai-write-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let root = dir.to_string_lossy().into_owned();
+        let want = |rel: &str| format!("{}/{rel}", root.replace('\\', "/"));
+        let text = tauri::async_runtime::block_on(ai_fs_write(root.clone(), "./lib\\a.asm".into(), "rts".into()));
+        assert_eq!(text.unwrap(), want("lib/a.asm"));
+        assert_eq!(fs::read_to_string(dir.join("lib/a.asm")).unwrap(), "rts");
+        let bin = tauri::async_runtime::block_on(ai_fs_bin_write(root.clone(), "a.bin".into(), vec![1]));
+        assert_eq!(bin.unwrap(), want("a.bin"));
+        fs::remove_dir_all(&dir).unwrap();
     }
 }

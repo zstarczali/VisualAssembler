@@ -390,10 +390,11 @@ dependencies = [
 
 [[package]]
 name = "c64-visual-assembler"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "base64 0.22.1",
  "emulator_6502",
+ "getrandom 0.3.4",
  "r65",
  "reqwest 0.12.28",
  "serde",

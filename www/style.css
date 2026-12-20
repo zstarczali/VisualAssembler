@@ -6611,6 +6611,7 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
 .customer-message-card h2 { margin: 0 0 16px; font-size: 1.35rem; color: var(--text); }
 .customer-message-body { color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .customer-message-body p { margin: 0 0 12px; }
+.customer-message-body .customer-message-version { margin: 0 0 4px; color: var(--secondary); font: 600 .72rem/1.3 "IBM Plex Mono", monospace; letter-spacing: .08em; }
 .customer-message-body ul { margin: 0 0 16px; padding-left: 1.25rem; }
 .customer-message-body li { margin: 6px 0; }
 .customer-message-body strong { color: var(--text); }
@@ -14360,6 +14361,13 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .ai-skill-dirs li { display: flex; align-items: center; gap: 8px; font-size: .78rem; }
 .ai-skill-dir { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .ai-skill-dirs .ai-link { min-height: 0; }
+.mcp-clients[hidden] { display: none; }
+.mcp-client-hdr { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.72rem; color: var(--muted); }
+.mcp-client-hdr .ai-link { min-height: 0; font-size: 0.72rem; }
+.mcp-clients pre { margin: 2px 0 0; padding: 6px 8px; border: 1px solid var(--panel-border); border-radius: 3px; background: var(--control-bg); color: var(--text);
+  font-size: 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.mcp-approve-dialog { width: min(720px, 94vw); padding: 12px; border: 1px solid var(--panel-border); border-radius: 4px; background: var(--panel-strong); color: var(--text); }
+.mcp-approve-title { margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; }
 .ai-kb-status { margin: 0; font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
 .ai-kb-status--missing { color: #e05555; }
 

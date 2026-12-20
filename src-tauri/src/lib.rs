@@ -18,6 +18,8 @@ use tauri_plugin_opener::OpenerExt;
 mod ai;
 mod ai_cli;
 mod ai_kb;
+mod mcp;
+pub use mcp::bridge as run_mcp_bridge;
 mod debugger;
 mod hvsc;
 mod midi_permission;
@@ -5896,6 +5898,10 @@ pub fn run() {
             ai::ai_chat_delete,
             ai::ai_chat,
             ai::ai_cancel,
+            mcp::mcp_register,
+            mcp::mcp_status,
+            mcp::mcp_configure,
+            mcp::mcp_result,
             ai_kb::ai_kb_status,
             ai_kb::ai_kb_index,
             ai_kb::ai_kb_search,

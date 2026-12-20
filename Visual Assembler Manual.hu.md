@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.0**
+**Verzió: 3.0.1**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.1 verzió újdonságai](#a-301-verzió-újdonságai)
 - [A 3.0.0 verzió újdonságai](#a-300-verzió-újdonságai)
 - [A 2.9.9 verzió újdonságai](#a-299-verzió-újdonságai)
 - [A 2.9.8 verzió újdonságai](#a-298-verzió-újdonságai)
@@ -122,6 +123,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Mire képes](#mire-képes)
   - [Változások, jóváhagyás és visszavonás](#változások-jóváhagyás-és-visszavonás)
   - [Előzmények, tokenek és korlátok](#előzmények-tokenek-és-korlátok)
+  - [MCP szerver (Claude Code, Claude Desktop és más programok)](#mcp-szerver-claude-code-claude-desktop-és-más-programok)
 - [6. Expert mód](#6-expert-mód)
   - [Módváltás](#módváltás)
   - [Szerkesztő elrendezés](#szerkesztő-elrendezés)
@@ -181,6 +183,15 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.1 verzió újdonságai
+
+- **MCP szerver** — a Claude Code, a Claude Desktop és más AI-programok a futó VA-ban dolgozhatnak: olvassák és módosítják a megnyitott projektet, lefordítják, futtatják a beépített C64-en, és látják a képernyőt. Minden fájlmódosítást a VA-ban hagysz jóvá. Alapból ki van kapcsolva: Beállítások → AI → **MCP szerver**, a kliensbe másolható szöveggel.
+- **UPIC szoftveres sprite-okkal** — új minta, az **UPIC + szoftveres sprite-ok** (Hardver minták): több tucat golyó mozog egy UPIC kép fölött teljes képfrissítéssel a C64 Ultimate-en, lefordított sprite-okkal rajzolva; a `+` / `-` változtatja a számukat.
+- **UPIC UltimateBasicben** — a Hi-Res szerkesztő UPIC-exportja `.upic` képet és `.ub` programot ír az UltimateBasic 1.7.0 `upic load` / `on` / `show` / `off` parancsaival; a parancsokhoz kiemelés, kiegészítés és parancsreferencia is van.
+- **AI asszisztens, nyitott fájlok** — Windowson az asszisztens által módosított fájl mentődött, de a nyitott füle a régi szöveget mutatta, és a Build azt fordította. A fül most követi a módosítást, az új fájlok pedig relatív úttal kerülnek a projektbe.
 
 ---
 
@@ -1475,6 +1486,23 @@ Minden fájlt, amit az asszisztens ír, előbb diffként látsz: az **Elfogad** 
 Minden chat a VA config mappájában (`ai-chats`) mentődik. Az **Új chat** újat kezd; az óra gomb a korábbi chateket listázza — kattintásra megnyílik, a × törli. A fejléc a nyitott chat tokenjeit mutatja (be / ki és az utolsó kérés kontextusa; fölé állva a cache részletei), és minden válasz alatt ott van a költsége.
 
 Az asszisztens tévedhet. Nézd át, amit ír, tartsd a projektet verziókezelésben, és figyeld a választott modell költségét.
+
+### MCP szerver (Claude Code, Claude Desktop és más programok)
+
+A VA az asszisztens eszközeit más AI-programoknak is felkínálja **MCP-n** (Model Context Protocol) át: a Claude Code, a Claude Desktop vagy bármely más MCP-kliens a futó VA-ban, az ott megnyitott projekten dolgozik.
+
+1. Kapcsold be: **Beállítások → AI → MCP szerver**. Alapból ki van kapcsolva, a beállítás megmarad.
+2. Add hozzá a VA-t a klienshez. A beállítások másolható szöveget adnak:
+   - **Claude Code** — a megjelenő `claude mcp add …` parancsot futtasd le egyszer egy terminálban.
+   - **Claude Desktop és más kliensek** — a megjelenő JSON-t illeszd a kliens MCP-beállításai közé.
+   - **Közvetlen HTTP** — a cím és a token, az URL-lel csatlakozó kliensekhez.
+3. Indítsd el a VA-t, mielőtt a klienstől kérsz valamit. Ha a VA nem fut, az eszközök ezt jelzik.
+
+A kliens a *Mire képes* részben felsorolt összes eszközt megkapja, és még kettőt: `language_guide` (a VMA, az UltimateBasic vagy az Oscar64 C lényege) és `open_project` (meglévő `.proj` megnyitása). A kliens és az asszisztens hívásai egymás után futnak.
+
+**Jóváhagyás** — minden módosítás (fájl írása vagy törlése, új asset, projekt létrehozása vagy megnyitása) ablakot nyit a VA-ban a diff-fel vagy az előnézettel; amíg el nem fogadod, semmi nem íródik ki. A **Mindet elfogad a VA bezárásáig** az MCP-klienseknél kihagyja a kérdést; egy rövid üzenet ekkor is jelzi a módosításokat. Ha a kliens nem vár tovább, az ablak bezárul, és semmi nem íródik ki. A `generate_image` a te OpenAI-kulcsodat használja, mint az asszisztensben.
+
+A szerver csak a saját gépeden érhető el (alapból a 6510-es porton), és tokent kér, amelyet a VA hoz létre és a konfigurációs fájljában tárol. A kliens által olvasott fájlok az adott program AI-szolgáltatójához kerülnek. Ha az appot másik mappába teszed, a parancs megváltozik: add hozzá újra a klienshez.
 
 ## 6. Expert mód
 

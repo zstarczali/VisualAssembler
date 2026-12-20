@@ -2,8 +2,8 @@
 // @name.hu UPIC kép (Ultimate)
 // @category C (Oscar64)
 // @category.hu C (Oscar64)
-// @desc Shows a .upic picture (384×256, 16 colours, any colour on any pixel) from the Ultimate's USB drive, or a test pattern. C64 Ultimate / Ultimate 64, PAL, turbo registers on. Uses the ultimate-uci-oscar64 library (GPLv3: so is the program when you distribute it).
-// @desc.hu Egy .upic képet (384×256, 16 szín, bármely pixelen bármelyik) mutat az Ultimate USB-meghajtójáról, vagy tesztmintát. C64 Ultimate / Ultimate 64, PAL, bekapcsolt turbóregiszterek. Az ultimate-uci-oscar64 könyvtárat használja (GPLv3: terjesztve a program is az).
+// @desc Shows a .upic picture (384×256, 16 colours, any colour on any pixel) from the Ultimate's USB drive, or a test pattern. C64 Ultimate / Ultimate 64, PAL or NTSC (NTSC shows the top 237 lines), turbo registers on. Uses the ultimate-uci-oscar64 library (GPLv3: so is the program when you distribute it).
+// @desc.hu Egy .upic képet (384×256, 16 szín, bármely pixelen bármelyik) mutat az Ultimate USB-meghajtójáról, vagy tesztmintát. C64 Ultimate / Ultimate 64, PAL vagy NTSC (NTSC-n a felső 237 sor látszik), bekapcsolt turbóregiszterek. Az ultimate-uci-oscar64 könyvtárat használja (GPLv3: terjesztve a program is az).
 // @defines NOFLOAT UII_UPIC_RELOC_COLS=20 UII_UPIC_RELOC_BASE=0xE000 UII_UPIC_GEN=upicgen
 // @order 70
 // {{PROJECT}}
@@ -39,6 +39,23 @@ static void pattern(void)
     } while (y);
 }
 
+// The picture starts on raster line 25. All of its 256 rows fit in a PAL frame (312 lines) but not in
+// an NTSC one (262 or 263): drawing on into the next frame would leave every second frame black.
+static char visible_rows(void)
+{
+    char last = 0, line;
+
+    while (!(*(volatile char *)0xd011 & 0x80)) ;
+    for (;;)
+    {
+        line = *(volatile char *)0xd012;
+        if (!(*(volatile char *)0xd011 & 0x80))
+            break;
+        last = line;                    // low byte of the last raster line
+    }
+    return last > 24 ? 0 : last + 231;  // 0 = all rows
+}
+
 int main(void)
 {
     if (!uii_wait_for_uci(5))
@@ -57,6 +74,8 @@ int main(void)
     else
         pattern();
 
+    uii_upic_set_window(0, visible_rows());
+
     for (;;)
-        uii_upic_show_frame();          // about 18% of the frame is left for your code here
+        uii_upic_show_frame();          // left for your code here: about 18% of the frame on PAL, 9% on NTSC
 }
