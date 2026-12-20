@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-302",
+  id: "va-303",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.2-ban",
+    eyebrow: "Újdonság a 3.0.3-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>Include almappából</strong>: az <code>.include "gen/data.asm"</code> megtartja a mappáját, a Build megtalálja a fájlt.</li><li><strong>VMA 2.8.0</strong>: a különböző include-olt fájlok <code>.if</code> / <code>.while</code> direktívái nem keverednek többé.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>MCP szerver</strong>: a Claude Code, a Claude Desktop és más AI-programok a VA-ban dolgozhatnak a projekteden; minden módosítást te hagysz jóvá (Beállítások → AI).</li><li><strong>Új minta</strong>: UPIC + szoftveres sprite-ok, több tucat golyó egy UPIC kép fölött.</li><li><strong>AI asszisztens</strong>: Windowson a nyitott fül már követi az általa módosított fájlt.</li></ul>`,
+    body: `<ul><li><strong>UPIC szerkesztő</strong>: a projektfában a <code>.bin</code> UPIC-pixelekként nyílik meg (bájtoszlopok, bájtonként két pixel), és a Hi-Res szerkesztő eszközeivel rajzolható, bármekkora méretben; az oszlopmagasságot magától megtalálja, a színeket a mellette lévő <code>.vpl</code>-ből veszi, a mentés a saját elrendezésébe írja vissza, PNG-be is menthető.</li><li><strong>Szövegfájlok a VA-ban</strong>: a <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … a beépített szövegszerkesztőben nyílik, a <code>.bat</code> dupla kattintásra nem fut le.</li><li><strong>Javítás</strong>: a karakterkészletnek túl nagy font / char nevű <code>.bin</code>-re kattintva nem történt semmi.</li><li><strong>Javítás</strong>: a projekt indítófájlja által include-olt fájl (pl. <code>scene.asm</code>) szerkesztés közben a projektjében fordul, nincs hamis hiba a többi fájl címkéire.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Include almappából</strong>: az <code>.include "gen/data.asm"</code> megtartja a mappáját, a Build megtalálja a fájlt.</li><li><strong>VMA 2.8.0</strong>: a különböző include-olt fájlok <code>.if</code> / <code>.while</code> direktívái nem keverednek többé.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.2",
+    eyebrow: "New in 3.0.3",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>Includes in a subfolder</strong>: <code>.include "gen/data.asm"</code> keeps its folder, and Build finds the file.</li><li><strong>VMA 2.8.0</strong>: the <code>.if</code> / <code>.while</code> of different included files no longer get mixed up.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>MCP server</strong>: Claude Code, Claude Desktop and other AI programs can work on your project in VA; you approve every change (Settings → AI).</li><li><strong>New sample</strong>: UPIC + software sprites, dozens of balls over a UPIC picture.</li><li><strong>AI assistant</strong>: on Windows the open tab now follows the files it changes.</li></ul>`,
+    body: `<ul><li><strong>UPIC Editor</strong>: a <code>.bin</code> in the project tree opens as UPIC pixels (byte columns, two pixels a byte) and can be drawn with the Hi-Res Editor's tools at any size; the column height found by itself, the colours from the <code>.vpl</code> next to it, saved back in its own layout, PNG export.</li><li><strong>Text files in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … open in the built-in text editor, and a double click no longer runs a <code>.bat</code>.</li><li><strong>Fix</strong>: clicking a font / char <code>.bin</code> too big for a charset did nothing.</li><li><strong>Fix</strong>: a file the project's startup file includes (e.g. <code>scene.asm</code>) is checked in its project while you edit it, with no false errors for the other files' labels.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes in a subfolder</strong>: <code>.include "gen/data.asm"</code> keeps its folder, and Build finds the file.</li><li><strong>VMA 2.8.0</strong>: the <code>.if</code> / <code>.while</code> of different included files no longer get mixed up.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.2",
+    eyebrow: "Novedad en la 3.0.3",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Includes en una subcarpeta</strong>: <code>.include "gen/data.asm"</code> conserva su carpeta y la compilación encuentra el archivo.</li><li><strong>VMA 2.8.0</strong>: los <code>.if</code> / <code>.while</code> de distintos archivos incluidos ya no se mezclan.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>Servidor MCP</strong>: Claude Code, Claude Desktop y otros programas de IA pueden trabajar en tu proyecto dentro de VA; tú apruebas cada cambio (Ajustes → IA).</li><li><strong>Nuevo ejemplo</strong>: UPIC + sprites por software, decenas de bolas sobre una imagen UPIC.</li><li><strong>Asistente de IA</strong>: en Windows la pestaña abierta ya refleja los archivos que modifica.</li></ul>`,
+    body: `<ul><li><strong>Editor UPIC</strong>: un <code>.bin</code> del árbol del proyecto se abre como píxeles UPIC (columnas de bytes, dos píxeles por byte) y se puede dibujar con las herramientas del editor Hi-Res, de cualquier tamaño; la altura de columna se detecta sola, los colores vienen del <code>.vpl</code> de al lado, se guarda en su propio formato y se exporta a PNG.</li><li><strong>Archivos de texto en VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … se abren en el editor de texto integrado, y un doble clic ya no ejecuta un <code>.bat</code>.</li><li><strong>Corrección</strong>: hacer clic en un <code>.bin</code> font / char demasiado grande para un juego de caracteres no hacía nada.</li><li><strong>Corrección</strong>: un archivo incluido por el archivo de inicio del proyecto (p. ej. <code>scene.asm</code>) se comprueba dentro de su proyecto al editarlo, sin errores falsos por las etiquetas de los demás archivos.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes en una subcarpeta</strong>: <code>.include "gen/data.asm"</code> conserva su carpeta y la compilación encuentra el archivo.</li><li><strong>VMA 2.8.0</strong>: los <code>.if</code> / <code>.while</code> de distintos archivos incluidos ya no se mezclan.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.2",
+    eyebrow: "Neu in 3.0.3",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Includes im Unterordner</strong>: <code>.include "gen/data.asm"</code> behält seinen Ordner, und der Build findet die Datei.</li><li><strong>VMA 2.8.0</strong>: die <code>.if</code> / <code>.while</code> verschiedener eingebundener Dateien geraten nicht mehr durcheinander.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>MCP-Server</strong>: Claude Code, Claude Desktop und andere KI-Programme können in VA an deinem Projekt arbeiten; jede Änderung bestätigst du (Einstellungen → KI).</li><li><strong>Neues Beispiel</strong>: UPIC + Software-Sprites, Dutzende Bälle über einem UPIC-Bild.</li><li><strong>KI-Assistent</strong>: unter Windows folgt der offene Tab jetzt den geänderten Dateien.</li></ul>`,
+    body: `<ul><li><strong>UPIC-Editor</strong>: eine <code>.bin</code> im Projektbaum öffnet sich als UPIC-Pixel (Byte-Spalten, zwei Pixel pro Byte) und lässt sich mit den Werkzeugen des Hi-Res-Editors bemalen, in jeder Größe; die Spaltenhöhe wird selbst erkannt, die Farben kommen aus der <code>.vpl</code> daneben, gespeichert wird im eigenen Format, dazu PNG-Export.</li><li><strong>Textdateien in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … öffnen sich im eingebauten Texteditor, und ein Doppelklick führt keine <code>.bat</code> mehr aus.</li><li><strong>Korrektur</strong>: ein Klick auf eine für einen Zeichensatz zu große font- / char-<code>.bin</code> tat nichts.</li><li><strong>Korrektur</strong>: eine von der Startdatei des Projekts eingebundene Datei (z. B. <code>scene.asm</code>) wird beim Bearbeiten in ihrem Projekt geprüft, ohne falsche Fehler für die Labels der anderen Dateien.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes im Unterordner</strong>: <code>.include "gen/data.asm"</code> behält seinen Ordner, und der Build findet die Datei.</li><li><strong>VMA 2.8.0</strong>: die <code>.if</code> / <code>.while</code> verschiedener eingebundener Dateien geraten nicht mehr durcheinander.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.2",
+    eyebrow: "Nieuw in 3.0.3",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Includes in een submap</strong>: <code>.include "gen/data.asm"</code> behoudt zijn map, en de build vindt het bestand.</li><li><strong>VMA 2.8.0</strong>: de <code>.if</code> / <code>.while</code> van verschillende include-bestanden raken niet meer door elkaar.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>MCP-server</strong>: Claude Code, Claude Desktop en andere AI-programma's kunnen in VA aan je project werken; jij keurt elke wijziging goed (Instellingen → AI).</li><li><strong>Nieuw voorbeeld</strong>: UPIC + softwaresprites, tientallen ballen boven een UPIC-afbeelding.</li><li><strong>AI-assistent</strong>: op Windows volgt het open tabblad nu de bestanden die hij wijzigt.</li></ul>`,
+    body: `<ul><li><strong>UPIC-editor</strong>: een <code>.bin</code> in de projectboom opent als UPIC-pixels (bytekolommen, twee pixels per byte) en is te bewerken met de gereedschappen van de Hi-Res-editor, in elke grootte; de kolomhoogte wordt vanzelf gevonden, de kleuren komen uit de <code>.vpl</code> ernaast, opslaan in de eigen indeling, PNG-export.</li><li><strong>Tekstbestanden in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … openen in de ingebouwde teksteditor, en een dubbelklik voert geen <code>.bat</code> meer uit.</li><li><strong>Oplossing</strong>: klikken op een font- / char-<code>.bin</code> die te groot is voor een tekenset deed niets.</li><li><strong>Oplossing</strong>: een bestand dat door het startbestand van het project wordt ingevoegd (bv. <code>scene.asm</code>) wordt tijdens het bewerken in zijn project gecontroleerd, zonder valse fouten voor de labels van de andere bestanden.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes in een submap</strong>: <code>.include "gen/data.asm"</code> behoudt zijn map, en de build vindt het bestand.</li><li><strong>VMA 2.8.0</strong>: de <code>.if</code> / <code>.while</code> van verschillende include-bestanden raken niet meer door elkaar.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.2",
+    eyebrow: "Nowość w 3.0.3",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Include z podfolderu</strong>: <code>.include "gen/data.asm"</code> zachowuje swój folder, a kompilacja znajduje plik.</li><li><strong>VMA 2.8.0</strong>: <code>.if</code> / <code>.while</code> z różnych dołączanych plików już się nie mieszają.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>Serwer MCP</strong>: Claude Code, Claude Desktop i inne programy AI mogą pracować w VA nad twoim projektem; każdą zmianę zatwierdzasz (Ustawienia → AI).</li><li><strong>Nowy przykład</strong>: UPIC + programowe sprite'y, dziesiątki piłek nad obrazem UPIC.</li><li><strong>Asystent AI</strong>: w systemie Windows otwarta karta pokazuje już zmienione przez niego pliki.</li></ul>`,
+    body: `<ul><li><strong>Edytor UPIC</strong>: plik <code>.bin</code> w drzewie projektu otwiera się jako piksele UPIC (kolumny bajtów, dwa piksele na bajt) i można go rysować narzędziami edytora Hi-Res, w dowolnym rozmiarze; wysokość kolumny jest wykrywana sama, kolory z pliku <code>.vpl</code> obok, zapis we własnym układzie, eksport do PNG.</li><li><strong>Pliki tekstowe w VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … otwierają się we wbudowanym edytorze tekstu, a podwójne kliknięcie nie uruchamia już pliku <code>.bat</code>.</li><li><strong>Poprawka</strong>: kliknięcie pliku <code>.bin</code> font / char zbyt dużego na zestaw znaków nic nie robiło.</li><li><strong>Poprawka</strong>: plik dołączany przez plik startowy projektu (np. <code>scene.asm</code>) jest podczas edycji sprawdzany w swoim projekcie, bez fałszywych błędów dla etykiet innych plików.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Include z podfolderu</strong>: <code>.include "gen/data.asm"</code> zachowuje swój folder, a kompilacja znajduje plik.</li><li><strong>VMA 2.8.0</strong>: <code>.if</code> / <code>.while</code> z różnych dołączanych plików już się nie mieszają.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.2",
+    eyebrow: "Novità nella 3.0.3",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Include in una sottocartella</strong>: <code>.include "gen/data.asm"</code> mantiene la sua cartella e la build trova il file.</li><li><strong>VMA 2.8.0</strong>: i <code>.if</code> / <code>.while</code> di file inclusi diversi non si confondono più.</li></ul><p class="customer-message-version">3.0.1</p><ul><li><strong>Server MCP</strong>: Claude Code, Claude Desktop e altri programmi di IA possono lavorare in VA sul tuo progetto; approvi tu ogni modifica (Impostazioni → IA).</li><li><strong>Nuovo esempio</strong>: UPIC + sprite software, decine di palline sopra un'immagine UPIC.</li><li><strong>Assistente IA</strong>: su Windows la scheda aperta segue ora i file che modifica.</li></ul>`,
+    body: `<ul><li><strong>Editor UPIC</strong>: un <code>.bin</code> nell'albero del progetto si apre come pixel UPIC (colonne di byte, due pixel per byte) e si può disegnare con gli strumenti dell'editor Hi-Res, di qualsiasi dimensione; l'altezza della colonna è trovata da sola, i colori vengono dal <code>.vpl</code> accanto, si salva nel proprio formato, esportazione PNG.</li><li><strong>File di testo in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … si aprono nell'editor di testo integrato, e un doppio clic non esegue più un <code>.bat</code>.</li><li><strong>Correzione</strong>: fare clic su un <code>.bin</code> font / char troppo grande per un set di caratteri non faceva nulla.</li><li><strong>Correzione</strong>: un file incluso dal file di avvio del progetto (ad es. <code>scene.asm</code>) viene controllato nel suo progetto durante la modifica, senza falsi errori per le etichette degli altri file.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Include in una sottocartella</strong>: <code>.include "gen/data.asm"</code> mantiene la sua cartella e la build trova il file.</li><li><strong>VMA 2.8.0</strong>: i <code>.if</code> / <code>.while</code> di file inclusi diversi non si confondono più.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -4527,6 +4527,11 @@ function _applyEditorTranslations() {
     ["pal-load", "hgUpicPalLoad"], ["pal-save", "hgUpicPalSave"], ["pal-reset", "hgUpicPalReset"], ["hint", "hgUpicHint"]]
     .forEach(p => setText("#hg-upic-" + p[0], t(p[1])));
   setAttr("#hg-upic-wrap", t("hgUpicTip"));
+  [["height-lbl", "upvHeight"], ["wrap-lbl", "upvWrap"], ["palette-lbl", "upvPalette"]].forEach(p => setText("#upe-" + p[0], t(p[1])));
+  [["height-down", "upvHeightDown"], ["height-up", "upvHeightUp"], ["height-auto", "upvHeightAuto"]].forEach(p => setAttr("#upe-" + p[0], t(p[1])));
+  [["open", "upeOpen"], ["save", "upeSave"], ["save-as", "upeSaveAs"], ["png", "upvSavePng"], ["system", "projOpenSystem"]].forEach(p => setText("#hg-upe-" + p[0], t(p[1])));
+  setAttr("#upic-editor-btn", t("upeTitleBtn"));
+  if (globalThis._upe) _upeSyncBar();
   setAttr("#hg-upic-color", t("hgUpicColorTip"));
   setAttr('.hg-tool[data-tool="pencil"]', t("hgToolPencil"));
   setAttr('.hg-tool[data-tool="eraser"]', t("hgToolEraser"));
@@ -9934,6 +9939,7 @@ function _ubRenderProjectFiles() {
       else if (isUb) _ubOpenProjectFile(file);
       else if (_projFileRole("ub", absPath) === "foreign") _projForeignNote("ub", absPath);
       else if (_studioAssetEditor(absPath)) _studioOpenAsset(absPath);
+      else if (_studioTextFile(absPath)) _studioOpenText(absPath);
     });
     item.addEventListener("dblclick", event => {
       if (startup.contains(event.target) || remove.contains(event.target) || tab) return;
@@ -12136,7 +12142,7 @@ async function showBuildInfoDialog() {
 
   let infoHtml = "";
   try {
-    const vma = await _vmaAnalyze(kick ? _vmaWithPrelude(_vmaBuildInput(kick)) : _vmaEditorInput());
+    const vma = await _vmaAnalyze(kick ? _vmaWithPrelude(_vmaBuildInput(kick)) : _vmaEditorInput(null, { project: true }));
     const fmtAddr = a => "$" + (a & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
     const lines = vma.lines.filter(line => !line.skipped);
     const totalBytes = lines.reduce((n, line) => n + Math.max(0, line.size), 0);
@@ -15590,7 +15596,7 @@ function _expertValidate() {
       const transientTypingLine = _expertGetTransientTypingSourceLine(sourceText);
       const blocks = _expertBuildProgram();
       _acmeBuildButtonSync(blocks);
-      const vma = await _vmaLiveNow(_vmaEditorInput());
+      const vma = await _vmaLiveNow(_vmaEditorInput(null, { project: true }));
       // typed on meanwhile: the next check comes
       if (!expertMode || _expertGetSourceText() !== sourceText) return;
       const cycleMap = new Map();
@@ -16038,7 +16044,7 @@ function _vmaMonitorText(vma, basicStubSection = null) {
 function _vmaExpertInput() {
   const kickProject = !ultimateBasicMode && _kickProjectActive();
   if (kickProject) return _kickLast?.ok ? _vmaWithPrelude(_vmaBuildInput(_kickLast)) : null;
-  return _vmaEditorInput();
+  return _vmaEditorInput(null, { project: true });
 }
 
 // A long disassembly (a whole Kick project: ~40 000 spans) in one <pre> made every layout of the
@@ -16066,7 +16072,7 @@ function renderDisasmOutput() {
     el.innerHTML = `<span class="asm-tok-comment">; ${t("disassemblyWillAppearHere")}</span>`;
     return;
   }
-  const vma = _vmaLiveFor(_vmaEditorInput(null), renderDisasmOutput);
+  const vma = _vmaLiveFor(_vmaEditorInput(null, { project: true }), renderDisasmOutput);
   if (vma) _setDisasmLines(el, _vmaDisasmLines(vma, _vmaStubSection(vma)));
 }
 
@@ -16828,6 +16834,7 @@ function _expertRenderProjectTree() {
     item.addEventListener("click", e => {
       if (e.target === delBtn || delBtn.contains(e.target) || e.target === starBtn || starBtn.contains(e.target)) return;
       if (_studioAssetEditor(file.name || file.path)) { _studioOpenAsset(_projResolveAbsPath(file.path)); return; }
+      if (_studioTextFile(file.name || file.path)) { _studioOpenText(_projResolveAbsPath(file.path)); return; }
       // a picture, PDF, PRG …: a double click opens it with the system's program
       if (systemFile && !tabs.some(tb => _normFilePath(tb.filePath) === _normFilePath(_projResolveAbsPath(file.path)))) {
         _expertSetStatus(tf("projDblClickToOpen", { name: file.name || file.path }), "ok");
@@ -16892,7 +16899,7 @@ function _projMoveEntry(container, entry, delta) {
 // set for its type. ub: the UltimateBasic tree (only .ub opens in VA).
 function _projOpensInSystem(name, ub = false) {
   const n = String(name || "");
-  if (_studioEditorOf(n)) return false;
+  if (_studioEditorOf(n) || _studioTextFile(n)) return false;
   return ub || !/\.(json|c64va|proj)$/i.test(n);
 }
 
@@ -16903,6 +16910,16 @@ function _studioEditorOf(name) {
   if (/\.ub$/.test(n)) return "ub";
   if (/\.(asm|s|a65|inc|vas)$/.test(n)) return "asm";
   return "";
+}
+
+// A plain text file of no language: the built-in text editor (the C editor in its plain mode, _oscPlain).
+function _studioTextFile(name) {
+  return /\.(txt|md|log|bat|cmd|sh|py|cfg|ini|csv|vpl|gpl)$/i.test(String(name || ""));
+}
+async function _studioOpenText(absPath) {
+  if (globalThis._oscOpenPath) return !!(await globalThis._oscOpenPath(absPath));
+  _projOpenInSystem(absPath);
+  return true;
 }
 
 // One language per project (STUDIO-PROJECT-PLAN.md 2.1): the source files a project of a kind may hold.
@@ -16953,15 +16970,17 @@ async function _studioOpenForeign(absPath, current) {
 // A data file one of VA's own editors opens; "" = none.
 //   "hires": a Koala picture (.koa / .koala), a UPIC (.upic) or Atari ST one (.pi1 / .neo)
 //   "font":  a charset: .64c / .chr / .fnt, or a .bin of at most 2 KB (+ load address) whose name or
-//            folder says font / char (a raw .bin could be anything: sprites, music, a map …)
+//            folder says font / char
+//   "raw":   any other .bin: the UPIC editor (upic.js _upeOpen); one saved by another VA
+//            editor (VA-BIN1! trailer) goes to the system's program, as before
 function _studioAssetEditor(name, size = -1) {
   const n = String(name || "").replace(/\\/g, "/");
   if (/\.(koa|koala|upic|pi1|neo)$/i.test(n)) return "hires";
   if (/\.(64c|chr|fnt)$/i.test(n)) return "font";
+  if (!/\.bin$/i.test(n)) return "";
   const parts = n.split("/");
   const hint = /font|char/i.test(parts.pop() || "") || /font|char/i.test(parts.pop() || "");
-  if (/\.bin$/i.test(n) && hint && size <= 2050) return "font";
-  return "";
+  return hint && size <= 2050 ? "font" : "raw";
 }
 // Opens such a file in its editor; false = not one of them.
 async function _studioOpenAsset(absPath) {
@@ -16970,9 +16989,20 @@ async function _studioOpenAsset(absPath) {
   const res = await window.electronAPI?.readBinFile?.(absPath);
   if (!res?.ok) { showViceToast?.(tf("cannotOpen", { error: res?.error || "?" }), true); return true; }
   const bytes = Uint8Array.from(res.bytes || []);
-  // a big .bin is not a charset after all: the caller opens it as before
-  if (editor === "font" && _studioAssetEditor(absPath, _vaReadBinWithMeta(bytes).payload.length) !== "font") return false;
-  if (editor === "font") {
+  // a .bin by what it holds: a charset only if small enough (or saved as one), else pixel data; another
+  // VA editor's file goes to the system
+  let kind = editor;
+  if (editor !== "hires" && /\.bin$/i.test(absPath)) {
+    const parsed = _vaReadBinWithMeta(bytes), mkind = parsed.manifest?.kind || "";
+    kind = mkind === "ce-charset" ? "font" : mkind ? "" : _studioAssetEditor(absPath, parsed.payload.length);
+  }
+  if (!kind) { _projOpenInSystem(absPath); return true; }
+  if (kind === "raw") {
+    if (globalThis._upeOpen) await globalThis._upeOpen(absPath, bytes);
+    else _projOpenInSystem(absPath);
+    return true;
+  }
+  if (kind === "font") {
     document.getElementById("char-editor-btn")?.click();
     _ceLoadBytes(bytes);
     return true;
@@ -23893,8 +23923,8 @@ function renderTabBar() {
       : tab.id === activeTabId ? (ultimateBasicMode ? "ub" : expertMode ? "expert" : "block")
       : (tab.editorMode || "block");
     const lang = document.createElement("span");
-    lang.className = `tab-lang tab-lang--${mode}`;
-    lang.textContent = { block: "BLK", expert: "ASM", ub: "UB", oscar: "C" }[mode] || "ASM";
+    lang.className = `tab-lang tab-lang--${mode}` + (tab.oscPlain ? " tab-lang--text" : "");
+    lang.textContent = tab.oscPlain ? "TXT" : { block: "BLK", expert: "ASM", ub: "UB", oscar: "C" }[mode] || "ASM";
     lang.setAttribute("aria-hidden", "true");
     div.appendChild(lang);
 
@@ -31418,6 +31448,9 @@ function _vmaBuildInput(kick = null) {
   if (expertMode) {
     const startup = _expertGetStartupSource();
     if (startup) return { text: startup.text, baseDir: dirOf(startup.path) || fileDir, editorLines: false, sourcePath: startup.path };
+    // no startup file: an included project file builds the file that includes it (all its errors)
+    const host = _vmaProjectHostInput(activeTab?.filePath || "");
+    if (host) return { ...host, hostFile: "", hostNames: null };
     const blocks = _expertGetStartupProgram();
     if (blocks) return { ...fromBlocks(blocks), baseDir: fileDir, editorLines: false, sourcePath: startupPath() || _getDebuggerPrimarySourcePath() };
     return { text: _expertGetSourceText(), baseDir: fileDir, editorLines: true, sourcePath: _getDebuggerPrimarySourcePath() };
@@ -31461,16 +31494,94 @@ async function _vmaRustBuild(kick = null) {
 // ── Live views: vma_analyze ─────────────────────────────────────────────────
 // The editor's own source (not the project's startup file): the Expert text, whose lines are the
 // editor's, or the blocks of the Block-mode program (`blocks`: other blocks); the prelude in front.
-function _vmaEditorInput(blocks = null) {
+function _vmaEditorInput(blocks = null, { project = false } = {}) {
   const dirOf = (p) => String(p || "").replace(/[\\/][^\\/]*$/, "");
   const activeTab = tabs.find(tab => tab.id === activeTabId);
   const filePath = activeTab?.filePath || _expertAsmFilePath || "";
   const baseDir = (filePath ? dirOf(filePath) : "") || workingFolder || "";
   const sourcePath = _getDebuggerPrimarySourcePath();
   if (!blocks && expertMode && expertEditor) {
+    const host = project ? _vmaProjectHostInput(activeTab?.filePath || "") : null;
+    if (host) return _vmaWithPrelude(host);
     return _vmaWithPrelude({ text: _expertGetSourceText(), baseDir, editorLines: true, sourcePath });
   }
   return _vmaWithPrelude({ ..._vmaBlocksSource(blocks || program), baseDir, editorLines: false, sourcePath });
+}
+
+// The live views of a project file that the startup file includes (directly or through another
+// included file): alone it would miss the labels of the others, so the startup file is analysed,
+// with the open tabs' texts (the editor's, unsaved too) in place of the files (`assets`, by the name
+// the .include gives). `hostFile`: the editor's file; _vmaNormalize gives its lines the editor's
+// line numbers and keeps only its errors. Null: not such a file (then the editor's text alone).
+function _vmaProjectHostInput(filePath) {
+  if (!filePath || !_expertProjectData || _kickProjectActive() || !_projHasFile(filePath)) return null;
+  const own = _normFilePath(filePath);
+  const textOf = (norm) => {
+    if (norm === own) return _expertGetSourceText();
+    const tab = tabs.find(tb => tb.filePath && _normFilePath(tb.filePath) === norm);
+    return typeof tab?.expertText === "string" && tab.expertText ? tab.expertText : null;
+  };
+  // the include graph of `root`'s open texts (VMA looks an included name up from the root's
+  // folder): the files it reaches, by the names that include them
+  const graph = (rootNorm) => {
+    const dir = rootNorm.replace(/\/[^/]*$/, "");
+    const written = new Map(), seen = new Set([rootNorm]), queue = [rootNorm];
+    while (queue.length) {
+      const text = textOf(queue.shift());
+      if (text == null) continue;
+      for (const m of text.matchAll(/^\s*\.include\s+"([^"]+)"/gim)) {
+        const raw = m[1].trim(), name = raw.replace(/\\/g, "/").replace(/^\.\//, "");
+        const norm = _normFilePath(/^([A-Za-z]:)?\//.test(name) ? name : `${dir}/${name}`);
+        if (!written.has(norm)) written.set(norm, new Set());
+        written.get(norm).add(raw);
+        if (!seen.has(norm)) { seen.add(norm); queue.push(norm); }
+      }
+    }
+    return written;
+  };
+  // the root: the startup file; when there is none, or it does not include the editor's file, the
+  // project's open file that includes it and that no other file includes (e.g. main.asm)
+  let rootPath = "", written = null;
+  const sf = _expertProjectData.startupFile ? _projFindEntry(_expertProjectData.files, _expertProjectData.startupFile) : null;
+  if (sf) {
+    rootPath = _projResolveAbsPath(sf.path);
+    written = graph(_normFilePath(rootPath));
+  }
+  // the startup file does not include it (e.g. a cartridge's boot bank): the file that does
+  if (!written?.has(own)) {
+    rootPath = ""; written = null;
+    const open = tabs.filter(tb => tb.filePath && _normFilePath(tb.filePath) !== own && _projHasFile(tb.filePath) && /\.(asm|s|a65|inc)$/i.test(tb.filePath));
+    const graphs = open.map(tb => ({ tab: tb, g: graph(_normFilePath(tb.filePath)) }));
+    const included = new Set(graphs.flatMap(x => [...x.g.keys()]));
+    const hit = graphs.find(x => x.g.has(own) && !included.has(_normFilePath(x.tab.filePath))) || graphs.find(x => x.g.has(own));
+    if (hit) { rootPath = String(hit.tab.filePath).replace(/\\/g, "/"); written = hit.g; }
+  }
+  const rootNorm = _normFilePath(rootPath);
+  if (!rootNorm || rootNorm === own || !written?.has(own)) return null;
+  const rootText = textOf(rootNorm);
+  if (rootText == null) return null;
+  // the open texts (unsaved too) in place of the included files, by the names that include them
+  const assets = {}, keys = [];
+  for (const [norm, names] of written) {
+    const text = norm === rootNorm ? null : textOf(norm);
+    if (text == null) continue;
+    const bytes = Array.from(new TextEncoder().encode(text));
+    for (const k of names) assets[k] = bytes;
+    keys.push(norm + "\u0002" + text);
+  }
+  return {
+    text: rootText, baseDir: String(rootPath).replace(/[\\/][^\\/]*$/, ""), editorLines: false, sourcePath: rootPath, assets,
+    hostFile: own, hostNames: new Set([...written.get(own)].map(n => _normFilePath(n).replace(/^(\.\/)+/, ""))),
+    liveKey: keys.join("\u0003")
+  };
+}
+// Is the listing's file name (a path, or the .include's name of an asset) the editor's file?
+function _vmaIsHostFile(input, file) {
+  if (!input.hostFile || !file) return false;
+  const norm = _normFilePath(file).replace(/^(\.\/)+/, "");
+  if (norm === input.hostFile) return true;
+  for (const n of input.hostNames || []) if (norm === n || norm.endsWith("/" + n)) return true;
+  return false;
 }
 
 // Any VMA text (an editor's export, a generated test program) as an input.
@@ -31512,20 +31623,32 @@ function _vmaNormalize(r, input) {
     const blockIndex = input.blocks && textLine >= 0 ? input.blockOfLine?.[textLine] ?? -1 : -1;
     const block = blockIndex >= 0 ? input.blocks[blockIndex] : null;
     const own = textLine - prelude;
-    const sourceLine = block
+    // a project file analysed in its startup file: its own lines are the editor's
+    const host = file >= 0 && fileLine >= 0 && _vmaIsHostFile(input, files[file]);
+    const sourceLine = host ? fileLine : block
       ? (typeof block._srcLine === "number" ? block._srcLine : undefined)
       : (textLine >= 0 && own >= 0 && (input.editorLines || input.kick) ? own : undefined);
     const info = kind === "instr" && bytes?.length ? _REV_OP[bytes[0]] : null;
     return {
       index, address, size, end: address + size - 1, skipped: !!(flags & 1), fromMacro: !!(flags & 2),
-      textLine, sourceLine, file: file >= 0 ? files[file] : null, fileLine: fileLine >= 0 ? fileLine : undefined,
+      textLine, sourceLine, file: host ? null : file >= 0 ? files[file] : null, fileLine: fileLine >= 0 ? fileLine : undefined, host,
       kind, name: name || "", value: typeof value === "number" ? value : null, bytes: bytes || null, error: error ? _vmaErrorMessage(error) : "",
       mnem: info?.mnem || "", mode: info?.mode || "", block, blockIndex
     };
   });
   const noApi = !window.electronAPI?.vmaAnalyze;
   const list = r.ok ? [] : noApi ? [] : (r.errors?.length ? r.errors : [{ line: r.line || 0, message: r.error || "VMA error", key: "", params: {}, address: null }]);
-  const errors = noApi ? [{ text: t("vmaNeedsDesktop") }] : list.map(e => _vmaErrorEntry(e, input, textLines));
+  let errors = noApi ? [{ text: t("vmaNeedsDesktop") }] : list.map(e => _vmaErrorEntry(e, input, textLines));
+  if (input.hostFile && !noApi) {
+    // a project file: its own lines' errors; the others' only when none of them can be shown on it
+    const ownText = String(_expertGetSourceText?.() ?? "").split("\n");
+    const mine = lines.filter(l => l.host && l.error).map(l => {
+      const addr = typeof l.address === "number" ? `${formatAddress(l.address & 0xFFFF)}  ` : "";
+      const head = String(ownText[l.sourceLine] ?? "").trim();
+      return { text: `[R${String(l.sourceLine + 1).padStart(3, "0")}] ${addr}${head ? `${head} — ` : ""}${l.error}`, asmLine: null, sourceLine: l.sourceLine };
+    });
+    if (mine.length || lines.some(l => l.host)) errors = mine;
+  }
   return {
     ok: !!r.ok,
     error: errors[0]?.text || "",
@@ -31573,7 +31696,7 @@ function _vmaLiveStore(key, vma) {
 }
 
 function _vmaLiveKey(input, basicStub) {
-  return `${basicStub ? 1 : 0}\u0001${input.baseDir || ""}\u0001${input.editorLines ? 1 : 0}\u0001${(input.lineMap || []).join(",")}\u0001${input.text}`;
+  return `${basicStub ? 1 : 0}\u0001${input.baseDir || ""}\u0001${input.editorLines ? 1 : 0}\u0001${(input.lineMap || []).join(",")}\u0001${input.text}\u0001${input.liveKey || ""}`;
 }
 
 function _vmaLiveFor(input, rerender = null, basicStub = _vmaBasicStub()) {
@@ -34727,7 +34850,7 @@ function getMemoryUsage(layout) {
   if (ultimateBasicMode) return _ubMemoryUsage();
   if (_textOnlyAssembler() && expertMode) return _acmeMemoryUsage();
   if (!layout) {
-    const vma = _vmaLiveFor(_vmaEditorInput(), () => { renderMemoryMap(); renderMemoryStrip(); });
+    const vma = _vmaLiveFor(_vmaEditorInput(null, { project: true }), () => { renderMemoryMap(); renderMemoryStrip(); });
     layout = vma ? _vmaLayout(vma) : null;
   }
   const m = layout?.vma?.memory;
@@ -39102,7 +39225,7 @@ function _formatMonitorMemory(memMap, fallbackAddress = 0) {
 }
 
 function renderMonitorOutput() {
-  const vma = _vmaLiveFor(_vmaEditorInput(null), renderMonitorOutput);
+  const vma = _vmaLiveFor(_vmaEditorInput(null, { project: true }), renderMonitorOutput);
   if (vma) monitorOutput.textContent = _vmaMonitorText(vma, _vmaStubSection(vma));
 }
 
@@ -47180,6 +47303,13 @@ let _hgBgCell = null;        // Uint8Array(40*25) background colour per cell
 // UPIC (C64 Ultimate, 64 MHz): the third mode, any colour on every hires pixel; www/upic.js.
 // _hgUpicPal: the picture's own 16 colours (0xRRGGBB), null = the editor palette.
 var _hgUpic = false, _hgPixU = null, _hgUpicPal = null;
+// The UPIC picture's size: 320×200, other in the UPIC editor (upic.js _upe*, a raw pixel .bin).
+var _hgUW = 320, _hgUH = 200;
+function _hgUpicSize(w, h) {
+  if (_hgPixU && w === _hgUW && h === _hgUH) return;
+  _hgUW = w; _hgUH = h;
+  _hgPixU = new Uint8Array(w * h).fill(_hgPaper);
+}
 function _hgMode() { return _hgUpic ? "upic" : _hgMulti ? "multi" : "hires"; }
 function _hgCol(i) { return _hgUpic && _hgUpicPal ? "#" + _hgUpicPal[i].toString(16).padStart(6, "0") : _CE_COLORS[i]; }
 let _hgPixMC  = null;        // Uint8Array(160*200) multicolor: free per-pixel colour
@@ -47207,8 +47337,8 @@ let _hgPasteMode = false;
 let _hgPasteTransparent = false;
 let _hgPasteGhost = null;         // { x, y } current cursor position in paste preview
 
-function _hgW() { return _hgMulti ? 160 : 320; }
-function _hgH() { return 200; }
+function _hgW() { return _hgUpic ? _hgUW : _hgMulti ? 160 : 320; }
+function _hgH() { return _hgUpic ? _hgUH : 200; }
 function _hgPxW() { return _hgMulti ? _hgZoom * 2 : _hgZoom; }  // display px width of one logical pixel
 function _hgPxH() { return _hgZoom; }
 function _hgDispW() { return _hgW() * _hgPxW(); }   // = 320*zoom always
@@ -47239,14 +47369,14 @@ function _hgGridShade(col, strength) {
 
 function _hgGet(x, y) {
   if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return -1;
-  if (_hgUpic) return _hgPixU[y * 320 + x];
+  if (_hgUpic) return _hgPixU[y * _hgUW + x];
   if (_hgMulti) return _hgPixMC[y * 160 + x];
   const cell = (y >> 3) * 40 + (x >> 3);
   return _hgBit[y * 320 + x] ? _hgFgCell[cell] : _hgBgCell[cell];
 }
 function _hgSet(x, y, col) {
   if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return;
-  if (_hgUpic) { _hgPixU[y * 320 + x] = col; return; }
+  if (_hgUpic) { _hgPixU[y * _hgUW + x] = col; return; }
   if (_hgMulti) {
     if (!_hgMcCanPlace(x, y, col)) { _hgStatusFlash(t("hgMcCellFull")); return; }
     _hgPixMC[y * 160 + x] = col;
@@ -47306,7 +47436,7 @@ function _hgMcPaint(pixels) {
 // global paper, which may differ per cell).
 function _hgErase(x, y) {
   if (x < 0 || y < 0 || x >= _hgW() || y >= _hgH()) return;
-  if (_hgUpic) { _hgPixU[y * 320 + x] = _hgPaper; return; }
+  if (_hgUpic) { _hgPixU[y * _hgUW + x] = _hgPaper; return; }
   if (_hgMulti) { _hgPixMC[y * 160 + x] = _hgPaper; return; }
   _hgBit[y * 320 + x] = 0;
 }
@@ -47560,13 +47690,13 @@ function _hgStatusFlash(msg) {
 
 /* ── Undo / redo ── */
 function _hgSnapshot() {
-  if (_hgUpic) return { u: true, m: false, pix: _hgPixU.slice(0), pal: _hgUpicPal, paper: _hgPaper };
+  if (_hgUpic) return { u: true, m: false, pix: _hgPixU.slice(0), uw: _hgUW, uh: _hgUH, pal: _hgUpicPal, paper: _hgPaper };
   if (_hgMulti) return { m: true, mc: _hgPixMC.slice(0), paper: _hgPaper };
   return { m: false, bit: _hgBit.slice(0), fg: _hgFgCell.slice(0), bg: _hgBgCell.slice(0), paper: _hgPaper };
 }
 function _hgRestore(s) {
   _hgUpic = !!s.u;
-  if (s.u) { _hgPixU.set(s.pix); _hgUpicPal = s.pal; }
+  if (s.u) { _hgUpicSize(s.uw || 320, s.uh || 200); _hgPixU.set(s.pix); _hgUpicPal = s.pal; }
   else if (s.m) { _hgPixMC.set(s.mc); }
   else { _hgBit.set(s.bit); _hgFgCell.set(s.fg); _hgBgCell.set(s.bg); }
   _hgPaper = s.paper;
@@ -47827,7 +47957,7 @@ function _hgPixelFromEvent(e) {
 function _hgStatus(x, y) {
   if (_hgStatusTimer) return;   // keep a flashed message readable while the pointer moves
   const el = document.getElementById("hg-status");
-  if (el) el.textContent = (x == null) ? "(-, -)" : "(" + x + ", " + y + ")";
+  if (el) el.textContent = (x == null) ? "(-, -)" : "(" + x + ", " + y + ")" + (globalThis._upeWhere?.(x, y) || "");
 }
 
 /* ── Palette / status helpers ── */
@@ -48566,7 +48696,7 @@ function _hgInit() {
   _hgFgCell = new Uint8Array(40 * 25).fill(1);
   _hgBgCell = new Uint8Array(40 * 25).fill(_hgPaper);
   _hgPixMC  = new Uint8Array(160 * 200).fill(_hgPaper);
-  _hgPixU   = new Uint8Array(320 * 200).fill(_hgPaper);
+  _hgUpicSize(320, 200);
   _hgCanvas = document.getElementById("hg-canvas");
   _hgCtx = _hgCanvas.getContext("2d");
   _hgBuf = document.createElement("canvas");
@@ -48750,7 +48880,17 @@ function setupHiresEditor() {
     dialog._applyPosition?.();
     dialog.showModal();
   });
-  document.getElementById("hg-close")?.addEventListener("click", function() { dialog.close(); });
+  // the UPIC editor asks first when its picture is not saved (upic.js _upeBeforeClose)
+  const requestClose = function() {
+    if (globalThis._upeBeforeClose?.(function() { dialog.close(); })) return;
+    dialog.close();
+  };
+  document.getElementById("hg-close")?.addEventListener("click", requestClose);
+  dialog.addEventListener("cancel", function(e) {
+    if (!globalThis._upe) return;
+    e.preventDefault();
+    requestClose();
+  });
 
   dialog.querySelectorAll(".hg-tool[data-tool]").forEach(function(btn) {
     btn.addEventListener("click", function() {
@@ -48892,7 +49032,7 @@ function setupHiresEditor() {
   // one entry for the Files menu, the toolbar button, drag and drop and pasted pictures:
   // a picture opens the import dialog, a .bin / .koa loads directly
   const importFile = function(file) {
-    if (!file) return;
+    if (!file || globalThis._upe) return;
     if (_hgIsBinFile(file) && !_hgIsImageFile(file)) {
       const reader = new FileReader();
       reader.onload = function() {
@@ -48929,7 +49069,7 @@ function setupHiresEditor() {
   });
   // a picture on the clipboard (e.g. a screenshot); Ctrl+V of an editor selection is handled on keydown
   dialog.addEventListener("paste", function(e) {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || globalThis._upe) return;
     const item = Array.from(e.clipboardData?.items || []).find(function(it) { return it.kind === "file" && it.type.startsWith("image/"); });
     const file = item && item.getAsFile();
     if (!file) return;

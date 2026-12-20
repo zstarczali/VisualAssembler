@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.2**
+**Verzió: 3.0.3**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.3 verzió újdonságai](#a-303-verzió-újdonságai)
 - [A 3.0.2 verzió újdonságai](#a-302-verzió-újdonságai)
 - [A 3.0.1 verzió újdonságai](#a-301-verzió-újdonságai)
 - [A 3.0.0 verzió újdonságai](#a-300-verzió-újdonságai)
@@ -184,6 +185,15 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.3 verzió újdonságai
+
+- **UPIC szerkesztő** — új szerkesztő UPIC-pixeladatokhoz: a projektfában kattintott `.bin` (vagy Eszközök → UPIC szerkesztő) UPIC-pixelekként nyílik meg: bájtoszlopok egymás után, bájtonként két pixel (az alsó nibble a bal), pixelenként a 16 szín bármelyike, ahogy egy program a képeit tartja (például a REU-ban). A Hi-Res szerkesztő eszközeivel rajzol (ceruza, radír, spray, vonal, téglalap, ellipszis, kitöltés, színválasztó, kijelölés, másolás / beillesztés, visszavonás, nagyítás, rács), bármekkora képen. Az oszlopmagasságot az adatból találja meg, és átállítható, ahogy a soronkénti oszlopszám is; a színeket a fájl melletti `.vpl` palettából veszi (`font2.bin` → `palette2.vpl`). A mentés a `.bin`-t abban az elrendezésben és hosszban írja vissza, ahogy betöltötte; a kép PNG-be is menthető. A VA saját szerkesztőivel mentett `.bin` továbbra is oda megy, ahová eddig.
+- **Szövegfájlok a VA-ban** — a projektfában a `.txt`, `.md`, `.bat`, `.sh`, `.py`, `.vpl` … a beépített szövegszerkesztőben nyílik meg (**TXT** fül, kiemelés és fordítás nélkül), nem a rendszer programjában; dupla kattintásra a `.bat` nem fut le.
+- **Javítás** — a font vagy char nevű, de karakterkészletnek túl nagy `.bin`-re kattintva a projektfában nem történt semmi.
+- **Javítás** — a projekt indítófájlja által include-olt fájl (például a `main.asm` `scene.asm`-je) szerkesztés közben a projektjében fordul: nem jelez hamis hibát a többi fájl címkéire.
 
 ---
 

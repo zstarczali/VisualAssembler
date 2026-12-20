@@ -14173,6 +14173,7 @@ body.oscar-mode.ub-mode .workspace { grid-template-columns: 1fr; gap: 14px; }
 .tab-lang--expert { --tab-lang: #5ec43a; }
 .tab-lang--ub { --tab-lang: #ff9a1f; }
 .tab-lang--oscar { --tab-lang: #c77dff; }
+.tab-lang--text { --tab-lang: #9aa5b1; }
 
 /* Studio: the editors and utilities in one Tools menu (instead of 15 toolbar icons) */
 .tools-btn { gap: 5px; }
@@ -14479,3 +14480,16 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 @keyframes ai-ring-head { from { stroke-dashoffset: -18; } to { stroke-dashoffset: -118; } }
 @media (prefers-reduced-motion: reduce) { .ai-ring rect { animation-duration: 8s; } }
 @keyframes ai-spin { to { transform: rotate(360deg); } }
+
+/* ── UPIC editor (upic.js _upe*): the Hi-Res editor on a raw UPIC pixel .bin; only what makes sense shows ── */
+.hg-dialog:not(.hg-dialog--upe) .hg-upe-only { display: none; }
+.hg-dialog--upe .ed-file-menu > :not(.hg-upe-only),
+.hg-dialog--upe .hg-tool[data-tool="cellpaper"],
+.hg-dialog--upe #hg-import-image,
+.hg-dialog--upe .hg-check:has(#hg-multicolor),
+.hg-dialog--upe #hg-upic-wrap,
+.hg-dialog--upe #hg-mix-bar,
+.hg-dialog--upe #hg-upic-hint { display: none; }
+.hg-upe-num { width: 64px; height: 26px; min-height: 0; padding: 3px 6px; }
+#upe-wrap.hg-upe-num { width: 64px; }
+#upe-palette { width: auto; }

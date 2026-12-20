@@ -5,9 +5,9 @@ const loadApp = require("./helpers/load-app");
 
 const app = loadApp();
 
-test("only .koa / .koala files belong to the Hi-Res editor", () => {
+test("only .koa / .koala files belong to the Hi-Res editor (any other .bin: the UPIC pixel viewer)", () => {
   const r = app.run(`["pic.koa", "PIC.KOALA", "a/b/title.koa", "pic.png", "koa.bin", "main.asm"].map((n) => _studioAssetEditor(n))`);
-  assert.deepEqual([...r], ["hires", "hires", "hires", "", "", ""]);
+  assert.deepEqual([...r], ["hires", "hires", "hires", "", "raw", ""]);
 });
 
 const open = (bytes, path = "C:/p/pic.koa") => app.run(`(async () => {
@@ -44,7 +44,7 @@ test("charset files are told by their extension, or a .bin by its name / folder 
     _studioAssetEditor("C:/g/fonts/font03.bin", 513), _studioAssetEditor("C:/g/charset/level.bin", 2048),
     _studioAssetEditor("C:/g/font.bin", 9000), _studioAssetEditor("C:/g/sprites.bin", 512), _studioAssetEditor("C:/g/music.bin")
   ]`);
-  assert.deepEqual([...r], ["font", "font", "font", "font", "font", "", "", ""]);
+  assert.deepEqual([...r], ["font", "font", "font", "font", "font", "raw", "raw", "raw"]);
 });
 
 test("a load address in front of a charset is dropped, a first character is not", () => {
