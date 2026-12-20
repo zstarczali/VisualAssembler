@@ -1362,6 +1362,14 @@ PRINTABLE CHARACTERS
             <label class="ps-check menu-checkbox-label"><input id="ps-kick" type="checkbox"> <span id="ps-kick-label">KickAssembler compatible</span></label>
           </div>
         </section>
+        <section class="ps-section ps-asm-only">
+          <h3 class="ps-section-label" id="ps-section-custom-build">Own build</h3>
+          <div class="ps-grid">
+            <label class="ps-field"><span id="ps-build-command-label">Build command</span><input id="ps-build-command" writingsuggestions="false" class="ps-input" type="text" spellcheck="false" autocomplete="off" placeholder="build.bat"></label>
+            <label class="ps-field"><span id="ps-build-output-label">Output file</span><input id="ps-build-output" writingsuggestions="false" class="ps-input" type="text" spellcheck="false" autocomplete="off" placeholder="../build/game.crt"></label>
+            <small id="ps-build-hint" class="ps-hint ps-wide">When set, Run first runs this command in the project folder (e.g. build.bat), then starts the output file (.prg or .crt, a path relative to the project). Unsaved project files are saved first.</small>
+          </div>
+        </section>
         <section class="ps-section ps-kick-only">
           <h3 class="ps-section-label" id="ps-section-kick">KickAssembler</h3>
           <div class="ps-grid">
@@ -1993,10 +2001,13 @@ PRINTABLE CHARACTERS
       <p class="whats-new-version">v3.0.3</p>
       <ul class="whats-new-list">
         <li>
-          <strong>UPIC Editor:</strong> a new editor for UPIC pixel data. A <code>.bin</code> clicked in the project tree (or Tools → UPIC Editor) opens as UPIC pixels: byte columns one after the other, two pixels a byte, any of 16 colours, the way a program keeps its pictures (for example in the REU). It draws with the Hi-Res Editor's tools on a picture of any size; the column height is found from the data, the colours come from the <code>.vpl</code> palette next to the file. Save writes the <code>.bin</code> back in the layout it came in; PNG export too. A <code>.bin</code> saved by one of VA's own editors still goes where it did.
+          <strong>UPIC Editor:</strong> a new editor for UPIC pixel data. A <code>.bin</code> clicked in the project tree (or Tools → UPIC Editor) opens as UPIC pixels: byte columns one after the other, two pixels a byte, any of 16 colours, the way a program keeps its pictures (for example in the REU). It draws with the Hi-Res Editor's tools on a picture of any size; the column height is found from the data, the colours come from the <code>.vpl</code> palette next to the file. A packed sprite area shows its pictures whole when an <code>.asm</code> next to it lists the columns' places (Layout → Column table). Save writes the <code>.bin</code> back in the layout it came in; PNG export too. A <code>.bin</code> saved by one of VA's own editors still goes where it did.
         </li>
         <li>
           <strong>Text files in VA:</strong> a <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.sh</code>, <code>.py</code>, <code>.vpl</code> … in the project tree opens in the built-in text editor (a <strong>TXT</strong> tab, without highlighting or building), not in the system's program; a double click no longer runs a <code>.bat</code>.
+        </li>
+        <li>
+          <strong>Project's own build:</strong> Project settings → Own build takes a build command (e.g. <code>build.bat</code>) and its output file. Run saves the project, runs the command in the project folder and starts the <code>.prg</code> or <code>.crt</code> it makes; a <code>.crt</code> starts as a cartridge in VICE, the built-in C64, on the Ultimate and in the UE2 emulator.
         </li>
         <li>
           <strong>Fix:</strong> a <code>.bin</code> named font or char but too big for a charset did nothing when clicked in the project tree.
@@ -2938,6 +2949,8 @@ PRINTABLE CHARACTERS
         <span id="hg-upic-hint" class="hg-mix-hint">C64 Ultimate, 64 MHz</span>
       </div>
       <div class="hg-toolbar hg-toolbar--mix hg-upe-only" id="hg-upe-bar">
+        <span class="hg-color-lbl" id="upe-layout-lbl">Layout</span>
+        <select id="upe-layout" class="hg-mix-select"><option value="cols" id="upe-layout-cols">Byte columns</option></select>
         <span class="hg-color-lbl" id="upe-height-lbl">Column height</span>
         <div class="hg-tool-group">
           <button class="hg-btn" id="upe-height-down" type="button" aria-label="Height −1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8"/></svg></button>

@@ -547,8 +547,11 @@ pub async fn ue2_ensure(app: AppHandle) -> serde_json::Value {
 }
 
 #[tauri::command]
-pub async fn ue2_run_prg(app: AppHandle, prg_bytes: Vec<u8>) -> serde_json::Value {
+pub async fn ue2_run_prg(app: AppHandle, prg_bytes: Vec<u8>, runner: Option<String>) -> serde_json::Value {
+    // run_crt: a cartridge image (a project's own build)
+    let crt = runner.as_deref() == Some("run_crt");
     let result = match start(&app).await {
+        Ok(web_port) if crt => post_prg(web_port, "run_crt", prg_bytes).await,
         Ok(web_port) => upload_prg(web_port, prg_bytes).await,
         Err(error) => Err(error),
     };

@@ -113,3 +113,27 @@ test("the C editor's plain mode: not C, not built", () => {
   require("node:vm").runInNewContext(src.match(/function _oscPlain[\s\S]*?\n}\n/)[0] + ";this.f = _oscPlain;", ctx);
   assert.deepEqual([{ path: "a/b.txt" }, { path: "a/b.c" }, { path: "x.H" }, { path: "" }, null].map(ctx.f), [true, false, false, false, false]);
 });
+
+// A packed area (a game's sprites): every column only its drawn rows, wherever it fit, and a source
+// that lists the places (assets.asm of ChristmasDelivery: spc_page / _row / _h / _top, spr_fl / _fh / _w).
+test("a column table puts the packed columns back into their pictures, and saving writes them back", () => {
+  const asm = [
+    "spr_fl:", "    .byte 0, 2", "spr_fh:", "    .byte 0, 0", "spr_w:", "    .byte 2, 1",
+    "spc_top:", "    .byte 1, 0, 2", "spc_h:", "    .byte 3, 2, 1",
+    "spc_page:", "    .byte $20, $21, $20", "spc_row:", "    .byte 200, 200, 203"
+  ].join("\n");
+  const tabs = app.run(`_upicAsmTables(${JSON.stringify(asm)})`);
+  assert.deepEqual([...tabs.spc_page], [0x20, 0x21, 0x20]);
+  // 2 pages of 4 rows (len % 160 does not hold: H = the deepest row)
+  const bytes = [0x21, 0x43, 0x65, 0x87, 0xA9, 0xCB, 0, 0];
+  const r = app.run(`(() => { const m = _upicTableMap(_upicAsmTables(${JSON.stringify(asm)}), 8); const b = Uint8Array.from(${JSON.stringify(bytes)});
+    const pix = _upicMapPixels(b, m); pix[1 * m.w + 0] = 15; return { m, pix: Array.from(pix), back: Array.from(_upicMapEncode(pix, m, b)), at: _upicMapAt(m, 3, 0) }; })()`);
+  assert.equal(r.m.w, 8);                                  // picture 1: 2 columns, a gap, picture 2: 1 column
+  assert.equal(r.m.h, 4);
+  assert.deepEqual(JSON.parse(JSON.stringify(r.m.runs.map((x) => [x.off, x.len, x.x, x.y]))), [[0, 3, 0, 1], [4, 2, 1, 0], [3, 1, 3, 2]]);
+  assert.equal(r.pix[2 * 8 + 0], 0x3);                      // byte 1 (0x43) low nibble at row 2
+  assert.equal(r.pix[0], 255);                              // no byte there
+  assert.deepEqual([...r.back], [0x2F, 0x43, 0x65, 0x87, 0xA9, 0xCB, 0, 0]);
+  assert.deepEqual({ ...r.at }, { off: 4, col: 1 });
+  assert.equal(app.run(`_upicTableMap(_upicAsmTables("x_page:\\n .byte 0\\nx_row:\\n .byte 0\\nx_h:\\n .byte 9"), 8)`), null);
+});
