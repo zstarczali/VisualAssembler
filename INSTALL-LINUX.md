@@ -1,6 +1,7 @@
 # Linux Installation Guide (Ubuntu / Debian)
-Version 3.0.0
+Version 3.0.1
 
+3.0.1: MCP server - Claude Code, Claude Desktop and other AI programs can work in the running VA, and you approve every file change (Settings - AI - MCP server, off by default); new sample UPIC + software sprites; the UPIC export for UltimateBasic uses its own upic commands; AI assistant - on Windows the open tab now follows the files it changes; the C UPIC template no longer flickers on NTSC.
 3.0.0: Hi-Res Editor - UPIC mode for the C64 Ultimate (any of 16 colours on every pixel, your own RGB colours, image import, .upic and Atari ST files, a generated viewer program), UPIC macros in VMA 2.7 and upic commands in UltimateBasic 1.7.0; AI assistant - add your own skill folders; C - the ultimate-uci-oscar64 library for the Ultimate is built in, and the text no longer slips away from the cursor in files with long lines; KickAssembler sources - a failed build suggests R65 mode.
 2.9.9: AI assistant - works with the Claude Code CLI installed on your computer, without an API key; AI settings - the providers open one at a time, so the Settings window is shorter; a narrow AI window keeps every button of its header visible.
 2.9.8: SID Editor - the buttons of the open windows are highlighted, and the virtual keyboard button closes the keyboard too.
@@ -118,7 +119,7 @@ Built on Ubuntu 22.04, so it runs there and on newer distributions; tested on Ub
 Download the `.deb` package from the releases page and install:
 
 ```bash
-  sudo dpkg -i "c64-visual-assembler_3.0.0_amd64.deb"
+  sudo dpkg -i "c64-visual-assembler_3.0.1_amd64.deb"
 sudo apt-get install -f   # fix any missing dependencies
 ```
 
@@ -237,4 +238,4 @@ The app propagates `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `DBUS_SESSIO
 - **Blank window, with `Failed to create GBM buffer` in the terminal:** start the application with `WEBKIT_DMABUF_RENDERER_DISABLE_GBM=1`, and if that does not help, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` in front of its command.
 - **No sound, with `GStreamer element ... not found` in the terminal:** the SID Player seems to run, but stays silent. Install the plugins: `sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio`.
 
-**Version:** 3.0.0 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.0.1 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64

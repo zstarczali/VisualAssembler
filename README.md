@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.0-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.1-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,17 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v3.0.0**
+**Current version: v3.0.1**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v3.0.1
+
+- **MCP server** — Claude Code, Claude Desktop and other AI programs can work in the running VA: they read and edit the open project, build it, run it in the built-in C64 and see the screen. You approve every file change in VA. Off by default: Settings → AI → **MCP server**, with the text to copy into the client.
+- **UPIC with software sprites** — new sample **UPIC + software sprites** (Hardware samples): dozens of balls move over a UPIC picture at full frame rate on the C64 Ultimate, drawn with compiled sprites; `+` / `-` changes their number.
+- **UPIC in UltimateBasic** — the UPIC export of the Hi-Res Editor writes a `.upic` picture and a `.ub` program with the `upic load` / `on` / `show` / `off` commands of UltimateBasic 1.7.0; they have highlighting, completion and a command reference.
+- **AI assistant, open files** — on Windows a file changed by the assistant was saved, but its open tab kept the old text, and Build compiled that. The tab now follows, and new files get into the project with a relative path.
+- **C template** — the **UPIC picture (Ultimate)** template no longer flickers on an NTSC machine; NTSC shows the top 237 of the 256 lines, PAL all of them. A project made from the template earlier keeps the old code: create it again.
 
 ## What's New in v3.0.0
 

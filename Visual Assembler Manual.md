@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.0**
+**Version 3.0.1**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.1 Highlights](#version-301-highlights)
 - [Version 3.0.0 Highlights](#version-300-highlights)
 - [Version 2.9.9 Highlights](#version-299-highlights)
 - [Version 2.9.8 Highlights](#version-298-highlights)
@@ -120,6 +121,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [What it can do](#what-it-can-do)
   - [Changes, approval and undo](#changes-approval-and-undo)
   - [History, tokens and limits](#history-tokens-and-limits)
+  - [MCP server (Claude Code, Claude Desktop and other programs)](#mcp-server-claude-code-claude-desktop-and-other-programs)
 - [6. Expert Mode](#6-expert-mode)
   - [Switching modes](#switching-modes)
   - [Editor layout](#editor-layout)
@@ -179,6 +181,16 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.1 Highlights
+
+- **MCP server** — Claude Code, Claude Desktop and other AI programs can work in the running VA: they read and edit the open project, build it, run it in the built-in C64 and see the screen. You approve every file change in VA. Off by default: Settings → AI → **MCP server**, with the text to copy into the client.
+- **UPIC with software sprites** — new sample **UPIC + software sprites** (Hardware samples): dozens of balls move over a UPIC picture at full frame rate on the C64 Ultimate, drawn with compiled sprites; `+` / `-` changes their number.
+- **UPIC in UltimateBasic** — the UPIC export of the Hi-Res Editor writes a `.upic` picture and a `.ub` program with the `upic load` / `on` / `show` / `off` commands of UltimateBasic 1.7.0; they have highlighting, completion and a command reference.
+- **AI assistant, open files** — on Windows a file changed by the assistant was saved, but its open tab kept the old text, and Build compiled that. The tab now follows, and new files get into the project with a relative path.
+- **C template** — the **UPIC picture (Ultimate)** template no longer flickers on an NTSC machine; NTSC shows the top 237 of the 256 lines, PAL all of them. A project made from the template earlier keeps the old code: create it again.
 
 ---
 
@@ -1427,7 +1439,7 @@ A C program runs in every Run mode — VICE, D64, built-in C64, C64 Ultimate, Ul
 | `ultimate_audio_lib.h`, `ultimate_modplay_lib.h`, `ultimate_hbplay_lib.h` | Ultimate Audio, MOD player, Heartbeat Soundtracker player |
 | `ultimate_upic_lib.h` | Upic pictures (384×256, 16 colours) at 48 and 64 MHz |
 
-The **UPIC picture (Ultimate)** template shows a `.upic` picture saved by the Hi-Res Editor, from the Ultimate's USB drive. The AI assistant finds the library's manuals in its knowledge base. The library is under the GPL-3.0: a program that includes it is too, when you distribute it. Programs that do not include it are not affected.
+The **UPIC picture (Ultimate)** template shows a `.upic` picture saved by the Hi-Res Editor, from the Ultimate's USB drive (PAL: all 256 lines, NTSC: the top 237). The AI assistant finds the library's manuals in its knowledge base. The library is under the GPL-3.0: a program that includes it is too, when you distribute it. Programs that do not include it are not affected.
 
 ## AI Assistant
 
@@ -1483,6 +1495,23 @@ Every file the assistant writes is shown as a diff first: **Accept** saves it, *
 Each chat is saved in VA's config folder (`ai-chats`). **New chat** starts a fresh one; the clock button lists the earlier chats — click one to open it, × deletes it. The header shows the tokens of the open chat (in / out and the context of the last request; hover for the cache details), and every answer shows what it cost.
 
 The assistant can be wrong. Check what it writes, keep your project under version control, and watch the cost of the model you choose.
+
+### MCP server (Claude Code, Claude Desktop and other programs)
+
+VA can offer the assistant's tools to other AI programs over **MCP** (Model Context Protocol): Claude Code, Claude Desktop, or any other MCP client then works in the running VA, with the project that is open there.
+
+1. Turn it on in **Settings → AI → MCP server**. It is off by default, and the setting is kept.
+2. Add VA to the client. The settings show the text ready to copy:
+   - **Claude Code** — run the shown `claude mcp add …` command once in a terminal.
+   - **Claude Desktop and other clients** — paste the shown JSON into the client's MCP settings.
+   - **Direct HTTP** — the address and the token, for clients that connect by URL.
+3. Start VA before you ask the client for something. If VA is not running, the tools say so.
+
+The client gets all the tools listed under *What it can do*, and two more: `language_guide` (the essentials of VMA, UltimateBasic or Oscar64 C) and `open_project` (opens an existing `.proj`). Its calls and the assistant's run one after the other.
+
+**Approval** — every change (writing or deleting a file, a new asset, creating or opening a project) opens a window in VA with the diff or the preview; nothing is written until you accept it. **Accept all until VA closes** skips the question for the MCP clients; a short message still shows each change. If the client gives up waiting, the window closes and nothing is written. `generate_image` uses your OpenAI key, as in the assistant.
+
+The server listens only on your own computer (port 6510 by default) and asks for a token, which VA creates and keeps in its config file. The files the client reads go to that program's AI provider. Moving the app to another folder changes the command: add it to the client again.
 
 ## 6. Expert Mode
 
@@ -2091,7 +2120,7 @@ The **Ultimate emulator** and **D64 on Ultimate emulator** run modes need three 
 
 - **Linux:** there is no ready package yet; build it from source as the emulator's documentation describes (Rust and libslirp are needed).
 
-**2. Get a firmware.** The emulator runs the firmware of a **C64 Ultimate** or an **Ultimate 64 Elite II** unmodified: the update file (`.ue2`) that you would install on the device, or an `ultimate.elf` of your own build. Neither Visual Assembler nor the emulator includes one. The C64 Ultimate firmware 1.1.0 is known to work.
+**2. Get a firmware.** The emulator runs the firmware of a **C64 Ultimate** or an **Ultimate 64 Elite II** unmodified: the update file (`.ue2`) that you would install on the device, or an `ultimate.elf` of your own build. Neither Visual Assembler nor the emulator includes one. The C64 Ultimate firmware 1.1.0 (`c64u_v1.1.0.ue2`) and the Ultimate 64 firmware 3.15a (`update_v3.15a.ue2`) are known to work. The C64 Ultimate firmware 1.2.1 is not: its updater does not accept the emulated machine (ue2emu 0.8.2), and VA says so.
 
 **3. Get the ROM folder.** Download the [1541ultimate](https://github.com/GideonZ/1541ultimate) repository from GitHub (**Code → Download ZIP**, or `git clone`) and unpack it. What you need is its `roms` folder. Visual Assembler checks only `chars.bin` in it (2048 bytes, the menu font).
 

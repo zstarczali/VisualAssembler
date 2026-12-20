@@ -241,6 +241,12 @@ fn tail(text: &str, lines: usize) -> String {
     all[all.len().saturating_sub(lines)..].join("\n")
 }
 
+/// Commodore's 1.2.1 updater stops on a machine it does not take for a Commodore board, the emulated
+/// one included. The text is off the C64 screen, so it is broken into lines.
+fn updater_refused(log: &str) -> bool {
+    log.split_whitespace().collect::<Vec<_>>().join(" ").contains("board that is not from Commodore")
+}
+
 /// Into a temporary name, so a failed install does not count as a filled flash next time.
 fn install_flash(settings: &Settings, flash: &Path) -> Result<(), Ue2Error> {
     let temp = flash.with_extension("installing");
@@ -253,7 +259,12 @@ fn install_flash(settings: &Settings, flash: &Path) -> Result<(), Ue2Error> {
         .map_err(|e| err("startFailed", e.to_string()))?;
     if !output.status.success() {
         let _ = std::fs::remove_file(&temp);
-        return Err(err("installFailed", tail(&String::from_utf8_lossy(&output.stderr), 8)));
+        let log = String::from_utf8_lossy(&output.stderr);
+        if updater_refused(&log) || updater_refused(&String::from_utf8_lossy(&output.stdout)) {
+            let name = Path::new(&settings.firmware).file_name().unwrap_or_default().to_string_lossy();
+            return Err(err("firmwareRefused", name));
+        }
+        return Err(err("installFailed", tail(&log, 8)));
     }
     std::fs::rename(&temp, flash).map_err(|e| err("installFailed", e.to_string()))
 }
@@ -626,6 +637,27 @@ mod tests {
             args,
             ["install", "--update", r"C:\fw\c64u_v1.1.0.ue2", "--flash", "f.bin", "--roms", "roms", "--yes", "--c64-roms"]
         );
+    }
+
+    #[test]
+    fn an_updater_that_refuses_the_board_is_recognised() {
+        assert!(updater_refused("You seem to be running this firmware  \nupdate on a board that is not from    \r\nCommodore. Please download"));
+        assert!(!updater_refused("Error: no flash page starts the update file's ultimate.app"));
+    }
+
+    /// UE2_EXE, UE2_ROMS, UE2_REFUSED_FW = a .ue2 whose updater refuses the machine (c64u 1.2.1).
+    #[test]
+    #[ignore]
+    fn real_ue2emu_names_a_refused_firmware() {
+        let env = |name: &str| std::env::var(name).unwrap();
+        let wanted = Settings { exe: env("UE2_EXE"), firmware: env("UE2_REFUSED_FW"), roms: env("UE2_ROMS"), web_port: 8064 };
+        let dir = temp_dir("refused");
+        let flash = flash_path(&dir, &wanted.firmware);
+        let error = install_flash(&wanted, &flash).err().unwrap();
+        assert_eq!(error.code, "firmwareRefused", "{}", error.detail);
+        assert!(wanted.firmware.ends_with(&error.detail));
+        assert!(!flash.exists());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-300",
+  id: "va-301",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.0-ban",
+    eyebrow: "Újdonság a 3.0.1-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>UPIC képek</strong>: a Hi-Res szerkesztőben minden pixel a 16 szín bármelyike lehet, saját RGB-színekkel, C64 Ultimate-re.</li><li><strong>Saját skillek</strong>: az AI beállításaiban saját skill mappákat adhatsz az asszisztenshez.</li><li><strong>Ultimate könyvtár C-hez</strong>: az ultimate-uci-oscar64 beépítve, sablonnal.</li><li><strong>C szerkesztő</strong>: a szöveg nem csúszik el többé a kurzortól.</li></ul>`,
+    body: `<ul><li><strong>MCP szerver</strong>: a Claude Code, a Claude Desktop és más AI-programok a VA-ban dolgozhatnak a projekteden; minden módosítást te hagysz jóvá (Beállítások → AI).</li><li><strong>Új minta</strong>: UPIC + szoftveres sprite-ok, több tucat golyó egy UPIC kép fölött.</li><li><strong>AI asszisztens</strong>: Windowson a nyitott fül már követi az általa módosított fájlt.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>UPIC képek</strong>: a Hi-Res szerkesztőben minden pixel a 16 szín bármelyike lehet, saját RGB-színekkel, C64 Ultimate-re.</li><li><strong>Saját skillek</strong>: az AI beállításaiban saját skill mappákat adhatsz az asszisztenshez.</li><li><strong>Ultimate könyvtár C-hez</strong>: az ultimate-uci-oscar64 beépítve, sablonnal.</li><li><strong>C szerkesztő</strong>: a szöveg nem csúszik el többé a kurzortól.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.0",
+    eyebrow: "New in 3.0.1",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>UPIC pictures</strong>: in the Hi-Res Editor every pixel can have any of 16 colours, with your own RGB colours, for the C64 Ultimate.</li><li><strong>Your own skills</strong>: add your own skill folders for the assistant in the AI settings.</li><li><strong>Ultimate library for C</strong>: ultimate-uci-oscar64 is built in, with a template.</li><li><strong>C editor</strong>: the text no longer slips away from the cursor.</li></ul>`,
+    body: `<ul><li><strong>MCP server</strong>: Claude Code, Claude Desktop and other AI programs can work on your project in VA; you approve every change (Settings → AI).</li><li><strong>New sample</strong>: UPIC + software sprites, dozens of balls over a UPIC picture.</li><li><strong>AI assistant</strong>: on Windows the open tab now follows the files it changes.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>UPIC pictures</strong>: in the Hi-Res Editor every pixel can have any of 16 colours, with your own RGB colours, for the C64 Ultimate.</li><li><strong>Your own skills</strong>: add your own skill folders for the assistant in the AI settings.</li><li><strong>Ultimate library for C</strong>: ultimate-uci-oscar64 is built in, with a template.</li><li><strong>C editor</strong>: the text no longer slips away from the cursor.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.0",
+    eyebrow: "Novedad en la 3.0.1",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Imágenes UPIC</strong>: en el editor Hi-Res cada píxel puede tener cualquiera de los 16 colores, con tus propios colores RGB, para el C64 Ultimate.</li><li><strong>Tus propias skills</strong>: añade tus carpetas de skills para el asistente en los ajustes de IA.</li><li><strong>Biblioteca Ultimate para C</strong>: ultimate-uci-oscar64 viene integrada, con una plantilla.</li><li><strong>Editor C</strong>: el texto ya no se desplaza respecto al cursor.</li></ul>`,
+    body: `<ul><li><strong>Servidor MCP</strong>: Claude Code, Claude Desktop y otros programas de IA pueden trabajar en tu proyecto dentro de VA; tú apruebas cada cambio (Ajustes → IA).</li><li><strong>Nuevo ejemplo</strong>: UPIC + sprites por software, decenas de bolas sobre una imagen UPIC.</li><li><strong>Asistente de IA</strong>: en Windows la pestaña abierta ya refleja los archivos que modifica.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>Imágenes UPIC</strong>: en el editor Hi-Res cada píxel puede tener cualquiera de los 16 colores, con tus propios colores RGB, para el C64 Ultimate.</li><li><strong>Tus propias skills</strong>: añade tus carpetas de skills para el asistente en los ajustes de IA.</li><li><strong>Biblioteca Ultimate para C</strong>: ultimate-uci-oscar64 viene integrada, con una plantilla.</li><li><strong>Editor C</strong>: el texto ya no se desplaza respecto al cursor.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.0",
+    eyebrow: "Neu in 3.0.1",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>UPIC-Bilder</strong>: im Hi-Res-Editor kann jedes Pixel jede der 16 Farben haben, mit eigenen RGB-Farben, für den C64 Ultimate.</li><li><strong>Eigene Skills</strong>: füge in den KI-Einstellungen eigene Skill-Ordner für den Assistenten hinzu.</li><li><strong>Ultimate-Bibliothek für C</strong>: ultimate-uci-oscar64 ist eingebaut, mit einer Vorlage.</li><li><strong>C-Editor</strong>: der Text verrutscht nicht mehr gegenüber dem Cursor.</li></ul>`,
+    body: `<ul><li><strong>MCP-Server</strong>: Claude Code, Claude Desktop und andere KI-Programme können in VA an deinem Projekt arbeiten; jede Änderung bestätigst du (Einstellungen → KI).</li><li><strong>Neues Beispiel</strong>: UPIC + Software-Sprites, Dutzende Bälle über einem UPIC-Bild.</li><li><strong>KI-Assistent</strong>: unter Windows folgt der offene Tab jetzt den geänderten Dateien.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>UPIC-Bilder</strong>: im Hi-Res-Editor kann jedes Pixel jede der 16 Farben haben, mit eigenen RGB-Farben, für den C64 Ultimate.</li><li><strong>Eigene Skills</strong>: füge in den KI-Einstellungen eigene Skill-Ordner für den Assistenten hinzu.</li><li><strong>Ultimate-Bibliothek für C</strong>: ultimate-uci-oscar64 ist eingebaut, mit einer Vorlage.</li><li><strong>C-Editor</strong>: der Text verrutscht nicht mehr gegenüber dem Cursor.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.0",
+    eyebrow: "Nieuw in 3.0.1",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>UPIC-afbeeldingen</strong>: in de Hi-Res-editor kan elke pixel elk van de 16 kleuren hebben, met je eigen RGB-kleuren, voor de C64 Ultimate.</li><li><strong>Eigen skills</strong>: voeg in de AI-instellingen je eigen skillmappen voor de assistent toe.</li><li><strong>Ultimate-bibliotheek voor C</strong>: ultimate-uci-oscar64 is ingebouwd, met een sjabloon.</li><li><strong>C-editor</strong>: de tekst verschuift niet meer ten opzichte van de cursor.</li></ul>`,
+    body: `<ul><li><strong>MCP-server</strong>: Claude Code, Claude Desktop en andere AI-programma's kunnen in VA aan je project werken; jij keurt elke wijziging goed (Instellingen → AI).</li><li><strong>Nieuw voorbeeld</strong>: UPIC + softwaresprites, tientallen ballen boven een UPIC-afbeelding.</li><li><strong>AI-assistent</strong>: op Windows volgt het open tabblad nu de bestanden die hij wijzigt.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>UPIC-afbeeldingen</strong>: in de Hi-Res-editor kan elke pixel elk van de 16 kleuren hebben, met je eigen RGB-kleuren, voor de C64 Ultimate.</li><li><strong>Eigen skills</strong>: voeg in de AI-instellingen je eigen skillmappen voor de assistent toe.</li><li><strong>Ultimate-bibliotheek voor C</strong>: ultimate-uci-oscar64 is ingebouwd, met een sjabloon.</li><li><strong>C-editor</strong>: de tekst verschuift niet meer ten opzichte van de cursor.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.0",
+    eyebrow: "Nowość w 3.0.1",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Obrazy UPIC</strong>: w edytorze Hi-Res każdy piksel może mieć dowolny z 16 kolorów, z własnymi kolorami RGB, dla C64 Ultimate.</li><li><strong>Własne skille</strong>: w ustawieniach AI dodasz asystentowi własne foldery skilli.</li><li><strong>Biblioteka Ultimate dla C</strong>: ultimate-uci-oscar64 jest wbudowana, z szablonem.</li><li><strong>Edytor C</strong>: tekst nie przesuwa się już względem kursora.</li></ul>`,
+    body: `<ul><li><strong>Serwer MCP</strong>: Claude Code, Claude Desktop i inne programy AI mogą pracować w VA nad twoim projektem; każdą zmianę zatwierdzasz (Ustawienia → AI).</li><li><strong>Nowy przykład</strong>: UPIC + programowe sprite'y, dziesiątki piłek nad obrazem UPIC.</li><li><strong>Asystent AI</strong>: w systemie Windows otwarta karta pokazuje już zmienione przez niego pliki.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>Obrazy UPIC</strong>: w edytorze Hi-Res każdy piksel może mieć dowolny z 16 kolorów, z własnymi kolorami RGB, dla C64 Ultimate.</li><li><strong>Własne skille</strong>: w ustawieniach AI dodasz asystentowi własne foldery skilli.</li><li><strong>Biblioteka Ultimate dla C</strong>: ultimate-uci-oscar64 jest wbudowana, z szablonem.</li><li><strong>Edytor C</strong>: tekst nie przesuwa się już względem kursora.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.0",
+    eyebrow: "Novità nella 3.0.1",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Immagini UPIC</strong>: nell'editor Hi-Res ogni pixel può avere uno qualsiasi dei 16 colori, con i tuoi colori RGB, per il C64 Ultimate.</li><li><strong>Le tue skill</strong>: aggiungi nelle impostazioni AI le tue cartelle di skill per l'assistente.</li><li><strong>Libreria Ultimate per C</strong>: ultimate-uci-oscar64 è integrata, con un modello.</li><li><strong>Editor C</strong>: il testo non si sposta più rispetto al cursore.</li></ul>`,
+    body: `<ul><li><strong>Server MCP</strong>: Claude Code, Claude Desktop e altri programmi di IA possono lavorare in VA sul tuo progetto; approvi tu ogni modifica (Impostazioni → IA).</li><li><strong>Nuovo esempio</strong>: UPIC + sprite software, decine di palline sopra un'immagine UPIC.</li><li><strong>Assistente IA</strong>: su Windows la scheda aperta segue ora i file che modifica.</li></ul><p class="customer-message-version">3.0.0</p><ul><li><strong>Immagini UPIC</strong>: nell'editor Hi-Res ogni pixel può avere uno qualsiasi dei 16 colori, con i tuoi colori RGB, per il C64 Ultimate.</li><li><strong>Le tue skill</strong>: aggiungi nelle impostazioni AI le tue cartelle di skill per l'assistente.</li><li><strong>Libreria Ultimate per C</strong>: ultimate-uci-oscar64 è integrata, con un modello.</li><li><strong>Editor C</strong>: il testo non si sposta più rispetto al cursore.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -28203,6 +28203,7 @@ function _ue2ErrorText(result) {
   const key = {
     romsInvalid: "ue2RomsInvalid",
     installFailed: "ue2InstallFailed",
+    firmwareRefused: "ue2FirmwareRefused",
     startFailed: "ue2StartFailed",
     exited: "ue2Exited",
     timeout: "ue2Timeout",
