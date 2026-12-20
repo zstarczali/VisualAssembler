@@ -137,3 +137,15 @@ test("a column table puts the packed columns back into their pictures, and savin
   assert.deepEqual({ ...r.at }, { off: 4, col: 1 });
   assert.equal(app.run(`_upicTableMap(_upicAsmTables("x_page:\\n .byte 0\\nx_row:\\n .byte 0\\nx_h:\\n .byte 9"), 8)`), null);
 });
+
+// Any file long enough fits a table: only the table's own files open with it (font0.bin, logo.bin: byte columns).
+test("a column table is the default only for the files it is about", () => {
+  const asm = "spr_fl:\n .byte 0\nspr_w:\n .byte 1\nspc_h:\n .byte 2\nspc_page:\n .byte 0\nspc_row:\n .byte 0\n";
+  const is = (name, src = asm) => app.run(`_upicTableFor(_upicTableMap(_upicAsmTables(${JSON.stringify(asm)}), 64), ${JSON.stringify(name)}, ${JSON.stringify(src)})`);
+  assert.equal(is("spr0.bin"), true);
+  assert.equal(is("spc_1.bin"), true);
+  assert.equal(is("font0.bin"), false);
+  assert.equal(is("logo.bin"), false);
+  assert.equal(is("land0_layer3.bin"), false);
+  assert.equal(is("sheet.bin", asm + '; .incbin "sheet.bin"\n'), true);
+});

@@ -457,12 +457,12 @@ function _upicTableMap(tabs, len) {
     const off = function(i) { return (page[i] - minPage) * H + row[i] - minRow; };
     if (used.some(function(i) { return off(i) < 0 || off(i) + h[i] > len || row[i] - minRow + h[i] > H; })) continue;
     // the pictures: Q_fl / Q_fh / Q_w, else every column on its own
-    let pics = null;
+    let pics = null, picName = "";
     for (const n of names.filter(function(x) { return /_fl$/.test(x); })) {
       const q = n.slice(0, -3), fl = tabs[n], fh = tabs[q + "_fh"] || fl.map(function() { return 0; }), w = tabs[q + "_w"];
       if (!w || w.length !== fl.length || fh.length !== fl.length) continue;
       const list = fl.map(function(lo, k) { return { first: lo | (fh[k] << 8), w: w[k] }; });
-      if (list.every(function(s) { return s.first + s.w <= page.length; })) { pics = list; break; }
+      if (list.every(function(s) { return s.first + s.w <= page.length; })) { pics = list; picName = q; break; }
     }
     if (!pics) pics = page.map(function(_, i) { return { first: i, w: 1 }; });
     const runs = [], ROW_W = 160;
@@ -479,9 +479,17 @@ function _upicTableMap(tabs, len) {
       x += pic.w + 1;
       rowH = Math.max(rowH, ph);
     }
-    return { w: Math.max(2, width * 2), h: Math.max(1, y + rowH), runs: runs };
+    return { w: Math.max(2, width * 2), h: Math.max(1, y + rowH), runs: runs, names: [p, picName].filter(Boolean) };
   }
   return null;
+}
+// Is the table about this file? Any file long enough fits a table, so it opens with one only when the
+// file's name starts with the table's name (spr0.bin ↔ spr_fl / spc_page) or the source names the file.
+function _upicTableFor(map, fileName, source) {
+  const base = String(fileName || "").toLowerCase();
+  const stem = base.replace(/\.[^.]*$/, "").replace(/[\d_]+$/, "");
+  if (stem && (map.names || []).some(function(n) { return String(n).toLowerCase() === stem; })) return true;
+  return !!base && String(source || "").toLowerCase().includes(base);
 }
 // The pixels of a layout (255 = no byte of the file there).
 function _upicMapPixels(b, map) {
@@ -521,7 +529,7 @@ async function _upicTableMaps(path, len) {
     const res = await api.readTextFile(e.path);
     if (!res?.ok || !/_page\s*:/.test(res.content)) continue;
     const map = _upicTableMap(_upicAsmTables(res.content), len);
-    if (map) found.push({ name: e.name, map: map });
+    if (map) found.push({ name: e.name, map: map, match: _upicTableFor(map, path.split("/").pop(), res.content) });
   }
   return found;
 }
@@ -637,7 +645,7 @@ async function _upeOpen(path, bytes) {
   const name = norm ? norm.split("/").pop() : "picture.bin";
   if (!_upe) _upe = { prev: { snap: _hgSnapshot(), undo: _hgUndo, redo: _hgRedo, zoom: _hgZoom, name: _upicName } };
   const tables = await _upicTableMaps(norm, bytes.length);
-  Object.assign(_upe, { path: norm, name: name, len: bytes.length, saved: bytes.slice(), pals: pals, pal: 0, tables: tables, layout: tables.length ? 1 : 0 });
+  Object.assign(_upe, { path: norm, name: name, len: bytes.length, saved: bytes.slice(), pals: pals, pal: 0, tables: tables, layout: tables.findIndex(function(tb) { return tb.match; }) + 1 });
   _hgUpic = true;
   _hgMulti = false;
   _upeSetPalette(pals.length > 1 ? _upicRawPaletteIndex(name, pals.slice(0, -1)) : 0);

@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.3**
+**Verzió: 3.0.4**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.4 verzió újdonságai](#a-304-verzió-újdonságai)
 - [A 3.0.3 verzió újdonságai](#a-303-verzió-újdonságai)
 - [A 3.0.2 verzió újdonságai](#a-302-verzió-újdonságai)
 - [A 3.0.1 verzió újdonságai](#a-301-verzió-újdonságai)
@@ -185,6 +186,14 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.4 verzió újdonságai
+
+- **Javítás** — egy assembly- vagy UltimateBasic-projekt szövegfájlja (`.txt`, `.vpl`, `.bat` …) megnyitva már nem rejti el a projektfát: a projekt panelje látszik.
+- **Build PRG, Build CRT és Build D64** — a többi Build gombhoz hasonlóan munkaablakot mutat: fordítás (és a cartridge összerakása) közben haladást, mentés után rövid összesítőt (fájlnév, méret és címtartomány, bankok vagy fájlok).
+- **Javítás** — az UPIC szerkesztő a fontokat, pályákat és képeket ismét bájtoszlopokként nyitja meg. A fájl melletti `.asm` oszloptáblája csak a saját fájljainál alapértelmezett (`spr0.bin` ↔ `spr_fl` / `spc_page`, vagy amelyik fájlt a forrás megnevezi); a többinél az Elrendezés listában továbbra is választható.
 
 ---
 
