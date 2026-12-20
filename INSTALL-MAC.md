@@ -1,6 +1,7 @@
 # macOS Installation Guide
-Version 3.0.1
+Version 3.0.2
 
+3.0.2: .include with a folder ("gen/data.asm") keeps its path, so the file is found; VMA 2.8.0 - the runtime .if / .while / .repeat of different included files no longer get mixed up ("branch too far").
 3.0.1: MCP server - Claude Code, Claude Desktop and other AI programs can work in the running VA, and you approve every file change (Settings - AI - MCP server, off by default); new sample UPIC + software sprites; the UPIC export for UltimateBasic uses its own upic commands; AI assistant - on Windows the open tab now follows the files it changes; the C UPIC template no longer flickers on NTSC.
 3.0.0: Hi-Res Editor - UPIC mode for the C64 Ultimate (any of 16 colours on every pixel, your own RGB colours, image import, .upic and Atari ST files, a generated viewer program), UPIC macros in VMA 2.7 and upic commands in UltimateBasic 1.7.0; AI assistant - add your own skill folders; C - the ultimate-uci-oscar64 library for the Ultimate is built in, and the text no longer slips away from the cursor in files with long lines; KickAssembler sources - a failed build suggests R65 mode.
 2.9.9: AI assistant - works with the Claude Code CLI installed on your computer, without an API key; AI settings - the providers open one at a time, so the Settings window is shorter; a narrow AI window keeps every button of its header visible.
@@ -160,7 +161,7 @@ Both `sfx sys` (Run/Build with Exomizer toggle) and `mem` mode (per-file EXO in 
 
 ---
 
-**Version:** 3.0.1 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.0.2 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
 
 ## Building from source: macOS app icon
 

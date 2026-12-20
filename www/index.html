@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.1">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.1">
+  <link rel="stylesheet" href="style.css?v=3.0.2">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.2">
 </head>
 
 <body>
@@ -1987,7 +1987,16 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.1</p>
+      <p class="whats-new-version">v3.0.2</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>Includes in a subfolder:</strong> <code>.include "gen/data.asm"</code> lost its folder when the source went through the blocks, so Build did not find the file, and saving could write the short name into the source. The path now stays as you wrote it.
+        </li>
+        <li>
+          <strong>VMA 2.8.0:</strong> the runtime <code>.if</code> / <code>.while</code> / <code>.repeat</code> of different included files no longer get mixed up; before, a program with them in more than one file could stop with "branch too far", or branch into the wrong file.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.1</p>
       <ul class="whats-new-list">
         <li>
           <strong>MCP server:</strong> Claude Code, Claude Desktop and other AI programs can work in the running VA: they read and edit the open project, build it, run it in the built-in C64 and see the screen. You approve every file change in VA. Off by default: Settings → AI → <strong>MCP server</strong>, with the text to copy into the client.
@@ -4869,14 +4878,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.1"></script>
-  <script src="i18n.js?v=3.0.1"></script>
-  <script src="tutorial-data.js?v=3.0.1"></script>
-  <script src="app.js?v=3.0.1"></script>
-  <script src="upic.js?v=3.0.1"></script>
-  <script src="oscar64.js?v=3.0.1"></script>
-  <script src="ai-agent.js?v=3.0.1"></script>
-  <script src="mcp-server.js?v=3.0.1"></script>
+  <script src="tauri-bridge.js?v=3.0.2"></script>
+  <script src="i18n.js?v=3.0.2"></script>
+  <script src="tutorial-data.js?v=3.0.2"></script>
+  <script src="app.js?v=3.0.2"></script>
+  <script src="upic.js?v=3.0.2"></script>
+  <script src="oscar64.js?v=3.0.2"></script>
+  <script src="ai-agent.js?v=3.0.2"></script>
+  <script src="mcp-server.js?v=3.0.2"></script>
 
 </body>
 

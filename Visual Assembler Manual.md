@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.1**
+**Version 3.0.2**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.2 Highlights](#version-302-highlights)
 - [Version 3.0.1 Highlights](#version-301-highlights)
 - [Version 3.0.0 Highlights](#version-300-highlights)
 - [Version 2.9.9 Highlights](#version-299-highlights)
@@ -181,6 +182,13 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.2 Highlights
+
+- **Includes in a subfolder** — `.include "gen/data.asm"` lost its folder when the source went through the blocks, so Build did not find the file, and saving could write the short name into the source. The path now stays as you wrote it.
+- **VMA 2.8.0** — the runtime `.if` / `.while` / `.repeat` of different included files no longer get mixed up; before, a program with them in more than one file could stop with "branch too far", or branch into the wrong file.
 
 ---
 
