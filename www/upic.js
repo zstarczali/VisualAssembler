@@ -336,3 +336,299 @@ function _upicSetup() {
   $("hg-upic-pal-reset")?.addEventListener("click", function() { if (_hgUpicPal) _upicSetColors(null); });
 }
 _upicSetup();
+
+/* ── UPIC pixel data (.bin) ── */
+// A .bin of pixels the way UPIC keeps the screen, as a program stores its pictures (e.g. the graphics a
+// game copies from the REU): byte columns one after the other, each `h` rows from the top, two pixels a
+// byte (low nibble = the left one), any of 16 colours. The file does not say h: _upicRawHeight takes the
+// one where the neighbouring pixels across two columns match best. The colours: a .vpl next to it.
+
+// The share of rows where a column's right pixel differs from the next column's left one.
+function _upicRawScore(b, h) {
+  const w = Math.floor(b.length / h);
+  let diff = 0, n = 0;
+  for (let c = 0; c + 1 < w; c++) for (let r = 0; r < h; r++, n++) if ((b[c * h + r] >> 4) !== (b[(c + 1) * h + r] & 15)) diff++;
+  return n ? diff / n : 1;
+}
+// The column height (8..256, dividing the length, at least 4 columns); 0 = none fits.
+function _upicRawHeight(b) {
+  let best = 0, score = 2;
+  for (let h = 8; h <= 256; h++) {
+    if (b.length % h || b.length / h < 4) continue;
+    const s = _upicRawScore(b, h);
+    if (s < score - 1e-9) { best = h; score = s; }
+  }
+  return best;
+}
+// Pixels (0..15, 255 = past the data): `wrap` byte columns a strip (0 = all in one), strips under each other.
+function _upicRawPixels(b, h, wrap) {
+  const cols = Math.max(1, Math.ceil(b.length / h));
+  const per = wrap > 0 ? Math.min(wrap, cols) : cols;
+  const strips = Math.ceil(cols / per), w = per * 2, height = strips * h;
+  const pix = new Uint8Array(w * height).fill(255);
+  for (let c = 0; c < cols; c++) {
+    const x = (c % per) * 2, y0 = Math.floor(c / per) * h;
+    for (let r = 0; r < h; r++) {
+      const i = c * h + r;
+      if (i >= b.length) break;
+      pix[(y0 + r) * w + x] = b[i] & 15;
+      pix[(y0 + r) * w + x + 1] = b[i] >> 4;
+    }
+  }
+  return { w, h: height, pix, cols };
+}
+// The palette for a file: the .vpl whose number is the file's first one (font2.bin → palette2.vpl), else the first.
+function _upicRawPaletteIndex(name, pals) {
+  const digit = (String(name).replace(/\.[^.]*$/, "").match(/\d/) || [])[0];
+  if (digit != null) {
+    const i = pals.findIndex(function(p) { return (p.name.replace(/\.[^.]*$/, "").match(/\d/) || [])[0] === digit; });
+    if (i >= 0) return i;
+  }
+  return 0;
+}
+
+// The pixels back into the file's bytes: `len` bytes in the layout they were shown in (h rows a column,
+// `wrap` columns a strip); pixels outside the data are not written.
+function _upicRawEncode(pix, w, len, h, wrap) {
+  const cols = Math.max(1, Math.ceil(len / h)), per = wrap > 0 ? Math.min(wrap, cols) : cols;
+  const out = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    const c = Math.floor(i / h), x = (c % per) * 2, y = Math.floor(c / per) * h + (i % h);
+    out[i] = (pix[y * w + x] & 15) | ((pix[y * w + x + 1] & 15) << 4);
+  }
+  return out;
+}
+// The picture's size for `len` bytes shown with column height h and `wrap` columns a strip (0 = one strip).
+function _upicRawLayout(len, h, wrap) {
+  const cols = Math.max(1, Math.ceil(len / h)), per = wrap > 0 ? Math.min(wrap, cols) : cols;
+  return { cols: cols, w: per * 2, h: Math.ceil(cols / per) * h };
+}
+// A first guess: the detected column height; a long row of columns wraps at 128 (a font: 32 characters).
+function _upicRawGuess(bytes) {
+  const h = _upicRawHeight(bytes) || Math.min(200, Math.max(1, bytes.length));
+  return { h: h, wrap: Math.ceil(bytes.length / h) > 256 ? 128 : 0 };
+}
+
+/* ── UPIC editor: the Hi-Res editor's UPIC mode on a raw pixel .bin of any size ── */
+// Opened from a project tree (a .bin) or Tools → UPIC Editor. The Hi-Res editor's own picture, undo and
+// zoom are put aside and come back when the dialog closes. Only what makes sense here shows
+// (.hg-dialog--upe hides Multi-Color, Koala, the cell paper, MIX, picture import and the 320×200 exports).
+// Saving writes the bytes in the layout they came in: the column height and the wrap only show them.
+var _upe = null;
+
+function _upeDialog() { return document.getElementById("hires-editor-dialog"); }
+function _upeBytes() { return _upicRawEncode(_hgPixU, _hgUW, _upe.len, _upe.h, _upe.wrap); }
+function _upeDirty() {
+  if (!_upe) return false;
+  const b = _upeBytes(), s = _upe.saved;
+  if (b.length !== s.length) return true;
+  for (let i = 0; i < b.length; i++) if (b[i] !== s[i]) return true;
+  return false;
+}
+// The bytes shown with column height h and `wrap` columns a strip; the undo history starts again.
+function _upeShow(bytes, h, wrap) {
+  _upe.h = h;
+  _upe.wrap = wrap;
+  const r = _upicRawPixels(bytes, h, wrap);
+  _hgUpicSize(r.w, r.h);
+  for (let i = 0; i < r.pix.length; i++) _hgPixU[i] = r.pix[i] === 255 ? _hgPaper : r.pix[i];
+  _hgUndo = [];
+  _hgRedo = [];
+  _hgSelection = null;
+  _hgPasteMode = false;
+  _hgPasteGhost = null;
+  _upeSyncBar();
+}
+function _upeFit() {
+  const wrap = document.getElementById("hg-canvas-wrap");
+  if (!wrap || !wrap.clientWidth) return;
+  _hgZoom = Math.max(1, Math.min(16, Math.floor(Math.min((wrap.clientWidth - 8) / _hgUW, (wrap.clientHeight - 8) / _hgUH)) || 1));
+  const z = document.getElementById("hg-zoom");
+  if (z) z.value = String(_hgZoom);
+}
+function _upeSyncBar() {
+  if (!_upe) return;
+  const $ = function(id) { return document.getElementById(id); };
+  if ($("upe-height")) $("upe-height").value = String(_upe.h);
+  if ($("upe-wrap")) $("upe-wrap").value = String(_upe.wrap);
+  const sel = $("upe-palette");
+  if (sel) {
+    sel.innerHTML = "";
+    _upe.pals.forEach(function(p, i) { const o = document.createElement("option"); o.value = String(i); o.textContent = p.name; sel.appendChild(o); });
+    sel.value = String(_upe.pal);
+  }
+  const lay = _upicRawLayout(_upe.len, _upe.h, _upe.wrap), extra = _upe.len % _upe.h;
+  if ($("upe-meta")) $("upe-meta").textContent = tf("upvMeta", { name: _upe.name, bytes: _upe.len, cols: lay.cols, h: _upe.h, w: lay.w }) +
+    (extra ? " · " + tf("upvExtra", { n: extra }) : "");
+  const title = _upeDialog()?.querySelector(".hg-title");
+  if (title) title.textContent = t("upeTitle") + " · " + _upe.name;
+}
+function _upeSetPalette(i) {
+  _upe.pal = i;
+  const p = _upe.pals[i];
+  _hgUpicPal = p.path ? p.colors.slice() : null;
+  // Save .vpl… offers the palette's own name
+  _upicSetName(p.path || _upe.name);
+}
+
+// The .vpl / .gpl palettes in the folder of `path`; the editor's palette last.
+async function _upePalettes(path) {
+  const pals = [], api = window.electronAPI;
+  if (path) {
+    let list = null;
+    try { list = await api?.oscarListDir?.(path.replace(/\/[^/]*$/, "")); } catch (_) {}
+    for (const e of (list?.ok ? list.entries : []).filter(function(x) { return !x.dir && /\.(vpl|gpl)$/i.test(x.name); })) {
+      const res = await api.readTextFile(e.path);
+      const colors = res?.ok ? _palParseText(res.content) : null;
+      if (colors) pals.push({ name: e.name, path: String(e.path).replace(/\\/g, "/"), colors: colors });
+    }
+  }
+  pals.push({ name: t("upvPalEditor"), path: "", colors: _C64_PALETTES[_editorPalette].slice() });
+  return pals;
+}
+
+// path: the file, "" = a new picture; bytes: its contents.
+async function _upeOpen(path, bytes) {
+  const dlg = _upeDialog();
+  if (!dlg) return;
+  _hgInit();
+  if (!_hgMixReady) { _hgMixReady = true; _hgMixLoad(); _hgMixBuildUi(); }
+  const norm = String(path || "").replace(/\\/g, "/");
+  const pals = await _upePalettes(norm);
+  const name = norm ? norm.split("/").pop() : "picture.bin";
+  if (!_upe) _upe = { prev: { snap: _hgSnapshot(), undo: _hgUndo, redo: _hgRedo, zoom: _hgZoom, name: _upicName } };
+  Object.assign(_upe, { path: norm, name: name, len: bytes.length, saved: bytes.slice(), pals: pals, pal: 0 });
+  _hgUpic = true;
+  _hgMulti = false;
+  _upeSetPalette(pals.length > 1 ? _upicRawPaletteIndex(name, pals.slice(0, -1)) : 0);
+  dlg.classList.add("hg-dialog--upe");
+  const g = _upicRawGuess(bytes);
+  _upeShow(bytes, g.h, g.wrap);
+  _hgStatus(null);
+  dlg._applyPosition?.();
+  if (!dlg.open) dlg.showModal();
+  _upeFit();
+  _hgRenderAll();
+}
+// Tools → UPIC Editor: an empty 320×200 picture (as UPIC keeps the screen: 160 columns of 200 rows).
+function _upeNew() {
+  return _upeOpen("", new Uint8Array(32000).fill(_hgPaper * 17));
+}
+async function _upeOpenFile() {
+  const res = await window.electronAPI?.chooseIncBinFile?.(_upe?.path ? _upe.path.replace(/\/[^/]*$/, "") : "");
+  if (!res || res.canceled || !res.filePath) return;
+  await _upeOpen(res.filePath, Uint8Array.from(res.bytes || []));
+}
+// as: always ask for the file.
+async function _upeSave(as) {
+  if (!_upe) return false;
+  const bytes = _upeBytes(), api = window.electronAPI;
+  let path = as ? "" : _upe.path;
+  if (path && api?.writeBinFile) {
+    const r = await api.writeBinFile(path, Array.from(bytes));
+    if (!r?.ok) { showViceToast(r?.error || "?", true); return false; }
+  } else {
+    const r = await _saveBinFile(bytes, _upe.name);
+    if (!r?.filePath) { if (r?.error) showViceToast(r.error, true); return false; }
+    path = String(r.filePath).replace(/\\/g, "/");
+  }
+  Object.assign(_upe, { path: path, name: path.split("/").pop(), saved: bytes });
+  _upeSyncBar();
+  _hgStatusFlash(tf("upeSaved", { name: _upe.name }));
+  return true;
+}
+async function _upeSavePng() {
+  if (!_upe) return;
+  const cv = document.createElement("canvas");
+  cv.width = _hgUW;
+  cv.height = _hgUH;
+  const ctx = cv.getContext("2d"), img = ctx.createImageData(_hgUW, _hgUH), colors = _upicColors();
+  for (let i = 0; i < _hgPixU.length; i++) {
+    const c = colors[_hgPixU[i] & 15];
+    img.data.set([c >> 16, (c >> 8) & 255, c & 255, 255], i * 4);
+  }
+  ctx.putImageData(img, 0, 0);
+  const blob = await new Promise(function(done) { cv.toBlob(done, "image/png"); });
+  if (blob) await _saveBinFile(new Uint8Array(await blob.arrayBuffer()), _upe.name.replace(/\.[^.]*$/, "") + ".png");
+}
+// The status line in the UPIC editor: the column and the byte of the file under the pointer.
+function _upeWhere(x, y) {
+  if (!_upe) return "";
+  const lay = _upicRawLayout(_upe.len, _upe.h, _upe.wrap), per = lay.w / 2;
+  const col = Math.floor(y / _upe.h) * per + (x >> 1), off = col * _upe.h + (y % _upe.h);
+  if (off >= _upe.len) return "";
+  return " · " + tf("upeWhere", { col: col, off: "$" + off.toString(16).toUpperCase(), nib: x & 1 ? "hi" : "lo" });
+}
+// The dialog's × and Esc: true = the editor asks first (`close` runs after a yes).
+function _upeBeforeClose(close) {
+  if (!_upeDirty()) return false;
+  _showConfirm(tf("upeUnsavedClose", { name: _upe.name })).then(function(ok) { if (ok) close(); });
+  return true;
+}
+// The Hi-Res editor gets its own picture back.
+function _upeLeave() {
+  if (!_upe) return;
+  const prev = _upe.prev;
+  _upe = null;
+  const dlg = _upeDialog();
+  dlg?.classList.remove("hg-dialog--upe");
+  _hgUpicSize(320, 200);
+  _hgRestore(prev.snap);
+  _hgUndo = prev.undo;
+  _hgRedo = prev.redo;
+  _hgZoom = prev.zoom;
+  _upicName = prev.name;
+  _hgSelection = null;
+  _hgPasteMode = false;
+  const z = document.getElementById("hg-zoom");
+  if (z) z.value = String(_hgZoom);
+  const title = dlg?.querySelector(".hg-title");
+  if (title) title.textContent = t("hgTitle");
+}
+
+function _upeSetup() {
+  const $ = function(id) { return document.getElementById(id); };
+  const dlg = _upeDialog();
+  if (!dlg) return;
+  dlg.addEventListener("close", _upeLeave);
+  $("upic-editor-btn")?.addEventListener("click", function() {
+    document.querySelector(".control-menu")?.removeAttribute("open");
+    _upeNew();
+  });
+  $("hg-upe-open")?.addEventListener("click", async function() {
+    if (_upeDirty() && !(await _showConfirm(tf("upeUnsavedClose", { name: _upe.name })))) return;
+    _upeOpenFile();
+  });
+  $("hg-upe-save")?.addEventListener("click", function() { _upeSave(false); });
+  $("hg-upe-save-as")?.addEventListener("click", function() { _upeSave(true); });
+  $("hg-upe-png")?.addEventListener("click", _upeSavePng);
+  $("hg-upe-system")?.addEventListener("click", function() { if (_upe?.path) _projOpenInSystem(_upe.path); });
+  dlg.addEventListener("keydown", function(e) {
+    if (_upe && (e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")) { e.preventDefault(); e.stopPropagation(); _upeSave(!!e.shiftKey); }
+  });
+  // a new layout of the same bytes: what was drawn stays
+  const relayout = function(h, wrap) {
+    if (!_upe || !(h > 0) || !(wrap >= 0)) return;
+    _upeShow(_upeBytes(), h, wrap);
+    _hgRenderAll();
+  };
+  const num = function(el) { const v = parseInt(el.value, 10); return Number.isFinite(v) ? v : NaN; };
+  $("upe-height")?.addEventListener("change", function(e) { relayout(Math.min(4096, num(e.target)), _upe?.wrap); });
+  $("upe-height-down")?.addEventListener("click", function() { if (_upe && _upe.h > 1) relayout(_upe.h - 1, _upe.wrap); });
+  $("upe-height-up")?.addEventListener("click", function() { if (_upe) relayout(_upe.h + 1, _upe.wrap); });
+  $("upe-height-auto")?.addEventListener("click", function() {
+    if (!_upe) return;
+    const h = _upicRawHeight(_upeBytes());
+    if (!h) { _hgStatusFlash(t("upvNoHeight")); return; }
+    relayout(h, _upe.wrap);
+    _upeFit();
+    _hgRenderAll();
+  });
+  $("upe-wrap")?.addEventListener("change", function(e) { relayout(_upe?.h, num(e.target)); });
+  $("upe-palette")?.addEventListener("change", function(e) {
+    if (!_upe) return;
+    _upeSetPalette(+e.target.value);
+    _hgRenderAll();
+  });
+}
+_upeSetup();

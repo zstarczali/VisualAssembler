@@ -455,6 +455,11 @@ function _oscSetMode(on) {
 // Every C file is a tab of the shared tab bar (app.js `tabs`, editorMode "oscar", oscId = the file's
 // id). Activating that tab shows this editor (_oscShowFile); any other tab hides it (_tabActivate).
 
+// A file of the editor that is not C (a .txt, .md, .bat …): plain text, no highlighting, never built.
+function _oscPlain(f) {
+  return !!f?.path && !/\.(c|h|cc|cpp|cxx|hh|hpp)$/i.test(f.path);
+}
+
 function _oscTabOf(id) {
   return typeof tabs === "undefined" ? null : tabs.find((tb) => tb.editorMode === "oscar" && tb.oscId === id) || null;
 }
@@ -472,6 +477,7 @@ function _oscTabsSync(focusId = null) {
     }
     tab.name = f.name;
     tab.filePath = f.path || null;
+    tab.oscPlain = _oscPlain(f);
     tab.dirty = !!f.dirty;
   }
   const tab = focusId != null && !_osc.restoring ? _oscTabOf(focusId) : null;
@@ -685,7 +691,7 @@ function _oscRefreshEditor() {
     if (d.key === _oscKey(f)) errLines.set(d.line - 1, d.level);
   }
   const dbg = _osc.debugLine && _osc.debugLine.key === _oscKey(f) ? _osc.debugLine.line : -1;
-  const html = _osc.hl ? _oscHighlight(text) : lines.map(_oscEsc);
+  const html = _osc.hl && !_oscPlain(f) ? _oscHighlight(text) : lines.map(_oscEsc);
   code.innerHTML = html.map((h, i) => {
     const cls = ["osc-line", errLines.has(i) ? `osc-line--${errLines.get(i)}` : "", i === dbg ? "osc-line--debug" : ""].filter(Boolean).join(" ");
     return `<span class="${cls}">${h || " "}</span>`;
@@ -1725,7 +1731,7 @@ function _oscBuildTarget({ live = false } = {}) {
     return live && f?.dirty ? { path, file: f, source: f.text } : { path, file: f };
   }
   const f = cur;
-  if (!f) return null;
+  if (!f || _oscPlain(f)) return null;
   if (live && _osc.files.some((x) => x.dirty && x !== f && x.path)) return null;
   return (live || !f.path) && (f.dirty || !f.path) ? { path: f.path, file: f, source: f.text } : { path: f.path, file: f };
 }

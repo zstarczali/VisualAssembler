@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.2">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.2">
+  <link rel="stylesheet" href="style.css?v=3.0.3">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.3">
 </head>
 
 <body>
@@ -422,6 +422,9 @@
           </button>
             <button id="hires-editor-btn" class="main-tb-btn main-tb-icon-btn tools-item" type="button" aria-label="Hi-Res Graphics Editor">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M3 11l3-3 2 2 3-4 2 2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="5.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </button>
+            <button id="upic-editor-btn" class="main-tb-btn main-tb-icon-btn tools-item" type="button" aria-label="UPIC Editor">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" width="15" height="15" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><rect x="3.5" y="4.5" width="2" height="2" fill="currentColor" stroke="none"/><rect x="5.5" y="6.5" width="2" height="2" fill="currentColor" stroke="none" opacity="0.7"/><rect x="7.5" y="8.5" width="2" height="2" fill="currentColor" stroke="none" opacity="0.5"/><rect x="9.5" y="6.5" width="2" height="2" fill="currentColor" stroke="none" opacity="0.8"/><rect x="11.5" y="4.5" width="1.5" height="2" fill="currentColor" stroke="none" opacity="0.4"/></svg>
           </button>
             <button id="sprite-editor-btn" class="main-tb-btn main-tb-icon-btn tools-item" type="button" aria-label="Sprite Editor">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" width="15" height="15" aria-hidden="true"><rect x="2" y="1.5" width="12" height="13" rx="1"/><rect x="4" y="3.5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="9" y="3.5" width="3" height="3" fill="currentColor" stroke="none" opacity="0.5"/><rect x="4" y="8.5" width="3" height="3" fill="currentColor" stroke="none" opacity="0.5"/><rect x="9" y="8.5" width="3" height="3" fill="currentColor" stroke="none"/></svg>
@@ -1987,7 +1990,22 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.2</p>
+      <p class="whats-new-version">v3.0.3</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>UPIC Editor:</strong> a new editor for UPIC pixel data. A <code>.bin</code> clicked in the project tree (or Tools → UPIC Editor) opens as UPIC pixels: byte columns one after the other, two pixels a byte, any of 16 colours, the way a program keeps its pictures (for example in the REU). It draws with the Hi-Res Editor's tools on a picture of any size; the column height is found from the data, the colours come from the <code>.vpl</code> palette next to the file. Save writes the <code>.bin</code> back in the layout it came in; PNG export too. A <code>.bin</code> saved by one of VA's own editors still goes where it did.
+        </li>
+        <li>
+          <strong>Text files in VA:</strong> a <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.sh</code>, <code>.py</code>, <code>.vpl</code> … in the project tree opens in the built-in text editor (a <strong>TXT</strong> tab, without highlighting or building), not in the system's program; a double click no longer runs a <code>.bat</code>.
+        </li>
+        <li>
+          <strong>Fix:</strong> a <code>.bin</code> named font or char but too big for a charset did nothing when clicked in the project tree.
+        </li>
+        <li>
+          <strong>Fix:</strong> a file of a project that the startup file includes (for example <code>scene.asm</code> of <code>main.asm</code>) is checked in its project while you edit it: no more false errors for the labels of the other files.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.2</p>
       <ul class="whats-new-list">
         <li>
           <strong>Includes in a subfolder:</strong> <code>.include "gen/data.asm"</code> lost its folder when the source went through the blocks, so Build did not find the file, and saving could write the short name into the source. The path now stays as you wrote it.
@@ -2785,6 +2803,11 @@ PRINTABLE CHARACTERS
         <div class="ed-file">
           <button class="ed-file-btn" type="button">Files ▾</button>
           <div class="ed-file-menu" hidden>
+            <button id="hg-upe-open" class="hg-upe-only" type="button">Open .bin…</button>
+            <button id="hg-upe-save" class="hg-upe-only" type="button">Save .bin</button>
+            <button id="hg-upe-save-as" class="hg-upe-only" type="button">Save .bin as…</button>
+            <button id="hg-upe-png" class="hg-upe-only" type="button">Save as PNG…</button>
+            <button id="hg-upe-system" class="hg-upe-only" type="button">Open with the system's program</button>
             <button id="hg-import-png" type="button">Image import…</button>
             <button id="hg-import" type="button">Import image / .bin…</button>
             <button id="hg-import-koala" type="button">Import Koala (.koa)…</button>
@@ -2913,6 +2936,20 @@ PRINTABLE CHARACTERS
         <button id="hg-upic-pal-save" class="hg-upic-btn" type="button">Save .vpl…</button>
         <button id="hg-upic-pal-reset" class="hg-upic-btn" type="button">C64 colours</button>
         <span id="hg-upic-hint" class="hg-mix-hint">C64 Ultimate, 64 MHz</span>
+      </div>
+      <div class="hg-toolbar hg-toolbar--mix hg-upe-only" id="hg-upe-bar">
+        <span class="hg-color-lbl" id="upe-height-lbl">Column height</span>
+        <div class="hg-tool-group">
+          <button class="hg-btn" id="upe-height-down" type="button" aria-label="Height −1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8"/></svg></button>
+          <input id="upe-height" class="hg-upe-num" type="number" min="1" max="4096" step="1">
+          <button class="hg-btn" id="upe-height-up" type="button" aria-label="Height +1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8M8 4v8"/></svg></button>
+          <button class="hg-btn" id="upe-height-auto" type="button" aria-label="Detect the height"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2l1.2 3.3 3.3 1.2-3.3 1.2L7 11 5.8 7.7 2.5 6.5l3.3-1.2zM12 10l.6 1.4 1.4.6-1.4.6L12 14l-.6-1.4L10 12l1.4-.6z"/></svg></button>
+        </div>
+        <span class="hg-color-lbl" id="upe-wrap-lbl">Columns a row</span>
+        <input id="upe-wrap" class="hg-upe-num" type="number" min="0" step="1">
+        <span class="hg-color-lbl" id="upe-palette-lbl">Palette</span>
+        <select id="upe-palette" class="hg-mix-select"></select>
+        <span id="upe-meta" class="hg-mix-hint"></span>
       </div>
       <div class="hg-canvas-wrap" id="hg-canvas-wrap">
         <div id="hg-canvas-sizer" class="hg-canvas-sizer"><canvas id="hg-canvas" class="hg-canvas"></canvas></div>
@@ -4878,14 +4915,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.2"></script>
-  <script src="i18n.js?v=3.0.2"></script>
-  <script src="tutorial-data.js?v=3.0.2"></script>
-  <script src="app.js?v=3.0.2"></script>
-  <script src="upic.js?v=3.0.2"></script>
-  <script src="oscar64.js?v=3.0.2"></script>
-  <script src="ai-agent.js?v=3.0.2"></script>
-  <script src="mcp-server.js?v=3.0.2"></script>
+  <script src="tauri-bridge.js?v=3.0.3"></script>
+  <script src="i18n.js?v=3.0.3"></script>
+  <script src="tutorial-data.js?v=3.0.3"></script>
+  <script src="app.js?v=3.0.3"></script>
+  <script src="upic.js?v=3.0.3"></script>
+  <script src="oscar64.js?v=3.0.3"></script>
+  <script src="ai-agent.js?v=3.0.3"></script>
+  <script src="mcp-server.js?v=3.0.3"></script>
 
 </body>
 

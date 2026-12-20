@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.2-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.3-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,16 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v3.0.2**
+**Current version: v3.0.3**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v3.0.3
+
+- **UPIC Editor** — a new editor for UPIC pixel data: a `.bin` clicked in the project tree (or Tools → UPIC Editor) opens as UPIC pixels: byte columns one after the other, two pixels a byte (the low nibble the left one), any of 16 colours, the way a program keeps its pictures (for example in the REU). It draws with the Hi-Res Editor's tools (pencil, eraser, spray, line, rectangle, oval, fill, colour picker, selection, copy / paste, undo, zoom, grid) on a picture of any size. The column height is found from the data and can be changed, so can the columns a row; the colours come from the `.vpl` palette next to the file (`font2.bin` → `palette2.vpl`). Save writes the `.bin` back in the layout and length it came in; the picture can also be saved as PNG. A `.bin` saved by one of VA's own editors still goes where it did.
+- **Text files in VA** — a `.txt`, `.md`, `.bat`, `.sh`, `.py`, `.vpl` … in the project tree opens in the built-in text editor (a **TXT** tab, without highlighting or building), not in the system's program; a double click no longer runs a `.bat`.
+- **Fix** — a `.bin` named font or char but too big for a charset did nothing when clicked in the project tree.
+- **Fix** — a file of a project that the startup file includes (for example `scene.asm` of `main.asm`) is checked in its project while you edit it: no more false errors for the labels of the other files.
 
 ## What's New in v3.0.2
 

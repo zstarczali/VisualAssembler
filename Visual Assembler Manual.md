@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.2**
+**Version 3.0.3**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.3 Highlights](#version-303-highlights)
 - [Version 3.0.2 Highlights](#version-302-highlights)
 - [Version 3.0.1 Highlights](#version-301-highlights)
 - [Version 3.0.0 Highlights](#version-300-highlights)
@@ -182,6 +183,15 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.3 Highlights
+
+- **UPIC Editor** — a new editor for UPIC pixel data: a `.bin` clicked in the project tree (or Tools → UPIC Editor) opens as UPIC pixels: byte columns one after the other, two pixels a byte (the low nibble the left one), any of 16 colours, the way a program keeps its pictures (for example in the REU). It draws with the Hi-Res Editor's tools (pencil, eraser, spray, line, rectangle, oval, fill, colour picker, selection, copy / paste, undo, zoom, grid) on a picture of any size. The column height is found from the data and can be changed, so can the columns a row; the colours come from the `.vpl` palette next to the file (`font2.bin` → `palette2.vpl`). Save writes the `.bin` back in the layout and length it came in; the picture can also be saved as PNG. A `.bin` saved by one of VA's own editors still goes where it did.
+- **Text files in VA** — a `.txt`, `.md`, `.bat`, `.sh`, `.py`, `.vpl` … in the project tree opens in the built-in text editor (a **TXT** tab, without highlighting or building), not in the system's program; a double click no longer runs a `.bat`.
+- **Fix** — a `.bin` named font or char but too big for a charset did nothing when clicked in the project tree.
+- **Fix** — a file of a project that the startup file includes (for example `scene.asm` of `main.asm`) is checked in its project while you edit it: no more false errors for the labels of the other files.
 
 ---
 
