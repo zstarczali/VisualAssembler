@@ -190,6 +190,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 - **UPIC with software sprites** — new sample **UPIC + software sprites** (Hardware samples): dozens of balls move over a UPIC picture at full frame rate on the C64 Ultimate, drawn with compiled sprites; `+` / `-` changes their number.
 - **UPIC in UltimateBasic** — the UPIC export of the Hi-Res Editor writes a `.upic` picture and a `.ub` program with the `upic load` / `on` / `show` / `off` commands of UltimateBasic 1.7.0; they have highlighting, completion and a command reference.
 - **AI assistant, open files** — on Windows a file changed by the assistant was saved, but its open tab kept the old text, and Build compiled that. The tab now follows, and new files get into the project with a relative path.
+- **C template** — the **UPIC picture (Ultimate)** template no longer flickers on an NTSC machine; NTSC shows the top 237 of the 256 lines, PAL all of them. A project made from the template earlier keeps the old code: create it again.
 
 ---
 
@@ -1438,7 +1439,7 @@ A C program runs in every Run mode — VICE, D64, built-in C64, C64 Ultimate, Ul
 | `ultimate_audio_lib.h`, `ultimate_modplay_lib.h`, `ultimate_hbplay_lib.h` | Ultimate Audio, MOD player, Heartbeat Soundtracker player |
 | `ultimate_upic_lib.h` | Upic pictures (384×256, 16 colours) at 48 and 64 MHz |
 
-The **UPIC picture (Ultimate)** template shows a `.upic` picture saved by the Hi-Res Editor, from the Ultimate's USB drive. The AI assistant finds the library's manuals in its knowledge base. The library is under the GPL-3.0: a program that includes it is too, when you distribute it. Programs that do not include it are not affected.
+The **UPIC picture (Ultimate)** template shows a `.upic` picture saved by the Hi-Res Editor, from the Ultimate's USB drive (PAL: all 256 lines, NTSC: the top 237). The AI assistant finds the library's manuals in its knowledge base. The library is under the GPL-3.0: a program that includes it is too, when you distribute it. Programs that do not include it are not affected.
 
 ## AI Assistant
 
@@ -2119,7 +2120,7 @@ The **Ultimate emulator** and **D64 on Ultimate emulator** run modes need three 
 
 - **Linux:** there is no ready package yet; build it from source as the emulator's documentation describes (Rust and libslirp are needed).
 
-**2. Get a firmware.** The emulator runs the firmware of a **C64 Ultimate** or an **Ultimate 64 Elite II** unmodified: the update file (`.ue2`) that you would install on the device, or an `ultimate.elf` of your own build. Neither Visual Assembler nor the emulator includes one. The C64 Ultimate firmware 1.1.0 is known to work.
+**2. Get a firmware.** The emulator runs the firmware of a **C64 Ultimate** or an **Ultimate 64 Elite II** unmodified: the update file (`.ue2`) that you would install on the device, or an `ultimate.elf` of your own build. Neither Visual Assembler nor the emulator includes one. The C64 Ultimate firmware 1.1.0 (`c64u_v1.1.0.ue2`) and the Ultimate 64 firmware 3.15a (`update_v3.15a.ue2`) are known to work. The C64 Ultimate firmware 1.2.1 is not: its updater does not accept the emulated machine (ue2emu 0.8.2), and VA says so.
 
 **3. Get the ROM folder.** Download the [1541ultimate](https://github.com/GideonZ/1541ultimate) repository from GitHub (**Code → Download ZIP**, or `git clone`) and unpack it. What you need is its `roms` folder. Visual Assembler checks only `chars.bin` in it (2048 bytes, the menu font).
 

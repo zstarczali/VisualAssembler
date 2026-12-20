@@ -46,13 +46,12 @@ static char visible_rows(void)
     char last = 0, line;
 
     while (!(*(volatile char *)0xd011 & 0x80)) ;
-    for (;;)
+    do
     {
         line = *(volatile char *)0xd012;
-        if (!(*(volatile char *)0xd011 & 0x80))
-            break;
-        last = line;                    // low byte of the last raster line
-    }
+        if (line > last)
+            last = line;                // low byte of the last raster line
+    } while (*(volatile char *)0xd011 & 0x80);
     return last > 24 ? 0 : last + 231;  // 0 = all rows
 }
 

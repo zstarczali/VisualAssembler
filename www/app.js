@@ -28203,6 +28203,7 @@ function _ue2ErrorText(result) {
   const key = {
     romsInvalid: "ue2RomsInvalid",
     installFailed: "ue2InstallFailed",
+    firmwareRefused: "ue2FirmwareRefused",
     startFailed: "ue2StartFailed",
     exited: "ue2Exited",
     timeout: "ue2Timeout",

@@ -192,6 +192,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 - **UPIC szoftveres sprite-okkal** — új minta, az **UPIC + szoftveres sprite-ok** (Hardver minták): több tucat golyó mozog egy UPIC kép fölött teljes képfrissítéssel a C64 Ultimate-en, lefordított sprite-okkal rajzolva; a `+` / `-` változtatja a számukat.
 - **UPIC UltimateBasicben** — a Hi-Res szerkesztő UPIC-exportja `.upic` képet és `.ub` programot ír az UltimateBasic 1.7.0 `upic load` / `on` / `show` / `off` parancsaival; a parancsokhoz kiemelés, kiegészítés és parancsreferencia is van.
 - **AI asszisztens, nyitott fájlok** — Windowson az asszisztens által módosított fájl mentődött, de a nyitott füle a régi szöveget mutatta, és a Build azt fordította. A fül most követi a módosítást, az új fájlok pedig relatív úttal kerülnek a projektbe.
+- **C sablon** — az **UPIC kép (Ultimate)** sablon nem villog többé NTSC gépen; NTSC-n a 256 sorból a felső 237 látszik, PAL-on mind. A sablonból korábban készült projektben a régi kód marad: hozd létre újra.
 
 ---
 
@@ -1430,7 +1431,7 @@ Xander Mol [ultimate-uci-oscar64](https://github.com/xahmol/ultimate-uci-oscar64
 | `ultimate_audio_lib.h`, `ultimate_modplay_lib.h`, `ultimate_hbplay_lib.h` | Ultimate Audio, MOD-lejátszó, Heartbeat Soundtracker lejátszó |
 | `ultimate_upic_lib.h` | Upic képek (384×256, 16 szín) 48 és 64 MHz-en |
 
-A **UPIC kép (Ultimate)** sablon a Hi-Res szerkesztővel mentett `.upic` képet mutatja meg az Ultimate USB-meghajtójáról. Az AI asszisztens a tudásbázisában megtalálja a könyvtár kézikönyveit. A könyvtár GPL-3.0 licencű: az őt használó program terjesztéskor szintén az. Az őt nem használó programokat ez nem érinti.
+A **UPIC kép (Ultimate)** sablon a Hi-Res szerkesztővel mentett `.upic` képet mutatja meg az Ultimate USB-meghajtójáról (PAL-on mind a 256 sort, NTSC-n a felső 237-et). Az AI asszisztens a tudásbázisában megtalálja a könyvtár kézikönyveit. A könyvtár GPL-3.0 licencű: az őt használó program terjesztéskor szintén az. Az őt nem használó programokat ez nem érinti.
 
 ## AI asszisztens
 
@@ -2105,7 +2106,7 @@ Az **Ultimate emulátor** és a **D64 az Ultimate emulátoron** futtatási módh
 
 - **Linux:** kész csomag még nincs; az emulátor dokumentációja szerint forrásból kell fordítani (Rust és libslirp kell hozzá).
 
-**2. Szerezz egy firmware-t.** Az emulátor egy **C64 Ultimate** vagy **Ultimate 64 Elite II** firmware-ét futtatja változatlanul: a frissítőfájlt (`.ue2`), amelyet az eszközre is telepítenél, vagy egy saját fordítású `ultimate.elf`-et. Sem a Visual Assembler, sem az emulátor nem tartalmaz ilyet. A C64 Ultimate 1.1.0-s firmware-ével biztosan működik.
+**2. Szerezz egy firmware-t.** Az emulátor egy **C64 Ultimate** vagy **Ultimate 64 Elite II** firmware-ét futtatja változatlanul: a frissítőfájlt (`.ue2`), amelyet az eszközre is telepítenél, vagy egy saját fordítású `ultimate.elf`-et. Sem a Visual Assembler, sem az emulátor nem tartalmaz ilyet. A C64 Ultimate 1.1.0-s (`c64u_v1.1.0.ue2`) és az Ultimate 64 3.15a-s (`update_v3.15a.ue2`) firmware-ével biztosan működik. A C64 Ultimate 1.2.1-es firmware-ével nem: annak a frissítője nem fogadja el az emulált gépet (ue2emu 0.8.2), ezt a VA is kiírja.
 
 **3. Szerezd be a ROM-mappát.** Töltsd le a GitHubról az [1541ultimate](https://github.com/GideonZ/1541ultimate) tárolót (**Code → Download ZIP**, vagy `git clone`), és csomagold ki. Ebből a `roms` mappa kell. A Visual Assembler csak a benne lévő `chars.bin`-t ellenőrzi (2048 bájt, a menü betűkészlete).
 
