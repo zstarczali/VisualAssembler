@@ -1083,6 +1083,69 @@ async fn choose_git_executable(app: AppHandle) -> serde_json::Value {
 /// Runs git in `cwd` with an allow-listed subcommand. No console window and no interactive
 /// prompts (GIT_TERMINAL_PROMPT=0, ssh BatchMode), so a push / pull without credentials fails
 /// instead of hanging.
+/// Project settings → Build command: the project's own build (e.g. build.bat, make), in the project's
+/// folder, without a window and without input (NOPAUSE=1 for a .bat that waits at its end).
+/// { ok, code, output (stdout + stderr) }.
+#[tauri::command]
+async fn run_project_build(dir: String, command: String) -> serde_json::Value {
+    let command = command.trim().to_string();
+    if command.is_empty() {
+        return serde_json::json!({ "ok": false, "code": -1, "output": "no command" });
+    }
+    let folder = PathBuf::from(&dir);
+    if !folder.is_dir() {
+        return serde_json::json!({ "ok": false, "code": -1, "output": format!("folder not found: {dir}") });
+    }
+    // a script of the project's folder named alone (build.bat, build.sh): the shell would not look
+    // for it there (sh never; cmd not with NoDefaultCurrentDirectoryInExePath), so it gets ./
+    let first = command.split_whitespace().next().unwrap_or("").trim_matches('"').to_string();
+    let command = if !first.is_empty() && !first.contains(['/', '\\']) && folder.join(&first).is_file() {
+        let prefix = if cfg!(target_os = "windows") { ".\\" } else { "./" };
+        match command.strip_prefix('"') {
+            Some(rest) => format!("\"{prefix}{rest}"),
+            None => format!("{prefix}{command}"),
+        }
+    } else {
+        command
+    };
+    let result = tauri::async_runtime::spawn_blocking(move || {
+        #[cfg(target_os = "windows")]
+        let mut cmd = {
+            use std::os::windows::process::CommandExt;
+            let mut c = Command::new("cmd");
+            c.arg("/D").arg("/C").raw_arg(&command);
+            c.creation_flags(0x08000000); // CREATE_NO_WINDOW
+            c
+        };
+        #[cfg(not(target_os = "windows"))]
+        let mut cmd = {
+            let mut c = Command::new("sh");
+            c.arg("-c").arg(&command);
+            c
+        };
+        cmd.current_dir(&folder)
+            .env("NOPAUSE", "1")
+            .stdin(std::process::Stdio::null());
+        cmd.output()
+    })
+    .await;
+    match result {
+        Ok(Ok(out)) => {
+            let mut output = String::from_utf8_lossy(&out.stdout).to_string();
+            let err = String::from_utf8_lossy(&out.stderr);
+            if !err.trim().is_empty() {
+                if !output.is_empty() && !output.ends_with('\n') {
+                    output.push('\n');
+                }
+                output.push_str(&err);
+            }
+            serde_json::json!({ "ok": out.status.success(), "code": out.status.code().unwrap_or(-1), "output": output })
+        }
+        Ok(Err(e)) => serde_json::json!({ "ok": false, "code": -1, "output": e.to_string() }),
+        Err(e) => serde_json::json!({ "ok": false, "code": -1, "output": e.to_string() }),
+    }
+}
+
 #[tauri::command]
 async fn git_exec(app: AppHandle, args: Vec<String>, cwd: String) -> serde_json::Value {
     const ALLOWED: &[&str] = &[
@@ -3903,9 +3966,12 @@ async fn run_on_ultimate(
     host: String,
     password: Option<String>,
     prg_bytes: Vec<u8>,
+    runner: Option<String>,
 ) -> serde_json::Value {
     let host = host.trim().trim_end_matches('/').to_string();
-    let url = format!("http://{}/v1/runners:run_prg", host);
+    // run_crt: a cartridge image (a project's own build, Project settings → Build command)
+    let runner = if runner.as_deref() == Some("run_crt") { "run_crt" } else { "run_prg" };
+    let url = format!("http://{}/v1/runners:{}", host, runner);
     let client = match reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
         .build()
@@ -6016,6 +6082,7 @@ pub fn run() {
             read_bin_file,
             write_bin_file,
             delete_bin_file,
+            run_project_build,
             save_project,
             load_project,
             save_workspace_file,

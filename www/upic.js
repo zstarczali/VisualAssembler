@@ -409,6 +409,123 @@ function _upicRawGuess(bytes) {
   return { h: h, wrap: Math.ceil(bytes.length / h) > 256 ? 128 : 0 };
 }
 
+/* ── Layouts: where every byte column of the file shows ── */
+// A layout = runs { off, len, x (byte column), y (row) }: the bytes off..off+len-1 are one column at
+// (x, y) downwards, w × h pixels in all. The plain one (_upicRawMap): every h bytes a column, `wrap`
+// columns a strip. A column table (_upicTableMap): the file is a packed area (e.g. a game's sprites,
+// every column only its drawn rows, wherever it fit) and a source lists where each column lives.
+function _upicRawMap(len, h, wrap) {
+  const lay = _upicRawLayout(len, h, wrap), per = lay.w / 2, runs = [];
+  for (let c = 0; c * h < len; c++) runs.push({ off: c * h, len: Math.min(h, len - c * h), x: c % per, y: Math.floor(c / per) * h });
+  return { w: lay.w, h: lay.h, runs: runs };
+}
+// The `.byte` lists of a source by their labels (`name:` then `.byte a, b, …` on the same or the next lines).
+function _upicAsmTables(text) {
+  const tabs = {}, re = /^\s*([A-Za-z_][\w.]*):\s*((?:\s*\.byte\s+[^\n;]*(?:;[^\n]*)?\n?)+)/gm;
+  let m;
+  while ((m = re.exec(String(text || "")))) {
+    const vals = [];
+    for (const line of m[2].split("\n")) {
+      const b = line.replace(/;.*/, "").match(/\.byte\s+(.*)/);
+      if (b) for (const v of b[1].split(",")) vals.push(_upicAsmNumber(v));
+    }
+    if (vals.length && vals.every(Number.isFinite)) tabs[m[1]] = vals;
+  }
+  return tabs;
+}
+function _upicAsmNumber(v) {
+  v = String(v).trim();
+  if (/^\$[0-9a-f]+$/i.test(v)) return parseInt(v.slice(1), 16);
+  if (/^%[01]+$/.test(v)) return parseInt(v.slice(1), 2);
+  return /^\d+$/.test(v) ? +v : NaN;
+}
+// A column table for a file of `len` bytes: P_page, P_row, P_h (P_top: the column's first row in its
+// picture) of the same length, and optionally pictures Q_fl / Q_fh (first column), Q_w (columns).
+// The file is the pages' rows from the lowest page and row on, H rows a page (len / 160 for UPIC's 160
+// pages when it holds them). The pictures side by side, in rows up to 320 pixels. null: none fits.
+function _upicTableMap(tabs, len) {
+  const names = Object.keys(tabs);
+  for (const pageName of names.filter(function(n) { return /_page$/.test(n); })) {
+    const p = pageName.slice(0, -5), page = tabs[pageName], row = tabs[p + "_row"], h = tabs[p + "_h"], top = tabs[p + "_top"];
+    if (!row || !h || row.length !== page.length || h.length !== page.length) continue;
+    const used = page.map(function(_, i) { return i; }).filter(function(i) { return h[i] > 0; });
+    if (!used.length) continue;
+    const minPage = Math.min.apply(null, used.map(function(i) { return page[i]; }));
+    const minRow = Math.min.apply(null, used.map(function(i) { return row[i]; }));
+    let H = Math.max.apply(null, used.map(function(i) { return row[i] + h[i] - minRow; }));
+    if (len % 160 === 0 && len / 160 >= H) H = len / 160;
+    const off = function(i) { return (page[i] - minPage) * H + row[i] - minRow; };
+    if (used.some(function(i) { return off(i) < 0 || off(i) + h[i] > len || row[i] - minRow + h[i] > H; })) continue;
+    // the pictures: Q_fl / Q_fh / Q_w, else every column on its own
+    let pics = null;
+    for (const n of names.filter(function(x) { return /_fl$/.test(x); })) {
+      const q = n.slice(0, -3), fl = tabs[n], fh = tabs[q + "_fh"] || fl.map(function() { return 0; }), w = tabs[q + "_w"];
+      if (!w || w.length !== fl.length || fh.length !== fl.length) continue;
+      const list = fl.map(function(lo, k) { return { first: lo | (fh[k] << 8), w: w[k] }; });
+      if (list.every(function(s) { return s.first + s.w <= page.length; })) { pics = list; break; }
+    }
+    if (!pics) pics = page.map(function(_, i) { return { first: i, w: 1 }; });
+    const runs = [], ROW_W = 160;
+    let x = 0, y = 0, rowH = 0, width = 0;
+    for (const pic of pics) {
+      let ph = 0;
+      for (let c = 0; c < pic.w; c++) { const i = pic.first + c; ph = Math.max(ph, (top ? top[i] : 0) + h[i]); }
+      if (x && x + pic.w > ROW_W) { x = 0; y += rowH + 2; rowH = 0; }
+      for (let c = 0; c < pic.w; c++) {
+        const i = pic.first + c;
+        if (h[i] > 0) runs.push({ off: off(i), len: h[i], x: x + c, y: y + (top ? top[i] : 0) });
+      }
+      width = Math.max(width, x + pic.w);
+      x += pic.w + 1;
+      rowH = Math.max(rowH, ph);
+    }
+    return { w: Math.max(2, width * 2), h: Math.max(1, y + rowH), runs: runs };
+  }
+  return null;
+}
+// The pixels of a layout (255 = no byte of the file there).
+function _upicMapPixels(b, map) {
+  const pix = new Uint8Array(map.w * map.h).fill(255);
+  for (const r of map.runs) for (let k = 0; k < r.len; k++) {
+    const v = b[r.off + k], i = (r.y + k) * map.w + r.x * 2;
+    pix[i] = v & 15;
+    pix[i + 1] = v >> 4;
+  }
+  return pix;
+}
+// Back into the bytes: a copy of `base` with every shown byte from the pixels.
+function _upicMapEncode(pix, map, base) {
+  const out = Uint8Array.from(base);
+  for (const r of map.runs) for (let k = 0; k < r.len; k++) {
+    const i = (r.y + k) * map.w + r.x * 2;
+    out[r.off + k] = (pix[i] & 15) | ((pix[i + 1] & 15) << 4);
+  }
+  return out;
+}
+// The byte under a pixel: { off, col (the run's index) } or null.
+function _upicMapAt(map, x, y) {
+  const bx = x >> 1;
+  for (let c = 0; c < map.runs.length; c++) {
+    const r = map.runs[c];
+    if (r.x === bx && y >= r.y && y < r.y + r.len) return { off: r.off + y - r.y, col: c };
+  }
+  return null;
+}
+// The column tables of the .asm sources next to a file: [{ name, map }].
+async function _upicTableMaps(path, len) {
+  const api = window.electronAPI, found = [];
+  if (!path || !api?.oscarListDir) return found;
+  let list = null;
+  try { list = await api.oscarListDir(path.replace(/\/[^/]*$/, "")); } catch (_) {}
+  for (const e of (list?.ok ? list.entries : []).filter(function(x) { return !x.dir && /\.(asm|s|inc|a65)$/i.test(x.name); })) {
+    const res = await api.readTextFile(e.path);
+    if (!res?.ok || !/_page\s*:/.test(res.content)) continue;
+    const map = _upicTableMap(_upicAsmTables(res.content), len);
+    if (map) found.push({ name: e.name, map: map });
+  }
+  return found;
+}
+
 /* ── UPIC editor: the Hi-Res editor's UPIC mode on a raw pixel .bin of any size ── */
 // Opened from a project tree (a .bin) or Tools → UPIC Editor. The Hi-Res editor's own picture, undo and
 // zoom are put aside and come back when the dialog closes. Only what makes sense here shows
@@ -417,7 +534,8 @@ function _upicRawGuess(bytes) {
 var _upe = null;
 
 function _upeDialog() { return document.getElementById("hires-editor-dialog"); }
-function _upeBytes() { return _upicRawEncode(_hgPixU, _hgUW, _upe.len, _upe.h, _upe.wrap); }
+function _upeMap() { return _upe.layout > 0 ? _upe.tables[_upe.layout - 1].map : _upicRawMap(_upe.len, _upe.h, _upe.wrap); }
+function _upeBytes() { return _upicMapEncode(_hgPixU, _upe.map, _upe.base); }
 function _upeDirty() {
   if (!_upe) return false;
   const b = _upeBytes(), s = _upe.saved;
@@ -426,12 +544,22 @@ function _upeDirty() {
   return false;
 }
 // The bytes shown with column height h and `wrap` columns a strip; the undo history starts again.
-function _upeShow(bytes, h, wrap) {
+// A column table's gaps get the file's most common colour (a packed area's background).
+function _upeShow(bytes, h, wrap, layout) {
   _upe.h = h;
   _upe.wrap = wrap;
-  const r = _upicRawPixels(bytes, h, wrap);
-  _hgUpicSize(r.w, r.h);
-  for (let i = 0; i < r.pix.length; i++) _hgPixU[i] = r.pix[i] === 255 ? _hgPaper : r.pix[i];
+  if (layout != null) _upe.layout = layout;
+  _upe.base = Uint8Array.from(bytes);
+  _upe.map = _upeMap();
+  const pix = _upicMapPixels(bytes, _upe.map);
+  let fill = _hgPaper;
+  if (_upe.layout > 0) {
+    const n = new Array(16).fill(0);
+    for (const v of bytes) { n[v & 15]++; n[v >> 4]++; }
+    fill = n.indexOf(Math.max.apply(null, n));
+  }
+  _hgUpicSize(_upe.map.w, _upe.map.h);
+  for (let i = 0; i < pix.length; i++) _hgPixU[i] = pix[i] === 255 ? fill : pix[i];
   _hgUndo = [];
   _hgRedo = [];
   _hgSelection = null;
@@ -451,15 +579,26 @@ function _upeSyncBar() {
   const $ = function(id) { return document.getElementById(id); };
   if ($("upe-height")) $("upe-height").value = String(_upe.h);
   if ($("upe-wrap")) $("upe-wrap").value = String(_upe.wrap);
+  const layout = $("upe-layout");
+  if (layout) {
+    layout.innerHTML = "";
+    const add = function(v, text) { const o = document.createElement("option"); o.value = String(v); o.textContent = text; layout.appendChild(o); };
+    add(0, t("upeLayoutCols"));
+    _upe.tables.forEach(function(tb, i) { add(i + 1, tf("upeLayoutTable", { file: tb.name })); });
+    layout.value = String(_upe.layout);
+    layout.disabled = !_upe.tables.length;
+  }
+  ["upe-height", "upe-height-down", "upe-height-up", "upe-height-auto", "upe-wrap"].forEach(function(id) { if ($(id)) $(id).disabled = _upe.layout > 0; });
   const sel = $("upe-palette");
   if (sel) {
     sel.innerHTML = "";
     _upe.pals.forEach(function(p, i) { const o = document.createElement("option"); o.value = String(i); o.textContent = p.name; sel.appendChild(o); });
     sel.value = String(_upe.pal);
   }
-  const lay = _upicRawLayout(_upe.len, _upe.h, _upe.wrap), extra = _upe.len % _upe.h;
-  if ($("upe-meta")) $("upe-meta").textContent = tf("upvMeta", { name: _upe.name, bytes: _upe.len, cols: lay.cols, h: _upe.h, w: lay.w }) +
-    (extra ? " · " + tf("upvExtra", { n: extra }) : "");
+  const lay = _upicRawLayout(_upe.len, _upe.h, _upe.wrap), extra = _upe.layout > 0 ? 0 : _upe.len % _upe.h;
+  if ($("upe-meta")) $("upe-meta").textContent = _upe.layout > 0
+    ? tf("upvMeta", { name: _upe.name, bytes: _upe.len, cols: _upe.map.runs.length, h: _upe.map.h, w: _upe.map.w })
+    : tf("upvMeta", { name: _upe.name, bytes: _upe.len, cols: lay.cols, h: _upe.h, w: lay.w }) + (extra ? " · " + tf("upvExtra", { n: extra }) : "");
   const title = _upeDialog()?.querySelector(".hg-title");
   if (title) title.textContent = t("upeTitle") + " · " + _upe.name;
 }
@@ -497,7 +636,8 @@ async function _upeOpen(path, bytes) {
   const pals = await _upePalettes(norm);
   const name = norm ? norm.split("/").pop() : "picture.bin";
   if (!_upe) _upe = { prev: { snap: _hgSnapshot(), undo: _hgUndo, redo: _hgRedo, zoom: _hgZoom, name: _upicName } };
-  Object.assign(_upe, { path: norm, name: name, len: bytes.length, saved: bytes.slice(), pals: pals, pal: 0 });
+  const tables = await _upicTableMaps(norm, bytes.length);
+  Object.assign(_upe, { path: norm, name: name, len: bytes.length, saved: bytes.slice(), pals: pals, pal: 0, tables: tables, layout: tables.length ? 1 : 0 });
   _hgUpic = true;
   _hgMulti = false;
   _upeSetPalette(pals.length > 1 ? _upicRawPaletteIndex(name, pals.slice(0, -1)) : 0);
@@ -554,10 +694,9 @@ async function _upeSavePng() {
 // The status line in the UPIC editor: the column and the byte of the file under the pointer.
 function _upeWhere(x, y) {
   if (!_upe) return "";
-  const lay = _upicRawLayout(_upe.len, _upe.h, _upe.wrap), per = lay.w / 2;
-  const col = Math.floor(y / _upe.h) * per + (x >> 1), off = col * _upe.h + (y % _upe.h);
-  if (off >= _upe.len) return "";
-  return " · " + tf("upeWhere", { col: col, off: "$" + off.toString(16).toUpperCase(), nib: x & 1 ? "hi" : "lo" });
+  const at = _upicMapAt(_upe.map, x, y);
+  if (!at) return "";
+  return " · " + tf("upeWhere", { col: at.col, off: "$" + at.off.toString(16).toUpperCase(), nib: x & 1 ? "hi" : "lo" });
 }
 // The dialog's × and Esc: true = the editor asks first (`close` runs after a yes).
 function _upeBeforeClose(close) {
@@ -625,6 +764,12 @@ function _upeSetup() {
     _hgRenderAll();
   });
   $("upe-wrap")?.addEventListener("change", function(e) { relayout(_upe?.h, num(e.target)); });
+  $("upe-layout")?.addEventListener("change", function(e) {
+    if (!_upe) return;
+    _upeShow(_upeBytes(), _upe.h, _upe.wrap, +e.target.value);
+    _upeFit();
+    _hgRenderAll();
+  });
   $("upe-palette")?.addEventListener("change", function(e) {
     if (!_upe) return;
     _upeSetPalette(+e.target.value);
