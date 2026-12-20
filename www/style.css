@@ -14141,6 +14141,9 @@ body.oscar-mode.ub-mode .workspace { grid-template-columns: 1fr; gap: 14px; }
 /* visible: the project header tooltips reach past the panel (the tree and the symbols scroll themselves) */
 .osc-panel .ub-project-panel { min-height: 0; height: 100%; overflow: visible; }
 .osc-panel .osc-tree { flex: 1 1 auto; min-height: 48px; overflow-y: auto; }
+/* a plain text file of an assembly / UltimateBasic project: that project's panel in the C view (_blockProjectSync) */
+.osc-panel .proj-borrowed { grid-area: project; width: auto; min-width: 200px; min-height: 0; height: 100%; }
+.osc-panel:not(.ub-show-project) .proj-borrowed { display: none; }
 .osc-panel .osc-symbol { cursor: pointer; }
 @keyframes osc-tree-flash { 0%, 40% { background: color-mix(in srgb, var(--accent) 45%, transparent); } 100% { background: transparent; } }
 .osc-tree-item--flash { animation: osc-tree-flash 1.2s ease-out; }

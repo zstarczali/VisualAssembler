@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-303",
+  id: "va-304",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.3-ban",
+    eyebrow: "Újdonság a 3.0.4-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>UPIC szerkesztő</strong>: a projektfában a <code>.bin</code> UPIC-pixelekként nyílik meg (bájtoszlopok, bájtonként két pixel), és a Hi-Res szerkesztő eszközeivel rajzolható, bármekkora méretben; az oszlopmagasságot magától megtalálja, a színeket a mellette lévő <code>.vpl</code>-ből veszi, a mentés a saját elrendezésébe írja vissza, PNG-be is menthető.</li><li><strong>Szövegfájlok a VA-ban</strong>: a <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … a beépített szövegszerkesztőben nyílik, a <code>.bat</code> dupla kattintásra nem fut le.</li><li><strong>Saját build a projektben</strong>: Projekt beállítások → Saját build (pl. <code>build.bat</code> + kimeneti fájl); a Futtatás lefuttatja, és a kész <code>.prg</code>-t vagy <code>.crt</code>-t indítja (a <code>.crt</code>-t cartridge-ként: VICE, beépített C64, Ultimate, UE2).</li><li><strong>Javítás</strong>: a karakterkészletnek túl nagy font / char nevű <code>.bin</code>-re kattintva nem történt semmi.</li><li><strong>Javítás</strong>: a projekt indítófájlja által include-olt fájl (pl. <code>scene.asm</code>) szerkesztés közben a projektjében fordul, nincs hamis hiba a többi fájl címkéire.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Include almappából</strong>: az <code>.include "gen/data.asm"</code> megtartja a mappáját, a Build megtalálja a fájlt.</li><li><strong>VMA 2.8.0</strong>: a különböző include-olt fájlok <code>.if</code> / <code>.while</code> direktívái nem keverednek többé.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: munkaablak a fordítás közben, mentés után rövid összesítő (fájlnév, méret, címtartomány).</li><li><strong>Javítás</strong>: egy projekt szövegfájlja (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) megnyitva már nem rejti el a projektfát.</li><li><strong>Javítás</strong>: az UPIC szerkesztő a fontokat, pályákat és képeket ismét helyesen, bájtoszlopokként nyitja meg.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>UPIC szerkesztő</strong>: a projektfában a <code>.bin</code> UPIC-pixelekként nyílik, a Hi-Res szerkesztő eszközeivel rajzolható.</li><li><strong>Saját build</strong>: Projekt beállítások → Saját build; a Futtatás lefuttatja, és a kész <code>.prg</code>-t vagy <code>.crt</code>-t indítja (VICE, beépített C64, Ultimate, UE2).</li><li><strong>Szövegfájlok</strong> a beépített szerkesztőben; a <code>.bat</code> dupla kattintásra nem fut le.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.3",
+    eyebrow: "New in 3.0.4",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>UPIC Editor</strong>: a <code>.bin</code> in the project tree opens as UPIC pixels (byte columns, two pixels a byte) and can be drawn with the Hi-Res Editor's tools at any size; the column height found by itself, the colours from the <code>.vpl</code> next to it, saved back in its own layout, PNG export.</li><li><strong>Text files in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … open in the built-in text editor, and a double click no longer runs a <code>.bat</code>.</li><li><strong>Project's own build</strong>: Project settings → Own build (e.g. <code>build.bat</code> + output file); Run runs it and starts the <code>.prg</code> or <code>.crt</code> it makes (a <code>.crt</code> as a cartridge: VICE, built-in C64, Ultimate, UE2).</li><li><strong>Fix</strong>: clicking a font / char <code>.bin</code> too big for a charset did nothing.</li><li><strong>Fix</strong>: a file the project's startup file includes (e.g. <code>scene.asm</code>) is checked in its project while you edit it, with no false errors for the other files' labels.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes in a subfolder</strong>: <code>.include "gen/data.asm"</code> keeps its folder, and Build finds the file.</li><li><strong>VMA 2.8.0</strong>: the <code>.if</code> / <code>.while</code> of different included files no longer get mixed up.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: a work window while compiling, and a short summary after saving (file name, size, address range).</li><li><strong>Fix</strong>: a project's text file (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) no longer hides the project tree while it is open.</li><li><strong>Fix</strong>: the UPIC Editor opens fonts, levels and pictures correctly again, as byte columns.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>UPIC Editor</strong>: a <code>.bin</code> in the project tree opens as UPIC pixels and can be drawn with the Hi-Res Editor's tools.</li><li><strong>Own build</strong>: Project settings → Own build; Run runs it and starts the <code>.prg</code> or <code>.crt</code> it makes (VICE, built-in C64, Ultimate, UE2).</li><li><strong>Text files</strong> in the built-in editor; a double click no longer runs a <code>.bat</code>.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.3",
+    eyebrow: "Novedad en la 3.0.4",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Editor UPIC</strong>: un <code>.bin</code> del árbol del proyecto se abre como píxeles UPIC (columnas de bytes, dos píxeles por byte) y se puede dibujar con las herramientas del editor Hi-Res, de cualquier tamaño; la altura de columna se detecta sola, los colores vienen del <code>.vpl</code> de al lado, se guarda en su propio formato y se exporta a PNG.</li><li><strong>Archivos de texto en VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … se abren en el editor de texto integrado, y un doble clic ya no ejecuta un <code>.bat</code>.</li><li><strong>Compilación propia del proyecto</strong>: Ajustes del proyecto → Compilación propia (p. ej. <code>build.bat</code> + archivo de salida); Ejecutar la lanza e inicia el <code>.prg</code> o <code>.crt</code> generado (el <code>.crt</code> como cartucho: VICE, C64 integrado, Ultimate, UE2).</li><li><strong>Corrección</strong>: hacer clic en un <code>.bin</code> font / char demasiado grande para un juego de caracteres no hacía nada.</li><li><strong>Corrección</strong>: un archivo incluido por el archivo de inicio del proyecto (p. ej. <code>scene.asm</code>) se comprueba dentro de su proyecto al editarlo, sin errores falsos por las etiquetas de los demás archivos.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes en una subcarpeta</strong>: <code>.include "gen/data.asm"</code> conserva su carpeta y la compilación encuentra el archivo.</li><li><strong>VMA 2.8.0</strong>: los <code>.if</code> / <code>.while</code> de distintos archivos incluidos ya no se mezclan.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: ventana de progreso al compilar y un breve resumen tras guardar (nombre, tamaño, rango de direcciones).</li><li><strong>Corrección</strong>: un archivo de texto del proyecto (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) ya no oculta el árbol del proyecto mientras está abierto.</li><li><strong>Corrección</strong>: el editor UPIC vuelve a abrir bien las fuentes, niveles e imágenes, como columnas de bytes.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>Editor UPIC</strong>: un <code>.bin</code> del árbol del proyecto se abre como píxeles UPIC y se dibuja con las herramientas del editor Hi-Res.</li><li><strong>Compilación propia</strong>: Ajustes del proyecto → Compilación propia; Ejecutar la lanza e inicia el <code>.prg</code> o <code>.crt</code> generado (VICE, C64 integrado, Ultimate, UE2).</li><li><strong>Archivos de texto</strong> en el editor integrado; un doble clic ya no ejecuta un <code>.bat</code>.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.3",
+    eyebrow: "Neu in 3.0.4",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>UPIC-Editor</strong>: eine <code>.bin</code> im Projektbaum öffnet sich als UPIC-Pixel (Byte-Spalten, zwei Pixel pro Byte) und lässt sich mit den Werkzeugen des Hi-Res-Editors bemalen, in jeder Größe; die Spaltenhöhe wird selbst erkannt, die Farben kommen aus der <code>.vpl</code> daneben, gespeichert wird im eigenen Format, dazu PNG-Export.</li><li><strong>Textdateien in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … öffnen sich im eingebauten Texteditor, und ein Doppelklick führt keine <code>.bat</code> mehr aus.</li><li><strong>Eigener Build des Projekts</strong>: Projekteinstellungen → Eigener Build (z. B. <code>build.bat</code> + Ausgabedatei); Ausführen startet ihn und dann die erzeugte <code>.prg</code> oder <code>.crt</code> (die <code>.crt</code> als Modul: VICE, eingebauter C64, Ultimate, UE2).</li><li><strong>Korrektur</strong>: ein Klick auf eine für einen Zeichensatz zu große font- / char-<code>.bin</code> tat nichts.</li><li><strong>Korrektur</strong>: eine von der Startdatei des Projekts eingebundene Datei (z. B. <code>scene.asm</code>) wird beim Bearbeiten in ihrem Projekt geprüft, ohne falsche Fehler für die Labels der anderen Dateien.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes im Unterordner</strong>: <code>.include "gen/data.asm"</code> behält seinen Ordner, und der Build findet die Datei.</li><li><strong>VMA 2.8.0</strong>: die <code>.if</code> / <code>.while</code> verschiedener eingebundener Dateien geraten nicht mehr durcheinander.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: Fortschrittsfenster beim Kompilieren, nach dem Speichern eine kurze Zusammenfassung (Dateiname, Größe, Adressbereich).</li><li><strong>Korrektur</strong>: eine Textdatei des Projekts (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) blendet den Projektbaum nicht mehr aus, solange sie offen ist.</li><li><strong>Korrektur</strong>: der UPIC-Editor öffnet Zeichensätze, Level und Bilder wieder richtig, als Byte-Spalten.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>UPIC-Editor</strong>: eine <code>.bin</code> im Projektbaum öffnet sich als UPIC-Pixel und lässt sich mit den Werkzeugen des Hi-Res-Editors bemalen.</li><li><strong>Eigener Build</strong>: Projekteinstellungen → Eigener Build; Ausführen startet ihn und dann die erzeugte <code>.prg</code> oder <code>.crt</code> (VICE, eingebauter C64, Ultimate, UE2).</li><li><strong>Textdateien</strong> im eingebauten Editor; ein Doppelklick führt keine <code>.bat</code> mehr aus.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.3",
+    eyebrow: "Nieuw in 3.0.4",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>UPIC-editor</strong>: een <code>.bin</code> in de projectboom opent als UPIC-pixels (bytekolommen, twee pixels per byte) en is te bewerken met de gereedschappen van de Hi-Res-editor, in elke grootte; de kolomhoogte wordt vanzelf gevonden, de kleuren komen uit de <code>.vpl</code> ernaast, opslaan in de eigen indeling, PNG-export.</li><li><strong>Tekstbestanden in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … openen in de ingebouwde teksteditor, en een dubbelklik voert geen <code>.bat</code> meer uit.</li><li><strong>Eigen build van het project</strong>: Projectinstellingen → Eigen build (bv. <code>build.bat</code> + uitvoerbestand); Uitvoeren draait hem en start de gemaakte <code>.prg</code> of <code>.crt</code> (de <code>.crt</code> als cartridge: VICE, ingebouwde C64, Ultimate, UE2).</li><li><strong>Oplossing</strong>: klikken op een font- / char-<code>.bin</code> die te groot is voor een tekenset deed niets.</li><li><strong>Oplossing</strong>: een bestand dat door het startbestand van het project wordt ingevoegd (bv. <code>scene.asm</code>) wordt tijdens het bewerken in zijn project gecontroleerd, zonder valse fouten voor de labels van de andere bestanden.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Includes in een submap</strong>: <code>.include "gen/data.asm"</code> behoudt zijn map, en de build vindt het bestand.</li><li><strong>VMA 2.8.0</strong>: de <code>.if</code> / <code>.while</code> van verschillende include-bestanden raken niet meer door elkaar.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: een voortgangsvenster tijdens het compileren en na het opslaan een korte samenvatting (bestandsnaam, grootte, adresbereik).</li><li><strong>Oplossing</strong>: een tekstbestand van het project (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) verbergt de projectboom niet meer zolang het open is.</li><li><strong>Oplossing</strong>: de UPIC-editor opent lettertypen, levels en afbeeldingen weer goed, als bytekolommen.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>UPIC-editor</strong>: een <code>.bin</code> in de projectboom opent als UPIC-pixels en is te bewerken met de gereedschappen van de Hi-Res-editor.</li><li><strong>Eigen build</strong>: Projectinstellingen → Eigen build; Uitvoeren draait hem en start de gemaakte <code>.prg</code> of <code>.crt</code> (VICE, ingebouwde C64, Ultimate, UE2).</li><li><strong>Tekstbestanden</strong> in de ingebouwde editor; een dubbelklik voert geen <code>.bat</code> meer uit.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.3",
+    eyebrow: "Nowość w 3.0.4",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Edytor UPIC</strong>: plik <code>.bin</code> w drzewie projektu otwiera się jako piksele UPIC (kolumny bajtów, dwa piksele na bajt) i można go rysować narzędziami edytora Hi-Res, w dowolnym rozmiarze; wysokość kolumny jest wykrywana sama, kolory z pliku <code>.vpl</code> obok, zapis we własnym układzie, eksport do PNG.</li><li><strong>Pliki tekstowe w VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … otwierają się we wbudowanym edytorze tekstu, a podwójne kliknięcie nie uruchamia już pliku <code>.bat</code>.</li><li><strong>Własna kompilacja projektu</strong>: Ustawienia projektu → Własna kompilacja (np. <code>build.bat</code> + plik wynikowy); Uruchom wykonuje ją i uruchamia powstały <code>.prg</code> lub <code>.crt</code> (<code>.crt</code> jako cartridge: VICE, wbudowany C64, Ultimate, UE2).</li><li><strong>Poprawka</strong>: kliknięcie pliku <code>.bin</code> font / char zbyt dużego na zestaw znaków nic nie robiło.</li><li><strong>Poprawka</strong>: plik dołączany przez plik startowy projektu (np. <code>scene.asm</code>) jest podczas edycji sprawdzany w swoim projekcie, bez fałszywych błędów dla etykiet innych plików.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Include z podfolderu</strong>: <code>.include "gen/data.asm"</code> zachowuje swój folder, a kompilacja znajduje plik.</li><li><strong>VMA 2.8.0</strong>: <code>.if</code> / <code>.while</code> z różnych dołączanych plików już się nie mieszają.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: okno postępu podczas kompilacji, a po zapisaniu krótkie podsumowanie (nazwa pliku, rozmiar, zakres adresów).</li><li><strong>Poprawka</strong>: otwarty plik tekstowy projektu (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) nie ukrywa już drzewa projektu.</li><li><strong>Poprawka</strong>: edytor UPIC znów poprawnie otwiera czcionki, poziomy i obrazy, jako kolumny bajtów.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>Edytor UPIC</strong>: plik <code>.bin</code> w drzewie projektu otwiera się jako piksele UPIC i można go rysować narzędziami edytora Hi-Res.</li><li><strong>Własna kompilacja</strong>: Ustawienia projektu → Własna kompilacja; Uruchom wykonuje ją i uruchamia powstały <code>.prg</code> lub <code>.crt</code> (VICE, wbudowany C64, Ultimate, UE2).</li><li><strong>Pliki tekstowe</strong> we wbudowanym edytorze; podwójne kliknięcie nie uruchamia już pliku <code>.bat</code>.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.3",
+    eyebrow: "Novità nella 3.0.4",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Editor UPIC</strong>: un <code>.bin</code> nell'albero del progetto si apre come pixel UPIC (colonne di byte, due pixel per byte) e si può disegnare con gli strumenti dell'editor Hi-Res, di qualsiasi dimensione; l'altezza della colonna è trovata da sola, i colori vengono dal <code>.vpl</code> accanto, si salva nel proprio formato, esportazione PNG.</li><li><strong>File di testo in VA</strong>: <code>.txt</code>, <code>.md</code>, <code>.bat</code>, <code>.py</code> … si aprono nell'editor di testo integrato, e un doppio clic non esegue più un <code>.bat</code>.</li><li><strong>Build propria del progetto</strong>: Impostazioni progetto → Build propria (es. <code>build.bat</code> + file di uscita); Esegui la lancia e avvia il <code>.prg</code> o <code>.crt</code> prodotto (il <code>.crt</code> come cartuccia: VICE, C64 integrato, Ultimate, UE2).</li><li><strong>Correzione</strong>: fare clic su un <code>.bin</code> font / char troppo grande per un set di caratteri non faceva nulla.</li><li><strong>Correzione</strong>: un file incluso dal file di avvio del progetto (ad es. <code>scene.asm</code>) viene controllato nel suo progetto durante la modifica, senza falsi errori per le etichette degli altri file.</li></ul><p class="customer-message-version">3.0.2</p><ul><li><strong>Include in una sottocartella</strong>: <code>.include "gen/data.asm"</code> mantiene la sua cartella e la build trova il file.</li><li><strong>VMA 2.8.0</strong>: i <code>.if</code> / <code>.while</code> di file inclusi diversi non si confondono più.</li></ul>`,
+    body: `<ul><li><strong>Build PRG / CRT / D64</strong>: una finestra di avanzamento durante la compilazione e, dopo il salvataggio, un breve riepilogo (nome file, dimensione, intervallo di indirizzi).</li><li><strong>Correzione</strong>: un file di testo del progetto (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) aperto non nasconde più l'albero del progetto.</li><li><strong>Correzione</strong>: l'editor UPIC apre di nuovo correttamente font, livelli e immagini, come colonne di byte.</li></ul><p class="customer-message-version">3.0.3</p><ul><li><strong>Editor UPIC</strong>: un <code>.bin</code> nell'albero del progetto si apre come pixel UPIC e si disegna con gli strumenti dell'editor Hi-Res.</li><li><strong>Build propria</strong>: Impostazioni progetto → Build propria; Esegui la lancia e avvia il <code>.prg</code> o <code>.crt</code> prodotto (VICE, C64 integrato, Ultimate, UE2).</li><li><strong>File di testo</strong> nell'editor integrato; un doppio clic non esegue più un <code>.bat</code>.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -766,7 +766,28 @@ function _blockProjectSync() {
   btn?.setAttribute("aria-pressed", String(_expertProjectVisible));
   expertProjectBtn?.classList.toggle("expert-hl-toggle--on", _expertProjectVisible);
   expertProjectBtn?.setAttribute("aria-pressed", String(_expertProjectVisible));
-  if (show) {
+  const plain = _studioPlainProjectHost();
+  const ubPanel = document.getElementById("ub-project-panel");
+  const ubLayout = document.querySelector("#ub-panel .ub-editor-layout");
+  const oscOwn = document.getElementById("osc-project-panel");
+  const borrowed = plain && (_expertProjectData ? panel : _ubProjectData ? ubPanel : null);
+  if (oscOwn) oscOwn.hidden = !!borrowed;
+  if (ubPanel && ubLayout && borrowed !== ubPanel && ubPanel.parentElement !== ubLayout) {
+    ubPanel.classList.remove("proj-borrowed");
+    ubLayout.insertBefore(ubPanel, ubLayout.firstElementChild);
+  }
+  if (borrowed === ubPanel) {
+    if (ubPanel.parentElement !== plain) plain.insertBefore(ubPanel, plain.firstElementChild);
+    ubPanel.classList.add("proj-borrowed");
+    _ubRenderProjectFiles();
+  }
+  panel.classList.toggle("proj-borrowed", borrowed === panel);
+  if (borrowed === panel) {
+    // a text file of an assembly project (shown by the C editor's plain mode): the project stays in view
+    if (panel.parentElement !== plain) plain.insertBefore(panel, plain.firstElementChild);
+    panel.hidden = false;
+    _expertRenderProjectTree();
+  } else if (show) {
     // after the mnemonic palette, before the program blocks: where it is in the Source view
     const palette = ws.querySelector(":scope > .palette-panel");
     if (panel.parentElement !== ws || panel.previousElementSibling !== palette) ws.insertBefore(panel, palette ? palette.nextElementSibling : ws.firstElementChild);
@@ -776,6 +797,16 @@ function _blockProjectSync() {
     if (panel.parentElement !== expertBody) expertBody.insertBefore(panel, expertBody.firstElementChild);
     panel.hidden = !_expertProjectVisible;
   }
+}
+// A plain text file (.txt, .vpl, .bat …) opens in the C editor's plain mode; when it is not in a C
+// project, the open assembly / UltimateBasic project's panel stands in for the C tree. The C view's
+// layout, or null.
+function _studioPlainProjectHost() {
+  if (!document.body.classList.contains("oscar-mode")) return null;
+  const tab = typeof tabs !== "undefined" ? tabs.find(tb => tb.id === activeTabId) : null;
+  if (!tab || tab.editorMode !== "oscar" || !tab.oscPlain) return null;
+  if (globalThis._oscProjectOf?.(tab.filePath)) return null;
+  return document.querySelector("#osc-panel .ub-editor-layout");
 }
 document.getElementById("block-project-btn")?.addEventListener("click", () => {
   _expertProjectVisible = !_expertProjectVisible;
@@ -24702,7 +24733,16 @@ async function completeWorkProgress(successMessageKey, delayMs = 1200, summary =
 }
 
 async function savePrgToFile() {
-  const prg = await buildRunPrgForCurrentMode();
+  await showWorkProgress("workProgressBuild");
+  setWorkStep("stepAnalyze");
+  let prg;
+  try {
+    prg = await buildRunPrgForCurrentMode();
+  } catch (e) {
+    prg = { ok: false, error: String(e?.message || e) };
+  }
+  // the system's save dialog (or an error) comes next: the work window must not cover it
+  hideWorkProgress();
   if (!prg.ok) {
     if (prg.errors?.length) { showCompileErrorDialog(prg.errors); return; }
     if (prg.error) { showViceToast(prg.error, true); return; }
@@ -24721,10 +24761,11 @@ async function savePrgToFile() {
     return;
   }
 
-  if (emulatorStatus) {
-    const fileName = result.filePath.split(/[\\/]/).pop();
-    emulatorStatus.textContent = `${t("savePrgSuccess")}: ${fileName}`;
-  }
+  const fileName = result.filePath.split(/[\\/]/).pop();
+  if (emulatorStatus) emulatorStatus.textContent = `${t("savePrgSuccess")}: ${fileName}`;
+  // done: the same summary window as the other Build buttons
+  await showWorkProgress("workProgressBuild");
+  await completeWorkProgress("workProgressSuccessBuild", 2200, [fileName, _workBuildSummary(prg.bytes)].filter(Boolean).join(" · "));
 }
 
 // ── Build project — minden projekt-fájl (vagy projekt híján minden nyitott fül)
@@ -25108,10 +25149,18 @@ async function saveCrtToFile() {
   // UB mode uses its own compile pipeline (no exomizer applied there);
   // non-UB uses the raw autostart PRG (ACME output in ACME mode) so the loader
   // copies plain bytes into RAM.
-  const prg = ultimateBasicMode
-    ? await buildRunPrgForCurrentMode()
-    : _textOnlyAssembler() ? await _textBuild() : await _kickOrVaPrg();
+  await showWorkProgress("workProgressBuildCrt");
+  setWorkStep("stepAnalyze");
+  let prg;
+  try {
+    prg = ultimateBasicMode
+      ? await buildRunPrgForCurrentMode()
+      : _textOnlyAssembler() ? await _textBuild() : await _kickOrVaPrg();
+  } catch (e) {
+    prg = { ok: false, error: String(e?.message || e) };
+  }
   if (!prg.ok) {
+    hideWorkProgress();
     if (prg.errors?.length) { showCompileErrorDialog(prg.errors); return; }
     if (prg.error) { showViceToast(prg.error, true); return; }
     if (emulatorStatus) emulatorStatus.textContent = prg.error || t("saveCrtFailed");
@@ -25120,6 +25169,7 @@ async function saveCrtToFile() {
 
   const prgBytes = prg.bytes;
   if (!prgBytes || prgBytes.length <= 2) {
+    hideWorkProgress();
     if (emulatorStatus) emulatorStatus.textContent = t("saveCrtEmpty");
     return;
   }
@@ -25130,19 +25180,26 @@ async function saveCrtToFile() {
     : loadAddr;
 
   if (payload.length > MAGIC_DESK_MAX_PAYLOAD) {
+    hideWorkProgress();
     const msg = tf("saveCrtTooLarge", { size: payload.length, max: MAGIC_DESK_MAX_PAYLOAD });
     if (emulatorStatus) emulatorStatus.textContent = msg;
     showViceToast(msg, true);
     return;
   }
 
+  // the banks the program fills (bank 0 also holds the loader)
+  const banks = Math.ceil((payload.length + MAGIC_DESK_LOADER_SIZE) / MAGIC_DESK_BANK_SIZE);
+  setWorkStep("stepCrt", { banks });
   let crtBytes;
   try {
     crtBytes = buildMagicDeskCrt(payload, loadAddr, entryAddr, "VA CART");
   } catch (e) {
+    hideWorkProgress();
     if (emulatorStatus) emulatorStatus.textContent = e?.message || t("saveCrtFailed");
     return;
   }
+  // the system's save dialog comes next: the work window must not cover it
+  hideWorkProgress();
 
   const activeTab = tabs.find(tab => tab.id === activeTabId);
   const suggested = (activeTab?.name || "program").replace(/\.[^.]+$/, "") + ".crt";
@@ -25155,10 +25212,11 @@ async function saveCrtToFile() {
     if (emulatorStatus) emulatorStatus.textContent = result?.error || t("saveCrtFailed");
     return;
   }
-  if (emulatorStatus) {
-    const fileName = result.filePath.split(/[\\/]/).pop();
-    emulatorStatus.textContent = `${t("saveCrtSuccess")}: ${fileName}`;
-  }
+  const fileName = result.filePath.split(/[\\/]/).pop();
+  if (emulatorStatus) emulatorStatus.textContent = `${t("saveCrtSuccess")}: ${fileName}`;
+  // done: the same summary window as the other Build buttons
+  await showWorkProgress("workProgressBuildCrt");
+  await completeWorkProgress("workProgressSuccessBuildCrt", 2200, tf("workProgressCrtSummary", { file: fileName, bytes: payload.length, banks }));
 }
 
 async function saveD64ToFile() {
@@ -25168,7 +25226,16 @@ async function saveD64ToFile() {
   }
 
   // Compile first so we surface errors early (before opening the dialog).
-  const prg = await buildRunPrgForCurrentMode();
+  await showWorkProgress("workProgressBuildD64");
+  setWorkStep("stepAnalyze");
+  let prg;
+  try {
+    prg = await buildRunPrgForCurrentMode();
+  } catch (e) {
+    prg = { ok: false, error: String(e?.message || e) };
+  }
+  // the disk dialog (or an error) comes next
+  hideWorkProgress();
   if (!prg.ok) {
     if (prg.errors?.length) { showCompileErrorDialog(prg.errors); return; }
     if (prg.error) { showViceToast(prg.error, true); return; }
@@ -27304,10 +27371,13 @@ async function confirmD64Export() {
   d64ExportState.sidecars = null;
   if (isRunMode) {
     await completeWorkProgress(isUltimateMode ? "workProgressSuccessD64Ultimate" : "workProgressSuccessRunD64");
-  } else if (emulatorStatus) {
+  } else {
     const fileName = (result.filePath || "").split(/[\\/]/).pop();
     const count = result.fileCount || files.length;
-    emulatorStatus.textContent = `${t("saveD64Success")}: ${fileName} (${count} ${t("d64FilesLabel")})`;
+    if (emulatorStatus) emulatorStatus.textContent = `${t("saveD64Success")}: ${fileName} (${count} ${t("d64FilesLabel")})`;
+    // done: the same summary window as the other Build buttons
+    await showWorkProgress("workProgressBuildD64");
+    await completeWorkProgress("workProgressSuccessBuildD64", 2200, tf("workProgressD64Summary", { file: fileName, count }));
   }
 }
 

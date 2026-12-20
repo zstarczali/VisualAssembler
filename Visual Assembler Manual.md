@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.3**
+**Version 3.0.4**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.4 Highlights](#version-304-highlights)
 - [Version 3.0.3 Highlights](#version-303-highlights)
 - [Version 3.0.2 Highlights](#version-302-highlights)
 - [Version 3.0.1 Highlights](#version-301-highlights)
@@ -183,6 +184,14 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.4 Highlights
+
+- **Fix** — a text file (`.txt`, `.vpl`, `.bat` …) of an assembly or UltimateBasic project no longer hides the project tree while it is open: the project's panel stays in view.
+- **Build PRG, Build CRT and Build D64** — show the work window like the other Build buttons: compiling (and packing the cartridge) in progress, then a short summary after saving (file name, size and address range, banks or files).
+- **Fix** — the UPIC Editor opens fonts, levels and pictures as byte columns again. A column table from the `.asm` next to the file is the default only for its own files (`spr0.bin` ↔ `spr_fl` / `spc_page`, or a file the source names); for the others it can still be chosen under Layout.
 
 ---
 

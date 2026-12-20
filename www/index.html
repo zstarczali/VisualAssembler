@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.3">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.3">
+  <link rel="stylesheet" href="style.css?v=3.0.4">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.4">
 </head>
 
 <body>
@@ -1998,7 +1998,19 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.3</p>
+      <p class="whats-new-version">v3.0.4</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>Fix:</strong> a text file (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) of an assembly or UltimateBasic project no longer hides the project tree while it is open: the project's panel stays in view.
+        </li>
+        <li>
+          <strong>Fix:</strong> the UPIC Editor opens fonts, levels and pictures as byte columns again. A column table from the <code>.asm</code> next to the file is the default only for its own files (<code>spr0.bin</code> ↔ <code>spr_fl</code> / <code>spc_page</code>, or a file the source names); for the others it can still be chosen under Layout.
+        </li>
+        <li>
+          <strong>Build PRG, Build CRT and Build D64:</strong> show the work window like the other Build buttons: progress while compiling (and packing the cartridge), then a short summary after saving (file name, size and address range, banks or files).
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.3</p>
       <ul class="whats-new-list">
         <li>
           <strong>UPIC Editor:</strong> a new editor for UPIC pixel data. A <code>.bin</code> clicked in the project tree (or Tools → UPIC Editor) opens as UPIC pixels: byte columns one after the other, two pixels a byte, any of 16 colours, the way a program keeps its pictures (for example in the REU). It draws with the Hi-Res Editor's tools on a picture of any size; the column height is found from the data, the colours come from the <code>.vpl</code> palette next to the file. A packed sprite area shows its pictures whole when an <code>.asm</code> next to it lists the columns' places (Layout → Column table). Save writes the <code>.bin</code> back in the layout it came in; PNG export too. A <code>.bin</code> saved by one of VA's own editors still goes where it did.
@@ -4928,14 +4940,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.3"></script>
-  <script src="i18n.js?v=3.0.3"></script>
-  <script src="tutorial-data.js?v=3.0.3"></script>
-  <script src="app.js?v=3.0.3"></script>
-  <script src="upic.js?v=3.0.3"></script>
-  <script src="oscar64.js?v=3.0.3"></script>
-  <script src="ai-agent.js?v=3.0.3"></script>
-  <script src="mcp-server.js?v=3.0.3"></script>
+  <script src="tauri-bridge.js?v=3.0.4"></script>
+  <script src="i18n.js?v=3.0.4"></script>
+  <script src="tutorial-data.js?v=3.0.4"></script>
+  <script src="app.js?v=3.0.4"></script>
+  <script src="upic.js?v=3.0.4"></script>
+  <script src="oscar64.js?v=3.0.4"></script>
+  <script src="ai-agent.js?v=3.0.4"></script>
+  <script src="mcp-server.js?v=3.0.4"></script>
 
 </body>
 

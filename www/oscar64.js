@@ -494,7 +494,7 @@ function _oscShowFile(id) {
   if (idx < 0) return;
   _oscSetMode(true);
   if (idx !== _osc.current) _oscActivate(idx);
-  else _oscRefreshEditor();
+  else { _oscRefreshEditor(); globalThis._blockProjectSync?.(); }
   _oscEl("osc-editor")?.focus();
   _oscSave();
 }
@@ -602,6 +602,8 @@ function _oscActivate(idx) {
   _oscRefreshEditor();
   _oscRenderTree();
   if (f && !_osc.entries.some((e) => e.key === _oscKey(f))) _oscScheduleAuto(300);
+  // a plain text file of an assembly / UltimateBasic project shows that project's panel
+  globalThis._blockProjectSync?.();
 }
 
 async function _oscCloseFile(idx) {
