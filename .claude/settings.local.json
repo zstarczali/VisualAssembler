@@ -422,7 +422,8 @@
       "Bash(printf -- \"- [Verzióemelés javított build után]\\(feedback_version_bump_on_fix_build.md\\) — kiküldött build után a javítás új patch-verzióba megy\\\\n\")"
     ],
     "additionalDirectories": [
-      "/Users/ztarczali/dev/VisualAssembler/www"
+      "/Users/ztarczali/dev/VisualAssembler/www",
+      "F:\\Development\\LZ80N"
     ]
   }
 }

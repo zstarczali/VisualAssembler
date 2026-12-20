@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.1**
+**Verzió: 3.0.2**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.2 verzió újdonságai](#a-302-verzió-újdonságai)
 - [A 3.0.1 verzió újdonságai](#a-301-verzió-újdonságai)
 - [A 3.0.0 verzió újdonságai](#a-300-verzió-újdonságai)
 - [A 2.9.9 verzió újdonságai](#a-299-verzió-újdonságai)
@@ -183,6 +184,13 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.2 verzió újdonságai
+
+- **Include almappából** — az `.include "gen/data.asm"` elvesztette a mappáját, amikor a forrás átment a blokkokon, ezért a Build nem találta a fájlt, és mentéskor a rövid név kerülhetett a forrásba. Az útvonal most úgy marad, ahogy beírtad.
+- **VMA 2.8.0** — a különböző include-olt fájlok futásidejű `.if` / `.while` / `.repeat` direktívái nem keverednek többé; eddig, ha több fájlban is volt ilyen, a fordítás „branch too far” hibával állhatott le, vagy rossz fájlba ugrott a program.
 
 ---
 
