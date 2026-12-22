@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.4**
+**Version 3.0.5**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.5 Highlights](#version-305-highlights)
 - [Version 3.0.4 Highlights](#version-304-highlights)
 - [Version 3.0.3 Highlights](#version-303-highlights)
 - [Version 3.0.2 Highlights](#version-302-highlights)
@@ -184,6 +185,16 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.5 Highlights
+
+- **VMA 2.8.1** — Build, Run and the check while typing are faster, most of all in sources with many macros, constants or `.fill` lines; the program it makes is the same byte for byte.
+- **Fix** — a character outside ASCII in a `.byte` / `.word` number (`$1é`) crashed the VMA compiler.
+- **UltimateBasic 1.7.1** — `option recursion` lets routines call themselves, `option explicit` requires the types, `asm { }` can use the program's constants and `label+n`; shorter and faster 16-bit code with constants.
+- **UltimateBasic errors** — a missing operand, name, `end`, `)` or closing quote stops the build with its line number; before, such a program compiled and could crash. A program with a mistake like this that built so far now reports it.
+- **UltimateBasic fixes** — `end` / `bye` return to BASIC without clearing the screen, `onerr goto` works, `getch()` / `inkey()` / `input` read the keyboard while music plays, `paint` no longer crashes on a large area, and `load "level1"` finds `LEVEL1`.
 
 ---
 

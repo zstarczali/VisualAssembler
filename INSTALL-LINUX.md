@@ -1,6 +1,7 @@
 # Linux Installation Guide (Ubuntu / Debian)
-Version 3.0.4
+Version 3.0.5
 
+3.0.5: VMA 2.8.1 - faster Build, Run and check while typing, the same bytes; UltimateBasic 1.7.1 - option recursion, option explicit, constants in asm { }, syntax errors reported with their line number (a program with such a mistake that built so far now reports it); fixes - a character outside ASCII in a .byte / .word number crashed the VMA compiler; UltimateBasic end / bye, onerr goto, the keyboard while music plays, paint on a large area.
 3.0.4: Build PRG, Build CRT and Build D64 show the work window (progress, then a summary); fixes - a text file (.txt, .vpl, .bat ...) of an assembly or UltimateBasic project no longer hides the project tree while it is open; the UPIC Editor opens fonts, levels and pictures as byte columns again - a column table from the .asm next to the file is the default only for its own files (spr0.bin and spr_fl / spc_page).
 3.0.3: new UPIC Editor - a .bin from the project tree opens as UPIC pixels and can be drawn with the Hi-Res Editor's tools at any size (column height found from the data, colours from the .vpl next to it, saved back in its own layout, PNG export); .txt, .md, .bat, .py and other text files open in the built-in text editor, and a double click no longer runs a .bat; Project settings - own build command (e.g. build.bat), Run starts its .prg / .crt output (a .crt as a cartridge); fixes - a large font / char .bin did nothing when clicked; a project file the startup file includes no longer shows false errors for the other files' labels.
 3.0.2: .include with a folder ("gen/data.asm") keeps its path, so the file is found; VMA 2.8.0 - the runtime .if / .while / .repeat of different included files no longer get mixed up ("branch too far").
@@ -122,7 +123,7 @@ Built on Ubuntu 22.04, so it runs there and on newer distributions; tested on Ub
 Download the `.deb` package from the releases page and install:
 
 ```bash
-  sudo dpkg -i "c64-visual-assembler_3.0.4_amd64.deb"
+  sudo dpkg -i "c64-visual-assembler_3.0.5_amd64.deb"
 sudo apt-get install -f   # fix any missing dependencies
 ```
 
@@ -241,4 +242,4 @@ The app propagates `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `DBUS_SESSIO
 - **Blank window, with `Failed to create GBM buffer` in the terminal:** start the application with `WEBKIT_DMABUF_RENDERER_DISABLE_GBM=1`, and if that does not help, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` in front of its command.
 - **No sound, with `GStreamer element ... not found` in the terminal:** the SID Player seems to run, but stays silent. Install the plugins: `sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio`.
 
-**Version:** 3.0.4 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.0.5 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64

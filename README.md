@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.4-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.5-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,17 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v3.0.4**
+**Current version: v3.0.5**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v3.0.5
+
+- **VMA 2.8.1** — Build, Run and the check while typing are faster, most of all in sources with many macros, constants or `.fill` lines; the program it makes is the same byte for byte.
+- **Fix** — a character outside ASCII in a `.byte` / `.word` number (`$1é`) crashed the VMA compiler.
+- **UltimateBasic 1.7.1** — `option recursion` lets routines call themselves, `option explicit` requires the types, `asm { }` can use the program's constants and `label+n`; shorter and faster 16-bit code with constants.
+- **UltimateBasic errors** — a missing operand, name, `end`, `)` or closing quote stops the build with its line number; before, such a program compiled and could crash. A program with a mistake like this that built so far now reports it.
+- **UltimateBasic fixes** — `end` / `bye` return to BASIC without clearing the screen, `onerr goto` works, `getch()` / `inkey()` / `input` read the keyboard while music plays, `paint` no longer crashes on a large area, and `load "level1"` finds `LEVEL1`.
 
 ## What's New in v3.0.4
 
