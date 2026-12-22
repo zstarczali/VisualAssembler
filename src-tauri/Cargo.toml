@@ -29,9 +29,9 @@ emulator_6502 = { version = "1.1.0", features = ["implementation_transparency"] 
 urlencoding = "2"
 serialport = { version = "4.7", default-features = false }
 sevenz-rust2 = { version = "0.24", default-features = false, features = ["ppmd"] }
-ultimate-basic = { git = "https://github.com/zstarczali/UltimateBasic.git", rev = "5b1ceaf7f9c1d4333e88d0a07e821d3af213caa3" }
+ultimate-basic = { git = "https://github.com/zstarczali/UltimateBasic.git", rev = "5d3c3b96cdaa24f5779007647190778616d9340a" }
 # the VMA compiler: its own repository; for local work on it, a [patch] with path = "../../VMA"
-vma = { git = "https://github.com/zstarczali/VMA.git", rev = "25ae07c20c53e5d5108cf61b6ca31fc22d0fa3c8" }
+vma = { git = "https://github.com/zstarczali/VMA.git", rev = "7fb4390135668cabb79a4dc677a68e17c4f07f1a" }
 # the R65 KickAssembler compatible assembler (library, without its editor window); local work: [patch] path = "../../R65"
 r65 = { git = "https://github.com/zstarczali/R65.git", rev = "e28a167f74d18bc0472ddb8d129533eab3c2f607", default-features = false }
 
