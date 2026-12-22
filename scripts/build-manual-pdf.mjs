@@ -4,7 +4,7 @@
 //   Visual Assembler Manual.hu.md -> docs/Visual Assembler Manual.hu.pdf
 // The Markdown is turned into HTML here (no dependencies; the subset the manuals use, with line breaks
 // kept as in the VS Code Markdown PDF extension's "breaks" mode) and styled by manual.css.
-// Usage: node scripts/build-manual-pdf.mjs [en|hu|vma-en|vma-hu ...]   Browser: MANUAL_PDF_BROWSER=<path> overrides the search.
+// Usage: node scripts/build-manual-pdf.mjs [en|hu|vma-en|vma-hu|vma-readme ...]   Browser: MANUAL_PDF_BROWSER=<path> overrides the search.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -18,6 +18,8 @@ const MANUALS = {
   // only when named: the VMA manual in its own repository next to this one
   "vma-en": ["../VMA/docs/VMA-Manual.md", "../VMA/docs/VMA-Manual.pdf"],
   "vma-hu": ["../VMA/docs/VMA-Manual.hu.md", "../VMA/docs/VMA-Manual.hu.pdf"],
+  // its README: a GitHub page (HTML logo and badges, no "breaks" mode, links relative to the repository)
+  "vma-readme": ["../VMA/README.md", "../VMA/README.pdf", { title: "VMA", lang: "en", repo: "https://github.com/zstarczali/VMA/blob/main/" }],
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -160,6 +162,22 @@ export function markdownToHtml(md) {
   return { body, broken };
 }
 
+// A README as GitHub shows it: comments dropped, `<p align=…>` … `</p>` kept as HTML, the lines of a
+// paragraph joined, pictures from the folder of the file, relative links into the repository.
+export function readmeToHtml(md, dirUrl, repo) {
+  const held = [];
+  const text = md.replace(/\r\n?/g, "\n").replace(/<!--[\s\S]*?-->\n?/g, "")
+    .replace(/^<p align[\s\S]*?^<\/p>$/gm, (html) => `\n\nHTMLBLOCK${held.push(html) - 1}X\n\n`);
+  const { body, broken } = markdownToHtml(text);
+  return {
+    broken,
+    body: body.replace(/<br>\n/g, " ")
+      .replace(/<p>HTMLBLOCK(\d+)X<\/p>/g, (_, k) => held[k])
+      .replace(/src="(?!https?:|file:|data:)([^"]+)"/g, (_, src) => `src="${new URL(src, dirUrl).href}"`)
+      .replace(/href="(?!https?:|mailto:|#)([^"]+)"/g, (_, href) => `href="${repo}${href}"`),
+  };
+}
+
 // ── browser ─────────────────────────────────────────────────────────────────
 function findBrowser() {
   if (process.env.MANUAL_PDF_BROWSER) return process.env.MANUAL_PDF_BROWSER;
@@ -171,11 +189,12 @@ function findBrowser() {
   return candidates.find((p) => fs.existsSync(p));
 }
 
-function printPdf(browser, htmlFile, pdfFile) {
+function printPdf(browser, htmlFile, pdfFile, online) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "va-manual-pdf-"));
   try {
     execFileSync(browser, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
       `--user-data-dir=${profile}`, "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",
+      ...(online ? ["--virtual-time-budget=20000"] : []), // the badges come from the network
       `--print-to-pdf=${pdfFile}`, pathToFileURL(htmlFile).href], { stdio: "ignore", timeout: 180000 });
   } finally {
     fs.rmSync(profile, { recursive: true, force: true });
@@ -183,12 +202,13 @@ function printPdf(browser, htmlFile, pdfFile) {
 }
 
 function build(lang, browser) {
-  const [src, out] = MANUALS[lang];
-  const { body, broken } = markdownToHtml(fs.readFileSync(path.join(ROOT, src), "utf8"));
+  const [src, out, readme] = MANUALS[lang];
+  const md = fs.readFileSync(path.join(ROOT, src), "utf8");
+  const { body, broken } = readme ? readmeToHtml(md, pathToFileURL(path.join(ROOT, src)), readme.repo) : markdownToHtml(md);
   if (broken.length) console.warn(`${src}: links to missing headings: ${broken.map((b) => "#" + b).join(", ")}`);
   const css = fs.readFileSync(path.join(ROOT, "manual.css"), "utf8");
   const html = `<!DOCTYPE html>
-<html lang="${lang.replace("vma-", "")}"><head><meta charset="utf-8"><title>${esc(path.basename(src))}</title>
+<html lang="${readme?.lang ?? lang.replace("vma-", "")}"><head><meta charset="utf-8"><title>${esc(readme?.title ?? path.basename(src))}</title>
 <style>
 @page { size: A4; margin: 15mm 12mm 15mm 12mm; }
 body { padding: 0 12px; }
@@ -206,7 +226,7 @@ ${body}
   const pdfFile = path.join(ROOT, out);
   const before = fs.existsSync(pdfFile) ? fs.statSync(pdfFile).mtimeMs : 0;
   try {
-    printPdf(browser, htmlFile, pdfFile);
+    printPdf(browser, htmlFile, pdfFile, !!readme);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
