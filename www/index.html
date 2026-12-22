@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.4">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.4">
+  <link rel="stylesheet" href="style.css?v=3.0.5">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.5">
 </head>
 
 <body>
@@ -1998,7 +1998,25 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.4</p>
+      <p class="whats-new-version">v3.0.5</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>VMA 2.8.1:</strong> Build, Run and the check while typing are faster, most of all in sources with many macros, constants or <code>.fill</code> lines; the program it makes is the same byte for byte.
+        </li>
+        <li>
+          <strong>Fix:</strong> a character outside ASCII in a <code>.byte</code> / <code>.word</code> number (<code>$1é</code>) crashed the VMA compiler.
+        </li>
+        <li>
+          <strong>UltimateBasic 1.7.1:</strong> <code>option recursion</code> lets routines call themselves, <code>option explicit</code> requires the types, <code>asm { }</code> can use the program's constants and <code>label+n</code>; shorter and faster 16-bit code with constants.
+        </li>
+        <li>
+          <strong>UltimateBasic errors:</strong> a missing operand, name, <code>end</code>, <code>)</code> or closing quote stops the build with its line number; before, such a program compiled and could crash. A program with a mistake like this that built so far now reports it.
+        </li>
+        <li>
+          <strong>UltimateBasic fixes:</strong> <code>end</code> / <code>bye</code> return to BASIC without clearing the screen, <code>onerr goto</code> works, <code>getch()</code> / <code>inkey()</code> / <code>input</code> read the keyboard while music plays, <code>paint</code> no longer crashes on a large area, and <code>load "level1"</code> finds <code>LEVEL1</code>.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.4</p>
       <ul class="whats-new-list">
         <li>
           <strong>Fix:</strong> a text file (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) of an assembly or UltimateBasic project no longer hides the project tree while it is open: the project's panel stays in view.
@@ -4940,14 +4958,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.4"></script>
-  <script src="i18n.js?v=3.0.4"></script>
-  <script src="tutorial-data.js?v=3.0.4"></script>
-  <script src="app.js?v=3.0.4"></script>
-  <script src="upic.js?v=3.0.4"></script>
-  <script src="oscar64.js?v=3.0.4"></script>
-  <script src="ai-agent.js?v=3.0.4"></script>
-  <script src="mcp-server.js?v=3.0.4"></script>
+  <script src="tauri-bridge.js?v=3.0.5"></script>
+  <script src="i18n.js?v=3.0.5"></script>
+  <script src="tutorial-data.js?v=3.0.5"></script>
+  <script src="app.js?v=3.0.5"></script>
+  <script src="upic.js?v=3.0.5"></script>
+  <script src="oscar64.js?v=3.0.5"></script>
+  <script src="ai-agent.js?v=3.0.5"></script>
+  <script src="mcp-server.js?v=3.0.5"></script>
 
 </body>
 

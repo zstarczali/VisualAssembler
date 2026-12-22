@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.4**
+**Verzió: 3.0.5**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.5 verzió újdonságai](#a-305-verzió-újdonságai)
 - [A 3.0.4 verzió újdonságai](#a-304-verzió-újdonságai)
 - [A 3.0.3 verzió újdonságai](#a-303-verzió-újdonságai)
 - [A 3.0.2 verzió újdonságai](#a-302-verzió-újdonságai)
@@ -186,6 +187,16 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.5 verzió újdonságai
+
+- **VMA 2.8.1** — gyorsabb a Build, a Futtatás és a gépelés közbeni ellenőrzés, leginkább a sok makrót, konstanst vagy `.fill` sort tartalmazó forrásoknál; az elkészült program bájtra ugyanaz.
+- **Javítás** — egy `.byte` / `.word` szám nem ASCII karakterétől (`$1é`) összeomlott a VMA fordító.
+- **UltimateBasic 1.7.1** — az `option recursion` engedi, hogy egy rutin önmagát hívja, az `option explicit` kötelezővé teszi a típusokat, az `asm { }` használhatja a program konstansait és a `label+n` alakot; rövidebb és gyorsabb 16 bites kód konstansokkal.
+- **UltimateBasic hibajelzés** — a hiányzó operandus, név, `end`, `)` vagy záró idézőjel a sorszámával együtt megállítja a fordítást; eddig az ilyen program lefordult, és összeomolhatott. Ha egy eddig leforduló programban van ilyen hiba, az most kiderül.
+- **UltimateBasic javítások** — az `end` / `bye` képernyőtörlés nélkül tér vissza a BASIC-be, működik az `onerr goto`, a `getch()` / `inkey()` / `input` zene közben is olvassa a billentyűzetet, a `paint` nagy területnél sem omlik össze, és a `load "level1"` megtalálja a `LEVEL1` fájlt.
 
 ---
 

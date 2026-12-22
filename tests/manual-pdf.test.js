@@ -31,3 +31,16 @@ test("tables, code, nested lists, line breaks and heading ids", async () => {
   assert.match(body, /<pre><code>LDA #\$01<\/code><\/pre>/);
   assert.match(body, /<blockquote><p><strong>Tip:<\/strong> see <a href="https:\/\/example.com">https:\/\/example.com<\/a><\/p><\/blockquote>/);
 });
+
+test("a README: HTML logo and badges kept, joined lines, pictures and links resolved", async () => {
+  const { readmeToHtml } = await load();
+  const md = [
+    "# VMA", "<!-- badges:start -->", '<p align="center">', '  <img src="assets/logo.png" width="30%">', "</p>", "<!-- badges:end -->", "",
+    "line one", "line two, [Manual](docs/a.md), [site](https://example.com)",
+  ].join("\r\n");
+  const { body, broken } = readmeToHtml(md, "file:///repo/README.md", "https://example.com/blob/main/");
+  assert.deepEqual(broken, []);
+  assert.match(body, /<p align="center">\n {2}<img src="file:\/\/\/repo\/assets\/logo.png" width="30%">\n<\/p>/);
+  assert.match(body, /<p>line one line two, <a href="https:\/\/example.com\/blob\/main\/docs\/a.md">Manual<\/a>, <a href="https:\/\/example.com">site<\/a><\/p>/);
+  assert.doesNotMatch(body, /badges|HTMLBLOCK/);
+});
