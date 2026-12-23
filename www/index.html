@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.5">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.5">
+  <link rel="stylesheet" href="style.css?v=3.0.6">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.6">
 </head>
 
 <body>
@@ -1998,7 +1998,25 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.5</p>
+      <p class="whats-new-version">v3.0.6</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>UltimateBasic 1.8.0:</strong> variables declared in a <code>sub</code> / <code>fn</code> are local, and <code>global.a</code> reaches the program's <code>a</code>; struct variables (<code>var p: TEnemy</code>, <code>p = q</code> copies all fields); functions can return strings; <code>option integer</code> makes 16-bit numbers the default; <code>string * n</code>, <code>a[i] += 1</code>, <code>restore</code>, <code>swap</code>, <code>locate</code>, <code>on x goto</code>, <code>instr</code>, <code>ucase$</code>, <code>lcase$</code>, <code>hex$</code>, <code>inkey$</code>; most keywords can be names.
+        </li>
+        <li>
+          <strong>Check your UltimateBasic programs:</strong> a <code>var x = 0</code> in a <code>sub</code> / <code>fn</code> used to change the program's <code>x</code> and is a new local variable now: write <code>x = 0</code> to set the program's. <code>bye</code> / <code>exit</code> keep the screen (write <code>cls</code> first to clear it). A wrong number of arguments, a name defined twice or a number stored in a string are errors now.
+        </li>
+        <li>
+          <strong>UltimateBasic warnings:</strong> the build output and the hints button of the UB editor show the compiler's warnings: a byte that can overflow (<code>var c = a + b</code>), a local variable that hides a global one, code after a surplus <code>end</code> that never runs.
+        </li>
+        <li>
+          <strong>UltimateBasic editor:</strong> highlighting knows the whole 1.8.0 language: <code>let</code>, <code>global.a</code>, types after <code>:</code>, <code>0xFF</code> / <code>&amp;HFF</code> numbers, floating-point functions, and a keyword used as a name (<code>var line</code>, <code>p.color</code>) is no longer coloured as a command. The formatter closes <code>endif</code>, <code>endwhile</code>, <code>next j, i</code> … properly.
+        </li>
+        <li>
+          <strong>UltimateBasic command help:</strong> new entries for local and global variables, the <code>option</code> lines, string lengths, <code>on goto</code>, <code>restore</code>, <code>swap</code>, <code>locate</code>, the string and floating-point functions, and corrected ones for <code>type</code>, <code>sub</code>, <code>fn</code>, <code>for</code>, <code>select</code>, <code>onerr</code>, in all seven languages.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.5</p>
       <ul class="whats-new-list">
         <li>
           <strong>VMA 2.8.1:</strong> Build, Run and the check while typing are faster, most of all in sources with many macros, constants or <code>.fill</code> lines; the program it makes is the same byte for byte.
@@ -4958,14 +4976,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.5"></script>
-  <script src="i18n.js?v=3.0.5"></script>
-  <script src="tutorial-data.js?v=3.0.5"></script>
-  <script src="app.js?v=3.0.5"></script>
-  <script src="upic.js?v=3.0.5"></script>
-  <script src="oscar64.js?v=3.0.5"></script>
-  <script src="ai-agent.js?v=3.0.5"></script>
-  <script src="mcp-server.js?v=3.0.5"></script>
+  <script src="tauri-bridge.js?v=3.0.6"></script>
+  <script src="i18n.js?v=3.0.6"></script>
+  <script src="tutorial-data.js?v=3.0.6"></script>
+  <script src="app.js?v=3.0.6"></script>
+  <script src="upic.js?v=3.0.6"></script>
+  <script src="oscar64.js?v=3.0.6"></script>
+  <script src="ai-agent.js?v=3.0.6"></script>
+  <script src="mcp-server.js?v=3.0.6"></script>
 
 </body>
 

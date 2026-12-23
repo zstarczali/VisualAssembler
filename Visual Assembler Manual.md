@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.5**
+**Version 3.0.6**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.6 Highlights](#version-306-highlights)
 - [Version 3.0.5 Highlights](#version-305-highlights)
 - [Version 3.0.4 Highlights](#version-304-highlights)
 - [Version 3.0.3 Highlights](#version-303-highlights)
@@ -185,6 +186,16 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.6 Highlights
+
+- **UltimateBasic 1.8.0** — variables declared in a `sub` / `fn` are local, and `global.a` reaches the program's `a`; struct variables (`var p: TEnemy`, `p = q` copies all fields); functions can return strings; `option integer` makes 16-bit numbers the default; `string * n`, `a[i] += 1`, `restore`, `swap`, `locate`, `on x goto`, `instr`, `ucase$`, `lcase$`, `hex$`, `inkey$`; most keywords can be names.
+- **Check your UltimateBasic programs** — a `var x = 0` in a `sub` / `fn` used to change the program's `x` and is a new local variable now: write `x = 0` to set the program's. `bye` / `exit` keep the screen (write `cls` first to clear it). A wrong number of arguments, a name defined twice or a number stored in a string are errors now.
+- **UltimateBasic warnings** — the build output and the hints button of the UB editor show the compiler's warnings: a byte that can overflow (`var c = a + b`), a local variable that hides a global one, code after a surplus `end` that never runs.
+- **UltimateBasic editor** — highlighting knows the whole 1.8.0 language: `let`, `global.a`, types after `:`, `0xFF` / `&HFF` numbers, floating-point functions, and a keyword used as a name (`var line`, `p.color`) is no longer coloured as a command. The formatter closes `endif`, `endwhile`, `next j, i` … properly.
+- **UltimateBasic command help** — new entries for local and global variables, the `option` lines, string lengths, `on goto`, `restore`, `swap`, `locate`, the string and floating-point functions, and corrected ones for `type`, `sub`, `fn`, `for`, `select`, `onerr`, in all seven languages.
 
 ---
 

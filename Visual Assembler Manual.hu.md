@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.5**
+**Verzió: 3.0.6**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.6 verzió újdonságai](#a-306-verzió-újdonságai)
 - [A 3.0.5 verzió újdonságai](#a-305-verzió-újdonságai)
 - [A 3.0.4 verzió újdonságai](#a-304-verzió-újdonságai)
 - [A 3.0.3 verzió újdonságai](#a-303-verzió-újdonságai)
@@ -187,6 +188,16 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.6 verzió újdonságai
+
+- **UltimateBasic 1.8.0** — a `sub` / `fn` belsejében deklarált változók lokálisak, a `global.a` a program `a` változója; struktúra-változók (`var p: TEnemy`, a `p = q` minden mezőt másol); a függvények szöveget is visszaadhatnak; az `option integer` 16 bites alapértelmezést ad; `string * n`, `a[i] += 1`, `restore`, `swap`, `locate`, `on x goto`, `instr`, `ucase$`, `lcase$`, `hex$`, `inkey$`; a legtöbb kulcsszó név is lehet.
+- **Nézd át az UltimateBasic programjaidat** — a `sub` / `fn` belsejében álló `var x = 0` eddig a program `x` változóját írta át, most új lokális változó: a globálishoz írj `x = 0`-t. A `bye` / `exit` megtartja a képernyőt (törléshez előtte `cls`). A rossz paraméterszám, a kétszer definiált név és a szövegbe tett szám mostantól hiba.
+- **UltimateBasic figyelmeztetések** — a build kimenete és az UB szerkesztő tippgombja mutatja a fordító figyelmeztetéseit: túlcsorduló bájt (`var c = a + b`), globálisat elfedő lokális változó, felesleges `end` utáni, soha le nem futó kód.
+- **UltimateBasic szerkesztő** — a színezés a teljes 1.8.0 nyelvet ismeri: `let`, `global.a`, típus a `:` után, `0xFF` / `&HFF` számok, lebegőpontos függvények, és a névként használt kulcsszó (`var line`, `p.color`) már nem parancsként színeződik. A formázó az `endif`, `endwhile`, `next j, i` … lezárást is jól kezeli.
+- **UltimateBasic parancssúgó** — új bejegyzések a lokális és globális változókról, az `option` sorokról, a szöveghosszról, az `on goto`, `restore`, `swap`, `locate` parancsról, a szöveg- és lebegőpontos függvényekről, és javított leírás a `type`, `sub`, `fn`, `for`, `select`, `onerr` parancshoz, mind a hét nyelven.
 
 ---
 

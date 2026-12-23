@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.5-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.6-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,17 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v3.0.5**
+**Current version: v3.0.6**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v3.0.6
+
+- **UltimateBasic 1.8.0** — variables declared in a `sub` / `fn` are local, and `global.a` reaches the program's `a`; struct variables (`var p: TEnemy`, `p = q` copies all fields); functions can return strings; `option integer` makes 16-bit numbers the default; `string * n`, `a[i] += 1`, `restore`, `swap`, `locate`, `on x goto`, `instr`, `ucase$`, `lcase$`, `hex$`, `inkey$`; most keywords can be names.
+- **Check your UltimateBasic programs** — a `var x = 0` in a `sub` / `fn` used to change the program's `x` and is a new local variable now: write `x = 0` to set the program's. `bye` / `exit` keep the screen (write `cls` first to clear it). A wrong number of arguments, a name defined twice or a number stored in a string are errors now.
+- **UltimateBasic warnings** — the build output and the hints button of the UB editor show the compiler's warnings: a byte that can overflow (`var c = a + b`), a local variable that hides a global one, code after a surplus `end` that never runs.
+- **UltimateBasic editor** — highlighting knows the whole 1.8.0 language: `let`, `global.a`, types after `:`, `0xFF` / `&HFF` numbers, floating-point functions, and a keyword used as a name (`var line`, `p.color`) is no longer coloured as a command. The formatter closes `endif`, `endwhile`, `next j, i` … properly.
+- **UltimateBasic command help** — new entries for local and global variables, the `option` lines, string lengths, `on goto`, `restore`, `swap`, `locate`, the string and floating-point functions, and corrected ones for `type`, `sub`, `fn`, `for`, `select`, `onerr`, in all seven languages.
 
 ## What's New in v3.0.5
 

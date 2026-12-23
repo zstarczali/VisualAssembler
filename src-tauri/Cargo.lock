@@ -390,7 +390,7 @@ dependencies = [
 
 [[package]]
 name = "c64-visual-assembler"
-version = "3.0.5"
+version = "3.0.6"
 dependencies = [
  "base64 0.22.1",
  "emulator_6502",
@@ -4770,8 +4770,8 @@ dependencies = [
 
 [[package]]
 name = "ultimate-basic"
-version = "1.7.1"
-source = "git+https://github.com/zstarczali/UltimateBasic.git?rev=5d3c3b96cdaa24f5779007647190778616d9340a#5d3c3b96cdaa24f5779007647190778616d9340a"
+version = "1.8.0"
+source = "git+https://github.com/zstarczali/UltimateBasic.git?rev=aca118cd6e160128f6940b57904392b08ba0d2d8#aca118cd6e160128f6940b57904392b08ba0d2d8"
 dependencies = [
  "winresource",
 ]
