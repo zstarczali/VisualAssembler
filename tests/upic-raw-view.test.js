@@ -108,7 +108,7 @@ test("a .bin another VA editor saved goes to the system's program", async () => 
 });
 
 test("the C editor's plain mode: not C, not built", () => {
-  const src = fs.readFileSync(path.join(__dirname, "..", "www", "oscar64.js"), "utf8");
+  const src = fs.readFileSync(path.join(__dirname, "..", "www", "oscar64.js"), "utf8").replace(/\r\n/g, "\n");
   const ctx = {};
   require("node:vm").runInNewContext(src.match(/function _oscPlain[\s\S]*?\n}\n/)[0] + ";this.f = _oscPlain;", ctx);
   assert.deepEqual([{ path: "a/b.txt" }, { path: "a/b.c" }, { path: "x.H" }, { path: "" }, null].map(ctx.f), [true, false, false, false, false]);

@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-305",
+  id: "va-306",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.5-ben",
+    eyebrow: "Újdonság a 3.0.6-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: gyorsabb Build, Futtatás és gépelés közbeni ellenőrzés, bájtra ugyanaz a program.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, konstansok az <code>asm { }</code> blokkban, és sok javítás.</li><li><strong>UltimateBasic hibajelzés</strong>: a hiányzó operandus, <code>end</code> vagy <code>)</code> sorszámmal megállítja a fordítást; eddig az ilyen program lefordult, és összeomolhatott.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: munkaablak a fordítás közben, mentés után rövid összesítő (fájlnév, méret, címtartomány).</li><li><strong>Javítás</strong>: egy projekt szövegfájlja (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) megnyitva már nem rejti el a projektfát.</li><li><strong>Javítás</strong>: az UPIC szerkesztő a fontokat, pályákat és képeket ismét helyesen, bájtoszlopokként nyitja meg.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: lokális változók a <code>sub</code> / <code>fn</code> belsejében (a program változója: <code>global.a</code>), struktúra-változók, szövegfüggvények, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Figyelem</strong>: a <code>sub</code>-ban álló <code>var x = 0</code> már nem a program <code>x</code> változóját írja; ahhoz <code>x = 0</code> kell. A <code>bye</code> megtartja a képernyőt.</li><li><strong>UltimateBasic szerkesztő</strong>: a színezés, a formázó és a parancssúgó a teljes 1.8.0 nyelvet ismeri, és láthatók a fordító figyelmeztetései.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: gyorsabb Build, Futtatás és gépelés közbeni ellenőrzés, bájtra ugyanaz a program.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, konstansok az <code>asm { }</code> blokkban, és sok javítás.</li><li><strong>UltimateBasic hibajelzés</strong>: a hiányzó operandus, <code>end</code> vagy <code>)</code> sorszámmal megállítja a fordítást; eddig az ilyen program lefordult, és összeomolhatott.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.5",
+    eyebrow: "New in 3.0.6",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: faster Build, Run and check while typing, the same program byte for byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constants in <code>asm { }</code>, and many fixes.</li><li><strong>UltimateBasic errors</strong>: a missing operand, <code>end</code> or <code>)</code> stops the build with its line number; before, such a program compiled and could crash.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: a work window while compiling, and a short summary after saving (file name, size, address range).</li><li><strong>Fix</strong>: a project's text file (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) no longer hides the project tree while it is open.</li><li><strong>Fix</strong>: the UPIC Editor opens fonts, levels and pictures correctly again, as byte columns.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: local variables in <code>sub</code> / <code>fn</code> (the program's one is <code>global.a</code>), struct variables, string functions, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Note</strong>: <code>var x = 0</code> in a <code>sub</code> no longer changes the program's <code>x</code>; write <code>x = 0</code> for that. <code>bye</code> keeps the screen.</li><li><strong>UltimateBasic editor</strong>: highlighting, formatter and command help know the whole 1.8.0 language, and the compiler's warnings are shown.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: faster Build, Run and check while typing, the same program byte for byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constants in <code>asm { }</code>, and many fixes.</li><li><strong>UltimateBasic errors</strong>: a missing operand, <code>end</code> or <code>)</code> stops the build with its line number; before, such a program compiled and could crash.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.5",
+    eyebrow: "Novedad en la 3.0.6",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: compilación, ejecución y comprobación al escribir más rápidas; el programa es idéntico byte a byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constantes en <code>asm { }</code> y muchas correcciones.</li><li><strong>Errores de UltimateBasic</strong>: si falta un operando, <code>end</code> o <code>)</code>, la compilación se detiene e indica la línea; antes el programa se compilaba y podía bloquearse.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: ventana de progreso al compilar y un breve resumen tras guardar (nombre, tamaño, rango de direcciones).</li><li><strong>Corrección</strong>: un archivo de texto del proyecto (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) ya no oculta el árbol del proyecto mientras está abierto.</li><li><strong>Corrección</strong>: el editor UPIC vuelve a abrir bien las fuentes, niveles e imágenes, como columnas de bytes.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: variables locales en <code>sub</code> / <code>fn</code> (la del programa es <code>global.a</code>), variables de estructura, funciones de cadena, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Atención</strong>: <code>var x = 0</code> en un <code>sub</code> ya no cambia la <code>x</code> del programa; para eso escriba <code>x = 0</code>. <code>bye</code> conserva la pantalla.</li><li><strong>Editor de UltimateBasic</strong>: el resaltado, el formateador y la ayuda de comandos conocen todo el lenguaje 1.8.0, y se muestran los avisos del compilador.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: compilación, ejecución y comprobación al escribir más rápidas; el programa es idéntico byte a byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constantes en <code>asm { }</code> y muchas correcciones.</li><li><strong>Errores de UltimateBasic</strong>: si falta un operando, <code>end</code> o <code>)</code>, la compilación se detiene e indica la línea; antes el programa se compilaba y podía bloquearse.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.5",
+    eyebrow: "Neu in 3.0.6",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: Kompilieren, Starten und die Prüfung beim Tippen sind schneller; das Programm bleibt Byte für Byte gleich.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, Konstanten in <code>asm { }</code> und viele Korrekturen.</li><li><strong>UltimateBasic-Fehler</strong>: fehlt ein Operand, <code>end</code> oder <code>)</code>, stoppt das Kompilieren mit der Zeilennummer; bisher wurde so ein Programm kompiliert und konnte abstürzen.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: Fortschrittsfenster beim Kompilieren, nach dem Speichern eine kurze Zusammenfassung (Dateiname, Größe, Adressbereich).</li><li><strong>Korrektur</strong>: eine Textdatei des Projekts (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) blendet den Projektbaum nicht mehr aus, solange sie offen ist.</li><li><strong>Korrektur</strong>: der UPIC-Editor öffnet Zeichensätze, Level und Bilder wieder richtig, als Byte-Spalten.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: lokale Variablen in <code>sub</code> / <code>fn</code> (die des Programms ist <code>global.a</code>), Struktur-Variablen, String-Funktionen, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Achtung</strong>: <code>var x = 0</code> in einem <code>sub</code> ändert nicht mehr das <code>x</code> des Programms; dafür <code>x = 0</code> schreiben. <code>bye</code> lässt den Bildschirm stehen.</li><li><strong>UltimateBasic-Editor</strong>: Hervorhebung, Formatierung und Befehlshilfe kennen die ganze Sprache 1.8.0, und die Warnungen des Compilers werden angezeigt.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: Kompilieren, Starten und die Prüfung beim Tippen sind schneller; das Programm bleibt Byte für Byte gleich.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, Konstanten in <code>asm { }</code> und viele Korrekturen.</li><li><strong>UltimateBasic-Fehler</strong>: fehlt ein Operand, <code>end</code> oder <code>)</code>, stoppt das Kompilieren mit der Zeilennummer; bisher wurde so ein Programm kompiliert und konnte abstürzen.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.5",
+    eyebrow: "Nieuw in 3.0.6",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: sneller compileren, starten en controleren tijdens het typen; het programma blijft byte voor byte gelijk.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constanten in <code>asm { }</code> en veel oplossingen.</li><li><strong>UltimateBasic-fouten</strong>: ontbreekt een operand, <code>end</code> of <code>)</code>, dan stopt het compileren met het regelnummer; eerder werd zo'n programma gecompileerd en kon het vastlopen.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: een voortgangsvenster tijdens het compileren en na het opslaan een korte samenvatting (bestandsnaam, grootte, adresbereik).</li><li><strong>Oplossing</strong>: een tekstbestand van het project (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) verbergt de projectboom niet meer zolang het open is.</li><li><strong>Oplossing</strong>: de UPIC-editor opent lettertypen, levels en afbeeldingen weer goed, als bytekolommen.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: lokale variabelen in <code>sub</code> / <code>fn</code> (die van het programma is <code>global.a</code>), structuurvariabelen, stringfuncties, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Let op</strong>: <code>var x = 0</code> in een <code>sub</code> wijzigt de <code>x</code> van het programma niet meer; schrijf daarvoor <code>x = 0</code>. <code>bye</code> laat het scherm staan.</li><li><strong>UltimateBasic-editor</strong>: kleuring, opmaak en opdrachthulp kennen de hele taal 1.8.0, en de waarschuwingen van de compiler zijn zichtbaar.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: sneller compileren, starten en controleren tijdens het typen; het programma blijft byte voor byte gelijk.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constanten in <code>asm { }</code> en veel oplossingen.</li><li><strong>UltimateBasic-fouten</strong>: ontbreekt een operand, <code>end</code> of <code>)</code>, dan stopt het compileren met het regelnummer; eerder werd zo'n programma gecompileerd en kon het vastlopen.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.5",
+    eyebrow: "Nowość w 3.0.6",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: szybsza kompilacja, uruchamianie i sprawdzanie podczas pisania; program jest identyczny co do bajtu.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, stałe w <code>asm { }</code> i wiele poprawek.</li><li><strong>Błędy UltimateBasic</strong>: brak operandu, <code>end</code> lub <code>)</code> zatrzymuje kompilację z numerem wiersza; wcześniej taki program się kompilował i mógł się zawiesić.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: okno postępu podczas kompilacji, a po zapisaniu krótkie podsumowanie (nazwa pliku, rozmiar, zakres adresów).</li><li><strong>Poprawka</strong>: otwarty plik tekstowy projektu (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) nie ukrywa już drzewa projektu.</li><li><strong>Poprawka</strong>: edytor UPIC znów poprawnie otwiera czcionki, poziomy i obrazy, jako kolumny bajtów.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: zmienne lokalne w <code>sub</code> / <code>fn</code> (zmienna programu to <code>global.a</code>), zmienne strukturalne, funkcje łańcuchowe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Uwaga</strong>: <code>var x = 0</code> w <code>sub</code> nie zmienia już <code>x</code> programu; do tego napisz <code>x = 0</code>. <code>bye</code> zachowuje ekran.</li><li><strong>Edytor UltimateBasic</strong>: kolorowanie, formatowanie i pomoc poleceń znają cały język 1.8.0, a ostrzeżenia kompilatora są widoczne.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: szybsza kompilacja, uruchamianie i sprawdzanie podczas pisania; program jest identyczny co do bajtu.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, stałe w <code>asm { }</code> i wiele poprawek.</li><li><strong>Błędy UltimateBasic</strong>: brak operandu, <code>end</code> lub <code>)</code> zatrzymuje kompilację z numerem wiersza; wcześniej taki program się kompilował i mógł się zawiesić.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.5",
+    eyebrow: "Novità nella 3.0.6",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>VMA 2.8.1</strong>: compilazione, esecuzione e controllo durante la digitazione più veloci; il programma è identico byte per byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, costanti in <code>asm { }</code> e molte correzioni.</li><li><strong>Errori di UltimateBasic</strong>: se manca un operando, <code>end</code> o <code>)</code>, la compilazione si ferma e indica la riga; prima un programma così veniva compilato e poteva bloccarsi.</li></ul><p class="customer-message-version">3.0.4</p><ul><li><strong>Build PRG / CRT / D64</strong>: una finestra di avanzamento durante la compilazione e, dopo il salvataggio, un breve riepilogo (nome file, dimensione, intervallo di indirizzi).</li><li><strong>Correzione</strong>: un file di testo del progetto (<code>.txt</code>, <code>.vpl</code>, <code>.bat</code> …) aperto non nasconde più l'albero del progetto.</li><li><strong>Correzione</strong>: l'editor UPIC apre di nuovo correttamente font, livelli e immagini, come colonne di byte.</li></ul>`,
+    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: variabili locali in <code>sub</code> / <code>fn</code> (quella del programma è <code>global.a</code>), variabili struttura, funzioni per stringhe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Attenzione</strong>: <code>var x = 0</code> in un <code>sub</code> non cambia più la <code>x</code> del programma; per quello scrivi <code>x = 0</code>. <code>bye</code> mantiene lo schermo.</li><li><strong>Editor UltimateBasic</strong>: evidenziazione, formattazione e guida ai comandi conoscono tutto il linguaggio 1.8.0, e gli avvisi del compilatore sono visibili.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: compilazione, esecuzione e controllo durante la digitazione più veloci; il programma è identico byte per byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, costanti in <code>asm { }</code> e molte correzioni.</li><li><strong>Errori di UltimateBasic</strong>: se manca un operando, <code>end</code> o <code>)</code>, la compilazione si ferma e indica la riga; prima un programma così veniva compilato e poteva bloccarsi.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -7768,17 +7768,26 @@ function _ubApplyProjectSymbolsHeight() {
 }
 
 const ubCommandDescriptionsEn = {
-  "var": "Declares a byte, word, float, string, or array variable.",
+  "color pen": "Sets the pen colour for drawing in bitmap mode.",
+  "mline": "Draws a line in multicolor bitmap mode.",
+  "mrect": "Draws a rectangle in multicolor bitmap mode.",
+  "mcircle": "Draws a circle in multicolor bitmap mode.",
+  "var": "Declares a variable. Without a type a number is a byte (0-255). In a sub / fn the variable is local (UB 1.8.0+): see GLOBAL.",
+  "global": "The main program's variable where a routine has its own of the same name (UB 1.8.0+). Without a local one the plain name is the global.",
   "dim": "BASIC-style typed declaration, the same as var name: type (UB 1.6.3+). Types: byte / int (8-bit), integer (signed 16-bit, -32768..32767), word (unsigned 16-bit), single / double / float (Q8.8 fixed point, 0-255.99), string. Without = value numbers start at 0 and strings at \"\"; dim a, b as integer gives both names the type. dim name(u1, u2, ...) as type declares an array of any type with any number of dimensions: every bound is the highest index (dim t(2, 3) has 3 x 4 elements), indexed as t(i, j) or t[i, j]; without as it is a byte array. Bounds must be constants and arrays live in $C000-$CFFF. as long and struct types are not supported; with Explicit on, a dim without as is an error.",
   "const": "Declares a compile-time constant.",
   "print": "Prints values and formatting helpers through the C64 KERNAL output routine.",
   "print at": "Moves the cursor, then prints optional values.",
   "print using": "Formatted output (QBasic subset): numeric fields with #, decimal point, thousands separators and sign; string fields &, ! and \\ \\. Values cycle through the fields (UB 1.6.6+).",
   "option basic print": "Switches PRINT to C64 BASIC spacing: numbers get a leading space or minus and a trailing space, a comma jumps to the next 10-column zone (UB 1.6.6+).",
+  "option integer": "Numbers without a type are signed 16-bit integers, as in QBasic (UB 1.8.0+). The code is larger and slower than with bytes.",
+  "option explicit": "Every var, parameter and function result needs a type; the same as the Explicit switch (UB 1.7.1+).",
+  "option recursion": "Allows routines that call themselves (UB 1.7.1+). Parameters and local variables are shared by all running calls: keep the state in arrays.",
+  "string length": "How many characters a string holds: 80 for a variable and 31 for an array element by default; string * n takes 1-254. Longer text is cut.",
   "input": "Reads a value from the keyboard into a variable.",
   "if": "Conditional execution with an optional else branch.",
   "elseif": "Tests a further condition when the preceding IF / ELSEIF conditions were false (UB 1.6.3+). Any number of ELSEIF branches may follow an IF, before the optional ELSE; the block still ends with END or END IF. In IF / ELSEIF / WHILE / UNTIL conditions a single = compares and <> means not equal.",
-  "for": "Runs a counted loop.",
+  "for": "Runs a counted loop. In a sub / fn the counter is local, unless the program declares it.",
   "while": "Repeats while the condition is true.",
   "wend": "Closes a WHILE loop, QBasic style (UB 1.6.3+); the same as END after WHILE. EXIT WHILE or BREAK leaves the loop early.",
   "repeat": "Repeats until the condition becomes true.",
@@ -7786,11 +7795,12 @@ const ubCommandDescriptionsEn = {
   "do": "QBasic-style loop (UB 1.6.3+). DO WHILE c / DO UNTIL c test before the body; LOOP WHILE c / LOOP UNTIL c test after it, so the body runs at least once; plain DO ... LOOP is endless. A condition at both ends is an error. EXIT DO or BREAK leaves the loop. Inside a DO block, a LOOP at the end of a line (or followed by WHILE / UNTIL) closes it; the original loop count ... end loops still work inside.",
   "break": "Leaves the current loop.",
   "continue": "Continues with the next loop iteration.",
-  "sub": "Defines a non-recursive subroutine.",
-  "fn": "Defines a function with an optional return type.",
+  "sub": "Defines a subroutine. Variables declared in it are local (UB 1.8.0+). Calling itself needs OPTION RECURSION.",
+  "fn": "Defines a function with an optional return type: every number type, and string since UB 1.8.0.",
   "function": "QBasic-style function (UB 1.6.3+): function is a synonym for fn. Parameters and the return type are written p as type and ) as type (the same type names as dim; : type still works). The return value is assigned to the function name, or given with return expression; exit function returns early with the value assigned so far. The block ends with end function (plain end works too). No recursion.",
   "call": "Calls a named subroutine.",
   "goto": "Jumps to a label.",
+  "on goto": "Jumps to (or calls) the n-th label of a list (UB 1.8.0+).",
   "label": "Defines a goto target.",
   "graphics": "Enables or disables a graphics mode.",
   "plot": "Draws, erases, or XORs a bitmap pixel.",
@@ -7824,17 +7834,19 @@ const ubCommandDescriptionsEn = {
   "include": "Includes another UltimateBasic source file.",
   "incbin": "Embeds binary data inline or at an absolute address; optional skip and length slice the file (e.g. skip a .prg load address).",
   "data": "Defines compile-time byte data and reads it sequentially; data arr: v, … fills a declared array instead.",
+  "restore": "The next READ starts again with the first DATA value (UB 1.8.0+).",
+  "swap": "Exchanges two variables or array elements (UB 1.8.0+).",
   "reu": "Transfers memory using the REU DMA controller.",
   "turbo": "Controls C64 Ultimate/SuperCPU acceleration.",
   "wait": "Waits for raster transitions or for a specific raster line.",
-  "bye": "Returns cleanly to BASIC.",
+  "bye": "Returns cleanly to BASIC. The screen is kept since UB 1.8.0.",
   "exit": "Alias for BYE; returns cleanly to BASIC.",
   "end": "Closes a block (if, while, loop, times, select, sub, fn ...); the QBasic spellings END IF, END SELECT, END SUB and END FUNCTION are accepted too. An END that closes no block ends the program, as in QBasic (UB 1.6.3+); the screen is kept.",
   "comments": "Adds full-line or inline source comments with #, ' (QBasic style, UB 1.6.3+) or rem.",
   "compound assignment": "Updates a variable with an arithmetic or bitwise operation.",
   "arrays": "Declares and accesses byte or word arrays in heap RAM. Multi-dimensional arrays use a comma-separated size list (array(rows, cols, ...)) and are stored row-major; index them with a comma-separated subscript (grid[r, c]). Dimensions must be compile-time constants; a single subscript into a multi-dim array is a flat/linear index.",
   "times": "Runs a counted loop the given number of times.",
-  "select": "Selects one branch from multiple cases.",
+  "select": "Selects one branch from multiple cases. Since UB 1.8.0 it takes lists, ranges, 16-bit numbers and strings, like SELECT CASE.",
   "select case": "QBasic-style multi-way branch (UB 1.6.3+). A CASE may list several values (case 1, 2, 3), a range (case 10 to 20) or a comparison (case is > 1000); CASE ELSE handles everything else. The block ends with END SELECT. The original select x / case n: form is unchanged.",
   "return": "Returns from a subroutine or function.",
   "exit sub": "Leaves the current sub, function or loop at once (UB 1.6.3+). EXIT SUB / EXIT FUNCTION return (a function returns the value assigned to its name so far); EXIT DO / EXIT FOR / EXIT WHILE leave the loop, like BREAK. Plain exit is still an alias for bye.",
@@ -7845,6 +7857,7 @@ const ubCommandDescriptionsEn = {
   "text": "Writes text at a screen position.",
   "screen": "Writes directly to screen and color RAM.",
   "cursor": "Moves the text cursor.",
+  "locate": "Moves the text cursor, QBasic style: row first, counted from 1 (UB 1.8.0+). CURSOR takes column, row from 0.",
   "lowercase": "Switches to the lowercase/uppercase VIC character set.",
   "uppercase": "Switches to the uppercase/graphics VIC character set.",
   "plot4": "Draws a 4×4 block pixel.",
@@ -7862,7 +7875,7 @@ const ubCommandDescriptionsEn = {
   "nmi": "Installs an NMI handler.",
   "nmi_exit": "Exits an NMI through the KERNAL.",
   "cia_timer": "Configures CIA1 Timer A interrupt handling.",
-  "onerr": "Installs a KERNAL I/O error handler.",
+  "onerr": "After a failed disk command the program goes on at the label.",
   "open": "Opens a KERNAL logical file.",
   "close": "Closes a KERNAL logical file.",
   "print#": "Writes values to an open logical file.",
@@ -7886,6 +7899,7 @@ const ubCommandDescriptionsEn = {
   "fast": "Enables the compiler's fast execution mode where supported.",
   "getch": "Reads a character using the KERNAL.",
   "inkey": "Reads the keyboard without waiting.",
+  "inkey$": "The pressed key as a string, \"\" if there is none (UB 1.8.0+).",
   "waitkey": "Waits for a key using direct keyboard scanning.",
   "joy": "Reads a joystick port.",
   "mouse": "Reads the connected mouse position and buttons.",
@@ -7898,27 +7912,40 @@ const ubCommandDescriptionsEn = {
   "left$": "Returns the first count characters of a string (UB 1.6.3+). Usable in PRINT, in string assignments and with +; a count beyond the length gives the whole string.",
   "right$": "Returns the last count characters of a string (UB 1.6.3+). A count beyond the length gives the whole string.",
   "mid$": "Returns part of a string from position start, counted from 1 (UB 1.6.3+): length characters, or the rest of the string when length is omitted. A start beyond the end gives an empty string.",
+  "instr": "Position of a string inside another, counted from 1; 0 if it is not there (UB 1.8.0+).",
+  "ucase$ / lcase$": "The string in upper / lower case letters (UB 1.8.0+).",
+  "hex$": "A number as hexadecimal text (UB 1.8.0+).",
   "math": "Integer math helper functions.",
   "random": "Returns a pseudo-random byte or a value below the limit.",
   "trigonometry": "Returns a fixed-point trigonometric value.",
+  "float functions": "Floating-point functions for SINGLE / DOUBLE values (UB 1.6.4+).",
   "number formatting": "Formats a number as hexadecimal, binary, or padded decimal text.",
   "operators": "Logical, bitwise, modulo, and shift operators.",
   "inc/dec": "Increments or decrements a variable.",
-  "type": "Defines a structured record type with named, typed fields. Supported field types: int (1 byte), word (2 bytes), float (2 bytes, Q8.8 fixed-point). Declare instances with var name: TypeName, then access fields as name.field. The compiler lays out fields contiguously in zero-page memory."
+  "type": "Defines a structured record type with named, typed fields: byte / int, word, integer, float, string * n or another type, with optional default values. Use it for a variable, an array or a parameter."
 };
 
 const ubCommandDescriptionsHu = {
-  "var": "Byte, word, lebegőpontos (float), karakterlánc (string) vagy tömb változót deklarál.",
+  "color pen": "Beállítja a rajzolás tollszínét bitmap módban.",
+  "mline": "Vonalat rajzol multicolor bitmap módban.",
+  "mrect": "Téglalapot rajzol multicolor bitmap módban.",
+  "mcircle": "Kört rajzol multicolor bitmap módban.",
+  "var": "Változót deklarál. Típus nélkül a szám bájt (0-255). Sub / fn belsejében a változó lokális (UB 1.8.0+): lásd GLOBAL.",
+  "global": "A főprogram változója, ha a rutinnak van azonos nevű sajátja (UB 1.8.0+). Ha nincs ilyen lokális, a sima név a globális.",
   "dim": "BASIC-stílusú, típusos deklaráció, ugyanaz, mint a var név: típus (UB 1.6.3+). Típusok: byte / int (8 bit), integer (előjeles 16 bit, -32768..32767), word (előjel nélküli 16 bit), single / double / float (Q8.8 fixpontos, 0-255.99), string. = érték nélkül a számok 0-ról, a stringek \"\"-ről indulnak; a dim a, b as integer mindkét névnek megadja a típust. A dim név(u1, u2, ...) as típus tömböt deklarál bármilyen típusból, tetszőleges számú dimenzióval: minden határ a legnagyobb index (a dim t(2, 3) 3 x 4 elemű), indexelése t(i, j) vagy t[i, j]; as nélkül bájttömb. A határok konstansok, a tömbök a $C000-$CFFF területen vannak. Az as long és a struktúratípus nem támogatott; bekapcsolt Explicit mellett az as nélküli dim hiba.",
   "const": "Fordítási idejű konstans deklarálása.",
   "print": "Értékeket és formázó segédfüggvényeket ír ki a C64 KERNAL kimeneti rutinján keresztül.",
   "print at": "A kurzort adott pozícióra mozgatja, majd opcionális értékeket ír ki.",
   "print using": "Formázott kiírás (QBasic részhalmaz): számmezők #, tizedespont, ezres elválasztó és előjel; szövegmezők &, ! és \\ \\. Az értékek sorban töltik ki a mezőket (UB 1.6.6+).",
   "option basic print": "C64 BASIC szerinti PRINT-térköz: a számok előtt szóköz vagy mínusz, utánuk szóköz, a vessző a következő 10 oszlopos zónára ugrik (UB 1.6.6+).",
+  "option integer": "A típus nélküli számok előjeles 16 bitesek, mint a QBasicben (UB 1.8.0+). A kód nagyobb és lassabb, mint bájtokkal.",
+  "option explicit": "Minden változónak, paraméternek és függvényeredménynek típus kell; ugyanaz, mint az Explicit kapcsoló (UB 1.7.1+).",
+  "option recursion": "Engedi, hogy egy rutin önmagát hívja (UB 1.7.1+). A paraméterek és lokális változók közösek a futó hívások között: az állapotot tömbben tárold.",
+  "string length": "Hány karakter fér egy szövegbe: alapból 80 egy változóba, 31 egy tömbelembe; a string * n 1-254 lehet. A hosszabb szöveg levágódik.",
   "input": "Értéket olvas be a billentyűzetről egy változóba.",
   "if": "Feltételes végrehajtás opcionális else ággal.",
   "elseif": "További feltételt vizsgál, ha az előző IF / ELSEIF feltételek hamisak voltak (UB 1.6.3+). Egy IF után tetszőleges számú ELSEIF ág állhat az opcionális ELSE előtt; a blokkot továbbra is END vagy END IF zárja. Az IF / ELSEIF / WHILE / UNTIL feltételekben az egyszeres = összehasonlít, a <> jelentése nem egyenlő.",
-  "for": "Számlálós ciklust hajt végre.",
+  "for": "Számlálós ciklust hajt végre. Sub / fn belsejében a számláló lokális, hacsak a program nem deklarálja.",
   "while": "Addig ismétli a törzset, amíg a feltétel igaz.",
   "wend": "QBasic-stílusban lezárja a WHILE ciklust (UB 1.6.3+); ugyanaz, mint a WHILE utáni END. Az EXIT WHILE vagy a BREAK idő előtt kilép a ciklusból.",
   "repeat": "Addig ismétli a törzset, amíg a feltétel igazzá nem válik (hátultesztelő ciklus).",
@@ -7926,11 +7953,12 @@ const ubCommandDescriptionsHu = {
   "do": "QBasic-stílusú ciklus (UB 1.6.3+). A DO WHILE f / DO UNTIL f a ciklusmag előtt vizsgál; a LOOP WHILE f / LOOP UNTIL f utána, így a mag legalább egyszer lefut; a sima DO ... LOOP végtelen ciklus. Mindkét végén nem lehet feltétel. Az EXIT DO vagy a BREAK kilép a ciklusból. DO blokkon belül a sor végén álló (vagy WHILE / UNTIL által követett) LOOP zárja a blokkot; az eredeti loop szám ... end ciklusok belül továbbra is működnek.",
   "break": "Kilép az aktuális ciklusból.",
   "continue": "A ciklus következő iterációjára ugrik.",
-  "sub": "Nem-rekurzív eljárást (szubrutint) definiál.",
-  "fn": "Függvényt definiál opcionális visszatérési típussal.",
+  "sub": "Eljárást (szubrutint) definiál. A benne deklarált változók lokálisak (UB 1.8.0+). Önmaga hívásához OPTION RECURSION kell.",
+  "fn": "Függvényt definiál opcionális visszatérési típussal: bármelyik számtípus, az UB 1.8.0 óta string is.",
   "function": "QBasic-stílusú függvény (UB 1.6.3+): a function az fn szinonimája. A paraméterek és a visszatérési típus p as típus, illetve ) as típus alakban adhatók meg (ugyanazok a típusnevek, mint a dim-nél; a : típus is működik). A visszatérési értéket a függvény nevének kell értékül adni, vagy a return kifejezés adja meg; az exit function azonnal visszatér az addig beállított értékkel. A blokkot end function zárja (a sima end is jó). Rekurzió nincs.",
   "call": "Meghív egy nevesített eljárást.",
   "goto": "Egy címkére ugrik.",
+  "on goto": "A lista n-edik címkéjére ugrik (vagy azt hívja) (UB 1.8.0+).",
   "label": "Ugrási célpontot (címkét) definiál a goto utasításhoz.",
   "graphics": "Grafikus mód be- vagy kikapcsolása (hires, multi, block).",
   "plot": "Kirajzol, töröl vagy XOR-oz egy bitkép képpontot.",
@@ -7964,17 +7992,19 @@ const ubCommandDescriptionsHu = {
   "include": "Egy másik UltimateBasic forrásfájlt fűz be a programba.",
   "incbin": "Bináris adatfájlt ágyaz be inline vagy abszolút memóriacímre; az opcionális skip és length szeleteli a fájlt (pl. .prg betöltési cím kihagyása).",
   "data": "Fordítási idejű bájtadatokat definiál (data) és egymás után beolvassa őket (read); a data tömb: v, … alak egy deklarált tömböt tölt fel.",
+  "restore": "A következő READ újra az első DATA értékkel kezd (UB 1.8.0+).",
+  "swap": "Felcserél két változót vagy tömbelemet (UB 1.8.0+).",
   "reu": "Memóriát mozgat a C64 REU DMA vezérlőjével (stash, fetch, swap).",
   "turbo": "Vezérli a C64 Ultimate és SuperCPU gyorsítást (on, off, speed).",
   "wait": "Raszter átmenetekre vagy egy megadott rasztersorra vár.",
-  "bye": "Tiszta visszatérés a BASIC parancsértelmezőbe.",
+  "bye": "Tiszta visszatérés a BASIC parancsértelmezőbe. Az UB 1.8.0 óta a képernyő megmarad.",
   "exit": "A BYE parancs szinonimája; visszatérés a BASIC-be.",
   "end": "Lezár egy blokkot (if, while, loop, times, select, sub, fn ...); a QBasic-féle END IF, END SELECT, END SUB és END FUNCTION is elfogadott. Az az END, amely nem zár blokkot, befejezi a programot, mint a QBasicben (UB 1.6.3+); a képernyő megmarad.",
   "comments": "Egész soros vagy sorvégi megjegyzést ad a forráskódhoz: #, ' (QBasic-stílus, UB 1.6.3+) vagy rem.",
   "compound assignment": "Változót frissít aritmetikai vagy bitenkénti művelettel (pl. +=, -=, and=, shl=).",
   "arrays": "Bájt vagy szó tömböket deklarál és kezel a dinamikus memóriában (heap). A többdimenziós tömbök vesszővel elválasztott méretlistát használnak (array(sorok, oszlopok, ...)) és sorfolytonosan tárolódnak; indexelésük vesszős indexeléssel történik (grid[r, c]). A dimenziók fordítási idejű konstansok; az egyetlen index többdimenziós tömbnél lineáris indexelést jelent.",
   "times": "Adott számszor hajtja végre a ciklustörzset.",
-  "select": "Több eset (case) közül választ ki egy végrehajtandó ágat.",
+  "select": "Több eset (case) közül választ ki egy végrehajtandó ágat. Az UB 1.8.0 óta lista, tartomány, 16 bites szám és szöveg is lehet, mint a SELECT CASE-nél.",
   "select case": "QBasic-stílusú többirányú elágazás (UB 1.6.3+). Egy CASE felsorolhat több értéket (case 1, 2, 3), megadhat tartományt (case 10 to 20) vagy összehasonlítást (case is > 1000); a CASE ELSE minden más esetet kezel. A blokkot END SELECT zárja. Az eredeti select x / case n: forma változatlan.",
   "return": "Visszatér egy eljárásból (sub) vagy függvényből (fn).",
   "exit sub": "Azonnal kilép az aktuális eljárásból, függvényből vagy ciklusból (UB 1.6.3+). Az EXIT SUB / EXIT FUNCTION visszatér (a függvény a nevének addig adott értékkel); az EXIT DO / EXIT FOR / EXIT WHILE a ciklusból lép ki, mint a BREAK. A sima exit továbbra is a bye szinonimája.",
@@ -7985,6 +8015,7 @@ const ubCommandDescriptionsHu = {
   "text": "Szöveget ír ki a megadott képernyőpozícióra.",
   "screen": "Karaktert és színt ír közvetlenül a képernyő- és szín-RAM-ba.",
   "cursor": "Elmozdítja a szöveges kurzort.",
+  "locate": "A szövegkurzort mozgatja QBasic módra: előbb a sor, 1-től számolva (UB 1.8.0+). A CURSOR oszlop, sor sorrendű, 0-tól.",
   "lowercase": "Átvált a VIC kisbetűs/nagybetűs karakterkészletére.",
   "uppercase": "Átvált a VIC nagybetűs/grafikus karakterkészletére.",
   "plot4": "4×4-es blokk képpontot rajzol vagy töröl.",
@@ -8002,7 +8033,7 @@ const ubCommandDescriptionsHu = {
   "nmi": "NMI megszakításkezelő rutint telepít.",
   "nmi_exit": "Kilép az NMI megszakításból a KERNAL-on keresztül.",
   "cia_timer": "Konfigurálja a CIA1 Timer A időzítő megszakítását és kezelőjét.",
-  "onerr": "KERNAL I/O hibakezelő ugrási címet állít be.",
+  "onerr": "Sikertelen lemezművelet után a program a címkénél folytatódik.",
   "open": "Megnyit egy KERNAL logikai fájlt (channel, device, secondary, filename).",
   "close": "Lezár egy megnyitott KERNAL logikai fájlt.",
   "print#": "Értékeket ír ki egy megnyitott logikai fájlba.",
@@ -8026,6 +8057,7 @@ const ubCommandDescriptionsHu = {
   "fast": "Bekapcsolja a fordító gyors végrehajtási módját ahol támogatott.",
   "getch": "Karaktert olvas be a KERNAL GETIN ($FFE4) rutinjával.",
   "inkey": "Várakozás nélkül olvassa a billentyűzetet.",
+  "inkey$": "A lenyomott billentyű szövegként, \"\" ha nincs (UB 1.8.0+).",
   "waitkey": "Gombnyomásra vár közvetlen billentyűzet-mátrix pásztázással.",
   "joy": "Lekérdezi az 1-es vagy 2-es botkormány (joystick) port állapotát.",
   "mouse": "Lekérdezi az 1351-es egér pozícióját és gombjait (mouse_x, mouse_y, mouse_btn).",
@@ -8038,27 +8070,40 @@ const ubCommandDescriptionsHu = {
   "left$": "A karakterlánc első darab karakterét adja vissza (UB 1.6.3+). Használható PRINT-ben, string értékadásban és + művelettel; a hossznál nagyobb darabszám a teljes stringet adja.",
   "right$": "A karakterlánc utolsó darab karakterét adja vissza (UB 1.6.3+). A hossznál nagyobb darabszám a teljes stringet adja.",
   "mid$": "A karakterlánc egy részét adja vissza a kezdő pozíciótól, 1-től számozva (UB 1.6.3+): hossz darab karaktert, vagy a string végéig, ha a hossz elmarad. A string vége utáni kezdőpozíció üres stringet ad.",
+  "instr": "Egy szöveg helye a másikban 1-től számolva; 0, ha nincs benne (UB 1.8.0+).",
+  "ucase$ / lcase$": "A szöveg nagybetűs / kisbetűs alakja (UB 1.8.0+).",
+  "hex$": "Egy szám hexadecimális szövegként (UB 1.8.0+).",
   "math": "Egész szám matematikai segédfüggvények (abs, min, max, sgn, clamp).",
   "random": "Álvéletlen bájtot vagy a megadott felső határ alatti értéket ad vissza (rnd).",
   "trigonometry": "Fixpontos trigonometriai értéket ad vissza (sin, cos).",
+  "float functions": "Lebegőpontos függvények SINGLE / DOUBLE értékekhez (UB 1.6.4+).",
   "number formatting": "Számot formáz hexadecimális, bináris vagy kitöltött decimális szöveggé (hex, bin, dec).",
   "operators": "Logikai, bitenkénti, maradékképző és léptető operátorok (and, or, xor, not, bnot, mod, shl, shr).",
   "inc/dec": "Növeli vagy csökkenti egy változó értékét eggyel (inc, dec).",
-  "type": "Strukturált rekordtípust definiál nevesített, típusos mezőkkel. Támogatott mezőtípusok: int (1 bájt), word (2 bájt), float (2 bájt, Q8.8 fixpontos). Példányosítás: var nev: TipusNev, a mezők elérése: nev.mezo formában. A fordító a mezőket folytonosan a zero page memóriában helyezi el."
+  "type": "Strukturált rekordtípust definiál nevesített, típusos mezőkkel: byte / int, word, integer, float, string * n vagy másik típus, megadható alapértékkel. Változó, tömb és paraméter is lehet ilyen típusú."
 };
 
 const ubCommandDescriptionsEs = {
-  "var": "Declara una variable de tipo byte, word, float, string o matriz.",
+  "color pen": "Define el color del lápiz para dibujar en modo bitmap.",
+  "mline": "Dibuja una línea en modo bitmap multicolor.",
+  "mrect": "Dibuja un rectángulo en modo bitmap multicolor.",
+  "mcircle": "Dibuja un círculo en modo bitmap multicolor.",
+  "var": "Declara una variable. Sin tipo, un número es un byte (0-255). En un sub / fn la variable es local (UB 1.8.0+): véase GLOBAL.",
+  "global": "La variable del programa principal cuando la rutina tiene una propia con el mismo nombre (UB 1.8.0+). Si no hay una local, el nombre simple es la global.",
   "dim": "Declaración tipada al estilo BASIC, igual que var nombre: tipo (UB 1.6.3+). Tipos: byte / int (8 bits), integer (16 bits con signo, -32768..32767), word (16 bits sin signo), single / double / float (punto fijo Q8.8, 0-255.99), string. Sin = valor los números empiezan en 0 y las cadenas en \"\"; dim a, b as integer da el tipo a ambos nombres. dim nombre(u1, u2, ...) as tipo declara una matriz de cualquier tipo con cualquier número de dimensiones: cada límite es el índice más alto (dim t(2, 3) tiene 3 x 4 elementos) y se indexa con t(i, j) o t[i, j]; sin as es una matriz de bytes. Los límites deben ser constantes y las matrices residen en $C000-$CFFF. No se admiten as long ni los tipos de estructura; con Explicit activado, un dim sin as es un error.",
   "const": "Declara una constante de tiempo de compilación.",
   "print": "Imprime valores y formateadores mediante la rutina de salida del KERNAL de C64.",
   "print at": "Mueve el cursor y luego imprime valores opcionales.",
   "print using": "Salida con formato (subconjunto de QBasic): campos numéricos con #, punto decimal, separador de miles y signo; campos de texto &, ! y \\ \\. Los valores recorren los campos (UB 1.6.6+).",
   "option basic print": "PRINT con el espaciado de C64 BASIC: los números llevan un espacio o signo menos delante y un espacio detrás, la coma salta a la siguiente zona de 10 columnas (UB 1.6.6+).",
+  "option integer": "Los números sin tipo son enteros de 16 bits con signo, como en QBasic (UB 1.8.0+). El código es más grande y lento que con bytes.",
+  "option explicit": "Toda variable, parámetro y resultado de función necesita un tipo; igual que el interruptor Explicit (UB 1.7.1+).",
+  "option recursion": "Permite rutinas que se llaman a sí mismas (UB 1.7.1+). Las llamadas comparten parámetros y variables locales: guarde el estado en matrices.",
+  "string length": "Cuántos caracteres admite una cadena: por defecto 80 en una variable y 31 en un elemento de matriz; string * n admite 1-254. El texto más largo se corta.",
   "input": "Lee un valor del teclado en una variable.",
   "if": "Ejecución condicional con una rama else opcional.",
   "elseif": "Comprueba otra condición cuando las condiciones IF / ELSEIF anteriores eran falsas (UB 1.6.3+). Tras un IF pueden ir varias ramas ELSEIF antes del ELSE opcional; el bloque sigue terminando con END o END IF. En las condiciones de IF / ELSEIF / WHILE / UNTIL un solo = compara y <> significa distinto.",
-  "for": "Ejecuta un bucle con contador.",
+  "for": "Ejecuta un bucle con contador. En un sub / fn el contador es local, salvo que el programa lo declare.",
   "while": "Repite mientras la condición sea verdadera.",
   "wend": "Cierra un bucle WHILE al estilo QBasic (UB 1.6.3+); equivale a END después de WHILE. EXIT WHILE o BREAK salen antes del bucle.",
   "repeat": "Repite hasta que la condición sea verdadera.",
@@ -8066,11 +8111,12 @@ const ubCommandDescriptionsEs = {
   "do": "Bucle al estilo QBasic (UB 1.6.3+). DO WHILE c / DO UNTIL c comprueban antes del cuerpo; LOOP WHILE c / LOOP UNTIL c después, así que el cuerpo se ejecuta al menos una vez; DO ... LOOP sin condición es infinito. Una condición en ambos extremos es un error. EXIT DO o BREAK salen del bucle. Dentro de un bloque DO, un LOOP al final de la línea (o seguido de WHILE / UNTIL) lo cierra; los bucles originales loop n ... end siguen funcionando dentro.",
   "break": "Sale del bucle actual.",
   "continue": "Continúa con la siguiente iteración del bucle.",
-  "sub": "Define una subrutina no recursiva.",
-  "fn": "Define una función con un tipo de retorno opcional.",
+  "sub": "Define una subrutina. Las variables declaradas en ella son locales (UB 1.8.0+). Para llamarse a sí misma necesita OPTION RECURSION.",
+  "fn": "Define una función con un tipo de retorno opcional: cualquier tipo numérico y, desde UB 1.8.0, string.",
   "function": "Función al estilo QBasic (UB 1.6.3+): function es sinónimo de fn. Los parámetros y el tipo de retorno se escriben p as tipo y ) as tipo (los mismos nombres de tipo que en dim; : tipo sigue funcionando). El valor de retorno se asigna al nombre de la función o se indica con return expresión; exit function regresa antes con el valor asignado hasta ese momento. El bloque termina con end function (también vale end). Sin recursión.",
   "call": "Llama a una subrutina con nombre.",
   "goto": "Salta a una etiqueta.",
+  "on goto": "Salta a la etiqueta número n de una lista (o la llama) (UB 1.8.0+).",
   "label": "Define un destino de salto para goto.",
   "graphics": "Activa o desactiva un modo gráfico.",
   "plot": "Dibuja, borra o aplica XOR a un píxel de mapa de bits.",
@@ -8104,17 +8150,19 @@ const ubCommandDescriptionsEs = {
   "include": "Incluye otro archivo fuente de UltimateBasic.",
   "incbin": "Incrusta datos binarios de forma integrada o en una dirección absoluta.",
   "data": "Define datos de bytes en tiempo de compilación y los lee secuencialmente; data arr: v, … rellena un array declarado.",
+  "restore": "El siguiente READ vuelve a empezar por el primer valor DATA (UB 1.8.0+).",
+  "swap": "Intercambia dos variables o elementos de matriz (UB 1.8.0+).",
   "reu": "Transfiere memoria mediante el controlador DMA de la REU.",
   "turbo": "Controla la aceleración de C64 Ultimate/SuperCPU.",
   "wait": "Espera transiciones de trama o una línea de trama específica.",
-  "bye": "Regresa limpiamente al BASIC.",
+  "bye": "Regresa limpiamente al BASIC. Desde UB 1.8.0 se conserva la pantalla.",
   "exit": "Alias de BYE; regresa limpiamente al BASIC.",
   "end": "Cierra un bloque (if, while, loop, times, select, sub, fn ...); también se aceptan las formas de QBasic END IF, END SELECT, END SUB y END FUNCTION. Un END que no cierra ningún bloque termina el programa, como en QBasic (UB 1.6.3+); la pantalla se conserva.",
   "comments": "Añade comentarios de línea completa o en línea con #, ' (estilo QBasic, UB 1.6.3+) o rem.",
   "compound assignment": "Actualiza una variable con una operación aritmética o bit a bit.",
   "arrays": "Declara y accede a matrices de bytes o palabras en la memoria dinámica (heap). Las matrices multidimensionales usan una lista de tamaños separada por comas (array(filas, cols, ...)) y se almacenan por filas; indexe con subíndices separados por comas (grid[r, c]). Las dimensiones deben ser constantes en compilación; un único subíndice en una matriz multidimensional es un índice plano/lineal.",
   "times": "Ejecuta un bucle el número de veces indicado.",
-  "select": "Selecciona una rama entre múltiples casos.",
+  "select": "Selecciona una rama entre múltiples casos. Desde UB 1.8.0 admite listas, rangos, números de 16 bits y cadenas, como SELECT CASE.",
   "select case": "Bifurcación múltiple al estilo QBasic (UB 1.6.3+). Un CASE puede indicar varios valores (case 1, 2, 3), un rango (case 10 to 20) o una comparación (case is > 1000); CASE ELSE trata todo lo demás. El bloque termina con END SELECT. La forma original select x / case n: no cambia.",
   "return": "Regresa de una subrutina o función.",
   "exit sub": "Sale de inmediato de la subrutina, función o bucle actual (UB 1.6.3+). EXIT SUB / EXIT FUNCTION regresan (una función devuelve el valor asignado a su nombre hasta ese momento); EXIT DO / EXIT FOR / EXIT WHILE salen del bucle, como BREAK. exit a secas sigue siendo un alias de bye.",
@@ -8125,6 +8173,7 @@ const ubCommandDescriptionsEs = {
   "text": "Escribe texto en una posición de la pantalla.",
   "screen": "Escribe directamente en la RAM de pantalla y de color.",
   "cursor": "Mueve el cursor de texto.",
+  "locate": "Mueve el cursor de texto al estilo QBasic: primero la fila, contando desde 1 (UB 1.8.0+). CURSOR usa columna, fila desde 0.",
   "lowercase": "Cambia al juego de caracteres en minúsculas/mayúsculas del VIC.",
   "uppercase": "Cambia al juego de caracteres en mayúsculas/gráficos del VIC.",
   "plot4": "Dibuja o borra un píxel de bloque de 4×4.",
@@ -8142,7 +8191,7 @@ const ubCommandDescriptionsEs = {
   "nmi": "Instala un controlador de NMI.",
   "nmi_exit": "Sale de una interrupción NMI mediante el KERNAL.",
   "cia_timer": "Configura el manejo de interrupciones del temporizador A de CIA1.",
-  "onerr": "Instala un controlador de errores de E/S del KERNAL.",
+  "onerr": "Tras un comando de disco fallido, el programa continúa en la etiqueta.",
   "open": "Abre un archivo lógico del KERNAL.",
   "close": "Cierra un archivo lógico del KERNAL.",
   "print#": "Escribe valores en un archivo lógico abierto.",
@@ -8166,6 +8215,7 @@ const ubCommandDescriptionsEs = {
   "fast": "Activa el modo de ejecución rápida del compilador donde sea compatible.",
   "getch": "Lee un carácter mediante el KERNAL.",
   "inkey": "Lee el teclado sin esperar.",
+  "inkey$": "La tecla pulsada como cadena, \"\" si no hay ninguna (UB 1.8.0+).",
   "waitkey": "Espera una tecla mediante escaneo directo del teclado.",
   "joy": "Lee el estado de un puerto de joystick.",
   "mouse": "Lee la posición y los botones del ratón conectado.",
@@ -8178,27 +8228,40 @@ const ubCommandDescriptionsEs = {
   "left$": "Devuelve los primeros n caracteres de una cadena (UB 1.6.3+). Se puede usar en PRINT, en asignaciones de cadenas y con +; un número mayor que la longitud devuelve la cadena entera.",
   "right$": "Devuelve los últimos n caracteres de una cadena (UB 1.6.3+). Un número mayor que la longitud devuelve la cadena entera.",
   "mid$": "Devuelve parte de una cadena a partir de la posición inicial, contada desde 1 (UB 1.6.3+): tantos caracteres como indique la longitud, o el resto de la cadena si se omite. Una posición inicial más allá del final devuelve una cadena vacía.",
+  "instr": "Posición de una cadena dentro de otra, contando desde 1; 0 si no está (UB 1.8.0+).",
+  "ucase$ / lcase$": "La cadena en mayúsculas / minúsculas (UB 1.8.0+).",
+  "hex$": "Un número como texto hexadecimal (UB 1.8.0+).",
   "math": "Funciones matemáticas auxiliares para enteros.",
   "random": "Devuelve un byte pseudoaleatorio o un valor inferior al límite.",
   "trigonometry": "Devuelve un valor trigonométrico de punto fijo.",
+  "float functions": "Funciones de coma flotante para valores SINGLE / DOUBLE (UB 1.6.4+).",
   "number formatting": "Formatea un número como texto hexadecimal, binario o decimal con relleno.",
   "operators": "Operadores lógicos, bit a bit, de módulo y de desplazamiento.",
   "inc/dec": "Incrementa o decrementa una variable.",
-  "type": "Define un tipo de registro estructurado con campos tipados y con nombre. Tipos de campo admitidos: int (1 byte), word (2 bytes), float (2 bytes, punto fijo Q8.8). Declare instancias con var nombre: TipoNombre y acceda a los campos con nombre.campo. El compilador ubica los campos contiguamente en la página cero."
+  "type": "Define un tipo de registro con campos con nombre y tipo: byte / int, word, integer, float, string * n u otro tipo, con valores iniciales opcionales. Sirve para una variable, una matriz o un parámetro."
 };
 
 const ubCommandDescriptionsDe = {
-  "var": "Deklariert eine Byte-, Word-, Float-, String- oder Array-Variable.",
+  "color pen": "Legt die Stiftfarbe zum Zeichnen im Bitmap-Modus fest.",
+  "mline": "Zeichnet eine Linie im Multicolor-Bitmap-Modus.",
+  "mrect": "Zeichnet ein Rechteck im Multicolor-Bitmap-Modus.",
+  "mcircle": "Zeichnet einen Kreis im Multicolor-Bitmap-Modus.",
+  "var": "Deklariert eine Variable. Ohne Typ ist eine Zahl ein Byte (0-255). In sub / fn ist die Variable lokal (UB 1.8.0+): siehe GLOBAL.",
+  "global": "Die Variable des Hauptprogramms, wenn die Routine eine eigene gleichen Namens hat (UB 1.8.0+). Ohne lokale Variable meint der einfache Name die globale.",
   "dim": "Typisierte Deklaration im BASIC-Stil, gleichbedeutend mit var name: typ (UB 1.6.3+). Typen: byte / int (8 Bit), integer (16 Bit mit Vorzeichen, -32768..32767), word (16 Bit ohne Vorzeichen), single / double / float (Q8.8-Festkomma, 0-255.99), string. Ohne = wert beginnen Zahlen bei 0 und Strings bei \"\"; dim a, b as integer gibt beiden Namen den Typ. dim name(u1, u2, ...) as typ deklariert ein Array beliebigen Typs mit beliebig vielen Dimensionen: jede Grenze ist der höchste Index (dim t(2, 3) hat 3 x 4 Elemente), indiziert wird mit t(i, j) oder t[i, j]; ohne as ist es ein Byte-Array. Die Grenzen müssen Konstanten sein, Arrays liegen in $C000-$CFFF. as long und Strukturtypen werden nicht unterstützt; mit aktiviertem Explicit ist ein dim ohne as ein Fehler.",
   "const": "Deklariert eine Konstante zur Kompilierzeit.",
   "print": "Gibt Werte und Formatierungshelfer über die C64-KERNAL-Ausgaberoutine aus.",
   "print at": "Bewegt den Cursor und gibt optionale Werte aus.",
   "print using": "Formatierte Ausgabe (QBasic-Teilmenge): Zahlenfelder mit #, Dezimalpunkt, Tausendertrennzeichen und Vorzeichen; Textfelder &, ! und \\ \\. Die Werte durchlaufen die Felder (UB 1.6.6+).",
   "option basic print": "PRINT mit C64-BASIC-Abständen: Zahlen bekommen ein Leerzeichen oder Minus davor und ein Leerzeichen danach, ein Komma springt zur nächsten 10-Spalten-Zone (UB 1.6.6+).",
+  "option integer": "Zahlen ohne Typ sind 16-Bit-Zahlen mit Vorzeichen wie in QBasic (UB 1.8.0+). Der Code ist größer und langsamer als mit Bytes.",
+  "option explicit": "Jede Variable, jeder Parameter und jedes Funktionsergebnis braucht einen Typ; wie der Schalter Explicit (UB 1.7.1+).",
+  "option recursion": "Erlaubt Routinen, die sich selbst aufrufen (UB 1.7.1+). Parameter und lokale Variablen sind allen Aufrufen gemeinsam: den Zustand in Arrays halten.",
+  "string length": "Wie viele Zeichen ein String fasst: standardmäßig 80 je Variable und 31 je Array-Element; string * n erlaubt 1-254. Längerer Text wird abgeschnitten.",
   "input": "Liest einen Wert von der Tastatur in eine Variable ein.",
   "if": "Bedingte Ausführung mit optionalem else-Zweig.",
   "elseif": "Prüft eine weitere Bedingung, wenn die vorherigen IF- / ELSEIF-Bedingungen falsch waren (UB 1.6.3+). Auf ein IF können beliebig viele ELSEIF-Zweige vor dem optionalen ELSE folgen; der Block endet weiterhin mit END oder END IF. In IF- / ELSEIF- / WHILE- / UNTIL-Bedingungen vergleicht ein einfaches =, und <> bedeutet ungleich.",
-  "for": "Führt eine Zählschleife aus.",
+  "for": "Führt eine Zählschleife aus. In sub / fn ist der Zähler lokal, außer das Programm deklariert ihn.",
   "while": "Wiederholt, solange die Bedingung wahr ist.",
   "wend": "Schließt eine WHILE-Schleife im QBasic-Stil (UB 1.6.3+); gleichbedeutend mit END nach WHILE. EXIT WHILE oder BREAK verlässt die Schleife vorzeitig.",
   "repeat": "Wiederholt, bis die Bedingung wahr wird.",
@@ -8206,11 +8269,12 @@ const ubCommandDescriptionsDe = {
   "do": "Schleife im QBasic-Stil (UB 1.6.3+). DO WHILE b / DO UNTIL b prüfen vor dem Rumpf; LOOP WHILE b / LOOP UNTIL b danach, der Rumpf läuft also mindestens einmal; einfaches DO ... LOOP ist endlos. Eine Bedingung an beiden Enden ist ein Fehler. EXIT DO oder BREAK verlässt die Schleife. Innerhalb eines DO-Blocks schließt ein LOOP am Zeilenende (oder gefolgt von WHILE / UNTIL) den Block; die ursprünglichen loop anzahl ... end-Schleifen funktionieren darin weiterhin.",
   "break": "Verlässt die aktuelle Schleife.",
   "continue": "Fährt mit der nächsten Schleifeniteration fort.",
-  "sub": "Definiert ein nicht-rekursives Unterprogramm.",
-  "fn": "Definiert eine Funktion mit optionalem Rückgabetyp.",
+  "sub": "Definiert ein Unterprogramm. Darin deklarierte Variablen sind lokal (UB 1.8.0+). Für den Selbstaufruf ist OPTION RECURSION nötig.",
+  "fn": "Definiert eine Funktion mit optionalem Rückgabetyp: jeder Zahlentyp und seit UB 1.8.0 auch string.",
   "function": "Funktion im QBasic-Stil (UB 1.6.3+): function ist ein Synonym für fn. Parameter und Rückgabetyp werden als p as typ und ) as typ geschrieben (dieselben Typnamen wie bei dim; : typ funktioniert weiterhin). Der Rückgabewert wird dem Funktionsnamen zugewiesen oder mit return ausdruck angegeben; exit function kehrt vorzeitig mit dem bisher zugewiesenen Wert zurück. Der Block endet mit end function (einfaches end geht auch). Keine Rekursion.",
   "call": "Ruft ein benanntes Unterprogramm auf.",
   "goto": "Springt zu einer Sprungmarke (Label).",
+  "on goto": "Springt zur n-ten Marke einer Liste (oder ruft sie auf) (UB 1.8.0+).",
   "label": "Definiert ein Sprungziel für goto.",
   "graphics": "Aktiviert oder deaktiviert einen Grafikmodus.",
   "plot": "Zeichnet, löscht oder XOR-verknüpft ein Bitmap-Pixel.",
@@ -8244,17 +8308,19 @@ const ubCommandDescriptionsDe = {
   "include": "Bindet eine andere UltimateBasic-Quelldatei ein.",
   "incbin": "Bettet Binärdaten inline oder an einer absoluten Adresse ein.",
   "data": "Definiert Byte-Daten zur Kompilierzeit und liest sie sequentiell ein; data arr: v, … füllt ein deklariertes Array.",
+  "restore": "Das nächste READ beginnt wieder mit dem ersten DATA-Wert (UB 1.8.0+).",
+  "swap": "Vertauscht zwei Variablen oder Array-Elemente (UB 1.8.0+).",
   "reu": "Überträgt Speicher über den REU-DMA-Controller.",
   "turbo": "Steuert die C64 Ultimate/SuperCPU-Beschleunigung.",
   "wait": "Wartet auf Rasterübergänge oder eine bestimmte Rasterzeile.",
-  "bye": "Kehrt sauber zu BASIC zurück.",
+  "bye": "Kehrt sauber zu BASIC zurück. Seit UB 1.8.0 bleibt der Bildschirm erhalten.",
   "exit": "Alias für BYE; kehrt sauber zu BASIC zurück.",
   "end": "Schließt einen Block (if, while, loop, times, select, sub, fn ...); die QBasic-Schreibweisen END IF, END SELECT, END SUB und END FUNCTION werden ebenfalls akzeptiert. Ein END, das keinen Block schließt, beendet das Programm wie in QBasic (UB 1.6.3+); der Bildschirm bleibt erhalten.",
   "comments": "Fügt ganzzeilige oder zeileninterne Kommentare mit #, ' (QBasic-Stil, UB 1.6.3+) oder rem hinzu.",
   "compound assignment": "Aktualisiert eine Variable mit einer arithmetischen oder bitweisen Operation.",
   "arrays": "Deklariert und verwendet Byte- oder Word-Arrays im Heap-RAM. Mehrdimensionale Arrays verwenden eine durch Kommas getrennte Größenliste (array(Zeilen, Spalten, ...)) und werden zeilenweise gespeichert; indizieren Sie sie mit kommagetrennten Indizes (grid[r, c]). Dimensionen müssen Kompilierzeit-Konstanten sein; ein einzelner Index in ein mehrdimensionales Array ist ein flacher/linearer Index.",
   "times": "Führt eine Schleife so oft aus wie angegeben.",
-  "select": "Wählt einen Zweig aus mehreren Fällen (Cases) aus.",
+  "select": "Wählt einen Zweig aus mehreren Fällen (Cases) aus. Seit UB 1.8.0 sind Listen, Bereiche, 16-Bit-Zahlen und Strings möglich, wie bei SELECT CASE.",
   "select case": "Mehrfachverzweigung im QBasic-Stil (UB 1.6.3+). Ein CASE kann mehrere Werte (case 1, 2, 3), einen Bereich (case 10 to 20) oder einen Vergleich (case is > 1000) angeben; CASE ELSE behandelt alles Übrige. Der Block endet mit END SELECT. Die ursprüngliche Form select x / case n: bleibt unverändert.",
   "return": "Kehrt aus einem Unterprogramm oder einer Funktion zurück.",
   "exit sub": "Verlässt sofort das aktuelle Unterprogramm, die Funktion oder die Schleife (UB 1.6.3+). EXIT SUB / EXIT FUNCTION kehren zurück (eine Funktion gibt den ihrem Namen bisher zugewiesenen Wert zurück); EXIT DO / EXIT FOR / EXIT WHILE verlassen die Schleife wie BREAK. Einfaches exit bleibt ein Alias für bye.",
@@ -8265,6 +8331,7 @@ const ubCommandDescriptionsDe = {
   "text": "Schreibt Text an eine Bildschirmposition.",
   "screen": "Schreibt direkt in das Bildschirm- und Farb-RAM.",
   "cursor": "Bewegt den Textcursor.",
+  "locate": "Bewegt den Textcursor im QBasic-Stil: zuerst die Zeile, ab 1 gezählt (UB 1.8.0+). CURSOR nimmt Spalte, Zeile ab 0.",
   "lowercase": "Wechselt zum Klein-/Großbuchstaben-Zeichensatz des VIC.",
   "uppercase": "Wechselt zum Großbuchstaben-/Grafik-Zeichensatz des VIC.",
   "plot4": "Zeichnet oder löscht ein 4×4-Block-Pixel.",
@@ -8282,7 +8349,7 @@ const ubCommandDescriptionsDe = {
   "nmi": "Installiert einen NMI-Handler.",
   "nmi_exit": "Beendet einen NMI über das KERNAL.",
   "cia_timer": "Konfiguriert die CIA1 Timer A Interrupt-Behandlung.",
-  "onerr": "Installiert einen KERNAL-E/A-Fehlerhandler.",
+  "onerr": "Nach einem fehlgeschlagenen Diskettenbefehl läuft das Programm bei der Marke weiter.",
   "open": "Öffnet eine logische KERNAL-Datei.",
   "close": "Schließt eine logische KERNAL-Datei.",
   "print#": "Schreibt Werte in eine geöffnete logische Datei.",
@@ -8306,6 +8373,7 @@ const ubCommandDescriptionsDe = {
   "fast": "Aktiviert den schnellen Ausführungsmodus des Compilers, falls unterstützt.",
   "getch": "Liest ein Zeichen über das KERNAL ein.",
   "inkey": "Liest die Tastatur ohne zu warten.",
+  "inkey$": "Die gedrückte Taste als String, \"\" wenn keine gedrückt ist (UB 1.8.0+).",
   "waitkey": "Wartet auf einen Tastendruck durch direktes Tastatur-Scanning.",
   "joy": "Liest einen Joystick-Port aus.",
   "mouse": "Liest Position und Tasten der angeschlossenen Maus.",
@@ -8318,27 +8386,40 @@ const ubCommandDescriptionsDe = {
   "left$": "Liefert die ersten n Zeichen einer Zeichenkette (UB 1.6.3+). Verwendbar in PRINT, in String-Zuweisungen und mit +; eine Anzahl über der Länge liefert die ganze Zeichenkette.",
   "right$": "Liefert die letzten n Zeichen einer Zeichenkette (UB 1.6.3+). Eine Anzahl über der Länge liefert die ganze Zeichenkette.",
   "mid$": "Liefert einen Teil einer Zeichenkette ab der Startposition, gezählt ab 1 (UB 1.6.3+): so viele Zeichen, wie die Länge angibt, oder den Rest der Zeichenkette, wenn die Länge fehlt. Eine Startposition hinter dem Ende liefert eine leere Zeichenkette.",
+  "instr": "Position eines Strings in einem anderen, ab 1 gezählt; 0, wenn er nicht vorkommt (UB 1.8.0+).",
+  "ucase$ / lcase$": "Der String in Groß- / Kleinbuchstaben (UB 1.8.0+).",
+  "hex$": "Eine Zahl als hexadezimaler Text (UB 1.8.0+).",
   "math": "Ganzzahl-Mathematik-Hilfsfunktionen.",
   "random": "Gibt ein Pseudozufallsbyte oder einen Wert unterhalb des Limits zurück.",
   "trigonometry": "Gibt einen trigonometrischen Festkommawert zurück.",
+  "float functions": "Gleitkommafunktionen für SINGLE- / DOUBLE-Werte (UB 1.6.4+).",
   "number formatting": "Formatiert eine Zahl als hexadezimalen, binären oder linksbündigen Dezimaltext.",
   "operators": "Logische, bitweise, Modulo- und Shift-Operatoren.",
   "inc/dec": "Erhöht oder verringert eine Variable.",
-  "type": "Definiert einen strukturierten Datensatztyp mit benannten, getypten Feldern. Unterstützte Feldtypen: int (1 Byte), word (2 Bytes), float (2 Bytes, Q8.8-Festkomma). Instanzen deklarieren mit var name: TypName, Feldzugriff über name.feld. Der Compiler platziert die Felder zusammenhängend im Zero-Page-Speicher."
+  "type": "Definiert einen Datensatztyp mit benannten, getypten Feldern: byte / int, word, integer, float, string * n oder ein anderer Typ, auf Wunsch mit Vorgabewerten. Verwendbar für Variablen, Arrays und Parameter."
 };
 
 const ubCommandDescriptionsNl = {
-  "var": "Declareert een byte-, word-, float-, string- of array-variabele.",
+  "color pen": "Stelt de penkleur in voor tekenen in bitmapmodus.",
+  "mline": "Tekent een lijn in multicolor-bitmapmodus.",
+  "mrect": "Tekent een rechthoek in multicolor-bitmapmodus.",
+  "mcircle": "Tekent een cirkel in multicolor-bitmapmodus.",
+  "var": "Declareert een variabele. Zonder type is een getal een byte (0-255). In een sub / fn is de variabele lokaal (UB 1.8.0+): zie GLOBAL.",
+  "global": "De variabele van het hoofdprogramma wanneer de routine er zelf een met dezelfde naam heeft (UB 1.8.0+). Zonder lokale variabele is de gewone naam de globale.",
   "dim": "Getypeerde declaratie in BASIC-stijl, hetzelfde als var naam: type (UB 1.6.3+). Typen: byte / int (8 bit), integer (16 bit met teken, -32768..32767), word (16 bit zonder teken), single / double / float (Q8.8 vaste komma, 0-255.99), string. Zonder = waarde beginnen getallen op 0 en strings op \"\"; dim a, b as integer geeft beide namen het type. dim naam(u1, u2, ...) as type declareert een array van elk type met een willekeurig aantal dimensies: elke grens is de hoogste index (dim t(2, 3) heeft 3 x 4 elementen), te indexeren met t(i, j) of t[i, j]; zonder as is het een byte-array. De grenzen moeten constanten zijn en arrays staan in $C000-$CFFF. as long en structuurtypen worden niet ondersteund; met Explicit aan is een dim zonder as een fout.",
   "const": "Declareert een constante tijdens compileertijd.",
   "print": "Drukt waarden en opmaakhulpmiddelen af via de C64 KERNAL-uitvoerroutine.",
   "print at": "Verplaatst de cursor en drukt optionele waarden af.",
   "print using": "Opgemaakte uitvoer (QBasic-subset): getalvelden met #, decimaalpunt, duizendtalscheiding en teken; tekstvelden &, ! en \\ \\. De waarden lopen de velden door (UB 1.6.6+).",
   "option basic print": "PRINT met C64 BASIC-spatiëring: getallen krijgen een spatie of min ervoor en een spatie erna, een komma springt naar de volgende zone van 10 kolommen (UB 1.6.6+).",
+  "option integer": "Getallen zonder type zijn 16-bits met teken, zoals in QBasic (UB 1.8.0+). De code is groter en trager dan met bytes.",
+  "option explicit": "Elke variabele, parameter en functieresultaat heeft een type nodig; hetzelfde als de schakelaar Explicit (UB 1.7.1+).",
+  "option recursion": "Staat routines toe die zichzelf aanroepen (UB 1.7.1+). Parameters en lokale variabelen worden door alle aanroepen gedeeld: bewaar de toestand in arrays.",
+  "string length": "Hoeveel tekens een string bevat: standaard 80 voor een variabele en 31 voor een array-element; string * n mag 1-254 zijn. Langere tekst wordt afgekapt.",
   "input": "Leest een waarde van het toetsenbord in een variabele.",
   "if": "Voorwaardelijke uitvoering met een optionele else-tak.",
   "elseif": "Test een volgende voorwaarde als de voorgaande IF- / ELSEIF-voorwaarden onwaar waren (UB 1.6.3+). Na een IF mogen meerdere ELSEIF-takken volgen, vóór de optionele ELSE; het blok eindigt nog steeds met END of END IF. In IF- / ELSEIF- / WHILE- / UNTIL-voorwaarden vergelijkt een enkele = en betekent <> ongelijk.",
-  "for": "Voert een tellende lus uit.",
+  "for": "Voert een tellende lus uit. In een sub / fn is de teller lokaal, tenzij het programma hem declareert.",
   "while": "Herhaalt zolang de voorwaarde waar is.",
   "wend": "Sluit een WHILE-lus af in QBasic-stijl (UB 1.6.3+); hetzelfde als END na WHILE. EXIT WHILE of BREAK verlaat de lus voortijdig.",
   "repeat": "Herhaalt totdat de voorwaarde waar wordt.",
@@ -8346,11 +8427,12 @@ const ubCommandDescriptionsNl = {
   "do": "Lus in QBasic-stijl (UB 1.6.3+). DO WHILE v / DO UNTIL v testen vóór de lusinhoud; LOOP WHILE v / LOOP UNTIL v erna, zodat de inhoud minstens één keer wordt uitgevoerd; alleen DO ... LOOP is eindeloos. Een voorwaarde aan beide kanten is een fout. EXIT DO of BREAK verlaat de lus. Binnen een DO-blok sluit een LOOP aan het einde van de regel (of gevolgd door WHILE / UNTIL) het blok; de oorspronkelijke loop aantal ... end-lussen blijven daarbinnen werken.",
   "break": "Verlaat de huidige lus.",
   "continue": "Gaat door naar de volgende lusiteratie.",
-  "sub": "Definieert een niet-recursieve subroutine.",
-  "fn": "Definieert een functie met een optioneel retourtype.",
+  "sub": "Definieert een subroutine. Variabelen die erin gedeclareerd zijn, zijn lokaal (UB 1.8.0+). Zichzelf aanroepen vereist OPTION RECURSION.",
+  "fn": "Definieert een functie met een optioneel retourtype: elk getaltype en sinds UB 1.8.0 ook string.",
   "function": "Functie in QBasic-stijl (UB 1.6.3+): function is een synoniem voor fn. Parameters en het retourtype schrijf je als p as type en ) as type (dezelfde typenamen als bij dim; : type werkt ook nog). De retourwaarde wijs je toe aan de functienaam of geef je met return expressie; exit function keert vroegtijdig terug met de tot dan toe toegewezen waarde. Het blok eindigt met end function (alleen end mag ook). Geen recursie.",
   "call": "Roept een benoemde subroutine aan.",
   "goto": "Springt naar een label.",
+  "on goto": "Springt naar het n-de label van een lijst (of roept het aan) (UB 1.8.0+).",
   "label": "Definieert een sprongdoel voor goto.",
   "graphics": "Schakelt een grafische modus in of uit.",
   "plot": "Tekent, wist of XOR't een bitmap-pixel.",
@@ -8384,17 +8466,19 @@ const ubCommandDescriptionsNl = {
   "include": "Sluit een ander UltimateBasic-bronbestand in.",
   "incbin": "Sluit binaire gegevens inline of op een absoluut adres in.",
   "data": "Definieert bytedata tijdens het compileren en leest deze opeenvolgend uit; data arr: v, … vult een gedeclareerde array.",
+  "restore": "De volgende READ begint weer bij de eerste DATA-waarde (UB 1.8.0+).",
+  "swap": "Verwisselt twee variabelen of array-elementen (UB 1.8.0+).",
   "reu": "Draagt geheugen over met de REU DMA-controller.",
   "turbo": "Bestuurt C64 Ultimate/SuperCPU versnelling.",
   "wait": "Wacht op rasterovergangen of op een specifieke rasterlijn.",
-  "bye": "Keert netjes terug naar BASIC.",
+  "bye": "Keert netjes terug naar BASIC. Sinds UB 1.8.0 blijft het scherm staan.",
   "exit": "Synoniem voor BYE; keert netjes terug naar BASIC.",
   "end": "Sluit een blok af (if, while, loop, times, select, sub, fn ...); de QBasic-schrijfwijzen END IF, END SELECT, END SUB en END FUNCTION worden ook geaccepteerd. Een END die geen blok afsluit, beëindigt het programma, zoals in QBasic (UB 1.6.3+); het scherm blijft staan.",
   "comments": "Voegt commentaar op een hele regel of achter een opdracht toe met #, ' (QBasic-stijl, UB 1.6.3+) of rem.",
   "compound assignment": "Werkt een variabele bij met een rekenkundige of bitsgewijze bewerking.",
   "arrays": "Declareert en benadert byte- of word-arrays in heap-RAM. Meerdimensionale arrays gebruiken een door komma's gescheiden lijst van formaten (array(rijen, kolommen, ...)) en worden rij-georiënteerd opgeslagen; indexeer ze met een door komma's gescheiden index (grid[r, c]). Dimensies moeten constanten tijdens compilatie zijn; een enkele index in een meerdimensionale array is een platte/lineaire index.",
   "times": "Voert een lus het opgegeven aantal keren uit.",
-  "select": "Selecteert één tak uit meerdere gevallen (cases).",
+  "select": "Selecteert één tak uit meerdere gevallen (cases). Sinds UB 1.8.0 mogen het lijsten, bereiken, 16-bits getallen en strings zijn, zoals bij SELECT CASE.",
   "select case": "Meervoudige vertakking in QBasic-stijl (UB 1.6.3+). Een CASE kan meerdere waarden (case 1, 2, 3), een bereik (case 10 to 20) of een vergelijking (case is > 1000) opgeven; CASE ELSE handelt al het overige af. Het blok eindigt met END SELECT. De oorspronkelijke vorm select x / case n: is ongewijzigd.",
   "return": "Keert terug uit een subroutine of functie.",
   "exit sub": "Verlaat direct de huidige subroutine, functie of lus (UB 1.6.3+). EXIT SUB / EXIT FUNCTION keren terug (een functie geeft de tot dan toe aan haar naam toegewezen waarde terug); EXIT DO / EXIT FOR / EXIT WHILE verlaten de lus, net als BREAK. Alleen exit blijft een synoniem voor bye.",
@@ -8405,6 +8489,7 @@ const ubCommandDescriptionsNl = {
   "text": "Schrijft tekst op een schermpositie.",
   "screen": "Schrijft direct naar scherm- en kleur-RAM.",
   "cursor": "Verplaatst de tekstcursor.",
+  "locate": "Verplaatst de tekstcursor in QBasic-stijl: eerst de rij, geteld vanaf 1 (UB 1.8.0+). CURSOR neemt kolom, rij vanaf 0.",
   "lowercase": "Schakelt over naar de kleine-/hoofdletters VIC-tekenset.",
   "uppercase": "Schakelt over naar de hoofdletters/grafische VIC-tekenset.",
   "plot4": "Tekent of wist een 4×4 blokpixel.",
@@ -8422,7 +8507,7 @@ const ubCommandDescriptionsNl = {
   "nmi": "Installeert een NMI-handler.",
   "nmi_exit": "Verlaat een NMI via de KERNAL.",
   "cia_timer": "Configureert CIA1 Timer A onderbrekingsafhandeling.",
-  "onerr": "Installeert een KERNAL I/O-fouthandler.",
+  "onerr": "Na een mislukte schijfopdracht gaat het programma verder bij het label.",
   "open": "Opent een logisch KERNAL-bestand.",
   "close": "Sluit een logisch KERNAL-bestand.",
   "print#": "Schrijft waarden naar een geopend logisch bestand.",
@@ -8446,6 +8531,7 @@ const ubCommandDescriptionsNl = {
   "fast": "Schakelt de snelle uitvoeringsmodus van de compiler in waar ondersteund.",
   "getch": "Leest een teken in via de KERNAL.",
   "inkey": "Leest het toetsenbord zonder te wachten.",
+  "inkey$": "De ingedrukte toets als string, \"\" als er geen is (UB 1.8.0+).",
   "waitkey": "Wacht op een toets via direct toetsenbordscannen.",
   "joy": "Leest een joystickpoort uit.",
   "mouse": "Leest de positie en knoppen van de aangesloten muis.",
@@ -8458,27 +8544,40 @@ const ubCommandDescriptionsNl = {
   "left$": "Geeft de eerste n tekens van een string terug (UB 1.6.3+). Te gebruiken in PRINT, in stringtoewijzingen en met +; een aantal groter dan de lengte geeft de hele string.",
   "right$": "Geeft de laatste n tekens van een string terug (UB 1.6.3+). Een aantal groter dan de lengte geeft de hele string.",
   "mid$": "Geeft een deel van een string terug vanaf de startpositie, geteld vanaf 1 (UB 1.6.3+): zoveel tekens als de lengte aangeeft, of de rest van de string als de lengte ontbreekt. Een startpositie voorbij het einde geeft een lege string.",
+  "instr": "Positie van een string in een andere, geteld vanaf 1; 0 als hij er niet in zit (UB 1.8.0+).",
+  "ucase$ / lcase$": "De string in hoofdletters / kleine letters (UB 1.8.0+).",
+  "hex$": "Een getal als hexadecimale tekst (UB 1.8.0+).",
   "math": "Wiskundige hulpfuncties voor gehele getallen.",
   "random": "Geeft een pseudo-willekeurige byte of een waarde onder de limiet terug.",
   "trigonometry": "Geeft een trigonometrische vaste-kommawaarde terug.",
+  "float functions": "Drijvende-kommafuncties voor SINGLE- / DOUBLE-waarden (UB 1.6.4+).",
   "number formatting": "Formatteert een getal als hexadecimale, binaire of uitgevulde decimale tekst.",
   "operators": "Logische, bitsgewijze, modulo- en shift-operatoren.",
   "inc/dec": "Verhoogt of verlaagt een variabele.",
-  "type": "Definieert een gestructureerd recordtype met benoemde, getypte velden. Ondersteunde veldtypen: int (1 byte), word (2 bytes), float (2 bytes, Q8.8 vaste-komma). Declareer instanties met var naam: TypeNaam, benader velden met naam.veld. De compiler plaatst velden aaneengesloten in het zero-page-geheugen."
+  "type": "Definieert een recordtype met benoemde, getypte velden: byte / int, word, integer, float, string * n of een ander type, met optionele beginwaarden. Bruikbaar voor een variabele, een array of een parameter."
 };
 
 const ubCommandDescriptionsPl = {
-  "var": "Deklaruje zmienną typu byte, word, float, string lub tablicę.",
+  "color pen": "Ustawia kolor pióra do rysowania w trybie bitmapowym.",
+  "mline": "Rysuje linię w wielokolorowym trybie bitmapowym.",
+  "mrect": "Rysuje prostokąt w wielokolorowym trybie bitmapowym.",
+  "mcircle": "Rysuje okrąg w wielokolorowym trybie bitmapowym.",
+  "var": "Deklaruje zmienną. Bez typu liczba jest bajtem (0-255). W sub / fn zmienna jest lokalna (UB 1.8.0+): zobacz GLOBAL.",
+  "global": "Zmienna programu głównego, gdy procedura ma własną o tej samej nazwie (UB 1.8.0+). Bez zmiennej lokalnej zwykła nazwa oznacza globalną.",
   "dim": "Deklaracja z typem w stylu BASIC, to samo co var nazwa: typ (UB 1.6.3+). Typy: byte / int (8 bitów), integer (16 bitów ze znakiem, -32768..32767), word (16 bitów bez znaku), single / double / float (stałoprzecinkowy Q8.8, 0-255.99), string. Bez = wartość liczby zaczynają od 0, a łańcuchy od \"\"; dim a, b as integer nadaje typ obu nazwom. dim nazwa(u1, u2, ...) as typ deklaruje tablicę dowolnego typu o dowolnej liczbie wymiarów: każda granica to najwyższy indeks (dim t(2, 3) ma 3 x 4 elementy), indeksowanie przez t(i, j) lub t[i, j]; bez as jest to tablica bajtów. Granice muszą być stałymi, a tablice leżą w $C000-$CFFF. as long i typy strukturalne nie są obsługiwane; przy włączonej opcji Explicit dim bez as jest błędem.",
   "const": "Deklaruje stałą znaną w czasie kompilacji.",
   "print": "Wypisuje wartości i pomocnicze formatowanie przez procedurę wyjścia KERNAL C64.",
   "print at": "Przenosi kursor, następnie wypisuje opcjonalne wartości.",
   "print using": "Formatowane wyjście (podzbiór QBasic): pola liczbowe z #, kropką dziesiętną, separatorem tysięcy i znakiem; pola tekstowe &, ! i \\ \\. Wartości przechodzą przez kolejne pola (UB 1.6.6+).",
   "option basic print": "PRINT z odstępami jak w C64 BASIC: liczby dostają spację lub minus przed i spację po, przecinek przeskakuje do następnej strefy 10 kolumn (UB 1.6.6+).",
+  "option integer": "Liczby bez typu są 16-bitowe ze znakiem, jak w QBasicu (UB 1.8.0+). Kod jest większy i wolniejszy niż z bajtami.",
+  "option explicit": "Każda zmienna, parametr i wynik funkcji wymaga typu; to samo co przełącznik Explicit (UB 1.7.1+).",
+  "option recursion": "Pozwala procedurom wywoływać same siebie (UB 1.7.1+). Parametry i zmienne lokalne są wspólne dla wszystkich wywołań: stan trzymaj w tablicach.",
+  "string length": "Ile znaków mieści łańcuch: domyślnie 80 w zmiennej i 31 w elemencie tablicy; string * n przyjmuje 1-254. Dłuższy tekst jest obcinany.",
   "input": "Odczytuje wartość z klawiatury do zmiennej.",
   "if": "Wykonanie warunkowe z opcjonalną gałęzią else.",
   "elseif": "Sprawdza kolejny warunek, gdy poprzednie warunki IF / ELSEIF były fałszywe (UB 1.6.3+). Po IF może wystąpić dowolna liczba gałęzi ELSEIF przed opcjonalnym ELSE; blok nadal kończy END lub END IF. W warunkach IF / ELSEIF / WHILE / UNTIL pojedynczy znak = porównuje, a <> oznacza nierówność.",
-  "for": "Wykonuje pętlę z licznikiem.",
+  "for": "Wykonuje pętlę z licznikiem. W sub / fn licznik jest lokalny, chyba że program go deklaruje.",
   "while": "Powtarza, dopóki warunek jest prawdziwy.",
   "wend": "Zamyka pętlę WHILE w stylu QBasic (UB 1.6.3+); to samo co END po WHILE. EXIT WHILE lub BREAK opuszcza pętlę wcześniej.",
   "repeat": "Powtarza, aż warunek stanie się prawdziwy.",
@@ -8486,11 +8585,12 @@ const ubCommandDescriptionsPl = {
   "do": "Pętla w stylu QBasic (UB 1.6.3+). DO WHILE w / DO UNTIL w sprawdzają warunek przed treścią pętli; LOOP WHILE w / LOOP UNTIL w po niej, więc treść wykona się co najmniej raz; samo DO ... LOOP jest pętlą nieskończoną. Warunek na obu końcach jest błędem. EXIT DO lub BREAK opuszcza pętlę. Wewnątrz bloku DO słowo LOOP na końcu linii (lub z WHILE / UNTIL) zamyka blok; pierwotne pętle loop liczba ... end nadal działają w środku.",
   "break": "Opuszcza bieżącą pętlę.",
   "continue": "Przechodzi do następnej iteracji pętli.",
-  "sub": "Definiuje nierekurencyjny podprogram.",
-  "fn": "Definiuje funkcję z opcjonalnym typem zwracanym.",
+  "sub": "Definiuje podprogram. Zadeklarowane w nim zmienne są lokalne (UB 1.8.0+). Wywołanie samego siebie wymaga OPTION RECURSION.",
+  "fn": "Definiuje funkcję z opcjonalnym typem zwracanym: dowolny typ liczbowy, a od UB 1.8.0 także string.",
   "function": "Funkcja w stylu QBasic (UB 1.6.3+): function to synonim fn. Parametry i typ zwracany zapisuje się jako p as typ oraz ) as typ (te same nazwy typów co w dim; : typ nadal działa). Wartość zwracaną przypisuje się do nazwy funkcji albo podaje przez return wyrażenie; exit function wraca wcześniej z dotychczas przypisaną wartością. Blok kończy end function (samo end też działa). Bez rekurencji.",
   "call": "Wywołuje nazwany podprogram.",
   "goto": "Skacze do etykiety.",
+  "on goto": "Skacze do n-tej etykiety z listy (lub ją wywołuje) (UB 1.8.0+).",
   "label": "Definiuje cel dla goto.",
   "graphics": "Włącza lub wyłącza tryb graficzny.",
   "plot": "Rysuje, kasuje lub XOR-uje piksel bitmapy.",
@@ -8524,17 +8624,19 @@ const ubCommandDescriptionsPl = {
   "include": "Dołącza inny plik źródłowy UltimateBasic.",
   "incbin": "Osadza dane binarne w linii lub pod adresem bezwzględnym.",
   "data": "Definiuje dane bajtowe znane w czasie kompilacji i odczytuje je sekwencyjnie; data arr: v, … wypełnia zadeklarowaną tablicę.",
+  "restore": "Następny READ zaczyna znów od pierwszej wartości DATA (UB 1.8.0+).",
+  "swap": "Zamienia dwie zmienne lub elementy tablicy (UB 1.8.0+).",
   "reu": "Przesyła pamięć za pomocą kontrolera DMA REU.",
   "turbo": "Steruje akceleracją C64 Ultimate/SuperCPU.",
   "wait": "Czeka na przejścia rastra lub konkretną linię rastra.",
-  "bye": "Powraca czysto do BASIC.",
+  "bye": "Powraca czysto do BASIC. Od UB 1.8.0 ekran pozostaje bez zmian.",
   "exit": "Alias dla BYE; powraca czysto do BASIC.",
   "end": "Zamyka blok (if, while, loop, times, select, sub, fn ...); akceptowane są też zapisy QBasic END IF, END SELECT, END SUB i END FUNCTION. END, które nie zamyka żadnego bloku, kończy program, jak w QBasic (UB 1.6.3+); ekran pozostaje bez zmian.",
   "comments": "Dodaje komentarze w całej linii lub na końcu linii za pomocą #, ' (styl QBasic, UB 1.6.3+) lub rem.",
   "compound assignment": "Aktualizuje zmienną operacją arytmetyczną lub bitową.",
   "arrays": "Deklaruje i udostępnia tablice bajtowe lub słowa w pamięci sterty. Tablice wielowymiarowe używają listy rozmiarów rozdzielonej przecinkami (array(wiersze, kolumny, ...)) i są przechowywane wierszowo; indeksuj je indeksem rozdzielonym przecinkami (grid[w, k]). Wymiary muszą być stałymi znanymi w czasie kompilacji; pojedynczy indeks w tablicy wielowymiarowej jest indeksem płaskim/liniowym.",
   "times": "Wykonuje pętlę zadaną liczbę razy.",
-  "select": "Wybiera jedną gałąź spośród wielu przypadków.",
+  "select": "Wybiera jedną gałąź spośród wielu przypadków. Od UB 1.8.0 przyjmuje listy, zakresy, liczby 16-bitowe i łańcuchy, jak SELECT CASE.",
   "select case": "Rozgałęzienie wielokrotne w stylu QBasic (UB 1.6.3+). CASE może podać kilka wartości (case 1, 2, 3), zakres (case 10 to 20) lub porównanie (case is > 1000); CASE ELSE obsługuje całą resztę. Blok kończy END SELECT. Pierwotna forma select x / case n: pozostaje bez zmian.",
   "return": "Powraca z podprogramu lub funkcji.",
   "exit sub": "Natychmiast opuszcza bieżący podprogram, funkcję lub pętlę (UB 1.6.3+). EXIT SUB / EXIT FUNCTION wracają (funkcja zwraca wartość dotychczas przypisaną do jej nazwy); EXIT DO / EXIT FOR / EXIT WHILE opuszczają pętlę, jak BREAK. Samo exit pozostaje aliasem bye.",
@@ -8545,6 +8647,7 @@ const ubCommandDescriptionsPl = {
   "text": "Zapisuje tekst w pozycji ekranu.",
   "screen": "Zapisuje bezpośrednio do Screen RAM i Color RAM.",
   "cursor": "Przesuwa kursor tekstowy.",
+  "locate": "Przesuwa kursor tekstowy w stylu QBasica: najpierw wiersz, liczony od 1 (UB 1.8.0+). CURSOR przyjmuje kolumnę i wiersz od 0.",
   "lowercase": "Przełącza na zestaw znaków VIC z małymi/wielkimi literami.",
   "uppercase": "Przełącza na zestaw znaków VIC z wielkimi literami/grafiką.",
   "plot4": "Rysuje piksel blokowy 4×4.",
@@ -8562,7 +8665,7 @@ const ubCommandDescriptionsPl = {
   "nmi": "Instaluje procedurę NMI.",
   "nmi_exit": "Kończy NMI przez KERNAL.",
   "cia_timer": "Konfiguruje obsługę przerwania CIA1 Timer A.",
-  "onerr": "Instaluje procedurę obsługi błędów I/O KERNAL.",
+  "onerr": "Po nieudanym poleceniu dyskowym program przechodzi do etykiety.",
   "open": "Otwiera logiczny plik KERNAL.",
   "close": "Zamyka logiczny plik KERNAL.",
   "print#": "Zapisuje wartości do otwartego pliku logicznego.",
@@ -8586,6 +8689,7 @@ const ubCommandDescriptionsPl = {
   "fast": "Włącza szybki tryb wykonania kompilatora tam, gdzie jest obsługiwany.",
   "getch": "Odczytuje znak za pomocą KERNAL.",
   "inkey": "Odczytuje klawiaturę bez czekania.",
+  "inkey$": "Naciśnięty klawisz jako łańcuch, \"\" gdy żaden (UB 1.8.0+).",
   "waitkey": "Czeka na klawisz przez bezpośrednie skanowanie klawiatury.",
   "joy": "Odczytuje port joysticka.",
   "mouse": "Odczytuje pozycję i przyciski podłączonej myszy.",
@@ -8598,27 +8702,40 @@ const ubCommandDescriptionsPl = {
   "left$": "Zwraca pierwsze n znaków łańcucha (UB 1.6.3+). Można używać w PRINT, w przypisaniach łańcuchów i z +; liczba większa od długości zwraca cały łańcuch.",
   "right$": "Zwraca ostatnie n znaków łańcucha (UB 1.6.3+). Liczba większa od długości zwraca cały łańcuch.",
   "mid$": "Zwraca część łańcucha od pozycji początkowej, liczonej od 1 (UB 1.6.3+): tyle znaków, ile podaje długość, albo resztę łańcucha, gdy długość pominięto. Pozycja początkowa za końcem zwraca pusty łańcuch.",
+  "instr": "Pozycja łańcucha w innym, liczona od 1; 0, gdy go nie ma (UB 1.8.0+).",
+  "ucase$ / lcase$": "Łańcuch wielkimi / małymi literami (UB 1.8.0+).",
+  "hex$": "Liczba jako tekst szesnastkowy (UB 1.8.0+).",
   "math": "Pomocnicze funkcje matematyki całkowitoliczbowej.",
   "random": "Zwraca pseudolosowy bajt lub wartość poniżej limitu.",
   "trigonometry": "Zwraca wartość trygonometryczną stałoprzecinkową.",
+  "float functions": "Funkcje zmiennoprzecinkowe dla wartości SINGLE / DOUBLE (UB 1.6.4+).",
   "number formatting": "Formatuje liczbę jako tekst szesnastkowy, binarny lub wypełniony dziesiętny.",
   "operators": "Operatory logiczne, bitowe, modulo i przesunięcia.",
   "inc/dec": "Zwiększa lub zmniejsza zmienną.",
-  "type": "Definiuje strukturalny typ rekordu z nazwanymi, typowanymi polami. Obsługiwane typy pól: int (1 bajt), word (2 bajty), float (2 bajty, Q8.8 stałoprzecinkowy). Deklaruj instancje przez var nazwa: NazwaTypu, a pola przez nazwa.pole. Kompilator umieszcza pola ciągle w pamięci strony zerowej."
+  "type": "Definiuje typ rekordu z nazwanymi polami: byte / int, word, integer, float, string * n lub inny typ, z opcjonalnymi wartościami domyślnymi. Można go użyć dla zmiennej, tablicy lub parametru."
 };
 
 const ubCommandDescriptionsIt = {
-  "var": "Dichiara una variabile byte, word, float, string o array.",
+  "color pen": "Imposta il colore della penna per disegnare in modalità bitmap.",
+  "mline": "Disegna una linea in modalità bitmap multicolor.",
+  "mrect": "Disegna un rettangolo in modalità bitmap multicolor.",
+  "mcircle": "Disegna un cerchio in modalità bitmap multicolor.",
+  "var": "Dichiara una variabile. Senza tipo un numero è un byte (0-255). In un sub / fn la variabile è locale (UB 1.8.0+): vedi GLOBAL.",
+  "global": "La variabile del programma principale quando la routine ne ha una propria con lo stesso nome (UB 1.8.0+). Senza una locale, il nome semplice è la globale.",
   "dim": "Dichiarazione tipizzata in stile BASIC, equivalente a var nome: tipo (UB 1.6.3+). Tipi: byte / int (8 bit), integer (16 bit con segno, -32768..32767), word (16 bit senza segno), single / double / float (virgola fissa Q8.8, 0-255.99), string. Senza = valore i numeri partono da 0 e le stringhe da \"\"; dim a, b as integer assegna il tipo a entrambi i nomi. dim nome(u1, u2, ...) as tipo dichiara un array di qualsiasi tipo con qualsiasi numero di dimensioni: ogni limite è l'indice più alto (dim t(2, 3) ha 3 x 4 elementi), indicizzato con t(i, j) o t[i, j]; senza as è un array di byte. I limiti devono essere costanti e gli array risiedono in $C000-$CFFF. as long e i tipi struttura non sono supportati; con Explicit attivo un dim senza as è un errore.",
   "const": "Dichiara una costante nota in fase di compilazione.",
   "print": "Stampa valori e helper di formattazione tramite la routine di output KERNAL del C64.",
   "print at": "Sposta il cursore, poi stampa valori opzionali.",
   "print using": "Output formattato (sottoinsieme QBasic): campi numerici con #, punto decimale, separatore delle migliaia e segno; campi stringa &, ! e \\ \\. I valori scorrono i campi (UB 1.6.6+).",
   "option basic print": "PRINT con la spaziatura del C64 BASIC: i numeri hanno uno spazio o il meno davanti e uno spazio dopo, la virgola salta alla zona successiva di 10 colonne (UB 1.6.6+).",
+  "option integer": "I numeri senza tipo sono interi a 16 bit con segno, come in QBasic (UB 1.8.0+). Il codice è più grande e lento che con i byte.",
+  "option explicit": "Ogni variabile, parametro e risultato di funzione richiede un tipo; come l'interruttore Explicit (UB 1.7.1+).",
+  "option recursion": "Permette routine che chiamano sé stesse (UB 1.7.1+). Parametri e variabili locali sono condivisi da tutte le chiamate: tieni lo stato in array.",
+  "string length": "Quanti caratteri contiene una stringa: di norma 80 per una variabile e 31 per un elemento di array; string * n va da 1 a 254. Il testo più lungo viene tagliato.",
   "input": "Legge un valore dalla tastiera in una variabile.",
   "if": "Esecuzione condizionale con un ramo else opzionale.",
   "elseif": "Verifica un'ulteriore condizione quando le condizioni IF / ELSEIF precedenti erano false (UB 1.6.3+). Dopo un IF possono seguire più rami ELSEIF prima dell'ELSE opzionale; il blocco termina sempre con END o END IF. Nelle condizioni di IF / ELSEIF / WHILE / UNTIL un singolo = confronta e <> significa diverso.",
-  "for": "Esegue un ciclo con contatore.",
+  "for": "Esegue un ciclo con contatore. In un sub / fn il contatore è locale, a meno che il programma lo dichiari.",
   "while": "Ripete finché la condizione è vera.",
   "wend": "Chiude un ciclo WHILE in stile QBasic (UB 1.6.3+); equivale a END dopo WHILE. EXIT WHILE o BREAK escono prima dal ciclo.",
   "repeat": "Ripete finché la condizione diventa vera.",
@@ -8626,11 +8743,12 @@ const ubCommandDescriptionsIt = {
   "do": "Ciclo in stile QBasic (UB 1.6.3+). DO WHILE c / DO UNTIL c verificano prima del corpo; LOOP WHILE c / LOOP UNTIL c dopo, quindi il corpo viene eseguito almeno una volta; il semplice DO ... LOOP è infinito. Una condizione a entrambe le estremità è un errore. EXIT DO o BREAK escono dal ciclo. All'interno di un blocco DO, un LOOP a fine riga (o seguito da WHILE / UNTIL) lo chiude; i cicli originali loop n ... end continuano a funzionare al suo interno.",
   "break": "Esce dal ciclo corrente.",
   "continue": "Prosegue con la successiva iterazione del ciclo.",
-  "sub": "Definisce una subroutine non ricorsiva.",
-  "fn": "Definisce una funzione con un tipo di ritorno opzionale.",
+  "sub": "Definisce una subroutine. Le variabili dichiarate al suo interno sono locali (UB 1.8.0+). Per chiamare sé stessa serve OPTION RECURSION.",
+  "fn": "Definisce una funzione con un tipo di ritorno opzionale: ogni tipo numerico e, da UB 1.8.0, anche string.",
   "function": "Funzione in stile QBasic (UB 1.6.3+): function è un sinonimo di fn. I parametri e il tipo di ritorno si scrivono p as tipo e ) as tipo (gli stessi nomi di tipo di dim; : tipo funziona ancora). Il valore di ritorno si assegna al nome della funzione oppure si indica con return espressione; exit function ritorna in anticipo con il valore assegnato fino a quel momento. Il blocco termina con end function (va bene anche il solo end). Nessuna ricorsione.",
   "call": "Chiama una subroutine nominata.",
   "goto": "Salta a un'etichetta.",
+  "on goto": "Salta all'n-esima etichetta di una lista (o la chiama) (UB 1.8.0+).",
   "label": "Definisce una destinazione per goto.",
   "graphics": "Attiva o disattiva una modalità grafica.",
   "plot": "Disegna, cancella o applica XOR a un pixel bitmap.",
@@ -8664,17 +8782,19 @@ const ubCommandDescriptionsIt = {
   "include": "Include un altro file sorgente UltimateBasic.",
   "incbin": "Incorpora dati binari in linea o a un indirizzo assoluto.",
   "data": "Definisce dati byte noti in fase di compilazione e li legge sequenzialmente; data arr: v, … riempie un array dichiarato.",
+  "restore": "Il READ successivo riparte dal primo valore DATA (UB 1.8.0+).",
+  "swap": "Scambia due variabili o elementi di array (UB 1.8.0+).",
   "reu": "Trasferisce memoria usando il controller DMA della REU.",
   "turbo": "Controlla l'accelerazione C64 Ultimate/SuperCPU.",
   "wait": "Attende le transizioni raster o una specifica linea raster.",
-  "bye": "Ritorna in modo pulito al BASIC.",
+  "bye": "Ritorna in modo pulito al BASIC. Da UB 1.8.0 lo schermo viene mantenuto.",
   "exit": "Alias di BYE; ritorna in modo pulito al BASIC.",
   "end": "Chiude un blocco (if, while, loop, times, select, sub, fn ...); sono accettate anche le forme QBasic END IF, END SELECT, END SUB ed END FUNCTION. Un END che non chiude alcun blocco termina il programma, come in QBasic (UB 1.6.3+); lo schermo viene mantenuto.",
   "comments": "Aggiunge commenti su riga intera o in linea con #, ' (stile QBasic, UB 1.6.3+) o rem.",
   "compound assignment": "Aggiorna una variabile con un'operazione aritmetica o bit a bit.",
   "arrays": "Dichiara e accede ad array di byte o word nella RAM heap. Gli array multidimensionali usano un elenco di dimensioni separato da virgole (array(righe, colonne, ...)) e sono memorizzati per righe; si indicizzano con un indice separato da virgole (grid[r, c]). Le dimensioni devono essere costanti note in fase di compilazione; un singolo indice in un array multidimensionale è un indice piatto/lineare.",
   "times": "Esegue un ciclo per il numero di volte indicato.",
-  "select": "Seleziona un ramo tra più casi.",
+  "select": "Seleziona un ramo tra più casi. Da UB 1.8.0 accetta liste, intervalli, numeri a 16 bit e stringhe, come SELECT CASE.",
   "select case": "Diramazione multipla in stile QBasic (UB 1.6.3+). Un CASE può indicare più valori (case 1, 2, 3), un intervallo (case 10 to 20) o un confronto (case is > 1000); CASE ELSE gestisce tutto il resto. Il blocco termina con END SELECT. La forma originale select x / case n: resta invariata.",
   "return": "Ritorna da una subroutine o funzione.",
   "exit sub": "Esce subito dalla subroutine, dalla funzione o dal ciclo corrente (UB 1.6.3+). EXIT SUB / EXIT FUNCTION ritornano (una funzione restituisce il valore assegnato fino a quel momento al suo nome); EXIT DO / EXIT FOR / EXIT WHILE escono dal ciclo, come BREAK. Il solo exit resta un alias di bye.",
@@ -8685,6 +8805,7 @@ const ubCommandDescriptionsIt = {
   "text": "Scrive testo in una posizione dello schermo.",
   "screen": "Scrive direttamente in Screen RAM e Color RAM.",
   "cursor": "Sposta il cursore di testo.",
+  "locate": "Sposta il cursore di testo in stile QBasic: prima la riga, contando da 1 (UB 1.8.0+). CURSOR usa colonna, riga da 0.",
   "lowercase": "Passa al set di caratteri VIC minuscolo/maiuscolo.",
   "uppercase": "Passa al set di caratteri VIC maiuscolo/grafico.",
   "plot4": "Disegna un pixel a blocco 4×4.",
@@ -8702,7 +8823,7 @@ const ubCommandDescriptionsIt = {
   "nmi": "Installa un gestore NMI.",
   "nmi_exit": "Esce da un NMI tramite il KERNAL.",
   "cia_timer": "Configura la gestione dell'interrupt CIA1 Timer A.",
-  "onerr": "Installa un gestore di errori I/O del KERNAL.",
+  "onerr": "Dopo un comando su disco non riuscito, il programma prosegue all'etichetta.",
   "open": "Apre un file logico KERNAL.",
   "close": "Chiude un file logico KERNAL.",
   "print#": "Scrive valori in un file logico aperto.",
@@ -8726,6 +8847,7 @@ const ubCommandDescriptionsIt = {
   "fast": "Attiva la modalità di esecuzione rapida del compilatore dove supportata.",
   "getch": "Legge un carattere tramite il KERNAL.",
   "inkey": "Legge la tastiera senza attendere.",
+  "inkey$": "Il tasto premuto come stringa, \"\" se non ce n'è nessuno (UB 1.8.0+).",
   "waitkey": "Attende un tasto tramite scansione diretta della tastiera.",
   "joy": "Legge una porta joystick.",
   "mouse": "Legge la posizione e i pulsanti del mouse collegato.",
@@ -8738,13 +8860,17 @@ const ubCommandDescriptionsIt = {
   "left$": "Restituisce i primi n caratteri di una stringa (UB 1.6.3+). Utilizzabile in PRINT, nelle assegnazioni di stringhe e con +; un numero superiore alla lunghezza restituisce l'intera stringa.",
   "right$": "Restituisce gli ultimi n caratteri di una stringa (UB 1.6.3+). Un numero superiore alla lunghezza restituisce l'intera stringa.",
   "mid$": "Restituisce una parte di una stringa a partire dalla posizione iniziale, contata da 1 (UB 1.6.3+): tanti caratteri quanti indicati dalla lunghezza, oppure il resto della stringa se la lunghezza è omessa. Una posizione iniziale oltre la fine restituisce una stringa vuota.",
+  "instr": "Posizione di una stringa in un'altra, contando da 1; 0 se non c'è (UB 1.8.0+).",
+  "ucase$ / lcase$": "La stringa in maiuscolo / minuscolo (UB 1.8.0+).",
+  "hex$": "Un numero come testo esadecimale (UB 1.8.0+).",
   "math": "Funzioni helper di matematica intera.",
   "random": "Restituisce un byte pseudocasuale o un valore sotto il limite.",
   "trigonometry": "Restituisce un valore trigonometrico a virgola fissa.",
+  "float functions": "Funzioni in virgola mobile per valori SINGLE / DOUBLE (UB 1.6.4+).",
   "number formatting": "Formatta un numero come testo esadecimale, binario o decimale con padding.",
   "operators": "Operatori logici, bit a bit, modulo e di scorrimento.",
   "inc/dec": "Incrementa o decrementa una variabile.",
-  "type": "Definisce un tipo di record strutturato con campi nominati e tipizzati. Tipi di campo supportati: int (1 byte), word (2 byte), float (2 byte, virgola fissa Q8.8). Dichiara le istanze con var nome: NomeTipo, accedi ai campi con nome.campo. Il compilatore dispone i campi in modo contiguo nella memoria della pagina zero."
+  "type": "Definisce un tipo di record con campi con nome e tipo: byte / int, word, integer, float, string * n o un altro tipo, con valori predefiniti opzionali. Vale per una variabile, un array o un parametro."
 };
 
 function _ubGetCommandDescription(name, lang = currentLanguage) {
@@ -8758,17 +8884,22 @@ function _ubGetCommandDescription(name, lang = currentLanguage) {
 }
 
 const _UB_COMMAND_REFERENCE = [
-  ["var", "var name[: type] = expression", "Declares a byte, word, float, string, or array variable."],
-  ["dim", "dim name as type [= value] [, name as type ...]\ndim age as integer                 # signed 16-bit, starts at 0\ndim x, y as byte                   # both are byte\ndim score as integer = 1000, title as string = \"C64\"\ndim grid(2, 3) as integer          # array: every bound is the highest index (3 x 4)\ngrid(2, 3) = 999                   # or grid[2, 3]\n#   as byte | int                  8-bit\n#   as integer                     signed 16-bit (-32768..32767)\n#   as word                        unsigned 16-bit\n#   as single | double | float     Q8.8 fixed point\n#   as string", "BASIC-style typed declaration of variables and arrays (UB 1.6.3+)."],
-  ["const", "const NAME = expression", "Declares a compile-time constant."],
+  ["var", "var name[: type] = expression\nvar a, b: word, c = 3      # several names: a and b are words, c is a byte (UB 1.8.0+)\nvar ok: bool = true        # byte | bool | int | integer | word | float | single | double | string\nvar name$ = \"JOE\"          # $ at the end: a string\nlet y = 5                  # another spelling\nvar w: word = a + b        # exact; var c = a + b is a byte and gives a warning", "Declares a variable. Without a type a number is a byte (0-255). In a sub / fn the variable is local (UB 1.8.0+): see GLOBAL."],
+  ["global", "var a = 1\nsub test()\n  var a = 9                # a new, local variable\n  print a; global.a        # 9, then the program's 1\n  global.a = 5             # changes the program's a\nend\n# a global without a local of the same name: just a\n# QBasic: dim shared a as integer / shared a", "The main program's variable where a routine has its own of the same name (UB 1.8.0+). Without a local one the plain name is the global."],
+  ["dim", "dim name as type [= value] [, name as type ...]\ndim age as integer                 # signed 16-bit, starts at 0\ndim x, y as byte                   # both are byte\ndim score as integer = 1000, title as string = \"C64\"\ndim grid(2, 3) as integer          # array: every bound is the highest index (3 x 4)\ngrid(2, 3) = 999                   # or grid[2, 3]\n#   as byte | int                  8-bit\n#   as integer                     signed 16-bit (-32768..32767)\n#   as word                        unsigned 16-bit\n#   as single | double            floating point (5 bytes)\n#   as float                      8.8 fixed point\n#   as string", "BASIC-style typed declaration of variables and arrays (UB 1.6.3+)."],
+  ["const", "const NAME = expression\nconst ROWS = 5, CELLS = ROWS * 8     # several in one line (UB 1.8.0+)\nconst MSG = \"HELLO\", PI2 = 6.28      # text and fractions", "Declares a compile-time constant."],
   ["print", "print [expression [, expression ...]]\nprint spc(count)\nprint tab(column)\nprint chr$(code)\nprint a; b; c               # ';' joins items without spaces (UB 1.6.3+)\nprint \"SCORE: \";            # trailing ';' = no newline", "Prints values and formatting helpers through the C64 KERNAL output routine."],
-  ["print at", "print at column, row [, expression ...]", "Moves the cursor, then prints optional values."],
+  ["print at", "print at column, row [, expression ...]\nprint at 1, 10, \"REU OK\";  # ';' works too (UB 1.8.0+)", "Moves the cursor, then prints optional values."],
   ["print using", "print using \"format\"; value [; value ...] [;]\nprint using \"###.##\"; price            # digits, decimal point\nprint using \"+#,###\"; total            # leading + = always a sign, , = thousands\nprint using \"##.#-\"; d                 # trailing - = sign after the number\nprint using \"& HAS ## LIVES\"; n$; lives   # & whole string, ! first char, \\  \\ field\nprint using \"_###\"; v                  # _ prints the next character as it is\n# too wide numbers print with % in front; the format must be a string literal (UB 1.6.6+)", "Formatted output (QBasic subset): numeric fields with #, decimal point, thousands separators and sign; string fields &, ! and \\ \\. Values cycle through the fields (UB 1.6.6+)."],
   ["option basic print", "option basic print\nprint 5                  # \" 5 \" - leading space (or minus sign) and trailing space\nprint a, b               # , moves to the next 10-column zone; a trailing , keeps the line\n# the CLI switch is --basic-print; without it PRINT output is unchanged (UB 1.6.6+)", "Switches PRINT to C64 BASIC spacing: numbers get a leading space or minus and a trailing space, a comma jumps to the next 10-column zone (UB 1.6.6+)."],
+  ["option integer", "option integer\nvar a = 200, b = 100\nvar c = a + b              # 300\nprint b - a                # -100\nvar x: byte = 1            # still a byte", "Numbers without a type are signed 16-bit integers, as in QBasic (UB 1.8.0+). The code is larger and slower than with bytes."],
+  ["option explicit", "option explicit", "Every var, parameter and function result needs a type; the same as the Explicit switch (UB 1.7.1+)."],
+  ["option recursion", "option recursion", "Allows routines that call themselves (UB 1.7.1+). Parameters and local variables are shared by all running calls: keep the state in arrays."],
+  ["string length", "dim s as string * 200, names(9) as string * 12   # this variable / array (UB 1.8.0+)\nvar code: string * 4\noption strings 255         # every string variable\noption strings 200, 63     # variables, array elements", "How many characters a string holds: 80 for a variable and 31 for an array element by default; string * n takes 1-254. Longer text is cut."],
   ["input", "input [\"prompt\",] variable\ninput \"AGE\"; age            # ';' works too (UB 1.6.3+)\ninput names(i)              # array element; INTEGER / WORD and DOUBLE (12.5) values too", "Reads a value from the keyboard into a variable."],
   ["if", "if condition then\n  statements\n[elseif condition then\n  statements]\n[else\n  statements]\nend                 # END IF is accepted too\nif x = 3 then print \"THREE\" else print \"OTHER\"   # single-line IF (UB 1.6.3+)", "Conditional execution with an optional else branch."],
   ["elseif", "if n < 0 then\n  print \"NEGATIVE\"\nelseif n = 0 then\n  print \"ZERO\"\nelse\n  print \"POSITIVE\"\nend if", "Further condition of an IF block (UB 1.6.3+)."],
-  ["for", "for variable = start to limit [step amount]\n  statements\nnext [variable]\n\nfor i = 3 to -3 step -2       # INTEGER counters are signed 16-bit (UB 1.6.3+)\n  if i = 0 then exit for     # leave the loop early\nnext", "Runs a counted loop."],
+  ["for", "for variable = start to limit [step amount]\n  statements\nnext [variable]\n\nfor i = 3 to -3 step -2       # the counter needs no var (UB 1.8.0+)\n  if i = 0 then exit for     # leave the loop early\nnext\nfor n: word = 0 to 999 : next   # counter with a type", "Runs a counted loop. In a sub / fn the counter is local, unless the program declares it."],
   ["while", "while condition\n  statements\nend                 # or WEND (UB 1.6.3+)\nwhile k <> 5 : k = k + 1 : wend", "Repeats while the condition is true."],
   ["wend", "while condition\n  statements\nwend", "Closes a WHILE loop, QBasic style (UB 1.6.3+)."],
   ["repeat", "repeat\n  statements\nuntil condition", "Repeats until the condition becomes true."],
@@ -8776,11 +8907,12 @@ const _UB_COMMAND_REFERENCE = [
   ["do", "do [while | until condition]\n  statements\nloop [while | until condition]\n\ndo while i < 10 : i = i + 1 : loop    # test before the body\ndo\n  i = i - 1\nloop until i = 0                      # test after the body\ndo                                    # endless: leave with EXIT DO\n  if done = 1 then exit do\nloop", "QBasic-style DO ... LOOP with WHILE / UNTIL (UB 1.6.3+)."],
   ["break", "break\nexit do | exit for | exit while   # QBasic spelling (UB 1.6.3+)", "Leaves the current loop."],
   ["continue", "continue", "Continues with the next loop iteration."],
-  ["sub", "sub name([parameters])\n  statements\nend\n\nsub greet(who as string)     # QBasic style (UB 1.6.3+)\n  print \"HELLO, \"; who; \"!\"\n  [exit sub]                  # return early\nend sub\ngreet \"ZSOLT\"                 # call without parentheses", "Defines a non-recursive subroutine."],
-  ["fn", "fn name([parameters])[: type]\n  statements\n  return expression\nend", "Defines a function with an optional return type."],
+  ["sub", "sub name([parameters])\n  var n = 0                   # a local variable (UB 1.8.0+)\n  statements\nend\n\nsub greet(who as string)     # QBasic style (UB 1.6.3+)\n  print \"HELLO, \"; who; \"!\"\n  [exit sub]                  # return early\nend sub\ngreet \"ZSOLT\"                 # call without parentheses", "Defines a subroutine. Variables declared in it are local (UB 1.8.0+). Calling itself needs OPTION RECURSION."],
+  ["fn", "fn name([parameters])[: type]\n  statements\n  return expression\nend\n\nfn stars(n): string           # a string result (UB 1.8.0+)\n  var s = \"\"\n  for i = 1 to n : s = s + \"*\" : next\n  return s\nend\nprint stars(5)", "Defines a function with an optional return type: every number type, and string since UB 1.8.0."],
   ["function", "function name(p as type, ...) as type\n  name = expression      # return value: assign to the function name\n  [exit function]        # return early\nend function\n\nfunction square(n as integer) as integer\n  square = n * n\nend function\nprint square(30)", "QBasic-style function; FUNCTION is a synonym for FN (UB 1.6.3+)."],
   ["call", "call name([arguments])\nname([arguments])\nname argument, argument     # without parentheses (UB 1.6.3+)", "Calls a named subroutine."],
   ["goto", "goto label", "Jumps to a label."],
+  ["on goto", "on n goto first, second, third\non n gosub first, second\n# n = 1 jumps to first, n = 2 to second; other values go on with the next line", "Jumps to (or calls) the n-th label of a list (UB 1.8.0+)."],
   ["label", "label name", "Defines a goto target."],
   ["graphics", "graphics on [hires|multi|block] [double]\ngraphics off", "Enables or disables a graphics mode."],
   ["plot", "plot x, y\nplot erase x, y\nplot xor x, y", "Draws, erases, or XORs a hires bitmap pixel. Set the drawing color with COLOR PEN."],
@@ -8813,18 +8945,20 @@ const _UB_COMMAND_REFERENCE = [
   ["asm", "asm byte [, byte ...]\nasm {\n  6502 instructions\n}", "Embeds raw bytes or a full inline 6502 assembly block."],
   ["include", "include \"file.ub\"", "Includes another UltimateBasic source file."],
   ["incbin", "incbin \"file.bin\"\nincbin \"file.bin\", $address [, skip [, length]]", "Embeds binary data inline or at an absolute address."],
-  ["data", "data 1, 2, 3, 255           # constant byte table (read stream)\nread variable               # load the next data byte into variable\n\nvar sinus = array(8)\ndata sinus: 128, 218, 255, 218   # initial contents of a declared array (UB 1.5.8+)\ndata sinus: 128, 37, 0, 37       # further lines continue; index as sinus[i]", "Defines compile-time byte data and reads it sequentially."],
+  ["data", "data 1, 2, 3, 255           # constant byte table (read stream)\nread variable               # load the next data byte into variable\nread a, b, t[2]             # several, array elements too (UB 1.8.0+)\nrestore                     # start again with the first value\n\nvar sinus = array(8)\ndata sinus: 128, 218, 255, 218   # initial contents of a declared array (UB 1.5.8+)\ndata sinus: 128, 37, 0, 37       # further lines continue; index as sinus[i]", "Defines compile-time byte data and reads it sequentially."],
+  ["restore", "restore", "The next READ starts again with the first DATA value (UB 1.8.0+)."],
+  ["swap", "swap a, b\nswap t[i], t[i + 1]", "Exchanges two variables or array elements (UB 1.8.0+)."],
   ["reu", "reu stash|fetch|swap c64_address, bank, reu_address, length", "Transfers memory using the REU DMA controller."],
   ["turbo", "turbo on | off\nspeed mhz", "Controls C64 Ultimate/SuperCPU acceleration."],
   ["wait", "wait transitions\nwait raster raster_line", "Waits for raster transitions or for a specific raster line."],
-  ["bye", "bye", "Returns cleanly to BASIC."],
+  ["bye", "bye\ncls : bye                  # clear the screen first", "Returns cleanly to BASIC. The screen is kept since UB 1.8.0."],
   ["exit", "exit", "Alias for BYE; returns cleanly to BASIC."],
   ["end", "end\nend if | end select | end sub | end function\n\nprint \"DONE\"\nend                 # closes no block: ends the program (UB 1.6.3+)", "Closes a block; on its own it ends the program."],
   ["comments", "# comment\n' comment            (QBasic style, UB 1.6.3+)\nrem comment\nstatement # inline comment\nstatement ' inline comment", "Adds full-line or inline source comments."],
-  ["compound assignment", "x += n | x -= n | x *= n | x /= n\nx and= n | x or= n | x xor= n | x shl= n | x shr= n", "Updates a variable with an arithmetic or bitwise operation."],
+  ["compound assignment", "x += n | x -= n | x *= n | x /= n\nx and= n | x or= n | x xor= n | x shl= n | x shr= n\nscore[i] += 10 : enemies[i].hp -= 1   # elements and fields too (UB 1.8.0+)", "Updates a variable with an arithmetic or bitwise operation."],
   ["arrays", "var bytes = array(count)\nvar words = array_word(count)\nbytes[index] = value\nvar grid = array(rows, cols)\ngrid[r, c] = value\ndim t(2, 3) as integer      # BASIC style: bounds = highest index, see DIM\nt(2, 3) = 999", "Declares and accesses byte or word arrays in heap RAM. Multi-dimensional arrays use a comma-separated size list (array(rows, cols, ...)) and are stored row-major; index them with a comma-separated subscript (grid[r, c]). Dimensions must be compile-time constants; a single subscript into a multi-dim array is a flat/linear index."],
   ["times", "times count\n  statements\nend", "Runs a counted loop the given number of times."],
-  ["select", "select expression\ncase value:\n  statements\n[else:]\n  statements\nend                 # END SELECT is accepted too", "Selects one branch from multiple cases."],
+  ["select", "select expression\ncase value:\n  statements\ncase 5 to 9, is > 100:       # lists, ranges, comparisons (UB 1.8.0+)\n  statements\n[else:]\n  statements\nend                 # END SELECT is accepted too", "Selects one branch from multiple cases. Since UB 1.8.0 it takes lists, ranges, 16-bit numbers and strings, like SELECT CASE."],
   ["select case", "select case expression\n  case 1, 2, 3\n    statements\n  case 10 to 20\n    statements\n  case is > 1000\n    statements\n  case else\n    statements\nend select", "QBasic-style SELECT CASE with value lists, ranges and comparisons (UB 1.6.3+)."],
   ["return", "return [expression]", "Returns from a subroutine or function."],
   ["exit sub", "exit sub\nexit function\nexit do\nexit for\nexit while", "Leaves a sub, function or loop early (UB 1.6.3+)."],
@@ -8836,6 +8970,7 @@ const _UB_COMMAND_REFERENCE = [
   ["text", "text column, row, string [, color]", "Writes text at a screen position."],
   ["screen", "screen column, row, character [, color]", "Writes directly to screen and color RAM."],
   ["cursor", "cursor column, row", "Moves the text cursor."],
+  ["locate", "locate row, column           # counted from 1: locate 1, 1 = top left", "Moves the text cursor, QBasic style: row first, counted from 1 (UB 1.8.0+). CURSOR takes column, row from 0."],
   ["lowercase", "lowercase", "Switches to the lowercase/uppercase VIC character set."],
   ["uppercase", "uppercase", "Switches to the uppercase/graphics VIC character set."],
   ["plot4", "plot4 x, y\nplot4 erase x, y", "Draws a 4×4 block pixel."],
@@ -8856,7 +8991,7 @@ const _UB_COMMAND_REFERENCE = [
   ["nmi", "nmi handler", "Installs an NMI handler."],
   ["nmi_exit", "nmi_exit", "Exits an NMI through the KERNAL."],
   ["cia_timer", "cia_timer period, handler", "Configures CIA1 Timer A interrupt handling."],
-  ["onerr", "onerr goto label", "Installs a KERNAL I/O error handler."],
+  ["onerr", "onerr goto label             # after a failed load, save, open, chain or print#", "After a failed disk command the program goes on at the label."],
   ["open", "open channel, device, secondary [, filename]", "Opens a KERNAL logical file."],
   ["close", "close channel", "Closes a KERNAL logical file."],
   ["print#", "print# channel, expression [, expression ...]", "Writes values to an open logical file."],
@@ -8880,25 +9015,30 @@ const _UB_COMMAND_REFERENCE = [
   ["fast", "fast", "Enables the compiler's fast execution mode where supported."],
   ["getch", "getch()", "Reads a character using the KERNAL."],
   ["inkey", "inkey()", "Reads the keyboard without waiting."],
+  ["inkey$", "k$ = inkey$\nif k$ = \"Q\" then bye", "The pressed key as a string, \"\" if there is none (UB 1.8.0+)."],
   ["waitkey", "waitkey()", "Waits for a key using direct keyboard scanning."],
   ["joy", "joy(port)", "Reads a joystick port."],
   ["mouse", "mouse_x()\nmouse_x_hi()\nmouse_y()\nmouse_btn()", "Reads the connected mouse position and buttons."],
   ["reu detect", "reu_present()\nreudet()", "Checks whether a REU is available."],
   ["turbo detect", "turbo()", "Returns whether Ultimate turbo mode is active."],
-  ["types", "int | word | float | string | array | array_word\nas byte | integer | single | double | string   # BASIC names after AS (dim, function, sub); integer is signed 16-bit", "UltimateBasic variable and array types."],
+  ["types", "byte | int | bool            # 8-bit; true = 1, false = 0\ninteger                      # signed 16-bit\nword                         # unsigned 16-bit\nfloat                        # 8.8 fixed point\nsingle | double              # floating point\nstring [* n]\narray | array_word\nvar x: byte                  # after ':' or 'as' (UB 1.8.0+)\n$FF | 0xFF | &HFF | %1010 | &B1010", "UltimateBasic variable and array types."],
   ["string conversion", "chr$(code)\nstr$(number)              # 16-bit / signed values: no leading zeros (UB 1.6.3+)\nstr_to_int(string)\nval(string)               # 16-bit signed (UB 1.6.3+)", "Converts between strings, characters, and numbers."],
   ["numstr", "numstr value, destination_address", "Writes a zero-padded three-digit string to an absolute address."],
   ["string functions", "len(string)\nasc(string)\nspc(count)\ntab(column)\nleft$(string, count)\nright$(string, count)\nmid$(string, start [, length])\ns = a + b + n               # runtime strings (UB 1.6.3+): numbers become text\nif s = \"ABC\" or t <> \"\" then print \"MATCH\"\nif a$ < b$ then print a$     # < > <= >= in PETSCII order, \"AB\" < \"ABC\" (UB 1.6.6+)", "String and PRINT formatting helpers."],
   ["left$", "left$(string, count)\nprint left$(\"HELLO WORLD\", 5)       # HELLO", "First characters of a string (UB 1.6.3+)."],
   ["right$", "right$(string, count)\nprint right$(\"HELLO WORLD\", 5)      # WORLD", "Last characters of a string (UB 1.6.3+)."],
   ["mid$", "mid$(string, start [, length])\nprint mid$(\"HELLO WORLD\", 7, 3)     # WOR\nprint mid$(\"HELLO WORLD\", 7)        # WORLD", "Part of a string from a 1-based position (UB 1.6.3+)."],
+  ["instr", "instr(text$, search$)\nprint instr(\"HELLO\", \"L\")    # 3", "Position of a string inside another, counted from 1; 0 if it is not there (UB 1.8.0+)."],
+  ["ucase$ / lcase$", "ucase$(string)\nlcase$(string)", "The string in upper / lower case letters (UB 1.8.0+)."],
+  ["hex$", "hex$(number)\ns$ = \"$\" + hex$(255)         # $FF", "A number as hexadecimal text (UB 1.8.0+)."],
   ["math", "abs(x) | min(a,b) | max(a,b) | sgn(x) | clamp(x,lo,hi)", "Integer math helper functions."],
   ["random", "rnd()\nrnd(limit)", "Returns a pseudo-random byte or a value below the limit."],
   ["trigonometry", "sin(angle)\ncos(angle)", "Returns a fixed-point trigonometric value."],
+  ["float functions", "dim x as double\nx = sqr(2) + 2 ^ 0.5\nprint x\n# sqr tan atn exp log fix cint csng cdbl; sin, cos, abs, sgn, int take SINGLE / DOUBLE too", "Floating-point functions for SINGLE / DOUBLE values (UB 1.6.4+)."],
   ["number formatting", "hex(value)\nbin(value)\ndec(value, width)", "Formats a number as hexadecimal, binary, or padded decimal text."],
   ["operators", "and or xor not bnot mod shl shr\n= <>     # in IF / ELSEIF / WHILE / UNTIL conditions = compares, <> is not equal (UB 1.6.3+)\n7.5 mod 2 = 1.5          # SINGLE / DOUBLE mod in floating point; INTEGER / WORD mod is 16-bit, sign of the dividend (UB 1.6.6+)\n-8 shr 1 = -4            # INTEGER shr is arithmetic; WORD / byte shr stay logical (UB 1.6.6+)", "Logical, bitwise, modulo, and shift operators."],
-  ["inc/dec", "inc variable\ndec variable", "Increments or decrements a variable."],
-  ["type", "type TypeName\n  var field1: type\n  var field2: type\nendtype", "Defines a structured record type with named, typed fields. Supported field types: int (1 byte), word (2 bytes), float (2 bytes, Q8.8 fixed-point). Declare instances with var name: TypeName, then access fields as name.field. The compiler lays out fields contiguously in zero-page memory."],
+  ["inc/dec", "inc variable\ndec variable\ninc a[i] : dec t[i].hp      # elements and fields too (UB 1.8.0+)", "Increments or decrements a variable."],
+  ["type", "type TEnemy\n  var x: int\n  var hp: word = 100         # default value\n  var name: string * 8 = \"BOB\"\nendtype\nvar p: TEnemy                # one struct (UB 1.8.0+)\nvar e: TEnemy = array(10)\np.hp -= 1\ne[3] = p                     # copies all fields (UB 1.8.0+)\nsub hit(t: TEnemy)           # by reference\n  t.hp -= 10\nend\nhit(e[3])", "Defines a structured record type with named, typed fields: byte / int, word, integer, float, string * n or another type, with optional default values. Use it for a variable, an array or a parameter."],
 ];
 
 function _canUseUltimateBasicMode(tab = _getActiveTab()) {
@@ -9007,18 +9147,26 @@ function _ubApplyLeftViews(persist = true) {
   if (persist) saveUiSettings();
 }
 
-const _UB_KEYWORDS = new Set(("var const print print# input if then else end for to step next while repeat until loop break continue times sub fn call return goto gosub label graphics on off multi block display gcls cls fast plot plot4 mplot line circle circle4 rect fill paint flip sprite sprite_frame sprdef chardef charset expand priority sound sfx org tune music play stop pause resume sid volume irq irq_exit nmi nmi_exit cia_timer onerr data read asm include incbin load open close save chain memcopy drawmem map koala show hide set draw poke poke16 sys bye exit wait delay raster getch joy reu stash fetch speed badlines palette color border bg text screen cursor at lowercase uppercase select case and or xor not bnot mod shl shr inc dec erase scroll type endtype pen mline mrect mcircle dim function do wend elseif option").split(" "));
+const _UB_KEYWORDS = new Set(("var const print print# input if then else end for to step next while repeat until loop break continue times sub fn call return goto gosub label graphics on off multi block display gcls cls fast plot plot4 mplot line circle circle4 rect fill paint flip sprite sprite_frame sprdef chardef charset expand priority sound sfx org tune music play stop pause resume sid volume irq irq_exit nmi nmi_exit cia_timer onerr data read asm include incbin load open close save chain memcopy drawmem map koala show hide set draw poke poke16 sys bye exit wait delay raster getch joy reu stash fetch speed badlines palette color border bg text screen cursor at lowercase uppercase select case and or xor not bnot mod shl shr inc dec erase scroll type endtype pen mline mrect mcircle dim function do wend elseif option let restore swap locate endif endselect endwhile endsub endfn endfunction ?").split(" "));
 const _UB_TYPES = new Set(["int", "word", "float", "string", "array", "array_word"]);
 // BASIC type names used after `as` (dim / function / sub). The compiler treats them and
 // `as` as context words, not reserved ones, so they are only coloured in a type position.
-const _UB_BASIC_TYPES = new Set(["byte", "integer", "single", "double"]);
+const _UB_BASIC_TYPES = new Set(["byte", "bool", "boolean", "integer", "single", "double"]);
 // Words the compiler reads as keywords only right after the given keyword (case is, map view,
 // wait key, scroll row|x|y) or anywhere in a scroll statement.
-const _UB_CONTEXT_KEYWORDS = new Map([["case", new Set(["is"])], ["map", new Set(["view"])], ["wait", new Set(["key"])], ["scroll", new Set(["row", "x", "y"])], ["print", new Set(["using"])], ["option", new Set(["basic"])]]);
+const _UB_CONTEXT_KEYWORDS = new Map([["case", new Set(["is"])], ["map", new Set(["view"])], ["wait", new Set(["key"])], ["scroll", new Set(["row", "x", "y"])], ["print", new Set(["using"])], ["option", new Set(["basic", "strings", "explicit", "recursion", "integer"])]]);
+// Most keywords can be names (UB 1.8.0: `var line = 10`). After these commands the word stays the
+// command's own, as in the compiler (soft_words.rs, is_command_word).
+const _UB_COMMAND_WORDS = new Map(Object.entries({
+  color: "text border bg screen pen", graphics: "on off", display: "on off", badlines: "on off", charset: "on off",
+  sprite: "on off color multi expand priority", on: "multi block", wait: "raster", cls: "fast", sid: "volume stop",
+  music: "play stop pause resume", load: "sid", map: "load color draw set", koala: "load show hide", fill: "screen color",
+  reu: "stash fetch swap", speed: "max off", plot: "erase xor", plot4: "erase xor", line: "erase xor", rect: "erase xor", print: "at",
+}).map(([command, words]) => [command, new Set(words.split(" "))]));
 // `upic` is a plain name unless one of its commands or () follows.
 const _UB_UPIC_RE = /^(?:\s+(?:load|on|show|off)\b|\s*\(\s*\))/i;
 const _UB_SCROLL_WORDS = new Set(["left", "right", "narrow", "wide"]);
-const _UB_FUNCTIONS = new Set(("str_to_int numstr chr$ str$ inkey waitkey len asc val reudet reu_present turbo clamp peek peek16 rnd abs min max sgn spc tab joy mouse_x mouse_x_hi mouse_y mouse_btn sprhit sprbghit sprite_hit sprite_bg_hit sprite_x sprite_y map_tile map_color box_hit sin cos hex bin getch left$ right$ mid$").split(" "));
+const _UB_FUNCTIONS = new Set(("str_to_int numstr chr$ str$ inkey waitkey len asc val reudet reu_present turbo clamp peek peek16 rnd abs min max sgn spc tab joy mouse_x mouse_x_hi mouse_y mouse_btn sprhit sprbghit sprite_hit sprite_bg_hit sprite_x sprite_y map_tile map_color box_hit sin cos hex bin getch left$ right$ mid$ instr ucase$ lcase$ hex$ inkey$ sqr tan atn exp log fix cint csng cdbl").split(" "));
 const _UB_ASM_MNEMONICS = new Set(("adc and asl bcc bcs beq bit bmi bne bpl brk bvc bvs clc cld cli clv cmp cpx cpy dec dex dey eor inc inx iny jmp jsr lda ldx ldy lsr nop ora pha php pla plp rol ror rti rts sbc sec sed sei sta stx sty tax tay tsx txa txs tya").split(" "));
 
 function _ubEsc(value) { return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -9109,15 +9257,17 @@ function _ubFormatText(source) {
     return start < 0 ? "" : code.slice(start + 1).trim();
   };
   // do while c : ... : loop and friends close on their own line and must not indent.
-  const oneLineEnd = { do: /^loop\b/, while: /^(?:wend|end)\b/, for: /^next\b/, repeat: /^until\b/, loop: /^end\b/, times: /^end\b/ };
+  const oneLineEnd = { do: /^loop\b/, while: /^(?:wend|end|endwhile)\b/, for: /^(?:next|end\s+for)\b/, repeat: /^until\b/, loop: /^end\b/, times: /^end\b/, sub: /^(?:end|endsub)\b/, fn: /^(?:end|endfn|endfunction)\b/, function: /^(?:end|endfn|endfunction)\b/ };
   return String(source || "").split("\n").map(raw => {
     const content = raw.trim();
     if (!content) return "";
     const code = codePart(content).trim().toLowerCase();
     const closesDo = stack[stack.length - 1] === "do" && /^loop\s*(?:$|[:;]|while\b|until\b)/.test(code);
-    if (closesDo || /^(?:end\b|endtype\b|wend\b|next\b|until\b|else\b|elseif\b|case\b|\})/.test(code)) stack.pop();
+    if (closesDo || /^(?:end(?:if|select|while|sub|fn|function|type)?\b|wend\b|next\b|until\b|else\b|elseif\b|case\b|\})/.test(code)) stack.pop();
+    // `next j, i` closes one loop per name
+    if (/^next\b/.test(code)) for (let n = code.split(":")[0].split(",").length; n > 1; n--) stack.pop();
     const formatted = `${"  ".repeat(stack.length)}${content.replace(/\s+$/, "")}`;
-    const opener = closesDo ? "" : (code.match(/^(sub|fn|function|for|while|do|loop|times|repeat|select|sprdef|chardef|type|tune)\b/) || [])[1] || "";
+    const opener = closesDo ? "" : (code.match(/^(sub|fn|function|for|while|do|loop|times|repeat|select|sprdef|chardef|type|tune)\b(?!\s*(?:[-+*\/]?=|\[))/) || [])[1] || "";
     const opens = (opener && !oneLineEnd[opener]?.test(lastStatement(code)))
       || /^if\b.*\bthen\s*$/.test(code)
       || /^asm\s*\{\s*$/.test(code)
@@ -9159,9 +9309,37 @@ function _ubFormatSource() {
   _ubSetStatus(t("ubFormatSource"));
 }
 
+// The names a UB source declares (variables, constants, parameters) and its struct types.
+function _ubDeclaredNames(source) {
+  const names = new Set();
+  const types = new Set();
+  const add = (list) => list.replace(/\([^)]*\)|\[[^\]]*\]/g, "").split(",").forEach((part) => {
+    const name = /^\s*(?:(?:var|shared)\s+)?([a-z_]\w*\$?)/i.exec(part);
+    if (name) names.add(name[1].toLowerCase());
+  });
+  String(source || "").split("\n").forEach((raw) => {
+    const code = raw.replace(/"[^"]*"?/g, '""').replace(/(^|[^t])#.*$|'.*$/i, "$1");
+    const type = /^\s*type\s+([a-z_]\w*)\s*$/i.exec(code);
+    if (type) types.add(type[1].toLowerCase());
+    for (const m of code.matchAll(/(?:^|:)\s*(?:var|let|dim|const|for)\s+(.*)/gi)) add(m[1]);
+    const params = /^\s*(?:sub|fn|function)\s+\w+\$?\s*\((.*)\)/i.exec(code);
+    if (params) add(params[1]);
+  });
+  return { names, types };
+}
+
+// `var a, b: word`, `dim a as byte`, `sub f(a: byte)`, a struct field: the code before a type.
+function _ubBeforeType(head, inType) {
+  return /(?:^|:)\s*(?:var|let|dim|const|for)\s(?:.*,)?[^,=]*[\w$)]\s*$/i.test(head)
+    || /^\s*(?:sub|fn|function)\s.*[\w$)]\s*$/i.test(head)
+    || (inType && /^\s*[a-z_]\w*\s*$/i.test(head));
+}
+
 function _ubHighlightSource(source) {
   let inAsm = false;
   let inTune = false;
+  let inType = false;
+  const declared = _ubDeclaredNames(source);
   return String(source || "").split("\n").map((raw, lineIndex) => {
     const trimmed = raw.trim().toLowerCase();
     if (/^asm\s*\{/.test(trimmed)) inAsm = true;
@@ -9184,8 +9362,10 @@ function _ubHighlightSource(source) {
       const idx = raw.indexOf(";");
       if (idx >= 0) { code = raw.slice(0, idx); comment = raw.slice(idx); }
     }
+    if (!inAsm && /^\s*type\s+[a-z_]\w*\s*$/i.test(code)) inType = true;
+    if (/^\s*end\s*type\b/i.test(code)) inType = false;
     let html = "";
-    const re = /("(?:[^"\\]|\\.)*")|(\$[0-9a-f]+|%[01]+|\b\d+(?:\.\d+)?\b)|(print#|[A-Za-z_][A-Za-z0-9_]*\$?)/gi;
+    const re = /("(?:[^"\\]|\\.)*")|(\$[0-9a-f]+|\b0x[0-9a-f]+\b|&(?:h[0-9a-f]+|b[01]+)\b|%[01]+|\b\d+(?:\.\d+)?(?:e[-+]?\d+)?\b)|(print#|\?|[A-Za-z_][A-Za-z0-9_]*\$?)/gi;
     let last = 0;
     let prevWord = "";
     let scrollStatement = false;
@@ -9197,12 +9377,31 @@ function _ubHighlightSource(source) {
       // `as <type>` and the context keywords are plain identifiers anywhere else.
       if (gap.includes(":")) scrollStatement = false;
       const adjacent = !inAsm && !gap.trim();
+      const rest = code.slice(match.index + token.length);
+      const before = code.slice(0, match.index);
       const afterAs = adjacent && prevWord === "as";
-      const asKeyword = !inAsm && ((lower === "as" && /^\s+(?:byte|int|integer|word|single|double|float|string)\b/i.test(code.slice(match.index + token.length)))
+      const word = !!match[3] && !inAsm;
+      const typeName = word && (afterAs || (gap.trim() === ":" && prevWord && _ubBeforeType(before.replace(/\s*:\s*$/, ""), inType)))
+        && (_UB_BASIC_TYPES.has(lower) || declared.types.has(lower) || (afterAs && !_UB_TYPES.has(lower) && _ubBeforeType(before.replace(/\s+as\s*$/i, ""), inType)));
+      // a keyword that is declared as a name, and struct fields (`p.color`)
+      const isName = word && (/\.\s*$/.test(gap) || (declared.names.has(lower)
+        && !(adjacent && _UB_COMMAND_WORDS.get(prevWord)?.has(lower))
+        && !(_UB_FUNCTIONS.has(lower) && /^\s*\(/.test(rest))
+        && (!/(?:^|:|\bthen|\belse)\s*$/i.test(before) || /^\s*(?:[=[.]|[-+*\/]=|(?:and|or|xor|shl|shr|mod)=)/i.test(rest))));
+      if (word && (typeName || isName || lower === "true" || lower === "false")) {
+        const cls = typeName ? "ub-type" : isName ? "" : "ub-number";
+        html += cls ? `<span class="${cls}">${_ubEsc(token)}</span>` : _ubEsc(token);
+        last = match.index + token.length;
+        prevWord = lower;
+        continue;
+      }
+      const asKeyword = !inAsm && ((lower === "as" && (/^\s+(?:byte|bool|boolean|int|integer|word|single|double|float|string)\b/i.test(rest) || (/^\s+[a-z_]/i.test(rest) && _ubBeforeType(before, inType))))
+        || (lower === "global" && /^\s*\.\s*[a-z_]/i.test(rest))
+        || (lower === "shared" && /^\s+[a-z_]/i.test(rest) && (prevWord === "dim" || !before.trim()))
         || (adjacent && _UB_CONTEXT_KEYWORDS.get(prevWord)?.has(lower))
         || (lower === "upic" && _UB_UPIC_RE.test(code.slice(match.index + token.length)))
         || (scrollStatement && _UB_SCROLL_WORDS.has(lower)));
-      const cls = match[1] ? "ub-string" : match[2] ? "ub-number" : _UB_TYPES.has(lower) || (afterAs && _UB_BASIC_TYPES.has(lower)) ? "ub-type" : _UB_FUNCTIONS.has(lower) ? "ub-fn" : asKeyword || _UB_KEYWORDS.has(lower) || (inAsm && _UB_ASM_MNEMONICS.has(lower)) || (tuneWord && lower === tuneWord && match.index === code.search(/\S/)) ? "ub-kw" : "";
+      const cls = match[1] ? "ub-string" : match[2] ? "ub-number" : _UB_TYPES.has(lower) ? "ub-type" : _UB_FUNCTIONS.has(lower) ? "ub-fn" : asKeyword || _UB_KEYWORDS.has(lower) || (inAsm && _UB_ASM_MNEMONICS.has(lower)) || (tuneWord && lower === tuneWord && match.index === code.search(/\S/)) ? "ub-kw" : "";
       html += cls ? `<span class="${cls}">${_ubEsc(token)}</span>` : _ubEsc(token);
       last = match.index + token.length;
       prevWord = match[3] ? lower : "";
@@ -9557,7 +9756,7 @@ function _ubLint(text, result) {
       if (_UB_LINT_IRQ_EXITS.has(addr)) hints.push({ srcLine: i, key: "ubLintSysIrqExit", values: { addr: "$" + addr.toString(16).toUpperCase() } });
     }
     if (/\bwait\s+key\b/i.test(code)) hints.push({ srcLine: i, key: "ubLintWaitKey", values: {} });
-    const decl = /^\s*(?:var|dim|const)\s+([A-Za-z_][\w]*)/i.exec(code);
+    const decl = /^\s*(?:var|let|dim(?:\s+shared)?|const)\s+([A-Za-z_][\w]*)/i.exec(code);
     if (decl) decls.push([i, decl[1]]);
     for (const w of code.match(/[A-Za-z_][\w]*\$?/g) || []) {
       const k = w.replace(/\$$/, "").toLowerCase();
@@ -9570,6 +9769,13 @@ function _ubLint(text, result) {
   decls.forEach(([i, name]) => {
     if ((words.get(name.toLowerCase()) || 0) <= 1) hints.push({ srcLine: i, key: "ubLintUnused", values: { name } });
   });
+  // the compiler's own warnings, while the text is the one it compiled
+  if (result?.source === undefined || result.source === text) {
+    (result?.warnings || []).forEach((w) => {
+      const m = /^line (\d+): (?:warning: )?([\s\S]*)$/.exec(w);
+      hints.push({ srcLine: m ? Math.max(0, Number(m[1]) - 1) : 0, key: "ubLintCompiler", values: { message: m ? m[2] : w } });
+    });
+  }
   const zpOwners = new Map();
   (result?.map?.variables || []).forEach((v) => {
     if (Number.isInteger(v.address) && v.address < 0x100) {
@@ -9619,7 +9825,7 @@ function _ubToggleProject() { _ubProjectVisible = !_ubProjectVisible; _ubApplyLe
 function _ubToggleCommands() { _ubCommandsVisible = !_ubCommandsVisible; _ubApplyLeftViews(); }
 function _ubToggleExplicit() { _ubExplicit = !_ubExplicit; _ubSetToggle("ub-explicit-btn", _ubExplicit); saveUiSettings(); }
 function _ubVerboseSync() { const box = document.getElementById("ub-verbose"); if (box) box.checked = _ubVerbose; }
-function _ubSetVerbose(on) { _ubVerbose = !!on; _ubVerboseSync(); saveUiSettings(); if (_ubLastResult?.ok) _ubSetBuildOutput(_ubFormatMap(_ubLastResult.map)); }
+function _ubSetVerbose(on) { _ubVerbose = !!on; _ubVerboseSync(); saveUiSettings(); if (_ubLastResult?.ok) _ubSetBuildOutput(_ubWarningText(_ubLastResult) + _ubFormatMap(_ubLastResult.map)); }
 function _ubToggleOutput() { _ubOutputVisible = !_ubOutputVisible; ubPanel?.classList.toggle("ub-hide-output", !_ubOutputVisible); _ubSetToggle("ub-output-btn", _ubOutputVisible); saveUiSettings(); }
 function _ubToggleAutocomplete() { _ubAutocompleteEnabled = !_ubAutocompleteEnabled; _ubSetToggle("ub-autocomplete-btn", _ubAutocompleteEnabled); if (!_ubAutocompleteEnabled) _ubAcHide(); else _ubAcUpdate(); saveUiSettings(); }
 function _ubApplyMachineView() {
@@ -10407,6 +10613,11 @@ function _ubFormatMap(map) {
   return lines.join("\n");
 }
 
+// The compiler's warnings above the memory map in the build output.
+function _ubWarningText(result) {
+  return result?.warnings?.length ? `${result.warnings.join("\n")}\n\n` : "";
+}
+
 function _ubSetBuildOutput(text, error = false) {
   if (!ubBuildOutput) return;
   ubBuildOutput.textContent = text;
@@ -10501,7 +10712,9 @@ async function _ubCompile(showProgress = false, options = {}) {
   setWorkStep("stepUb", { file: _workStepName(_ubFilePath) || "main.ub" });
   let result;
   try {
-    result = await window.electronAPI?.compileUltimateBasic?.(ubEditor.value, _ubCompileSourcePath(_ubFilePath), _ubExplicit);
+    const source = ubEditor.value;
+    result = await window.electronAPI?.compileUltimateBasic?.(source, _ubCompileSourcePath(_ubFilePath), _ubExplicit);
+    if (result) result.source = source;
   } catch (error) {
     if (showProgress) hideWorkProgress();
     const message = error?.message || String(error) || "Compilation failed";
@@ -10541,7 +10754,7 @@ async function _ubCompile(showProgress = false, options = {}) {
     return null;
   }
   const packedInfo = result.outputPrg ? `\nExomizer: ${result.prg.length} → ${result.outputPrg.length} bytes\n${result.exomizerFilePath}` : "";
-  _ubSetBuildOutput(_ubFormatMap(result.map) + packedInfo);
+  _ubSetBuildOutput(_ubWarningText(result) + _ubFormatMap(result.map) + packedInfo);
   _ubSetStatus(`${t("ubBuildSuccessful")} — ${(result.outputPrg || result.prg).length} PRG bytes${result.outputPrg ? " (Exomizer)" : ""}`);
   if (showProgress) await completeWorkProgress("ubBuildProgressDone", 2200, _workBuildSummary(result.outputPrg || result.prg));
   return result;
@@ -10638,6 +10851,7 @@ async function _ubCompileSource(source, sourcePath, label = "startup file", opti
   _ubSetStatus(`Building ${label}…`);
   setWorkStep("stepUb", { file: _workStepName(sourcePath) || label });
   const result = await window.electronAPI?.compileUltimateBasic?.(source, _ubCompileSourcePath(sourcePath), _ubExplicit);
+  if (result) result.source = source;
   _ubLastResult = result;
   _ubLineCostMap = null;
   if (_ubHeatEnabled) _ubRefreshEditor();
@@ -10656,7 +10870,7 @@ async function _ubCompileSource(source, sourcePath, label = "startup file", opti
   }
   if (!options.skipExomizer && !(await _ubApplyExomizer(result, label))) return null;
   const packedInfo = result.outputPrg ? `\nExomizer: ${result.prg.length} → ${result.outputPrg.length} bytes\n${result.exomizerFilePath}` : "";
-  _ubSetBuildOutput(`${label}\n\n${_ubFormatMap(result.map)}${packedInfo}`);
+  _ubSetBuildOutput(`${label}\n\n${_ubWarningText(result)}${_ubFormatMap(result.map)}${packedInfo}`);
   _ubSetStatus(`${label}: build successful — ${(result.outputPrg || result.prg).length} PRG bytes${result.outputPrg ? " (Exomizer)" : ""}`);
   return result;
 }

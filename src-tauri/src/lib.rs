@@ -4707,6 +4707,7 @@ fn compile_ultimate_basic(
             serde_json::json!({
                 "ok": result.errors.is_empty(),
                 "errors": result.errors,
+                "warnings": result.warnings,
                 "prg": result.prg,
                 "asm": result.asm,
                 "debug": {

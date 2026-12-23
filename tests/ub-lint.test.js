@@ -36,3 +36,10 @@ test("asm zero page conflicts need a build result", () => {
   const result = { map: { variables: [{ name: "x", address: 0xFB, type: "byte" }], internal: { plotZp: 0x02, sinTableAddress: 0xC000 } } };
   assert.deepEqual(lint(src, result), ["ubLintZpConflict@4:x", "ubLintZpConflict@5:UB plotZp"]);
 });
+
+test("UB lint: the compiler's warnings, only for the text it compiled", () => {
+  const lint = load();
+  const result = { ok: true, source: "var a = 1\nprint a", warnings: ["line 2: warning: 'c' becomes a byte"] };
+  assert.deepEqual(lint(result.source, result), ["ubLintCompiler@1"]);
+  assert.deepEqual(lint("print 1", result), []);
+});

@@ -114,7 +114,7 @@ test("UltimateBasic formatter indents QBasic-style FUNCTION / SUB blocks", () =>
 test("UltimateBasic command reference covers the 1.6.3 QBasic-style syntax", () => {
   const refStart = appJs.indexOf("const _UB_COMMAND_REFERENCE");
   const reference = appJs.slice(refStart, appJs.indexOf("\n];", refStart)).toLowerCase();
-  ["dim name as type", "dim grid(2, 3) as integer", "function name(p as type", "end function", "exit sub\\nexit function", "print a; b; c", "end sub", "as byte | integer | single | double"]
+  ["dim name as type", "dim grid(2, 3) as integer", "function name(p as type", "end function", "exit sub\\nexit function", "print a; b; c", "end sub", "byte | int | bool", "single | double"]
     .forEach(item => assert.ok(reference.includes(item), `missing command reference: ${item}`));
   const en = appJs.slice(appJs.indexOf("const ubCommandDescriptionsEn"), appJs.indexOf("const ubCommandDescriptionsHu"));
   ["dim", "function", "exit sub"].forEach(key => assert.ok(en.includes(`\n  "${key}": "`), `missing description: ${key}`));
@@ -189,4 +189,40 @@ test("Every UltimateBasic lexer-level 1.6.3 word has a command reference entry a
   });
   ["loop until i = 0", "case is > 1000", "exit do", "' comment", "mid$(string, start [, length])"]
     .forEach(item => assert.ok(reference.includes(item), `missing command reference: ${item}`));
+});
+
+test("UltimateBasic 1.8.0: types, options, number forms and new words are highlighted", () => {
+  const html = context.highlight("let a, b: byte = 0xFF\nglobal.a = &HD020\nvar ok: bool = true\nsub hit(t: integer)\noption integer\nk$ = inkey$ + ucase$(a$)\nrestore : swap a, b : locate 1, 2\ndim shared n as integer\ndim p as TEnemy\n? sqr(2)\nendif\n");
+  ["let", "global", "option", "integer", "restore", "swap", "locate", "shared", "as", "?", "endif"].forEach(w => assert.ok(html.includes(`class="ub-kw">${w}<`), w));
+  ["byte", "bool", "integer", "TEnemy"].forEach(w => assert.ok(html.includes(`class="ub-type">${w}<`), w));
+  ["0xFF", "&amp;HD020", "true"].forEach(w => assert.ok(html.includes(`class="ub-number">${w}<`), w));
+  ["inkey$", "ucase$", "sqr"].forEach(w => assert.ok(html.includes(`class="ub-fn">${w}<`), w));
+});
+
+test("A keyword used as a name is not coloured, the command of the same name is (UB 1.8.0)", () => {
+  const lines = context.highlight("var line = 10, color = 2\nline = line + 1\nline 1, 2, color, line\nsprite color 0, color\np.color = 3\nx = b : byte = 3").split("\n");
+  assert.doesNotMatch(lines[0] + lines[1], /ub-kw">(?:line|color)</);
+  assert.match(lines[2], /^<span class="ub-kw">line<\/span> .*, color, line$/);
+  assert.match(lines[3], /ub-kw">sprite<\/span> <span class="ub-kw">color<\/span> .*, color$/);
+  assert.match(lines[4], /^p\.color = /);
+  assert.doesNotMatch(lines[5], /ub-type/);
+});
+
+test("UltimateBasic formatter closes the joined endings and NEXT j, i (UB 1.8.0)", () => {
+  const source = ["for i = 1 to 2", "  for j = 1 to 2", "    print i", "next j, i", "sub s() : print 1 : end sub", "if x then", "  type = 4", "endif", "while x", "  x -= 1", "endwhile", "print 1"].join("\n");
+  assert.equal(context.formatUb(source.replace(/^ +/gm, "")), source);
+});
+
+test("The 1.8.0 command help has a description in every language", () => {
+  const names = ["global", "option integer", "option explicit", "option recursion", "string length", "on goto", "restore", "swap", "locate", "inkey$", "instr", "ucase$ / lcase$", "hex$", "float functions", "type", "sub", "fn", "color pen", "mline", "mrect", "mcircle"];
+  const refStart = appJs.indexOf("const _UB_COMMAND_REFERENCE");
+  const reference = appJs.slice(refStart, appJs.indexOf("\n];", refStart));
+  ["En", "Hu", "Es", "De", "Nl", "Pl", "It"].forEach(lang => {
+    const start = appJs.indexOf(`const ubCommandDescriptions${lang} `);
+    const block = appJs.slice(start, appJs.indexOf("\n};", start));
+    names.forEach(name => {
+      assert.ok(reference.includes(`\n  ["${name}", "`), `missing command reference entry: ${name}`);
+      assert.ok(block.includes(`\n  "${name}": "`), `missing ${lang} description: ${name}`);
+    });
+  });
 });
