@@ -186,7 +186,7 @@ html:is([data-theme="dark"], [data-theme="oled"], [data-theme="black"]) #sid-edi
 }
 
 /* the light themes: a light tracker grid */
-html:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"], [data-theme="mac"]) #sid-editor-dialog {
+html:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"], [data-theme="mac"], [data-theme="win11"]) #sid-editor-dialog {
   /* opaque: the header row stays in place over the scrolled notes */
   --sid-grid: color-mix(in srgb, #fff 65%, var(--bg));
   & .sid-tracker-wrap { background: var(--sid-grid); color-scheme: light; }
@@ -200,7 +200,7 @@ html:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"], [d
   & .sid-tracker td.sid-cell--sel { color: var(--active-fg); }
 }
 
-html[data-theme="mac"] #sid-editor-dialog { --sid-grid: #ffffff; }
+html:is([data-theme="mac"], [data-theme="win11"]) #sid-editor-dialog { --sid-grid: #ffffff; }
 
 /* the active window keeps a neutral header: the outline shows it already */
 #sid-editor-dialog.dlg-active[open]:not(:modal) > .sid-card > .sid-hdr,
@@ -227,7 +227,7 @@ html[data-theme="mac"] #sid-editor-dialog { --sid-grid: #ffffff; }
 #sid-editor-dialog :is(.sid-check, .me-check) input[type="checkbox"]::after { box-shadow: 0 0 2px rgba(0, 0, 0, 0.3); }
 
 /* themes with a light primary colour: dark marks on it, white is hard to see */
-html:is([data-theme="retro8"], [data-theme="commodore77"], [data-theme="c64"], [data-theme="phosphor"], [data-theme="beige"], [data-theme="norton"]) #sid-editor-dialog {
+html:is([data-theme="retro8"], [data-theme="commodore77"], [data-theme="c64"], [data-theme="phosphor"], [data-theme="beige"], [data-theme="norton"], [data-theme="win11dark"]) #sid-editor-dialog {
   & :is(.sid-check, .me-check) input[type="checkbox"]:checked::after { background: var(--active-fg); }
   & .sid-tracker td.sid-cell--sel, & .sid-tracker td.sid-cell--sel * { color: var(--active-fg); }
 }

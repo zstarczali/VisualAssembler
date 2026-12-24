@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-309",
+  id: "va-310",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.9-ben",
+    eyebrow: "Újdonság a 3.1.0-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>Beépített C64</strong>: néhány leütés után (például <code>"</code>) lenyomva maradhatott a SHIFT; most minden billentyű rendben felenged.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Fülek</strong>: a <code>.ub</code> fájl után megnyitott assembly fájl, blokk-program vagy példa rejtve maradt; most minden fül a saját tartalmát mutatja.</li><li><strong>Példák</strong>: egy példa betöltése felülírhatta az előző fül blokkjait. Ha utána mentettél, nézd meg a fájlt.</li></ul>`,
+    body: `<ul><li><strong>Négy új téma</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (Menü → Nézet).</li><li><strong>Újdonságok ablak</strong>: minden verzió külön fülön.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Beépített C64</strong>: néhány leütés után (például <code>"</code>) lenyomva maradhatott a SHIFT; most minden billentyű rendben felenged.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.9",
+    eyebrow: "New in 3.1.0",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>Built-in C64</strong>: SHIFT could stay down after a few keystrokes (such as <code>"</code>); every key is released properly now.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Tabs</strong>: an assembly file, block program or sample opened after a <code>.ub</code> file stayed hidden; every tab shows its own content now.</li><li><strong>Samples</strong>: loading a sample could overwrite the blocks of the previous tab. If you saved after that, check the file.</li></ul>`,
+    body: `<ul><li><strong>Four new themes</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (Menu → View).</li><li><strong>What's New window</strong>: a tab for each version.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Built-in C64</strong>: SHIFT could stay down after a few keystrokes (such as <code>"</code>); every key is released properly now.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.9",
+    eyebrow: "Novedad en la 3.1.0",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>C64 integrado</strong>: SHIFT podía quedarse pulsada tras unas pocas teclas (por ejemplo <code>"</code>); ahora todas las teclas se sueltan correctamente.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Pestañas</strong>: un archivo de ensamblador, un programa de bloques o un ejemplo abierto después de un archivo <code>.ub</code> quedaba oculto; ahora cada pestaña muestra su propio contenido.</li><li><strong>Ejemplos</strong>: cargar un ejemplo podía sobrescribir los bloques de la pestaña anterior. Si guardó después, revise el archivo.</li></ul>`,
+    body: `<ul><li><strong>Cuatro temas nuevos</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (menú principal).</li><li><strong>Ventana de novedades</strong>: una pestaña para cada versión.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>C64 integrado</strong>: SHIFT podía quedarse pulsada tras unas pocas teclas (por ejemplo <code>"</code>); ahora todas las teclas se sueltan correctamente.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.9",
+    eyebrow: "Neu in 3.1.0",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Eingebauter C64</strong>: SHIFT konnte nach wenigen Tastendrücken (etwa <code>"</code>) gedrückt bleiben; jetzt wird jede Taste richtig losgelassen.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Tabs</strong>: eine Assembler-Datei, ein Blockprogramm oder ein Beispiel blieb verborgen, wenn es nach einer <code>.ub</code>-Datei geöffnet wurde; jetzt zeigt jeder Tab seinen eigenen Inhalt.</li><li><strong>Beispiele</strong>: das Laden eines Beispiels konnte die Blöcke des vorherigen Tabs überschreiben. Falls danach gespeichert wurde, bitte die Datei prüfen.</li></ul>`,
+    body: `<ul><li><strong>Vier neue Themes</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (im Hauptmenü).</li><li><strong>Neuigkeiten-Fenster</strong>: ein Tab für jede Version.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Eingebauter C64</strong>: SHIFT konnte nach wenigen Tastendrücken (etwa <code>"</code>) gedrückt bleiben; jetzt wird jede Taste richtig losgelassen.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.9",
+    eyebrow: "Nieuw in 3.1.0",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Ingebouwde C64</strong>: SHIFT kon na een paar aanslagen (zoals <code>"</code>) ingedrukt blijven; nu wordt elke toets goed losgelaten.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Tabbladen</strong>: een assemblybestand, blokprogramma of voorbeeld dat na een <code>.ub</code>-bestand werd geopend, bleef verborgen; nu toont elk tabblad zijn eigen inhoud.</li><li><strong>Voorbeelden</strong>: het laden van een voorbeeld kon de blokken van het vorige tabblad overschrijven. Controleer het bestand als je daarna hebt opgeslagen.</li></ul>`,
+    body: `<ul><li><strong>Vier nieuwe thema's</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (in het hoofdmenu).</li><li><strong>Venster met nieuws</strong>: een tabblad voor elke versie.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Ingebouwde C64</strong>: SHIFT kon na een paar aanslagen (zoals <code>"</code>) ingedrukt blijven; nu wordt elke toets goed losgelaten.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.9",
+    eyebrow: "Nowość w 3.1.0",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Wbudowany C64</strong>: po kilku naciśnięciach (na przykład <code>"</code>) SHIFT mógł pozostać wciśnięty; teraz każdy klawisz jest prawidłowo zwalniany.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Karty</strong>: plik asemblera, program blokowy lub przykład otwarty po pliku <code>.ub</code> pozostawał ukryty; teraz każda karta pokazuje własną zawartość.</li><li><strong>Przykłady</strong>: wczytanie przykładu mogło nadpisać bloki poprzedniej karty. Jeśli potem zapisano plik, sprawdź go.</li></ul>`,
+    body: `<ul><li><strong>Cztery nowe motywy</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (w menu głównym).</li><li><strong>Okno nowości</strong>: osobna karta dla każdej wersji.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Wbudowany C64</strong>: po kilku naciśnięciach (na przykład <code>"</code>) SHIFT mógł pozostać wciśnięty; teraz każdy klawisz jest prawidłowo zwalniany.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.9",
+    eyebrow: "Novità nella 3.1.0",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>C64 integrato</strong>: SHIFT poteva restare premuto dopo pochi tasti (per esempio <code>"</code>); ora ogni tasto viene rilasciato correttamente.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Schede</strong>: un file assembly, un programma a blocchi o un esempio aperto dopo un file <code>.ub</code> restava nascosto; ora ogni scheda mostra il proprio contenuto.</li><li><strong>Esempi</strong>: il caricamento di un esempio poteva sovrascrivere i blocchi della scheda precedente. Se hai salvato dopo, controlla il file.</li></ul>`,
+    body: `<ul><li><strong>Quattro nuovi temi</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (nel menu principale).</li><li><strong>Finestra delle novità</strong>: una scheda per ogni versione.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>C64 integrato</strong>: SHIFT poteva restare premuto dopo pochi tasti (per esempio <code>"</code>); ora ogni tasto viene rilasciato correttamente.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -20602,7 +20602,7 @@ function _christmasThemeSync() {
 }
 
 function toggleTheme() {
-  const next = { light: "dark", dark: "oled", oled: "black", black: "commodore77", commodore77: "starlight", starlight: "beige", beige: "c64", c64: "ruby", ruby: "amethyst", amethyst: "phosphor", phosphor: "retro80", retro80: "retro8", retro8: "norton", norton: "mac", mac: "light" };
+  const next = { light: "dark", dark: "oled", oled: "black", black: "commodore77", commodore77: "starlight", starlight: "beige", beige: "c64", c64: "ruby", ruby: "amethyst", amethyst: "phosphor", phosphor: "retro80", retro80: "retro8", retro8: "norton", norton: "mac", mac: "win11", win11: "win11dark", win11dark: "light" };
   setTheme(next[document.documentElement.dataset.theme] || "dark");
 }
 
