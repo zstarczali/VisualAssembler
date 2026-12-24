@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-308",
+  id: "va-309",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.8-ban",
+    eyebrow: "Újdonság a 3.0.9-ben",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>Fülek</strong>: a <code>.ub</code> fájl után megnyitott assembly fájl, blokk-program vagy példa rejtve maradt; most minden fül a saját tartalmát mutatja.</li><li><strong>Példák</strong>: egy példa betöltése felülírhatta az előző fül blokkjait. Ha utána mentettél, nézd meg a fájlt.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Megnyitás</strong>: az eszköztár új gombja (<code>Ctrl+O</code>) bármely módból megnyit bármilyen fájlt, a saját nyelvének szerkesztőjében.</li><li><strong>Könyvjelzők</strong>: könyvjelzőszalag jelzi a sort, és az összes törlése rákérdez.</li><li><strong>Javítások</strong>: az Induló ablak nem jelent meg, ha nyitva maradt egy lebegő ablak; a kódkiegészítő lista kilógott az ablakból.</li></ul>`,
+    body: `<ul><li><strong>Beépített C64</strong>: néhány leütés után (például <code>"</code>) lenyomva maradhatott a SHIFT; most minden billentyű rendben felenged.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Fülek</strong>: a <code>.ub</code> fájl után megnyitott assembly fájl, blokk-program vagy példa rejtve maradt; most minden fül a saját tartalmát mutatja.</li><li><strong>Példák</strong>: egy példa betöltése felülírhatta az előző fül blokkjait. Ha utána mentettél, nézd meg a fájlt.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.8",
+    eyebrow: "New in 3.0.9",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>Tabs</strong>: an assembly file, block program or sample opened after a <code>.ub</code> file stayed hidden; every tab shows its own content now.</li><li><strong>Samples</strong>: loading a sample could overwrite the blocks of the previous tab. If you saved after that, check the file.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Open</strong>: the new toolbar button (<code>Ctrl+O</code>) opens any file from any mode, in the editor of its language.</li><li><strong>Bookmarks</strong>: a ribbon marks the line, and clearing them all asks first.</li><li><strong>Fixes</strong>: the Start window did not appear when a floating window was left open; the autocomplete list was wider than the window.</li></ul>`,
+    body: `<ul><li><strong>Built-in C64</strong>: SHIFT could stay down after a few keystrokes (such as <code>"</code>); every key is released properly now.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Tabs</strong>: an assembly file, block program or sample opened after a <code>.ub</code> file stayed hidden; every tab shows its own content now.</li><li><strong>Samples</strong>: loading a sample could overwrite the blocks of the previous tab. If you saved after that, check the file.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.8",
+    eyebrow: "Novedad en la 3.0.9",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Pestañas</strong>: un archivo de ensamblador, un programa de bloques o un ejemplo abierto después de un archivo <code>.ub</code> quedaba oculto; ahora cada pestaña muestra su propio contenido.</li><li><strong>Ejemplos</strong>: cargar un ejemplo podía sobrescribir los bloques de la pestaña anterior. Si guardó después, revise el archivo.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Abrir</strong>: el nuevo botón de la barra (<code>Ctrl+O</code>) abre cualquier archivo desde cualquier modo, en el editor de su lenguaje.</li><li><strong>Marcadores</strong>: una cinta señala la línea, y borrarlos todos pide confirmación.</li><li><strong>Correcciones</strong>: la ventana de inicio no aparecía si quedaba abierta una ventana flotante; la lista de autocompletado era más ancha que la ventana.</li></ul>`,
+    body: `<ul><li><strong>C64 integrado</strong>: SHIFT podía quedarse pulsada tras unas pocas teclas (por ejemplo <code>"</code>); ahora todas las teclas se sueltan correctamente.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Pestañas</strong>: un archivo de ensamblador, un programa de bloques o un ejemplo abierto después de un archivo <code>.ub</code> quedaba oculto; ahora cada pestaña muestra su propio contenido.</li><li><strong>Ejemplos</strong>: cargar un ejemplo podía sobrescribir los bloques de la pestaña anterior. Si guardó después, revise el archivo.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.8",
+    eyebrow: "Neu in 3.0.9",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Tabs</strong>: eine Assembler-Datei, ein Blockprogramm oder ein Beispiel blieb verborgen, wenn es nach einer <code>.ub</code>-Datei geöffnet wurde; jetzt zeigt jeder Tab seinen eigenen Inhalt.</li><li><strong>Beispiele</strong>: das Laden eines Beispiels konnte die Blöcke des vorherigen Tabs überschreiben. Falls danach gespeichert wurde, bitte die Datei prüfen.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Öffnen</strong>: die neue Schaltfläche in der Symbolleiste (<code>Strg+O</code>) öffnet jede Datei aus jedem Modus, im Editor ihrer Sprache.</li><li><strong>Lesezeichen</strong>: ein Bändchen markiert die Zeile, und das Löschen aller Lesezeichen fragt nach.</li><li><strong>Korrekturen</strong>: das Startfenster erschien nicht, wenn ein schwebendes Fenster offen geblieben war; die Liste der Autovervollständigung war breiter als das Fenster.</li></ul>`,
+    body: `<ul><li><strong>Eingebauter C64</strong>: SHIFT konnte nach wenigen Tastendrücken (etwa <code>"</code>) gedrückt bleiben; jetzt wird jede Taste richtig losgelassen.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Tabs</strong>: eine Assembler-Datei, ein Blockprogramm oder ein Beispiel blieb verborgen, wenn es nach einer <code>.ub</code>-Datei geöffnet wurde; jetzt zeigt jeder Tab seinen eigenen Inhalt.</li><li><strong>Beispiele</strong>: das Laden eines Beispiels konnte die Blöcke des vorherigen Tabs überschreiben. Falls danach gespeichert wurde, bitte die Datei prüfen.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.8",
+    eyebrow: "Nieuw in 3.0.9",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Tabbladen</strong>: een assemblybestand, blokprogramma of voorbeeld dat na een <code>.ub</code>-bestand werd geopend, bleef verborgen; nu toont elk tabblad zijn eigen inhoud.</li><li><strong>Voorbeelden</strong>: het laden van een voorbeeld kon de blokken van het vorige tabblad overschrijven. Controleer het bestand als je daarna hebt opgeslagen.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Openen</strong>: de nieuwe knop op de werkbalk (<code>Ctrl+O</code>) opent elk bestand vanuit elke modus, in de editor van zijn taal.</li><li><strong>Bladwijzers</strong>: een lintje markeert de regel, en alles wissen vraagt eerst om bevestiging.</li><li><strong>Oplossingen</strong>: het startvenster verscheen niet als er een zwevend venster open was gebleven; de lijst voor automatisch aanvullen was breder dan het venster.</li></ul>`,
+    body: `<ul><li><strong>Ingebouwde C64</strong>: SHIFT kon na een paar aanslagen (zoals <code>"</code>) ingedrukt blijven; nu wordt elke toets goed losgelaten.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Tabbladen</strong>: een assemblybestand, blokprogramma of voorbeeld dat na een <code>.ub</code>-bestand werd geopend, bleef verborgen; nu toont elk tabblad zijn eigen inhoud.</li><li><strong>Voorbeelden</strong>: het laden van een voorbeeld kon de blokken van het vorige tabblad overschrijven. Controleer het bestand als je daarna hebt opgeslagen.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.8",
+    eyebrow: "Nowość w 3.0.9",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Karty</strong>: plik asemblera, program blokowy lub przykład otwarty po pliku <code>.ub</code> pozostawał ukryty; teraz każda karta pokazuje własną zawartość.</li><li><strong>Przykłady</strong>: wczytanie przykładu mogło nadpisać bloki poprzedniej karty. Jeśli potem zapisano plik, sprawdź go.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Otwórz</strong>: nowy przycisk na pasku narzędzi (<code>Ctrl+O</code>) otwiera każdy plik z każdego trybu, w edytorze jego języka.</li><li><strong>Zakładki</strong>: wiersz oznacza wstążka, a usunięcie wszystkich wymaga potwierdzenia.</li><li><strong>Poprawki</strong>: okno startowe nie pojawiało się, gdy pozostało otwarte pływające okno; lista autouzupełniania była szersza niż okno.</li></ul>`,
+    body: `<ul><li><strong>Wbudowany C64</strong>: po kilku naciśnięciach (na przykład <code>"</code>) SHIFT mógł pozostać wciśnięty; teraz każdy klawisz jest prawidłowo zwalniany.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Karty</strong>: plik asemblera, program blokowy lub przykład otwarty po pliku <code>.ub</code> pozostawał ukryty; teraz każda karta pokazuje własną zawartość.</li><li><strong>Przykłady</strong>: wczytanie przykładu mogło nadpisać bloki poprzedniej karty. Jeśli potem zapisano plik, sprawdź go.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.8",
+    eyebrow: "Novità nella 3.0.9",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Schede</strong>: un file assembly, un programma a blocchi o un esempio aperto dopo un file <code>.ub</code> restava nascosto; ora ogni scheda mostra il proprio contenuto.</li><li><strong>Esempi</strong>: il caricamento di un esempio poteva sovrascrivere i blocchi della scheda precedente. Se hai salvato dopo, controlla il file.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Apri</strong>: il nuovo pulsante della barra (<code>Ctrl+O</code>) apre qualsiasi file da qualsiasi modalità, nell'editor del suo linguaggio.</li><li><strong>Segnalibri</strong>: un nastro segna la riga, e l'eliminazione di tutti chiede conferma.</li><li><strong>Correzioni</strong>: la finestra iniziale non compariva se era rimasta aperta una finestra mobile; l'elenco del completamento automatico era più largo della finestra.</li></ul>`,
+    body: `<ul><li><strong>C64 integrato</strong>: SHIFT poteva restare premuto dopo pochi tasti (per esempio <code>"</code>); ora ogni tasto viene rilasciato correttamente.</li></ul><p class="customer-message-version">3.0.8</p><ul><li><strong>Schede</strong>: un file assembly, un programma a blocchi o un esempio aperto dopo un file <code>.ub</code> restava nascosto; ora ogni scheda mostra il proprio contenuto.</li><li><strong>Esempi</strong>: il caricamento di un esempio poteva sovrascrivere i blocchi della scheda precedente. Se hai salvato dopo, controlla il file.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -62641,7 +62641,7 @@ function _w64S() {
     _w64 = {
       mod: null, loading: null, booted: false, raf: 0, image: null, lastFrame: -1,
       audioCtx: null, audioNode: null, audioOn: false, aq: new Float32Array(0), aqLen: 0,
-      keyQueue: [], keyTimer: null, held: new Set(), joy: 0,
+      keyQueue: [], keyTimer: null, held: new Map(), joy: 0,
       stopped: false, stopPc: -1, session: null, applied: new Set(), manual: new Set(), tempBp: -1,
       starting: false, lastStatus: 0, memAddr: 0x0400, lastMemRefresh: 0,
     };
@@ -63098,9 +63098,8 @@ function _w64WriteInput(type, code, pressed, port, value) {
     [type, code, pressed ? 1 : 0, port, value]);
 }
 function _w64SendKey(ev, pressed) {
-  const s = _w64S();
-  if (s.joy && _W64_JOY_KEYS[ev.code]) {
-    _w64WriteInput("joystick", _W64_JOY_KEYS[ev.code], pressed, s.joy, pressed ? "1" : "0");
+  if (ev.joy && _W64_JOY_KEYS[ev.code]) {
+    _w64WriteInput("joystick", _W64_JOY_KEYS[ev.code], pressed, ev.joy, pressed ? "1" : "0");
     return;
   }
   const alias = { Tab: "CTRL", AltLeft: "CBM", AltRight: "CBM" };
@@ -63109,7 +63108,7 @@ function _w64SendKey(ev, pressed) {
 // the KERNAL scans the keyboard once a frame: keys are queued with a gap so fast typing is not lost
 function _w64QueueKey(ev, pressed) {
   const s = _w64S();
-  s.keyQueue.push({ ev: { code: ev.code, key: ev.key }, pressed });
+  s.keyQueue.push({ ev, pressed });
   const pump = () => {
     s.keyTimer = null;
     const next = s.keyQueue.shift();
@@ -63118,6 +63117,29 @@ function _w64QueueKey(ev, pressed) {
     s.keyTimer = setTimeout(pump, _W64_KEY_GAP_MS);
   };
   if (!s.keyTimer) pump();
+}
+// VICE counts a virtual SHIFT per character (" = SHIFT + 2), so a key is always released as the
+// character it was pressed as: the keyup of 2 says "2" once SHIFT is up, and SHIFT would stick.
+function _w64KeyDown(e) {
+  const s = _w64S();
+  // macOS sends no keyup for a key pressed or held together with Cmd
+  if (e.metaKey) { _w64ReleaseKeys(); return; }
+  if (e.repeat || s.held.has(e.code)) return;
+  // SHIFT is up but the " is still down while the next key comes: that one is not shifted
+  if (!e.shiftKey) for (const [code, ev] of [...s.held]) if (ev.shift && !/^Shift/.test(code)) _w64KeyUp({ code });
+  const ev = { code: e.code, key: e.key, shift: !!e.shiftKey && !!e.key && e.key.length === 1, joy: s.joy };
+  s.held.set(e.code, ev);
+  _w64QueueKey(ev, true);
+}
+function _w64KeyUp(e) {
+  const s = _w64S();
+  const ev = s.held.get(e.code);
+  if (!ev) return;
+  s.held.delete(e.code);
+  _w64QueueKey(ev, false);
+}
+function _w64ReleaseKeys() {
+  for (const code of [..._w64S().held.keys()]) _w64KeyUp({ code });
 }
 
 // ── Program indítása ──
@@ -64028,27 +64050,19 @@ function setupVice() {
   } catch (_) {}
   const canvas = document.getElementById("w64-screen");
   canvas?.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && (e.key === "v" || e.key === "V")) return;
+    if ((e.ctrlKey || e.metaKey) && (e.key === "v" || e.key === "V")) { _w64ReleaseKeys(); return; }
     _w64ResumeAudio();
     if (e.key === "Escape" && _w64IsFullscreen()) { e.preventDefault(); _w64ExitFullscreen(); return; }
     e.preventDefault();
     e.stopPropagation();
-    const s = _w64S();
-    if (e.repeat || s.held.has(e.code)) return;
-    s.held.add(e.code);
-    _w64QueueKey(e, true);
+    _w64KeyDown(e);
   });
   canvas?.addEventListener("keyup", (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!_w64S().held.delete(e.code)) return;
-    _w64QueueKey(e, false);
+    _w64KeyUp(e);
   });
-  canvas?.addEventListener("blur", () => {
-    const s = _w64S();
-    for (const code of s.held) _w64QueueKey({ code, key: "" }, false);
-    s.held.clear();
-  });
+  canvas?.addEventListener("blur", _w64ReleaseKeys);
   canvas?.addEventListener("paste", (e) => {
     const text = e.clipboardData?.getData("text");
     if (text) _w64Paste(text.replace(/\r\n?/g, "\n"));

@@ -1,6 +1,7 @@
 # Linux Installation Guide (Ubuntu / Debian)
-Version 3.0.8
+Version 3.0.9
 
+3.0.9: fixes - the keyboard of the built-in C64: SHIFT stayed down after a character such as " when SHIFT was released before the key, and only shifted characters came after that; Cmd+V pastes into the built-in C64 on macOS.
 3.0.8: fixes - a file or sample opened while a .ub tab was active stayed hidden behind the UltimateBasic editor; an assembly file opened from the block view showed an empty or an earlier text; loading a sample could put the sample's program into the tab that was open before it.
 3.0.7: one Open for every file (toolbar Open, Ctrl+O, Menu - File - Open file, Start window): assembly, UltimateBasic, C, block programs and projects open in their own editor from any mode; bookmarks are shown as a ribbon and Clear all bookmarks asks first; fixes - the Start window did not appear when a floating window was left open, the autocomplete list was wider than the window, a .vas program from Open recent opened as assembly text.
 3.0.6: UltimateBasic 1.8.0 - local variables in sub / fn (global.a = the program's a), struct variables, string functions, option integer, string * n and more; a var in a sub no longer changes the program's variable of the same name (write x = 0 for that), bye / exit keep the screen; the compiler's warnings are shown in the build output and the UB editor's hints; highlighting, formatter and command help know the whole 1.8.0 language.
@@ -126,7 +127,7 @@ Built on Ubuntu 22.04, so it runs there and on newer distributions; tested on Ub
 Download the `.deb` package from the releases page and install:
 
 ```bash
-  sudo dpkg -i "c64-visual-assembler_3.0.8_amd64.deb"
+  sudo dpkg -i "c64-visual-assembler_3.0.9_amd64.deb"
 sudo apt-get install -f   # fix any missing dependencies
 ```
 
@@ -245,4 +246,4 @@ The app propagates `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `DBUS_SESSIO
 - **Blank window, with `Failed to create GBM buffer` in the terminal:** start the application with `WEBKIT_DMABUF_RENDERER_DISABLE_GBM=1`, and if that does not help, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` in front of its command.
 - **No sound, with `GStreamer element ... not found` in the terminal:** the SID Player seems to run, but stays silent. Install the plugins: `sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio`.
 
-**Version:** 3.0.8 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.0.9 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64

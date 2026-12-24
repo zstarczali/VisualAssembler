@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.8">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.8">
+  <link rel="stylesheet" href="style.css?v=3.0.9">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.9">
 </head>
 
 <body>
@@ -2006,7 +2006,19 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.8</p>
+      <p class="whats-new-version">v3.0.9</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>Keyboard of the built-in C64:</strong> SHIFT could stay down after a few keystrokes: when SHIFT was released before the key of a character such as <code>"</code>, the C64 kept seeing SHIFT, and pressing it again did not help. Every key is now released as it was pressed, also when the window loses the focus.
+        </li>
+        <li>
+          <strong>Fast typing in the built-in C64:</strong> a letter typed while the key of the <code>"</code> before it is still down is no longer shifted.
+        </li>
+        <li>
+          <strong>macOS:</strong> <strong>Cmd+V</strong> pastes into the built-in C64, and a key used together with Cmd no longer stays pressed.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.8</p>
       <ul class="whats-new-list">
         <li>
           <strong>Files opened from an UltimateBasic tab:</strong> an assembly file, a block program or a sample opened while a <code>.ub</code> file was the active tab stayed hidden behind the UltimateBasic editor until the <code>.ub</code> tab was closed. It opens in its own editor now, and every tab shows its own content when you switch between them.
@@ -5014,14 +5026,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.8"></script>
-  <script src="i18n.js?v=3.0.8"></script>
-  <script src="tutorial-data.js?v=3.0.8"></script>
-  <script src="app.js?v=3.0.8"></script>
-  <script src="upic.js?v=3.0.8"></script>
-  <script src="oscar64.js?v=3.0.8"></script>
-  <script src="ai-agent.js?v=3.0.8"></script>
-  <script src="mcp-server.js?v=3.0.8"></script>
+  <script src="tauri-bridge.js?v=3.0.9"></script>
+  <script src="i18n.js?v=3.0.9"></script>
+  <script src="tutorial-data.js?v=3.0.9"></script>
+  <script src="app.js?v=3.0.9"></script>
+  <script src="upic.js?v=3.0.9"></script>
+  <script src="oscar64.js?v=3.0.9"></script>
+  <script src="ai-agent.js?v=3.0.9"></script>
+  <script src="mcp-server.js?v=3.0.9"></script>
 
 </body>
 
