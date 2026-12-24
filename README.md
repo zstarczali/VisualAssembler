@@ -39,6 +39,7 @@ Visual Assembler is free and open source (MIT for original project code; see [th
 - **New themes** — **Norton Commander** (the DOS file manager in text mode: blue panels in double cyan frames, yellow highlights), **Classic Mac** (Mac OS 7 to 9: striped title bars, thin black frames), **Windows 11 Light** and **Windows 11 Dark** (rounded cards, one blue accent). All four are in **Menu → View**.
 - **What's New window** — every version has its own tab, so the window stays small; the ten newest versions are listed.
 - **Buy me a coffee** — the Donation item of the menu has a new name and a cup icon.
+- **Sprite files of a project** — a `.bin` with C64 sprites clicked in the project tree opens in the Sprite Editor, as hires or multicolor; it used to open in the UPIC Editor. The right-click menu of a `.bin` opens it in either of the two.
 
 ## What's New in v3.0.9
 

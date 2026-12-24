@@ -198,6 +198,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 - **New themes** — **Norton Commander** (the DOS file manager in text mode: blue panels in double cyan frames, yellow highlights), **Classic Mac** (Mac OS 7 to 9: striped title bars, thin black frames), **Windows 11 Light** and **Windows 11 Dark** (rounded cards, one blue accent). All four are in **Menu → View**.
 - **What's New window** — every version has its own tab, so the window stays small; the ten newest versions are listed.
 - **Buy me a coffee** — the Donation item of the menu has a new name and a cup icon.
+- **Sprite files of a project** — a `.bin` with C64 sprites clicked in the project tree opens in the Sprite Editor, as hires or multicolor; it used to open in the UPIC Editor. The right-click menu of a `.bin` opens it in either of the two.
 
 ---
 
@@ -894,7 +895,7 @@ Assembly (VMA, ACME or R65), block programs, UltimateBasic and C (Oscar64) live 
 
 - **One tab bar.** Every open file is a tab, whatever its language. A small badge on the tab shows the language: **BLK** (block program), **ASM** (assembly source), **UB** (UltimateBasic) or **C**. Clicking a tab brings up the editor of its language.
 - **Blocks | Source.** For an assembly tab the switch in the top bar chooses the view: the block editor or the text editor (Expert mode). It is hidden on UltimateBasic and C tabs, and with ACME or R65 only **Source** is available.
-- **A file opens in its own editor.** A `.ub` file opens in the UltimateBasic editor, a `.c` / `.h` in the C editor, an `.asm` in the assembly editor, also when you open it from the project tree of another language.
+- **A file opens in its own editor.** A `.ub` file opens in the UltimateBasic editor, a `.c` / `.h` in the C editor, an `.asm` in the assembly editor, also when you open it from the project tree of another language. A `.bin` opens by its content and name: a charset in the Character Editor, C64 sprites in the Sprite Editor (the file or its folder is named sprite / spr and it holds whole 64-byte sprites), anything else in the UPIC Editor; right-click the file to choose the Sprite or the UPIC Editor yourself.
 - **Projects have one language.** See [Project session (.proj.user)](#project-session-projuser).
 - **The project panel** has the same width in every view: drag the grip at its right edge (200–560 px, double-click resets it). The width is remembered.
 - **The hint bar** of Block mode shows once per launch at the bottom of the window and goes away after two minutes.

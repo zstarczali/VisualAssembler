@@ -17224,8 +17224,9 @@ async function _studioOpenForeign(absPath, current) {
 //   "hires": a Koala picture (.koa / .koala), a UPIC (.upic) or Atari ST one (.pi1 / .neo)
 //   "font":  a charset: .64c / .chr / .fnt, or a .bin of at most 2 KB (+ load address) whose name or
 //            folder says font / char
-//   "raw":   any other .bin: the UPIC editor (upic.js _upeOpen); one saved by another VA
-//            editor (VA-BIN1! trailer) goes to the system's program, as before
+//   "raw":   any other .bin: C64 sprites open in the sprite editor (_studioIsSpriteBin), the rest in the
+//            UPIC editor (upic.js _upeOpen); one saved by another VA editor (VA-BIN1! trailer) goes to
+//            the system's program, as before
 function _studioAssetEditor(name, size = -1) {
   const n = String(name || "").replace(/\\/g, "/");
   if (/\.(koa|koala|upic|pi1|neo)$/i.test(n)) return "hires";
@@ -17235,9 +17236,26 @@ function _studioAssetEditor(name, size = -1) {
   const hint = /font|char/i.test(parts.pop() || "") || /font|char/i.test(parts.pop() || "");
   return hint && size <= 2050 ? "font" : "raw";
 }
-// Opens such a file in its editor; false = not one of them.
-async function _studioOpenAsset(absPath) {
-  const editor = _studioAssetEditor(absPath);
+// The sprites of a .bin without its load address, or null when their number is not whole.
+function _studioSpriteData(bytes) {
+  const n = bytes.length % 64;
+  return bytes.length < 64 || (n !== 0 && n !== 2) ? null : bytes.slice(n);
+}
+// C64 sprites: the name or the folder says so, and the 64th byte of most sprites is 0 or a colour
+// (+ $80 multicolor). UPIC pixels (also called spr0.bin) have any value there.
+function _studioIsSpriteBin(path, bytes) {
+  const parts = String(path || "").replace(/\\/g, "/").split("/");
+  const file = parts.pop() || "", dir = parts.pop() || "";
+  if (!/sprite|(^|[^a-z])sprs?([^a-z]|$)/i.test(file) && !/^(sprites?|sprs?)$/i.test(dir)) return false;
+  const data = _studioSpriteData(bytes);
+  if (!data) return false;
+  let other = 0;
+  for (let o = 63; o < data.length; o += 64) if (data[o] & 0x70) other++;
+  return other * 128 < data.length;
+}
+// Opens such a file in its editor; false = not one of them. as: "sprite" / "raw" = that editor for a .bin.
+async function _studioOpenAsset(absPath, as = "") {
+  const editor = as || _studioAssetEditor(absPath);
   if (!editor) return false;
   const res = await window.electronAPI?.readBinFile?.(absPath);
   if (!res?.ok) { showViceToast?.(tf("cannotOpen", { error: res?.error || "?" }), true); return true; }
@@ -17245,9 +17263,19 @@ async function _studioOpenAsset(absPath) {
   // a .bin by what it holds: a charset only if small enough (or saved as one), else pixel data; another
   // VA editor's file goes to the system
   let kind = editor;
-  if (editor !== "hires" && /\.bin$/i.test(absPath)) {
+  if (!as && editor !== "hires" && /\.bin$/i.test(absPath)) {
     const parsed = _vaReadBinWithMeta(bytes), mkind = parsed.manifest?.kind || "";
     kind = mkind === "ce-charset" ? "font" : mkind ? "" : _studioAssetEditor(absPath, parsed.payload.length);
+    // a UPIC sprite sheet can be mostly colour 0: the column table next to it tells
+    if (kind === "raw" && _studioIsSpriteBin(absPath, bytes)) {
+      const tables = await globalThis._upicTableMaps?.(absPath.replace(/\\/g, "/"), bytes.length) || [];
+      if (!tables.some((tb) => tb.match)) kind = "sprite";
+    }
+  }
+  if (kind === "sprite") {
+    document.getElementById("sprite-editor-btn")?.click();
+    _spOpenBin(_studioSpriteData(bytes) || bytes);
+    return true;
   }
   if (!kind) { _projOpenInSystem(absPath); return true; }
   if (kind === "raw") {
@@ -17264,6 +17292,15 @@ async function _studioOpenAsset(absPath) {
   if (globalThis._upicImportBytes?.(bytes, absPath)) return true;
   if (!_hgImportKoala(bytes)) showViceToast?.(t(/\.(upic|pi1|neo)$/i.test(absPath) ? "hgUpicInvalid" : "hgKoalaInvalid"), true);
   return true;
+}
+
+// The right-click items of a .bin in a project tree: the editor of your choice, whatever the file looks like.
+function _studioBinMenuItems(absPath) {
+  if (!/\.bin$/i.test(absPath || "")) return [];
+  return [
+    { label: t("spriteEditorBtn"), icon: "M3 3h10v10H3V3Zm3 3h4v4H6V6Z", run: () => _studioOpenAsset(absPath, "sprite") },
+    { label: t("upeTitleBtn"), icon: "M2 3h12v10H2V3Zm0 8 4-4 3 3 2-2 3 3", run: () => _studioOpenAsset(absPath, "raw") }
+  ];
 }
 
 async function _projOpenInSystem(absPath) {
@@ -17304,6 +17341,7 @@ function _projShowItemMenu(e, { container, entry, onMoved, onAddFile = null, abs
   const icon = (d) => `<svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const isFile = entry?.type !== "folder";
   const items = [
+    ...(isFile ? _studioBinMenuItems(absPath).map((it) => ({ ...it, icon: icon(it.icon) })) : []),
     ...(absPath && isFile ? [{ label: t("projOpenSystem"), icon: icon("M9 3h4v4M13 3 7 9M11 9v4H3V5h4"), run: () => _projOpenInSystem(absPath) }] : []),
     ...(absPath ? [{ label: _projRevealLabel(), icon: icon("M2 4h4l1.5 2H14v7H2V4Z"), run: () => _projRevealInFileManager(absPath) }] : []),
     ...(onAddFile ? [{ label: t("projAddFileToFolder"), icon: icon("M8 3v10M3 8h10"), run: onAddFile }] : []),
@@ -50894,6 +50932,36 @@ function _spImportBin(src) {
   }
   _spCol.sprite = _spFrameCol[0];
   _spFrame = 0; _spBuildColors(); _spRender();
+}
+// Hires or multicolor, when no colour byte says it: a multicolor area repeats the pairs 01 or 10, a
+// filled hires one is all 11.
+function _spGuessMulti(src) {
+  let mc = 0, hires = 0;
+  for (let o = 0; o + 63 <= src.length; o += 64)
+    for (let y = 0; y < 21; y++) {
+      const i = o + y * 3, row = (src[i] << 16) | (src[i + 1] << 8) | src[i + 2];
+      for (let s = 20; s >= 0; s -= 2) {
+        const v = (row >> s) & 3;
+        if (v !== ((row >> (s + 2)) & 3) || !v) continue;
+        if (v === 3) hires++; else mc++;
+      }
+    }
+  return mc > hires;
+}
+// A sprite file opened from outside the editor (a project tree): its mode, then its frames. Ctrl+Z = the
+// sprites that were there.
+function _spOpenBin(src) {
+  const multi = _spBinColorTagged(src) ? _spMulti : _spGuessMulti(src);
+  const switched = multi !== _spMulti;
+  if (switched) {
+    _spPushUndo();
+    _spMulti = multi;
+    const el = document.getElementById("se-multicolor");
+    if (el) el.checked = multi;
+    _spFixSlot();
+  }
+  _spImportBin(src);
+  if (switched) _spUndo.pop();   // the import's own step: the one above has the old mode too
 }
 function _spBinColorTagged(src) {
   for (let o = 63; o < src.length; o += 64) if (src[o]) return true;
