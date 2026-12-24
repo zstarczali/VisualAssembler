@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-307",
+  id: "va-308",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.7-ban",
+    eyebrow: "Újdonság a 3.0.8-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>Megnyitás</strong>: az eszköztár új gombja (<code>Ctrl+O</code>) bármely módból megnyit bármilyen fájlt, a saját nyelvének szerkesztőjében.</li><li><strong>Könyvjelzők</strong>: könyvjelzőszalag jelzi a sort, és az összes törlése rákérdez.</li><li><strong>Javítások</strong>: az Induló ablak nem jelent meg, ha nyitva maradt egy lebegő ablak; a kódkiegészítő lista kilógott az ablakból.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: lokális változók a <code>sub</code> / <code>fn</code> belsejében (a program változója: <code>global.a</code>), struktúra-változók, szövegfüggvények, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Figyelem</strong>: a <code>sub</code>-ban álló <code>var x = 0</code> már nem a program <code>x</code> változóját írja; ahhoz <code>x = 0</code> kell. A <code>bye</code> megtartja a képernyőt.</li><li><strong>UltimateBasic szerkesztő</strong>: a színezés, a formázó és a parancssúgó a teljes 1.8.0 nyelvet ismeri, és láthatók a fordító figyelmeztetései.</li></ul>`,
+    body: `<ul><li><strong>Fülek</strong>: a <code>.ub</code> fájl után megnyitott assembly fájl, blokk-program vagy példa rejtve maradt; most minden fül a saját tartalmát mutatja.</li><li><strong>Példák</strong>: egy példa betöltése felülírhatta az előző fül blokkjait. Ha utána mentettél, nézd meg a fájlt.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Megnyitás</strong>: az eszköztár új gombja (<code>Ctrl+O</code>) bármely módból megnyit bármilyen fájlt, a saját nyelvének szerkesztőjében.</li><li><strong>Könyvjelzők</strong>: könyvjelzőszalag jelzi a sort, és az összes törlése rákérdez.</li><li><strong>Javítások</strong>: az Induló ablak nem jelent meg, ha nyitva maradt egy lebegő ablak; a kódkiegészítő lista kilógott az ablakból.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.7",
+    eyebrow: "New in 3.0.8",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>Open</strong>: the new toolbar button (<code>Ctrl+O</code>) opens any file from any mode, in the editor of its language.</li><li><strong>Bookmarks</strong>: a ribbon marks the line, and clearing them all asks first.</li><li><strong>Fixes</strong>: the Start window did not appear when a floating window was left open; the autocomplete list was wider than the window.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: local variables in <code>sub</code> / <code>fn</code> (the program's one is <code>global.a</code>), struct variables, string functions, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Note</strong>: <code>var x = 0</code> in a <code>sub</code> no longer changes the program's <code>x</code>; write <code>x = 0</code> for that. <code>bye</code> keeps the screen.</li><li><strong>UltimateBasic editor</strong>: highlighting, formatter and command help know the whole 1.8.0 language, and the compiler's warnings are shown.</li></ul>`,
+    body: `<ul><li><strong>Tabs</strong>: an assembly file, block program or sample opened after a <code>.ub</code> file stayed hidden; every tab shows its own content now.</li><li><strong>Samples</strong>: loading a sample could overwrite the blocks of the previous tab. If you saved after that, check the file.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Open</strong>: the new toolbar button (<code>Ctrl+O</code>) opens any file from any mode, in the editor of its language.</li><li><strong>Bookmarks</strong>: a ribbon marks the line, and clearing them all asks first.</li><li><strong>Fixes</strong>: the Start window did not appear when a floating window was left open; the autocomplete list was wider than the window.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.7",
+    eyebrow: "Novedad en la 3.0.8",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Abrir</strong>: el nuevo botón de la barra (<code>Ctrl+O</code>) abre cualquier archivo desde cualquier modo, en el editor de su lenguaje.</li><li><strong>Marcadores</strong>: una cinta señala la línea, y borrarlos todos pide confirmación.</li><li><strong>Correcciones</strong>: la ventana de inicio no aparecía si quedaba abierta una ventana flotante; la lista de autocompletado era más ancha que la ventana.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: variables locales en <code>sub</code> / <code>fn</code> (la del programa es <code>global.a</code>), variables de estructura, funciones de cadena, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Atención</strong>: <code>var x = 0</code> en un <code>sub</code> ya no cambia la <code>x</code> del programa; para eso escriba <code>x = 0</code>. <code>bye</code> conserva la pantalla.</li><li><strong>Editor de UltimateBasic</strong>: el resaltado, el formateador y la ayuda de comandos conocen todo el lenguaje 1.8.0, y se muestran los avisos del compilador.</li></ul>`,
+    body: `<ul><li><strong>Pestañas</strong>: un archivo de ensamblador, un programa de bloques o un ejemplo abierto después de un archivo <code>.ub</code> quedaba oculto; ahora cada pestaña muestra su propio contenido.</li><li><strong>Ejemplos</strong>: cargar un ejemplo podía sobrescribir los bloques de la pestaña anterior. Si guardó después, revise el archivo.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Abrir</strong>: el nuevo botón de la barra (<code>Ctrl+O</code>) abre cualquier archivo desde cualquier modo, en el editor de su lenguaje.</li><li><strong>Marcadores</strong>: una cinta señala la línea, y borrarlos todos pide confirmación.</li><li><strong>Correcciones</strong>: la ventana de inicio no aparecía si quedaba abierta una ventana flotante; la lista de autocompletado era más ancha que la ventana.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.7",
+    eyebrow: "Neu in 3.0.8",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Öffnen</strong>: die neue Schaltfläche in der Symbolleiste (<code>Strg+O</code>) öffnet jede Datei aus jedem Modus, im Editor ihrer Sprache.</li><li><strong>Lesezeichen</strong>: ein Bändchen markiert die Zeile, und das Löschen aller Lesezeichen fragt nach.</li><li><strong>Korrekturen</strong>: das Startfenster erschien nicht, wenn ein schwebendes Fenster offen geblieben war; die Liste der Autovervollständigung war breiter als das Fenster.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: lokale Variablen in <code>sub</code> / <code>fn</code> (die des Programms ist <code>global.a</code>), Struktur-Variablen, String-Funktionen, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Achtung</strong>: <code>var x = 0</code> in einem <code>sub</code> ändert nicht mehr das <code>x</code> des Programms; dafür <code>x = 0</code> schreiben. <code>bye</code> lässt den Bildschirm stehen.</li><li><strong>UltimateBasic-Editor</strong>: Hervorhebung, Formatierung und Befehlshilfe kennen die ganze Sprache 1.8.0, und die Warnungen des Compilers werden angezeigt.</li></ul>`,
+    body: `<ul><li><strong>Tabs</strong>: eine Assembler-Datei, ein Blockprogramm oder ein Beispiel blieb verborgen, wenn es nach einer <code>.ub</code>-Datei geöffnet wurde; jetzt zeigt jeder Tab seinen eigenen Inhalt.</li><li><strong>Beispiele</strong>: das Laden eines Beispiels konnte die Blöcke des vorherigen Tabs überschreiben. Falls danach gespeichert wurde, bitte die Datei prüfen.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Öffnen</strong>: die neue Schaltfläche in der Symbolleiste (<code>Strg+O</code>) öffnet jede Datei aus jedem Modus, im Editor ihrer Sprache.</li><li><strong>Lesezeichen</strong>: ein Bändchen markiert die Zeile, und das Löschen aller Lesezeichen fragt nach.</li><li><strong>Korrekturen</strong>: das Startfenster erschien nicht, wenn ein schwebendes Fenster offen geblieben war; die Liste der Autovervollständigung war breiter als das Fenster.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.7",
+    eyebrow: "Nieuw in 3.0.8",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Openen</strong>: de nieuwe knop op de werkbalk (<code>Ctrl+O</code>) opent elk bestand vanuit elke modus, in de editor van zijn taal.</li><li><strong>Bladwijzers</strong>: een lintje markeert de regel, en alles wissen vraagt eerst om bevestiging.</li><li><strong>Oplossingen</strong>: het startvenster verscheen niet als er een zwevend venster open was gebleven; de lijst voor automatisch aanvullen was breder dan het venster.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: lokale variabelen in <code>sub</code> / <code>fn</code> (die van het programma is <code>global.a</code>), structuurvariabelen, stringfuncties, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Let op</strong>: <code>var x = 0</code> in een <code>sub</code> wijzigt de <code>x</code> van het programma niet meer; schrijf daarvoor <code>x = 0</code>. <code>bye</code> laat het scherm staan.</li><li><strong>UltimateBasic-editor</strong>: kleuring, opmaak en opdrachthulp kennen de hele taal 1.8.0, en de waarschuwingen van de compiler zijn zichtbaar.</li></ul>`,
+    body: `<ul><li><strong>Tabbladen</strong>: een assemblybestand, blokprogramma of voorbeeld dat na een <code>.ub</code>-bestand werd geopend, bleef verborgen; nu toont elk tabblad zijn eigen inhoud.</li><li><strong>Voorbeelden</strong>: het laden van een voorbeeld kon de blokken van het vorige tabblad overschrijven. Controleer het bestand als je daarna hebt opgeslagen.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Openen</strong>: de nieuwe knop op de werkbalk (<code>Ctrl+O</code>) opent elk bestand vanuit elke modus, in de editor van zijn taal.</li><li><strong>Bladwijzers</strong>: een lintje markeert de regel, en alles wissen vraagt eerst om bevestiging.</li><li><strong>Oplossingen</strong>: het startvenster verscheen niet als er een zwevend venster open was gebleven; de lijst voor automatisch aanvullen was breder dan het venster.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.7",
+    eyebrow: "Nowość w 3.0.8",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Otwórz</strong>: nowy przycisk na pasku narzędzi (<code>Ctrl+O</code>) otwiera każdy plik z każdego trybu, w edytorze jego języka.</li><li><strong>Zakładki</strong>: wiersz oznacza wstążka, a usunięcie wszystkich wymaga potwierdzenia.</li><li><strong>Poprawki</strong>: okno startowe nie pojawiało się, gdy pozostało otwarte pływające okno; lista autouzupełniania była szersza niż okno.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: zmienne lokalne w <code>sub</code> / <code>fn</code> (zmienna programu to <code>global.a</code>), zmienne strukturalne, funkcje łańcuchowe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Uwaga</strong>: <code>var x = 0</code> w <code>sub</code> nie zmienia już <code>x</code> programu; do tego napisz <code>x = 0</code>. <code>bye</code> zachowuje ekran.</li><li><strong>Edytor UltimateBasic</strong>: kolorowanie, formatowanie i pomoc poleceń znają cały język 1.8.0, a ostrzeżenia kompilatora są widoczne.</li></ul>`,
+    body: `<ul><li><strong>Karty</strong>: plik asemblera, program blokowy lub przykład otwarty po pliku <code>.ub</code> pozostawał ukryty; teraz każda karta pokazuje własną zawartość.</li><li><strong>Przykłady</strong>: wczytanie przykładu mogło nadpisać bloki poprzedniej karty. Jeśli potem zapisano plik, sprawdź go.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Otwórz</strong>: nowy przycisk na pasku narzędzi (<code>Ctrl+O</code>) otwiera każdy plik z każdego trybu, w edytorze jego języka.</li><li><strong>Zakładki</strong>: wiersz oznacza wstążka, a usunięcie wszystkich wymaga potwierdzenia.</li><li><strong>Poprawki</strong>: okno startowe nie pojawiało się, gdy pozostało otwarte pływające okno; lista autouzupełniania była szersza niż okno.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.7",
+    eyebrow: "Novità nella 3.0.8",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Apri</strong>: il nuovo pulsante della barra (<code>Ctrl+O</code>) apre qualsiasi file da qualsiasi modalità, nell'editor del suo linguaggio.</li><li><strong>Segnalibri</strong>: un nastro segna la riga, e l'eliminazione di tutti chiede conferma.</li><li><strong>Correzioni</strong>: la finestra iniziale non compariva se era rimasta aperta una finestra mobile; l'elenco del completamento automatico era più largo della finestra.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: variabili locali in <code>sub</code> / <code>fn</code> (quella del programma è <code>global.a</code>), variabili struttura, funzioni per stringhe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Attenzione</strong>: <code>var x = 0</code> in un <code>sub</code> non cambia più la <code>x</code> del programma; per quello scrivi <code>x = 0</code>. <code>bye</code> mantiene lo schermo.</li><li><strong>Editor UltimateBasic</strong>: evidenziazione, formattazione e guida ai comandi conoscono tutto il linguaggio 1.8.0, e gli avvisi del compilatore sono visibili.</li></ul>`,
+    body: `<ul><li><strong>Schede</strong>: un file assembly, un programma a blocchi o un esempio aperto dopo un file <code>.ub</code> restava nascosto; ora ogni scheda mostra il proprio contenuto.</li><li><strong>Esempi</strong>: il caricamento di un esempio poteva sovrascrivere i blocchi della scheda precedente. Se hai salvato dopo, controlla il file.</li></ul><p class="customer-message-version">3.0.7</p><ul><li><strong>Apri</strong>: il nuovo pulsante della barra (<code>Ctrl+O</code>) apre qualsiasi file da qualsiasi modalità, nell'editor del suo linguaggio.</li><li><strong>Segnalibri</strong>: un nastro segna la riga, e l'eliminazione di tutti chiede conferma.</li><li><strong>Correzioni</strong>: la finestra iniziale non compariva se era rimasta aperta una finestra mobile; l'elenco del completamento automatico era più largo della finestra.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -9061,7 +9061,7 @@ function _isBoundUbTab(tab = _getActiveTab()) {
   return /\.ub$/i.test(tab?.filePath || "");
 }
 
-function setUltimateBasicMode(on, { restoreAssemblerMode = true } = {}) {
+function setUltimateBasicMode(on, { restoreAssemblerMode = true, keepProgram = false } = {}) {
   if (!on && ultimateBasicMode && _isBoundUbTab()) {
     showViceToast?.(t("asmUbFileBlocked"), true);
     return;
@@ -9081,7 +9081,7 @@ function setUltimateBasicMode(on, { restoreAssemblerMode = true } = {}) {
       current.ubBreakpointLines = [..._ubBreakpointLines];
     }
   }
-  if (on && expertMode) setExpertMode(false, { switchingToUb: true });
+  if (on && expertMode) setExpertMode(false, { switchingToUb: true, keepProgram });
   if (on) {
     lastAssemblerEditorMode = previousAssemblerEditorMode;
     localStorage.setItem("lastAssemblerEditorMode", lastAssemblerEditorMode);
@@ -10286,7 +10286,7 @@ function _ubCreateFileTab(path, content) {
   program = JSON.parse(JSON.stringify(tab.program));
   userMacros = {};
   selectedBlockId = null;
-  if (!ultimateBasicMode) setUltimateBasicMode(true);
+  if (!ultimateBasicMode) setUltimateBasicMode(true, { keepProgram: true });
   ubEditor.value = content;
   _ubEditorTabId = tab.id; // _tabSaveCurrent keeps the editor's text only for this tab
   _ubBreakpointLines = [];
@@ -11523,22 +11523,22 @@ async function _expertSaveAsm(forceSaveAs = false, targetPath = "") {
   return false;
 }
 
-async function _expertLoadAsmFromPath(filePath, content, sourceName = "") {
+async function _expertLoadAsmFromPath(filePath, content, sourceName = "", { source } = {}) {
   if (!filePath || typeof content !== "string") {
     throw new Error("Invalid ASM source payload");
   }
 
   const name = sourceName || filePath.replace(/\\/g, "/").split("/").pop();
 
-  // Save current tab state
-  _tabSaveCurrent();
-
   // Parse ASM text into blocks
   const blocks = parseExpertText(content);
   _addSrcLineToBlocks(content, blocks);
 
+  _studioLeaveTab(source);
+
   // Create new tab
   const tab = _tabCreate(name);
+  tab.editorMode = expertMode ? "expert" : "block";
   tab.filePath = filePath;
   tab.program = blocks;
   tab.expertText = content;
@@ -11581,12 +11581,13 @@ async function _importAsmFromPath(filePath, content, sourceName = "") {
 
   const name = sourceName || filePath.replace(/\\/g, "/").split("/").pop();
 
-  _tabSaveCurrent();
-
   const blocks = parseExpertText(content);
   _addSrcLineToBlocks(content, blocks);
 
+  _studioLeaveTab();
+
   const tab = _tabCreate(name);
+  tab.editorMode = expertMode ? "expert" : "block";
   tab.filePath = null;
   tab.program = blocks;
   tab.expertText = "";
@@ -17193,7 +17194,6 @@ async function _studioOpenPath(path) {
       return false;
     }
     if (globalThis._oscActive?.()) globalThis._oscLeave?.();
-    if (ultimateBasicMode) setUltimateBasicMode(false, { restoreAssemblerMode: false });
     return _studioOpenProject(path);
   }
   const kind = _studioEditorOf(path);
@@ -17214,9 +17214,7 @@ async function _studioOpenForeign(absPath, current) {
   const existing = tabs.find(tb => _normFilePath(tb.filePath) === _normFilePath(absPath));
   if (existing) { _tabActivate(existing.id); return true; }
   if (kind === "ub") { _ubCreateFileTab(absPath, res.content || ""); return true; }
-  if (ultimateBasicMode) setUltimateBasicMode(false, { restoreAssemblerMode: false });
-  await _expertLoadAsmFromPath(absPath, res.content || "");
-  if (!expertMode) setExpertMode(true, { keepText: true });
+  await _expertLoadAsmFromPath(absPath, res.content || "", "", { source: true });
   return true;
 }
 
@@ -18490,9 +18488,10 @@ async function _expertProjectOpenFile(fileEntry) {
     loadedProgram.unshift({ ...makeDefaultOrgBlock(), orgAddress: orgAddr });
   }
 
-  // Create new tab
-  _tabSaveCurrent();
+  // Create new tab; from UB a block program opens as blocks (if it can)
+  _studioLeaveTab(ultimateBasicMode ? _textOnlyAssembler() || !!_blockModeBlocked(loadedProgram) : undefined);
   const tab = _tabCreate();
+  tab.editorMode = expertMode ? "expert" : "block";
   tab.name     = fileEntry.name;
   tab.filePath = absPath;
   tab.program  = loadedProgram;
@@ -22429,7 +22428,6 @@ async function _vcProjectApply(ctx, files, label) {
       } else if (/\.ub$/i.test(path)) {
         _ubCreateFileTab(abs, content);
       } else if (/\.(asm|s|a65|inc)$/i.test(path)) {
-        if (ultimateBasicMode) setUltimateBasicMode(false);
         await _expertLoadAsmFromPath(abs, content, name);
       } else {
         await _expertProjectOpenFile({ type: "file", name, path: abs });
@@ -23481,6 +23479,18 @@ function _tabSaveCurrent() {
   tab.selectionAnchorIndex = selectionAnchorIndex;
 }
 
+// Before a new assembler tab opens: the current tab keeps its content and mode, then no tab is active,
+// so the mode switch cannot touch it (a .ub file's tab also refuses to leave UB mode while it is active).
+// The caller makes its new tab the active one right after. source: true = Source view, false = blocks,
+// undefined = the current view, or the one used before UB.
+function _studioLeaveTab(source) {
+  _tabSaveCurrent();
+  activeTabId = null;
+  if (globalThis._oscActive?.()) _oscSetMode(false);
+  if (ultimateBasicMode) setUltimateBasicMode(false, { restoreAssemblerMode: source === undefined });
+  if (source && !expertMode) setExpertMode(true, { keepText: true });
+}
+
 function _tabActivate(tabId) {
   _tabSaveCurrent();
   activeTabId = tabId;
@@ -23507,7 +23517,7 @@ function _tabActivate(tabId) {
   selectionAnchorIndex = Number.isInteger(tab.selectionAnchorIndex) ? tab.selectionAnchorIndex : -1;
 
   if (tab.editorMode === "ub") {
-    setUltimateBasicMode(true);
+    setUltimateBasicMode(true, { keepProgram: true });
     ubEditor.value = tab.ubText || "";
     _ubSetFile(tab.ubFilePath || tab.filePath || "");
     _ubDirty = !!tab.dirty;
@@ -23515,7 +23525,7 @@ function _tabActivate(tabId) {
     _ubRefreshEditor();
   } else {
     _expertBreakpointLines = Array.isArray(tab.expertBreakpointLines) ? [...tab.expertBreakpointLines] : [];
-    if (ultimateBasicMode) setUltimateBasicMode(false);
+    if (ultimateBasicMode) setUltimateBasicMode(false, { restoreAssemblerMode: false });
     if (tab.editorMode === "expert" && !expertMode) setExpertMode(true, { keepText: !!tab.expertText });
     else if (tab.editorMode !== "expert" && expertMode) setExpertMode(false, { keepProgram: true });
   }
@@ -24547,6 +24557,8 @@ function _studioNewFile(kind) {
   _tabNew();
   if (kind === "ub") { if (!ultimateBasicMode) setUltimateBasicMode(true); return; }
   if (ultimateBasicMode) setUltimateBasicMode(false, { restoreAssemblerMode: false });
+  const tab = _getActiveTab();
+  if (tab) tab.editorMode = kind === "expert" ? "expert" : "block";
   if (kind === "block" && _textOnlyAssembler()) {
     showViceToast?.(t(_textKey("acmeNoBlockMode")), true);
     kind = "expert";
@@ -39582,27 +39594,16 @@ async function loadSampleFromFile(sampleName) {
 
   const sampleData = result.sample;
   const useExpertTextProgram = sampleData?.useExpertTextProgram === true && typeof sampleData.expertText === "string";
-  const sampleEditorMode = ultimateBasicMode ? lastAssemblerEditorMode : (expertMode ? "expert" : "block");
-
-  // Samples are either Block or Expert programs. Switch away from UltimateBasic
-  // before creating the new tab, otherwise its later tab-save would preserve
-  // the UB editor state and replace the sample tab's mode and title.
-  if (ultimateBasicMode) setUltimateBasicMode(false);
-  if (sampleEditorMode === "expert") {
-    if (!expertMode) setExpertMode(true);
-  } else if (expertMode) {
-    setExpertMode(false);
-  }
-
-  program = useExpertTextProgram
+  const sampleProgram = useExpertTextProgram
     ? collapseLoadedProgram(parseExpertText(sampleData.expertText))
     : collapseLoadedProgram(sampleData.program);
 
-  // Loading a sample from the File menu always opens it in a fresh tab instead
-  // of overwriting whatever is already open in the current one.
-  _tabSaveCurrent();
+  // A sample always opens in a fresh tab. The open tab is saved with its own program
+  // and mode before the sample's program takes over.
+  _studioLeaveTab();
+  program = sampleProgram;
   const newTab = _tabCreate();
-  newTab.editorMode = sampleEditorMode;
+  newTab.editorMode = expertMode ? "expert" : "block";
   tabs.push(newTab);
   activeTabId = newTab.id;
 

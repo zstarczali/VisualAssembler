@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.7**
+**Verzió: 3.0.8**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.8 verzió újdonságai](#a-308-verzió-újdonságai)
 - [A 3.0.7 verzió újdonságai](#a-307-verzió-újdonságai)
 - [A 3.0.6 verzió újdonságai](#a-306-verzió-újdonságai)
 - [A 3.0.5 verzió újdonságai](#a-305-verzió-újdonságai)
@@ -189,6 +190,14 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.8 verzió újdonságai
+
+- **Fájlok megnyitása UltimateBasic fülről** — ha egy `.ub` fájl volt az aktív fül, az utána megnyitott assembly fájl, blokk-program vagy példa az UltimateBasic szerkesztő mögött maradt, amíg a `.ub` fül be nem záródott. Most a saját szerkesztőjében nyílik, és fülváltáskor minden fül a saját tartalmát mutatja.
+- **Assembly fájl a blokk nézetből** — a blokk nézetből megnyitott assembly fájl üresen vagy egy korábbi fájl szövegével jelenhetett meg.
+- **Példák** — egy példa betöltése az előzőleg nyitott fülbe tehette a példa programját. Ha példa betöltése után mentettél blokk-programot, nézd meg, hogy a fájlban a saját programod van-e.
 
 ---
 

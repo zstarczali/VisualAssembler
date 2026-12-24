@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.7**
+**Version 3.0.8**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.8 Highlights](#version-308-highlights)
 - [Version 3.0.7 Highlights](#version-307-highlights)
 - [Version 3.0.6 Highlights](#version-306-highlights)
 - [Version 3.0.5 Highlights](#version-305-highlights)
@@ -187,6 +188,14 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.8 Highlights
+
+- **Files opened from an UltimateBasic tab** — an assembly file, a block program or a sample opened while a `.ub` file was the active tab stayed hidden behind the UltimateBasic editor until the `.ub` tab was closed. It opens in its own editor now, and every tab shows its own content when you switch between them.
+- **Assembly files from the block view** — an assembly file opened while blocks were shown could appear empty or with the text of an earlier file.
+- **Samples** — loading a sample could put the sample's program into the tab that was open before it. If you saved a block program after loading a sample, check that the file has your own program in it.
 
 ---
 

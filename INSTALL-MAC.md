@@ -1,6 +1,7 @@
 # macOS Installation Guide
-Version 3.0.7
+Version 3.0.8
 
+3.0.8: fixes - a file or sample opened while a .ub tab was active stayed hidden behind the UltimateBasic editor; an assembly file opened from the block view showed an empty or an earlier text; loading a sample could put the sample's program into the tab that was open before it.
 3.0.7: one Open for every file (toolbar Open, Ctrl+O, Menu - File - Open file, Start window): assembly, UltimateBasic, C, block programs and projects open in their own editor from any mode; bookmarks are shown as a ribbon and Clear all bookmarks asks first; fixes - the Start window did not appear when a floating window was left open, the autocomplete list was wider than the window, a .vas program from Open recent opened as assembly text.
 3.0.6: UltimateBasic 1.8.0 - local variables in sub / fn (global.a = the program's a), struct variables, string functions, option integer, string * n and more; a var in a sub no longer changes the program's variable of the same name (write x = 0 for that), bye / exit keep the screen; the compiler's warnings are shown in the build output and the UB editor's hints; highlighting, formatter and command help know the whole 1.8.0 language.
 3.0.5: VMA 2.8.1 - faster Build, Run and check while typing, the same bytes; UltimateBasic 1.7.1 - option recursion, option explicit, constants in asm { }, syntax errors reported with their line number (a program with such a mistake that built so far now reports it); fixes - a character outside ASCII in a .byte / .word number crashed the VMA compiler; UltimateBasic end / bye, onerr goto, the keyboard while music plays, paint on a large area.
@@ -166,7 +167,7 @@ Both `sfx sys` (Run/Build with Exomizer toggle) and `mem` mode (per-file EXO in 
 
 ---
 
-**Version:** 3.0.7 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.0.8 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
 
 ## Building from source: macOS app icon
 
