@@ -12485,7 +12485,7 @@ button.sid-knob--midi::before {
 .support-notify-count { font-size: 0.72rem; font-weight: 700; line-height: 1; }
 @keyframes support-notify-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .support-notify--unread { animation: none; } }
-/* Menu → Donation (register/donate.php a böngészőben) */
+/* Menu → Buy me a coffee (register/donate.php a böngészőben) */
 .donate-menu-btn svg { color: #e05577; }
 .has-unread { position: relative; }
 .has-unread::before { content: ""; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: #e05555; box-shadow: 0 0 0 2px var(--panel-bg, #fff); pointer-events: none; }
