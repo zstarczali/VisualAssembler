@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C64 Visual Assembler</title>
-  <script>(function(){var t=localStorage.getItem('c64-block-theme')||'light',d=new Date();if(t==='christmas'&&d.getMonth()!==11){t=localStorage.getItem('c64-block-theme-before-christmas')||'light';localStorage.setItem('c64-block-theme',t);}document.documentElement.dataset.theme=t;document.documentElement.style.background={'dark':'#1a1b26','oled':'#0d0d12','black':'#000000','commodore77':'#0a0a08','starlight':'#f4f1fa','beige':'#e4ddd0','c64':'#7869c4','ruby':'#1c1214','amethyst':'#17131f','phosphor':'#0b120d','retro80':'#1a1030','retro8':'#2b2266','norton':'#000000','mac':'#a5a5a5','christmas':'#0b2a5b','light':'#e8ecf1'}[t]||'#e8ecf1';})();</script>
+  <script>(function(){var t=localStorage.getItem('c64-block-theme')||'light',d=new Date();if(t==='christmas'&&d.getMonth()!==11){t=localStorage.getItem('c64-block-theme-before-christmas')||'light';localStorage.setItem('c64-block-theme',t);}document.documentElement.dataset.theme=t;document.documentElement.style.background={'dark':'#1a1b26','oled':'#0d0d12','black':'#000000','commodore77':'#0a0a08','starlight':'#f4f1fa','beige':'#e4ddd0','c64':'#7869c4','ruby':'#1c1214','amethyst':'#17131f','phosphor':'#0b120d','retro80':'#1a1030','retro8':'#2b2266','norton':'#000000','mac':'#a5a5a5','win11':'#eef3f9','win11dark':'#1c2026','christmas':'#0b2a5b','light':'#e8ecf1'}[t]||'#e8ecf1';})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.9">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.9">
+  <link rel="stylesheet" href="style.css?v=3.1.0">
+  <link rel="stylesheet" href="sid-editor.css?v=3.1.0">
 </head>
 
 <body>
@@ -228,6 +228,14 @@
                     <button class="secondary theme-option" data-theme-opt="mac" type="button">
                       <span class="theme-option-dot" data-theme-opt="mac" aria-hidden="true"></span>
                       <span>Classic Mac</span>
+                    </button>
+                    <button class="secondary theme-option" data-theme-opt="win11" type="button">
+                      <span class="theme-option-dot" data-theme-opt="win11" aria-hidden="true"></span>
+                      <span>Windows 11 Light</span>
+                    </button>
+                    <button class="secondary theme-option" data-theme-opt="win11dark" type="button">
+                      <span class="theme-option-dot" data-theme-opt="win11dark" aria-hidden="true"></span>
+                      <span>Windows 11 Dark</span>
                     </button>
                     <button class="secondary theme-option" data-theme-opt="christmas" type="button" hidden>
                       <span class="theme-option-dot" data-theme-opt="christmas" aria-hidden="true"></span>
@@ -2014,7 +2022,19 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.9</p>
+      <p class="whats-new-version">v3.1.0</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>New themes:</strong> <strong>Norton Commander</strong> (the DOS file manager in text mode: blue panels in double cyan frames, yellow highlights), <strong>Classic Mac</strong> (Mac OS 7 to 9: striped title bars, thin black frames), <strong>Windows 11 Light</strong> and <strong>Windows 11 Dark</strong> (rounded cards, one blue accent). All four are in <strong>Menu → View</strong>.
+        </li>
+        <li>
+          <strong>What's New window:</strong> every version has its own tab, so the window stays small; the ten newest versions are listed.
+        </li>
+        <li>
+          <strong>Buy me a coffee:</strong> the Donation item of the menu has a new name and a cup icon.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.9</p>
       <ul class="whats-new-list">
         <li>
           <strong>Keyboard of the built-in C64:</strong> SHIFT could stay down after a few keystrokes: when SHIFT was released before the key of a character such as <code>"</code>, the C64 kept seeing SHIFT, and pressing it again did not help. Every key is now released as it was pressed, also when the window loses the focus.
@@ -2147,33 +2167,6 @@ PRINTABLE CHARACTERS
         </li>
         <li>
           <strong>C template:</strong> the <strong>UPIC picture (Ultimate)</strong> template no longer flickers on an NTSC machine; NTSC shows the top 237 of the 256 lines, PAL all of them. A project made from the template earlier keeps the old code: create it again.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v3.0.0</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>Hi-Res Editor, UPIC mode:</strong> pictures for the C64 Ultimate and the Ultimate 64 Elite-II: 320×200 with any of 16 colours on every pixel, and your own RGB colours. Image import computes the best 16 colours for a picture, with dithering; Atari ST <code>.pi1</code> / <code>.neo</code> pictures load pixel for pixel; <code>.upic</code> files are in the Upic 1.3 format of Aleksi Eeben. <strong>UPIC program…</strong> writes the cycle-exact viewer as a complete VMA source with the VMA macros (PAL and NTSC), <strong>UPIC for UltimateBasic…</strong> the same as an UltimateBasic program, and <strong>Run UPIC on C64 Ultimate</strong> shows the picture on the machine or in the Ultimate emulator. Sample: <strong>UPIC picture</strong>.
-        </li>
-        <li>
-          <strong>UPIC macros in VMA 2.7:</strong> <code>.upic_load "picture.upic"</code>, <code>.upic_palette</code>, <code>.upic_init</code> and <code>.upic_show</code> put a UPIC picture into your own program, in the source and in the block editor.
-        </li>
-        <li>
-          <strong>UltimateBasic 1.7.0:</strong> the same pictures in BASIC: <code>upic load "picture.upic"</code>, <code>upic on</code>, <code>upic show</code>, <code>upic off</code>. Arrays no longer overwrite code that <code>org</code> puts at <code>$C000</code>.
-        </li>
-        <li>
-          <strong>Your own skills for the AI assistant:</strong> Settings → AI → <strong>Add skill folder…</strong>: folders with <code>SKILL.md</code> files, your own instructions that the assistant reads when a request fits them. They work with every provider.
-        </li>
-        <li>
-          <strong>C library for the Ultimate:</strong> ultimate-uci-oscar64 1.4.6 comes with the app and is on the include path of every C program: files, network, REU and palette through the Ultimate Command Interface, turbo, Ultimate Audio, MOD player and Upic pictures, with code completion. New C template: <strong>UPIC picture (Ultimate)</strong>. The library is GPLv3, and so is a program that includes it, when you distribute it.
-        </li>
-        <li>
-          <strong>C editor:</strong> the text no longer slips away from the cursor at the end of a file with long lines.
-        </li>
-        <li>
-          <strong>KickAssembler sources:</strong> when a build in VMA or ACME mode fails on KickAssembler-only syntax, the error list suggests R65 mode; completion and the formatter write lowercase mnemonics in R65 mode.
-        </li>
-        <li>
-          <strong>Tab bar:</strong> the tooltips of the close and new-tab buttons are no longer cut off.
         </li>
       </ul>
       <button id="whats-new-close" class="primary" type="button">OK</button>
@@ -5034,14 +5027,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.9"></script>
-  <script src="i18n.js?v=3.0.9"></script>
-  <script src="tutorial-data.js?v=3.0.9"></script>
-  <script src="app.js?v=3.0.9"></script>
-  <script src="upic.js?v=3.0.9"></script>
-  <script src="oscar64.js?v=3.0.9"></script>
-  <script src="ai-agent.js?v=3.0.9"></script>
-  <script src="mcp-server.js?v=3.0.9"></script>
+  <script src="tauri-bridge.js?v=3.1.0"></script>
+  <script src="i18n.js?v=3.1.0"></script>
+  <script src="tutorial-data.js?v=3.1.0"></script>
+  <script src="app.js?v=3.1.0"></script>
+  <script src="upic.js?v=3.1.0"></script>
+  <script src="oscar64.js?v=3.1.0"></script>
+  <script src="ai-agent.js?v=3.1.0"></script>
+  <script src="mcp-server.js?v=3.1.0"></script>
 
 </body>
 

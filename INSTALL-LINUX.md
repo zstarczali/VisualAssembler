@@ -1,6 +1,7 @@
 # Linux Installation Guide (Ubuntu / Debian)
-Version 3.0.9
+Version 3.1.0
 
+3.1.0: four new themes - Norton Commander, Classic Mac, Windows 11 Light and Windows 11 Dark; the What's New window has a tab for each version; the Donation menu item is now called Buy me a coffee.
 3.0.9: fixes - the keyboard of the built-in C64: SHIFT stayed down after a character such as " when SHIFT was released before the key, and only shifted characters came after that; Cmd+V pastes into the built-in C64 on macOS.
 3.0.8: fixes - a file or sample opened while a .ub tab was active stayed hidden behind the UltimateBasic editor; an assembly file opened from the block view showed an empty or an earlier text; loading a sample could put the sample's program into the tab that was open before it.
 3.0.7: one Open for every file (toolbar Open, Ctrl+O, Menu - File - Open file, Start window): assembly, UltimateBasic, C, block programs and projects open in their own editor from any mode; bookmarks are shown as a ribbon and Clear all bookmarks asks first; fixes - the Start window did not appear when a floating window was left open, the autocomplete list was wider than the window, a .vas program from Open recent opened as assembly text.
@@ -127,7 +128,7 @@ Built on Ubuntu 22.04, so it runs there and on newer distributions; tested on Ub
 Download the `.deb` package from the releases page and install:
 
 ```bash
-  sudo dpkg -i "c64-visual-assembler_3.0.9_amd64.deb"
+  sudo dpkg -i "c64-visual-assembler_3.1.0_amd64.deb"
 sudo apt-get install -f   # fix any missing dependencies
 ```
 
@@ -246,4 +247,4 @@ The app propagates `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `DBUS_SESSIO
 - **Blank window, with `Failed to create GBM buffer` in the terminal:** start the application with `WEBKIT_DMABUF_RENDERER_DISABLE_GBM=1`, and if that does not help, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` in front of its command.
 - **No sound, with `GStreamer element ... not found` in the terminal:** the SID Player seems to run, but stays silent. Install the plugins: `sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio`.
 
-**Version:** 3.0.9 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.1.0 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64

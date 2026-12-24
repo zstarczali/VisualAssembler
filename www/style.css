@@ -740,6 +740,7 @@ a {
 html[data-theme="light"] .editor-mode-indicator,
 html[data-theme="beige"] .editor-mode-indicator,
 html[data-theme="mac"] .editor-mode-indicator,
+html[data-theme="win11"] .editor-mode-indicator,
 html[data-theme="starlight"] .editor-mode-indicator {
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   background: color-mix(in srgb, var(--accent) 82%, transparent);
@@ -752,6 +753,7 @@ html[data-theme="starlight"] .editor-mode-indicator {
 html[data-theme="light"] .editor-mode-indicator::before,
 html[data-theme="beige"] .editor-mode-indicator::before,
 html[data-theme="mac"] .editor-mode-indicator::before,
+html[data-theme="win11"] .editor-mode-indicator::before,
 html[data-theme="starlight"] .editor-mode-indicator::before {
   background: linear-gradient(
     to bottom,
@@ -787,10 +789,12 @@ html[data-theme="starlight"] .editor-mode-indicator::before {
 html[data-theme="light"] .main-tb-run,
 html[data-theme="beige"] .main-tb-run,
 html[data-theme="mac"] .main-tb-run,
+html[data-theme="win11"] .main-tb-run,
 html[data-theme="starlight"] .main-tb-run { color: #1a8a3f; }
 html[data-theme="light"] .main-tb-run:hover,
 html[data-theme="beige"] .main-tb-run:hover,
 html[data-theme="mac"] .main-tb-run:hover,
+html[data-theme="win11"] .main-tb-run:hover,
 html[data-theme="starlight"] .main-tb-run:hover {
   background: color-mix(in srgb, #1a8a3f 14%, transparent);
   color: #1a8a3f;
@@ -798,6 +802,7 @@ html[data-theme="starlight"] .main-tb-run:hover {
 html[data-theme="light"] .main-toolbar .split-run-arrow,
 html[data-theme="beige"] .main-toolbar .split-run-arrow,
 html[data-theme="mac"] .main-toolbar .split-run-arrow,
+html[data-theme="win11"] .main-toolbar .split-run-arrow,
 html[data-theme="starlight"] .main-toolbar .split-run-arrow {
   border-inline-start-color: color-mix(in srgb, #1a8a3f 35%, transparent);
 }
@@ -812,10 +817,12 @@ html[data-theme="starlight"] .main-toolbar .split-run-arrow {
 html[data-theme="light"] .main-tb-debug,
 html[data-theme="beige"] .main-tb-debug,
 html[data-theme="mac"] .main-tb-debug,
+html[data-theme="win11"] .main-tb-debug,
 html[data-theme="starlight"] .main-tb-debug { color: #b3251f; }
 html[data-theme="light"] .main-tb-debug:hover,
 html[data-theme="beige"] .main-tb-debug:hover,
 html[data-theme="mac"] .main-tb-debug:hover,
+html[data-theme="win11"] .main-tb-debug:hover,
 html[data-theme="starlight"] .main-tb-debug:hover {
   background: color-mix(in srgb, #b3251f 14%, transparent);
   color: #b3251f;
@@ -6646,15 +6653,18 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
 [data-theme="starlight"] .about-dialog,
 [data-theme="beige"] .about-dialog,
 [data-theme="mac"] .about-dialog,
+[data-theme="win11"] .about-dialog,
 [data-theme="light"] .customer-message-dialog,
 [data-theme="starlight"] .customer-message-dialog,
 [data-theme="beige"] .customer-message-dialog,
 [data-theme="mac"] .customer-message-dialog,
+[data-theme="win11"] .customer-message-dialog,
 [data-theme="light"] .splash-panel,
 [data-theme="starlight"] .splash-panel,
 [data-theme="beige"] .splash-panel,
 [data-theme="mac"] .splash-panel,
-:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"], [data-theme="mac"]) :is(.whats-new-dialog, .update-dialog, .knowledge-base-dialog, .hardware-settings-dialog, .pal-ed-dialog, .compile-error-dialog, .app-confirm-dialog, .confirm-dialog, .build-info-dialog, .work-progress-dialog, .d64-export-dialog) {
+[data-theme="win11"] .splash-panel,
+:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"], [data-theme="mac"], [data-theme="win11"]) :is(.whats-new-dialog, .update-dialog, .knowledge-base-dialog, .hardware-settings-dialog, .pal-ed-dialog, .compile-error-dialog, .app-confirm-dialog, .confirm-dialog, .build-info-dialog, .work-progress-dialog, .d64-export-dialog) {
   border-color: color-mix(in srgb, var(--text) 45%, var(--panel));
 }
 
@@ -14860,3 +14870,202 @@ html[data-theme="norton"] .expert-hl mark.hl-find-current {
 html[data-theme="norton"] .asm-output .asm-line-highlight { background: rgba(0, 170, 170, 0.55); }
 /* the DOS font is wide: the ten version tabs stay in one row */
 html[data-theme="norton"] .whats-new-dialog .hw-settings-tab { padding-inline: 9px; }
+
+/* ── Windows 11 Light / Dark ─────────────────────────────────────────────────
+   Fluent: a soft tint in place of Mica, rounded cards with thin borders, one
+   blue accent and fields with a stronger bottom line. The two themes share the
+   rules and differ only in their colours. */
+html[data-theme="win11"] {
+  color-scheme: light;
+  background-color: #eef3f9;
+  --hl-comment: #5f6b66;
+  --hl-directive: #7a3e9d;
+  --hl-mnem: #005fb8;
+  --hl-number: #0f6b3a;
+  --hl-string: #a4262c;
+  --hl-label: #8a4b00;
+  --hl-macro: #00666d;
+  --hl-macro-param: #6b5500;
+  --expert-editor-bg: #ffffff;
+  --ub-editor-bg: #ffffff;
+  --ub-chrome-bg: #f6f8fb;
+  --ub-side-bg: #f6f8fb;
+  --ub-selection-bg: rgba(0, 95, 184, 0.22);
+  --cg-canvas-bg: #1c1c1c;
+  --bg: #eef3f9;
+  --bg-accent: #e3eaf3;
+  --panel: #fbfcfe;
+  --panel-strong: #f3f6fa;
+  --panel-border: #d5dce4;
+  --text: #1b1b1b;
+  --muted: #5d6167;
+  --primary: #005fb8;
+  --primary-deep: #004c94;
+  --secondary: #3b4654;
+  --secondary-soft: rgba(0, 0, 0, 0.05);
+  --surface-soft: rgba(255, 255, 255, 0.6);
+  --control-bg: #ffffff;
+  --active-bg: #005fb8;
+  --active-fg: #ffffff;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --input-bg: #ffffff;
+  --output-bg: #ffffff;
+  --output-text: #1b1b1b;
+  --monitor-text: #1b1b1b;
+  --error: #c42b1c;
+  --accent: var(--primary);
+  --w11-hover: #eaf0f7;
+  --w11-field-line: #868b91;
+  --w11-bg: linear-gradient(150deg, #e9f1fb 0%, #f1f3f9 55%, #f3eef8 100%);
+  --asm-mnemonic: #005fb8;
+  --asm-directive: #7a3e9d;
+  --asm-macro: #00666d;
+  --asm-comment: #5f6b66;
+  --asm-label: #8a4b00;
+  --asm-number: #0f6b3a;
+  --asm-region: #a4262c;
+  --asm-operand: #6b5500;
+}
+html[data-theme="win11dark"] {
+  color-scheme: dark;
+  background-color: #1c2026;
+  --hl-comment: #9aa5a0;
+  --hl-directive: #d7a6f5;
+  --hl-mnem: #60cdff;
+  --hl-number: #7fdca4;
+  --hl-string: #ffab91;
+  --hl-label: #ffd479;
+  --hl-macro: #6fe0d6;
+  --hl-macro-param: #e6cf8b;
+  --expert-editor-bg: #23272d;
+  --ub-editor-bg: #23272d;
+  --ub-chrome-bg: #2a2e34;
+  --ub-side-bg: #2a2e34;
+  --ub-selection-bg: rgba(96, 205, 255, 0.28);
+  --cg-canvas-bg: #14161a;
+  --bg: #1c2026;
+  --bg-accent: #252a31;
+  --panel: #2a2e34;
+  --panel-strong: #30353c;
+  --panel-border: #434951;
+  --text: #ffffff;
+  --muted: #b9bec6;
+  --primary: #60cdff;
+  --primary-deep: #3fb6ec;
+  --secondary: #cfd6de;
+  --secondary-soft: rgba(255, 255, 255, 0.07);
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --control-bg: #343940;
+  --active-bg: #60cdff;
+  --active-fg: #00263a;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --input-bg: #1f2328;
+  --output-bg: #23272d;
+  --output-text: #ffffff;
+  --monitor-text: #e4e8ee;
+  --error: #ff99a4;
+  --accent: var(--primary);
+  --w11-hover: #3d434b;
+  --w11-field-line: #8d949d;
+  --w11-bg: linear-gradient(150deg, #1a2230 0%, #1f2127 55%, #251f2c 100%);
+  --asm-mnemonic: #60cdff;
+  --asm-directive: #d7a6f5;
+  --asm-macro: #6fe0d6;
+  --asm-comment: #9aa5a0;
+  --asm-label: #ffd479;
+  --asm-number: #7fdca4;
+  --asm-region: #ffab91;
+  --asm-operand: #e6cf8b;
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(body, .splash-screen) { background: var(--w11-bg) fixed; }
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(body, button, input, select) {
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) .workspace > :is(.palette-panel, .program-panel, .output-panel, .expert-panel, .ub-panel),
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(.main-toolbar, .splash-panel, .tools-panel, .control-menu-panel) {
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) dialog:not(.w64-dialog--full) {
+  border: 1px solid var(--panel-border) !important;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) dialog::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: none;
+}
+/* buttons and fields */
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(.primary, .secondary, #add-selected) {
+  background: var(--control-bg);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) .secondary:hover:not(:disabled) {
+  background: var(--w11-hover);
+  color: var(--text);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(.primary, #add-selected) {
+  background: var(--primary);
+  color: var(--active-fg);
+  border-color: var(--primary);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(.primary, #add-selected):hover:not(:disabled) {
+  background: var(--primary-deep);
+  color: var(--active-fg);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(input:is([type="text"], [type="search"], [type="number"], [type="password"], [type="url"], [type="email"], :not([type])), select) {
+  border-color: var(--panel-border);
+  border-bottom-color: var(--w11-field-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) :is(input:is([type="text"], [type="search"], [type="number"], [type="password"], [type="url"], [type="email"], :not([type])), select):focus {
+  border-bottom-color: var(--primary);
+  box-shadow: inset 0 -1px 0 var(--primary);
+}
+/* title bars */
+html:is([data-theme="win11"], [data-theme="win11dark"]) dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
+  background: var(--panel-strong) !important;
+  border-bottom: 1px solid var(--panel-border);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) .ed-file-menu { border-radius: 8px; }
+html:is([data-theme="win11"], [data-theme="win11dark"]) .ed-file-menu button:hover:not(:disabled) {
+  background: var(--w11-hover);
+  color: var(--text);
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) .monitor-output {
+  background: var(--output-bg) !important;
+  color: var(--monitor-text) !important;
+  border-color: var(--panel-border) !important;
+  box-shadow: none;
+}
+html:is([data-theme="win11"], [data-theme="win11dark"]) .theme-toggle-glyph { border-radius: 2px; }
+html:is([data-theme="win11"], [data-theme="win11dark"]) .theme-toggle-glyph::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background:
+    linear-gradient(var(--primary) 0 0) 0 0 / 45% 45% no-repeat,
+    linear-gradient(var(--primary) 0 0) 100% 0 / 45% 45% no-repeat,
+    linear-gradient(var(--primary) 0 0) 0 100% / 45% 45% no-repeat,
+    linear-gradient(var(--primary) 0 0) 100% 100% / 45% 45% no-repeat;
+}
+.theme-option-dot[data-theme-opt="win11"] { background: linear-gradient(135deg, #eef3f9 50%, #005fb8 50%); border-color: #868b91; }
+.theme-option-dot[data-theme-opt="win11dark"] { background: linear-gradient(135deg, #1c2026 50%, #60cdff 50%); border-color: #868b91; }
+html:is([data-theme="win11"], [data-theme="win11dark"]) .splash-panel .splash-loader-bar { background: var(--primary); }
+html:is([data-theme="win11"], [data-theme="win11dark"]) ::selection { background: var(--primary); color: var(--active-fg); }
+html[data-theme="win11dark"] .asm-block:has(.bp-toggle.bp-active) {
+  background: rgba(196, 43, 28, 0.35) !important;
+  border-color: #ff99a4 !important;
+}
+html[data-theme="win11dark"] .expert-err-line { background: rgba(196, 43, 28, 0.35); }
+html[data-theme="win11dark"] .expert-hl mark.hl-find-match { background: rgba(255, 212, 121, 0.28); }
+html[data-theme="win11dark"] .expert-hl mark.hl-find-current {
+  background: rgba(255, 212, 121, 0.8);
+  color: #1b1b1b;
+  outline-color: #ffd479;
+}

@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.9**
+**Verzió: 3.1.0**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.1.0 verzió újdonságai](#a-310-verzió-újdonságai)
 - [A 3.0.9 verzió újdonságai](#a-309-verzió-újdonságai)
 - [A 3.0.8 verzió újdonságai](#a-308-verzió-újdonságai)
 - [A 3.0.7 verzió újdonságai](#a-307-verzió-újdonságai)
@@ -191,6 +192,14 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.1.0 verzió újdonságai
+
+- **Új témák** — **Norton Commander** (a DOS-os fájlkezelő szöveges módja: kék panelek dupla világoskék kerettel, sárga kiemelés), **Classic Mac** (Mac OS 7–9: csíkos címsorok, vékony fekete keretek), **Windows 11 Light** és **Windows 11 Dark** (lekerekített kártyák, egyetlen kék kiemelőszín). Mind a négy a **Menü → Nézet** alatt választható.
+- **Újdonságok ablak** — minden verzió külön fülön van, így az ablak kicsi marad; a tíz legújabb verzió látszik.
+- **Vegyél nekem egy kávét** — a menü Adomány pontja új nevet és csésze ikont kapott.
 
 ---
 
@@ -1035,7 +1044,7 @@ A sáv fölött a munka fázisai látszanak — *Előkészítés*, *Fordítás*,
 |---|---|
 | **Számrendszer (HEX / DEC / BIN)** | Beállítja az operandusok megjelenítési/beviteli formátumát az egész felületen. BIN módban az értékek binárisan, `%` prefixszel jelennek meg (pl. `%11111000`). Az ASM nézet mindig a saját formátumában mutatja az egyes blokkokat. |
 | **Nyelv** | A felület nyelvének váltása angol, magyar, spanyol, német, holland (Nederlands), lengyel és olasz között (**Menu → Beállítások**) |
-| **Téma** | Light / Dark / OLED / Black / Commodore 77 / Commodore Starlight / Commodore Beige / Commodore 64 / Ruby / Amethyst / Phosphor / Retro 80s / Retro 8-bit / Norton Commander / Classic Mac — a **Menu → Nézet** témaválasztójából. Az OLED tiszta fekete hátteret használ AMOLED kijelzőkhöz. A Commodore 77 egy neon-sárga-feketén téma; ha ez az aktív téma, az indítási splash panel a téma panel-színét használja (a message card-hoz igazítva), egy kisebb, dedikált Commodore 77 logót és egy sárga progress bárt mutat. A Commodore Starlight világos téma az átlátszó C64 tok nyomán: jégfehér, áttetsző panelek, amelyeken átdereng a szivárványos RGB-fény, magenta kiemelés, szivárványos szintaxisszínek és füstös, sötét monitornézet. A Commodore Beige a klasszikus „kenyérdoboz”: bézs tok, mustársárga funkcióbillentyű-gombok, a logó szivárványcsíkja és C64 kék képernyő a monitornézetben. A Ruby sötét téma mélyvörös kiemeléssel, az Amethyst hűvös sötétlila, a Phosphor zöld foszforos monitor, amelynek kódnézetei finoman izzanak. A Retro 80s synthwave: ibolya éjszaka, neonpink gombok és cián kód, felül naplemente-csík, alulról felderengő neonrács. A Retro 8-bit egy CRT-n futó 8 bites otthoni számítógép: kéklila panelek, sárga gombok, egyetlen monospace betű, szögletes sarkok, éles pixelárnyékok, szivárványcsík és scanline-ok. A Norton Commander a DOS-os fájlkezelő szöveges módja: kék panelek dupla világoskék kerettel, sárga kiemelés, ciánkék menü- és címsorok, egységes DOS-betű. A Classic Mac a Mac OS 7–9 világa: pontozott szürke asztal, világosszürke ablakok vékony fekete kerettel, csíkos címsorok és lekerekített gombok. Decemberben a választóban a Karácsony téma is megjelenik (éjkék, fenyőzöld és fehér, minden kiemelés díszszínű); utána az app visszaáll a korábbi témára. A választott téma a következő indításkor az első kirajzolás előtt érvényesül. |
+| **Téma** | Light / Dark / OLED / Black / Commodore 77 / Commodore Starlight / Commodore Beige / Commodore 64 / Ruby / Amethyst / Phosphor / Retro 80s / Retro 8-bit / Norton Commander / Classic Mac / Windows 11 Light / Windows 11 Dark — a **Menu → Nézet** témaválasztójából. Az OLED tiszta fekete hátteret használ AMOLED kijelzőkhöz. A Commodore 77 egy neon-sárga-feketén téma; ha ez az aktív téma, az indítási splash panel a téma panel-színét használja (a message card-hoz igazítva), egy kisebb, dedikált Commodore 77 logót és egy sárga progress bárt mutat. A Commodore Starlight világos téma az átlátszó C64 tok nyomán: jégfehér, áttetsző panelek, amelyeken átdereng a szivárványos RGB-fény, magenta kiemelés, szivárványos szintaxisszínek és füstös, sötét monitornézet. A Commodore Beige a klasszikus „kenyérdoboz”: bézs tok, mustársárga funkcióbillentyű-gombok, a logó szivárványcsíkja és C64 kék képernyő a monitornézetben. A Ruby sötét téma mélyvörös kiemeléssel, az Amethyst hűvös sötétlila, a Phosphor zöld foszforos monitor, amelynek kódnézetei finoman izzanak. A Retro 80s synthwave: ibolya éjszaka, neonpink gombok és cián kód, felül naplemente-csík, alulról felderengő neonrács. A Retro 8-bit egy CRT-n futó 8 bites otthoni számítógép: kéklila panelek, sárga gombok, egyetlen monospace betű, szögletes sarkok, éles pixelárnyékok, szivárványcsík és scanline-ok. A Norton Commander a DOS-os fájlkezelő szöveges módja: kék panelek dupla világoskék kerettel, sárga kiemelés, ciánkék menü- és címsorok, egységes DOS-betű. A Classic Mac a Mac OS 7–9 világa: pontozott szürke asztal, világosszürke ablakok vékony fekete kerettel, csíkos címsorok és lekerekített gombok. A Windows 11 Light és a Windows 11 Dark a Fluent stílust követi: halványan színezett háttér, lekerekített kártyák vékony kerettel és egyetlen kék kiemelőszín. Decemberben a választóban a Karácsony téma is megjelenik (éjkék, fenyőzöld és fehér, minden kiemelés díszszínű); utána az app visszaáll a korábbi témára. A választott téma a következő indításkor az első kirajzolás előtt érvényesül. |
 | **CRT retro mód** | Teljes képernyős CRT szűrőt kapcsol: scanline-ok, foszfor vignettálás, villódzás és hordódisztorzió. Az állapot munkamenetek között mentődik. |
 | **C64 memóriatérkép** (**Eszközök → Gép**) | A teljes C64 memóriatérképet külön ablakban nyitja — lásd: [Memóriaablak és zero page foglaltság](#memóriaablak-és-zero-page-foglaltság) |
 | **BASIC SYS stub** | (**Beállítások → Általános → Program**) Egy BASIC sort tesz a program elé, amely SYS-szel hívja a program originjét (az első ORG-ot). Az első ORG-nál alacsonyabbra tett szegmens a saját címén marad. Ha a program a BASIC sor alá vagy rá töltődik (`$0801`–`$080C`, például egy `$071C`-tól induló importált dump), a Futtatás és a Build helyette kis indító töltőt tesz elé: a `SYS 2061` egy másolót tesz a kazettapufferbe (`$033C`), az a helyére rakja a programot, és az első ORG-ra ugrik. |
