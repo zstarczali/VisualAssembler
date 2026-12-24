@@ -754,8 +754,10 @@ function _oscBmJump(dir) {
   _oscGotoLine(target);
 }
 
-function _oscBmClear() {
-  _oscBmSet().clear();
+async function _oscBmClear() {
+  const set = _oscBmSet();
+  if (!set.size || !await _showConfirm(tf("bmClearConfirm", { n: set.size }))) return;
+  set.clear();
   _oscRefreshEditor();
   _oscSave();
 }
@@ -2000,7 +2002,7 @@ function _oscApplyTranslations() {
   set("oscar-mode-tb-btn", "oscModeButton");
   set("osc-project-btn", "oscProjectFiles");
   set("osc-new-btn", "oscNewFile");
-  set("osc-open-btn", "oscOpenFile");
+  set("osc-open-btn", "openFileTip");
   set("osc-save-btn", "oscSaveFile");
   set("osc-save-as-btn", "oscSaveFileAs");
   set("osc-build-btn", "oscBuild");
@@ -2330,9 +2332,9 @@ async function _oscAcUpdate(force = false) {
   const below = Math.max(32, Math.min(window.innerHeight - 8, rect.bottom - 8) - lineBottom - 4);
   const above = Math.max(32, lineTop - Math.max(8, rect.top + 8) - 4);
   const x = rect.left + (parseFloat(st.paddingLeft) || 0) + col * charW - ed.scrollLeft;
-  el.style.left = `${Math.max(8, Math.min(window.innerWidth - 340, x))}px`;
   el.style.maxHeight = "260px";
   el.hidden = false;
+  el.style.left = `${Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, x))}px`;
   const openBelow = below >= Math.min(el.offsetHeight, 120) || below >= above;
   el.style.maxHeight = `${Math.min(260, openBelow ? below : above)}px`;
   el.style.top = `${openBelow ? lineBottom + 4 : lineTop - el.offsetHeight - 4}px`;
@@ -2446,10 +2448,7 @@ function setupOscar64() {
   _oscEl("osc-zoom-in-btn")?.addEventListener("click", () => _oscZoom(1));
   _oscEl("osc-zoom-out-btn")?.addEventListener("click", () => _oscZoom(-1));
   _oscEl("osc-new-btn")?.addEventListener("click", () => (_osc.root ? _oscCreateFile() : _oscNewFile("")));
-  _oscEl("osc-open-btn")?.addEventListener("click", async () => {
-    const pick = await window.electronAPI?.oscarChooseFile?.(_osc.root, false, "");
-    if (pick && !pick.canceled && await _oscOpenPath(pick.path)) globalThis._studioRememberFile?.(pick.path);
-  });
+  _oscEl("osc-open-btn")?.addEventListener("click", () => _studioOpenFile());
   _oscEl("osc-save-btn")?.addEventListener("click", () => _oscSaveFile());
   _oscEl("osc-save-as-btn")?.addEventListener("click", () => _oscSaveFile(_osc.current, true));
   _oscEl("osc-build-btn")?.addEventListener("click", () => _oscBuild());

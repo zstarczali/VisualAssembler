@@ -58,3 +58,40 @@ test("disk images: newest first, at most 10, a missing one is forgotten", () => 
   for (let i = 0; i < 15; i++) r._d64EdRemember(`/d/${i}.d71`);
   assert.equal(r._d64EdRecent().length, 10);
 });
+
+test("the common Open sends every file to the editor of its language", async () => {
+  const calls = [];
+  const log = (name, ret = true) => (...a) => { calls.push([name, ...a]); return ret; };
+  const files = {
+    "/p/block.vas": JSON.stringify({ app: "c64-visual-assembler", program: [] }),
+    "/p/other.json": "{}",
+  };
+  const env = {
+    window: { electronAPI: {
+      oscarChooseFile: async (dir, save, name, kind) => { calls.push(["pick", dir, kind]); return { path: env.next }; },
+      readTextFile: async (p) => ({ ok: true, content: files[p] || "" }),
+    } },
+    _studioOpenProject: log("project"), _studioOpenForeign: log("source"),
+    _studioOpenAsset: log("asset"), _studioOpenText: log("text"),
+    _studioRememberFile: log("remember"), setUltimateBasicMode: log("ub"),
+    showViceToast: log("toast"), t: (k) => k,
+    _getActiveTab: () => ({ filePath: "/p/main.asm" }),
+  };
+  const names = Object.keys(env);
+  const open = new Function(...names, `
+    const ubWorkingFolder = "", ultimateBasicMode = false;
+    ${["_studioEditorOf", "_studioAssetEditor"].map(fn).join("\n")}
+    ${["_studioOpenPath", "_studioOpenFile"].map((n) => "async " + fn(n)).join("\n")}
+    return _studioOpenFile;
+  `)(...names.map((n) => env[n]));
+  const run = async (p) => { calls.length = 0; env.next = p; const ok = await open(); return [ok, calls[1][0]]; };
+  assert.deepEqual(await run("/p/game.ub"), [true, "source"]);
+  assert.deepEqual(calls[0], ["pick", "/p", "any"]);
+  assert.deepEqual(await run("/p/a.asm"), [true, "source"]);
+  assert.deepEqual(await run("/p/a.c"), [true, "source"]);
+  assert.deepEqual(await run("/p/a.proj"), [true, "project"]);
+  assert.deepEqual(await run("/p/block.vas"), [true, "project"]);
+  assert.deepEqual(await run("/p/pic.koa"), [true, "asset"]);
+  assert.deepEqual(await run("/p/read.txt"), [true, "text"]);
+  assert.deepEqual(await run("/p/other.json"), [false, "toast"]);
+});

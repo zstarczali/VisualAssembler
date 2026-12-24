@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-306",
+  id: "va-307",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.0.6-ban",
+    eyebrow: "Újdonság a 3.0.7-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: lokális változók a <code>sub</code> / <code>fn</code> belsejében (a program változója: <code>global.a</code>), struktúra-változók, szövegfüggvények, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Figyelem</strong>: a <code>sub</code>-ban álló <code>var x = 0</code> már nem a program <code>x</code> változóját írja; ahhoz <code>x = 0</code> kell. A <code>bye</code> megtartja a képernyőt.</li><li><strong>UltimateBasic szerkesztő</strong>: a színezés, a formázó és a parancssúgó a teljes 1.8.0 nyelvet ismeri, és láthatók a fordító figyelmeztetései.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: gyorsabb Build, Futtatás és gépelés közbeni ellenőrzés, bájtra ugyanaz a program.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, konstansok az <code>asm { }</code> blokkban, és sok javítás.</li><li><strong>UltimateBasic hibajelzés</strong>: a hiányzó operandus, <code>end</code> vagy <code>)</code> sorszámmal megállítja a fordítást; eddig az ilyen program lefordult, és összeomolhatott.</li></ul>`,
+    body: `<ul><li><strong>Megnyitás</strong>: az eszköztár új gombja (<code>Ctrl+O</code>) bármely módból megnyit bármilyen fájlt, a saját nyelvének szerkesztőjében.</li><li><strong>Könyvjelzők</strong>: könyvjelzőszalag jelzi a sort, és az összes törlése rákérdez.</li><li><strong>Javítások</strong>: az Induló ablak nem jelent meg, ha nyitva maradt egy lebegő ablak; a kódkiegészítő lista kilógott az ablakból.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: lokális változók a <code>sub</code> / <code>fn</code> belsejében (a program változója: <code>global.a</code>), struktúra-változók, szövegfüggvények, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Figyelem</strong>: a <code>sub</code>-ban álló <code>var x = 0</code> már nem a program <code>x</code> változóját írja; ahhoz <code>x = 0</code> kell. A <code>bye</code> megtartja a képernyőt.</li><li><strong>UltimateBasic szerkesztő</strong>: a színezés, a formázó és a parancssúgó a teljes 1.8.0 nyelvet ismeri, és láthatók a fordító figyelmeztetései.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.0.6",
+    eyebrow: "New in 3.0.7",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: local variables in <code>sub</code> / <code>fn</code> (the program's one is <code>global.a</code>), struct variables, string functions, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Note</strong>: <code>var x = 0</code> in a <code>sub</code> no longer changes the program's <code>x</code>; write <code>x = 0</code> for that. <code>bye</code> keeps the screen.</li><li><strong>UltimateBasic editor</strong>: highlighting, formatter and command help know the whole 1.8.0 language, and the compiler's warnings are shown.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: faster Build, Run and check while typing, the same program byte for byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constants in <code>asm { }</code>, and many fixes.</li><li><strong>UltimateBasic errors</strong>: a missing operand, <code>end</code> or <code>)</code> stops the build with its line number; before, such a program compiled and could crash.</li></ul>`,
+    body: `<ul><li><strong>Open</strong>: the new toolbar button (<code>Ctrl+O</code>) opens any file from any mode, in the editor of its language.</li><li><strong>Bookmarks</strong>: a ribbon marks the line, and clearing them all asks first.</li><li><strong>Fixes</strong>: the Start window did not appear when a floating window was left open; the autocomplete list was wider than the window.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: local variables in <code>sub</code> / <code>fn</code> (the program's one is <code>global.a</code>), struct variables, string functions, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Note</strong>: <code>var x = 0</code> in a <code>sub</code> no longer changes the program's <code>x</code>; write <code>x = 0</code> for that. <code>bye</code> keeps the screen.</li><li><strong>UltimateBasic editor</strong>: highlighting, formatter and command help know the whole 1.8.0 language, and the compiler's warnings are shown.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.0.6",
+    eyebrow: "Novedad en la 3.0.7",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: variables locales en <code>sub</code> / <code>fn</code> (la del programa es <code>global.a</code>), variables de estructura, funciones de cadena, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Atención</strong>: <code>var x = 0</code> en un <code>sub</code> ya no cambia la <code>x</code> del programa; para eso escriba <code>x = 0</code>. <code>bye</code> conserva la pantalla.</li><li><strong>Editor de UltimateBasic</strong>: el resaltado, el formateador y la ayuda de comandos conocen todo el lenguaje 1.8.0, y se muestran los avisos del compilador.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: compilación, ejecución y comprobación al escribir más rápidas; el programa es idéntico byte a byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constantes en <code>asm { }</code> y muchas correcciones.</li><li><strong>Errores de UltimateBasic</strong>: si falta un operando, <code>end</code> o <code>)</code>, la compilación se detiene e indica la línea; antes el programa se compilaba y podía bloquearse.</li></ul>`,
+    body: `<ul><li><strong>Abrir</strong>: el nuevo botón de la barra (<code>Ctrl+O</code>) abre cualquier archivo desde cualquier modo, en el editor de su lenguaje.</li><li><strong>Marcadores</strong>: una cinta señala la línea, y borrarlos todos pide confirmación.</li><li><strong>Correcciones</strong>: la ventana de inicio no aparecía si quedaba abierta una ventana flotante; la lista de autocompletado era más ancha que la ventana.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: variables locales en <code>sub</code> / <code>fn</code> (la del programa es <code>global.a</code>), variables de estructura, funciones de cadena, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Atención</strong>: <code>var x = 0</code> en un <code>sub</code> ya no cambia la <code>x</code> del programa; para eso escriba <code>x = 0</code>. <code>bye</code> conserva la pantalla.</li><li><strong>Editor de UltimateBasic</strong>: el resaltado, el formateador y la ayuda de comandos conocen todo el lenguaje 1.8.0, y se muestran los avisos del compilador.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.0.6",
+    eyebrow: "Neu in 3.0.7",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: lokale Variablen in <code>sub</code> / <code>fn</code> (die des Programms ist <code>global.a</code>), Struktur-Variablen, String-Funktionen, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Achtung</strong>: <code>var x = 0</code> in einem <code>sub</code> ändert nicht mehr das <code>x</code> des Programms; dafür <code>x = 0</code> schreiben. <code>bye</code> lässt den Bildschirm stehen.</li><li><strong>UltimateBasic-Editor</strong>: Hervorhebung, Formatierung und Befehlshilfe kennen die ganze Sprache 1.8.0, und die Warnungen des Compilers werden angezeigt.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: Kompilieren, Starten und die Prüfung beim Tippen sind schneller; das Programm bleibt Byte für Byte gleich.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, Konstanten in <code>asm { }</code> und viele Korrekturen.</li><li><strong>UltimateBasic-Fehler</strong>: fehlt ein Operand, <code>end</code> oder <code>)</code>, stoppt das Kompilieren mit der Zeilennummer; bisher wurde so ein Programm kompiliert und konnte abstürzen.</li></ul>`,
+    body: `<ul><li><strong>Öffnen</strong>: die neue Schaltfläche in der Symbolleiste (<code>Strg+O</code>) öffnet jede Datei aus jedem Modus, im Editor ihrer Sprache.</li><li><strong>Lesezeichen</strong>: ein Bändchen markiert die Zeile, und das Löschen aller Lesezeichen fragt nach.</li><li><strong>Korrekturen</strong>: das Startfenster erschien nicht, wenn ein schwebendes Fenster offen geblieben war; die Liste der Autovervollständigung war breiter als das Fenster.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: lokale Variablen in <code>sub</code> / <code>fn</code> (die des Programms ist <code>global.a</code>), Struktur-Variablen, String-Funktionen, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Achtung</strong>: <code>var x = 0</code> in einem <code>sub</code> ändert nicht mehr das <code>x</code> des Programms; dafür <code>x = 0</code> schreiben. <code>bye</code> lässt den Bildschirm stehen.</li><li><strong>UltimateBasic-Editor</strong>: Hervorhebung, Formatierung und Befehlshilfe kennen die ganze Sprache 1.8.0, und die Warnungen des Compilers werden angezeigt.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.0.6",
+    eyebrow: "Nieuw in 3.0.7",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: lokale variabelen in <code>sub</code> / <code>fn</code> (die van het programma is <code>global.a</code>), structuurvariabelen, stringfuncties, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Let op</strong>: <code>var x = 0</code> in een <code>sub</code> wijzigt de <code>x</code> van het programma niet meer; schrijf daarvoor <code>x = 0</code>. <code>bye</code> laat het scherm staan.</li><li><strong>UltimateBasic-editor</strong>: kleuring, opmaak en opdrachthulp kennen de hele taal 1.8.0, en de waarschuwingen van de compiler zijn zichtbaar.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: sneller compileren, starten en controleren tijdens het typen; het programma blijft byte voor byte gelijk.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, constanten in <code>asm { }</code> en veel oplossingen.</li><li><strong>UltimateBasic-fouten</strong>: ontbreekt een operand, <code>end</code> of <code>)</code>, dan stopt het compileren met het regelnummer; eerder werd zo'n programma gecompileerd en kon het vastlopen.</li></ul>`,
+    body: `<ul><li><strong>Openen</strong>: de nieuwe knop op de werkbalk (<code>Ctrl+O</code>) opent elk bestand vanuit elke modus, in de editor van zijn taal.</li><li><strong>Bladwijzers</strong>: een lintje markeert de regel, en alles wissen vraagt eerst om bevestiging.</li><li><strong>Oplossingen</strong>: het startvenster verscheen niet als er een zwevend venster open was gebleven; de lijst voor automatisch aanvullen was breder dan het venster.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: lokale variabelen in <code>sub</code> / <code>fn</code> (die van het programma is <code>global.a</code>), structuurvariabelen, stringfuncties, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Let op</strong>: <code>var x = 0</code> in een <code>sub</code> wijzigt de <code>x</code> van het programma niet meer; schrijf daarvoor <code>x = 0</code>. <code>bye</code> laat het scherm staan.</li><li><strong>UltimateBasic-editor</strong>: kleuring, opmaak en opdrachthulp kennen de hele taal 1.8.0, en de waarschuwingen van de compiler zijn zichtbaar.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.0.6",
+    eyebrow: "Nowość w 3.0.7",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: zmienne lokalne w <code>sub</code> / <code>fn</code> (zmienna programu to <code>global.a</code>), zmienne strukturalne, funkcje łańcuchowe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Uwaga</strong>: <code>var x = 0</code> w <code>sub</code> nie zmienia już <code>x</code> programu; do tego napisz <code>x = 0</code>. <code>bye</code> zachowuje ekran.</li><li><strong>Edytor UltimateBasic</strong>: kolorowanie, formatowanie i pomoc poleceń znają cały język 1.8.0, a ostrzeżenia kompilatora są widoczne.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: szybsza kompilacja, uruchamianie i sprawdzanie podczas pisania; program jest identyczny co do bajtu.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, stałe w <code>asm { }</code> i wiele poprawek.</li><li><strong>Błędy UltimateBasic</strong>: brak operandu, <code>end</code> lub <code>)</code> zatrzymuje kompilację z numerem wiersza; wcześniej taki program się kompilował i mógł się zawiesić.</li></ul>`,
+    body: `<ul><li><strong>Otwórz</strong>: nowy przycisk na pasku narzędzi (<code>Ctrl+O</code>) otwiera każdy plik z każdego trybu, w edytorze jego języka.</li><li><strong>Zakładki</strong>: wiersz oznacza wstążka, a usunięcie wszystkich wymaga potwierdzenia.</li><li><strong>Poprawki</strong>: okno startowe nie pojawiało się, gdy pozostało otwarte pływające okno; lista autouzupełniania była szersza niż okno.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: zmienne lokalne w <code>sub</code> / <code>fn</code> (zmienna programu to <code>global.a</code>), zmienne strukturalne, funkcje łańcuchowe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Uwaga</strong>: <code>var x = 0</code> w <code>sub</code> nie zmienia już <code>x</code> programu; do tego napisz <code>x = 0</code>. <code>bye</code> zachowuje ekran.</li><li><strong>Edytor UltimateBasic</strong>: kolorowanie, formatowanie i pomoc poleceń znają cały język 1.8.0, a ostrzeżenia kompilatora są widoczne.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.0.6",
+    eyebrow: "Novità nella 3.0.7",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>UltimateBasic 1.8.0</strong>: variabili locali in <code>sub</code> / <code>fn</code> (quella del programma è <code>global.a</code>), variabili struttura, funzioni per stringhe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Attenzione</strong>: <code>var x = 0</code> in un <code>sub</code> non cambia più la <code>x</code> del programma; per quello scrivi <code>x = 0</code>. <code>bye</code> mantiene lo schermo.</li><li><strong>Editor UltimateBasic</strong>: evidenziazione, formattazione e guida ai comandi conoscono tutto il linguaggio 1.8.0, e gli avvisi del compilatore sono visibili.</li></ul><p class="customer-message-version">3.0.5</p><ul><li><strong>VMA 2.8.1</strong>: compilazione, esecuzione e controllo durante la digitazione più veloci; il programma è identico byte per byte.</li><li><strong>UltimateBasic 1.7.1</strong>: <code>option recursion</code>, <code>option explicit</code>, costanti in <code>asm { }</code> e molte correzioni.</li><li><strong>Errori di UltimateBasic</strong>: se manca un operando, <code>end</code> o <code>)</code>, la compilazione si ferma e indica la riga; prima un programma così veniva compilato e poteva bloccarsi.</li></ul>`,
+    body: `<ul><li><strong>Apri</strong>: il nuovo pulsante della barra (<code>Ctrl+O</code>) apre qualsiasi file da qualsiasi modalità, nell'editor del suo linguaggio.</li><li><strong>Segnalibri</strong>: un nastro segna la riga, e l'eliminazione di tutti chiede conferma.</li><li><strong>Correzioni</strong>: la finestra iniziale non compariva se era rimasta aperta una finestra mobile; l'elenco del completamento automatico era più largo della finestra.</li></ul><p class="customer-message-version">3.0.6</p><ul><li><strong>UltimateBasic 1.8.0</strong>: variabili locali in <code>sub</code> / <code>fn</code> (quella del programma è <code>global.a</code>), variabili struttura, funzioni per stringhe, <code>option integer</code>, <code>string * n</code>.</li><li><strong>Attenzione</strong>: <code>var x = 0</code> in un <code>sub</code> non cambia più la <code>x</code> del programma; per quello scrivi <code>x = 0</code>. <code>bye</code> mantiene lo schermo.</li><li><strong>Editor UltimateBasic</strong>: evidenziazione, formattazione e guida ai comandi conoscono tutto il linguaggio 1.8.0, e gli avvisi del compilatore sono visibili.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }
@@ -1642,7 +1642,7 @@ function initPalette() {
     if (globalThis._oscActive?.()) { _oscLeave(); if (!ultimateBasicMode) setUltimateBasicMode(true); return; }
     setUltimateBasicMode(!ultimateBasicMode);
   });
-  document.getElementById("ub-open-btn")?.addEventListener("click", () => _ubOpen(false));
+  document.getElementById("ub-open-btn")?.addEventListener("click", () => _studioOpenFile());
   document.getElementById("ub-save-btn")?.addEventListener("click", () => _ubSave(false));
   document.getElementById("ub-save-as-btn")?.addEventListener("click", () => _ubSave(true));
   document.getElementById("ub-format-btn")?.addEventListener("click", _ubFormatSource);
@@ -1992,7 +1992,7 @@ function initPalette() {
   });
 
   expertFormatBtn?.addEventListener("click", _expertFormatSource);
-  expertLoadAsmBtn?.addEventListener("click", _expertLoadAsm);
+  expertLoadAsmBtn?.addEventListener("click", () => _studioOpenFile());
   expertSaveAsmBtn?.addEventListener("click", () => _expertSaveAsm(false));
   expertSaveAsmAsBtn?.addEventListener("click", () => _expertSaveAsm(true));
   expertBuildInfoBtn?.addEventListener("click", showBuildInfoDialog);
@@ -2395,7 +2395,7 @@ function initPalette() {
   });
   document.getElementById("menu-open-project")?.addEventListener("click", async () => {
     document.querySelector(".control-menu")?.removeAttribute("open");
-    // a .proj in every editor; a .vas block program is a file (Load program)
+    // a .proj in every editor; a .vas block program is a file (Open file)
     await _studioOpenProject();
   });
   document.getElementById("menu-start-window")?.addEventListener("click", () => {
@@ -2447,6 +2447,12 @@ function initPalette() {
       if (!document.querySelector("dialog[open]:modal")) _tabNew();
       return;
     }
+    // Ctrl+O / Cmd+O — open any file, in the editor of its language
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "o") {
+      e.preventDefault();
+      if (!e.repeat && !document.querySelector("dialog[open]:modal")) _studioOpenFile();
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key === "s") {
       e.preventDefault();
       if (globalThis._oscActive?.()) { _oscSaveFile(); return; }
@@ -2472,9 +2478,10 @@ function initPalette() {
     }
   });
   loadProjectButton?.addEventListener("click", async () => {
-    const ok = await loadProjectFromFile();
-    if (ok) document.querySelector(".control-menu")?.removeAttribute("open");
+    document.querySelector(".control-menu")?.removeAttribute("open");
+    await _studioOpenFile();
   });
+  document.getElementById("open-btn")?.addEventListener("click", () => _studioOpenFile());
   setWorkingFolderButton?.addEventListener("click", async () => {
     const completed = _isUltimateBasicEditorActive()
       ? await chooseUbWorkingFolder()
@@ -3820,8 +3827,7 @@ function applyTranslations() {
   document.getElementById("expert-cycles-btn")?.setAttribute("aria-label", t("expertCycles"));
   expertFormatBtn?.setAttribute("title", t("expertFormat"));
   expertFormatBtn?.setAttribute("aria-label", t("expertFormat"));
-  expertLoadAsmBtn?.setAttribute("title", t("vasmLoadBtn"));
-  expertLoadAsmBtn?.setAttribute("aria-label", t("vasmLoadBtn"));
+  expertLoadAsmBtn?.setAttribute("aria-label", t("openFileTip"));
   expertSaveAsmBtn?.setAttribute("title", t("vasmSaveBtn"));
   expertSaveAsmBtn?.setAttribute("aria-label", t("vasmSaveBtn"));
   expertSaveAsmAsBtn?.setAttribute("title", t("vasmSaveAsBtn"));
@@ -3832,7 +3838,7 @@ function applyTranslations() {
   buildInfoBtn?.setAttribute("aria-label", t("buildInfoBtn"));
 
   const ubLabels = {
-    "ub-open-btn": "ubOpenSource", "ub-save-btn": "ubSaveSource", "ub-save-as-btn": "ubSaveSourceAs", "ub-format-btn": "ubFormatSource",
+    "ub-open-btn": "openFileTip", "ub-save-btn": "ubSaveSource", "ub-save-as-btn": "ubSaveSourceAs", "ub-format-btn": "ubFormatSource",
     "ub-build-btn": "ubBuild", "ub-output-btn": "ubBuildOutput", "ub-explicit-btn": "ubExplicit", "ub-disasm-btn": "expertDisasm", "ub-monitor-btn": "monitorOutputLabel", "ub-toolkit-btn": "expertToolkit", "ub-autocomplete-btn": "expertAutocomplete",
     "ub-project-btn": "expertProjectPanel", "ub-help-btn": "ubCommandHelpToggle", "ub-manual-btn": "ubManual", "ub-project-open-btn": "projOpenProjectBtn",
     "ub-project-new-btn": "projNewProjectBtn", "ub-project-save-btn": "projSaveProjectBtn",
@@ -3906,10 +3912,14 @@ function applyTranslations() {
     setText("#start-new-desc", t("startNewDesc"));
     setText("#start-open-label", t("startOpen"));
     setText("#start-open-desc", t("startOpenDesc"));
+    setText("#start-file-label", t("openFile"));
+    setText("#start-file-desc", t("startFileDesc"));
     setText("#start-folder-label", t("startFolder"));
     setText("#start-folder-desc", t("startFolderDesc"));
     setText("#start-continue", t("startContinue"));
     setText("#start-show-label", t("startShowOnLaunch"));
+    setText("#open-btn-label", t("openBtn"));
+    document.getElementById("open-btn")?.setAttribute("aria-label", t("openFileTip"));
     setText("#new-btn-label", t("newMenu"));
     document.getElementById("new-btn")?.setAttribute("aria-label", t("newMenuHint"));
     setText("#new-group-file", t("newGroupFile"));
@@ -4171,7 +4181,7 @@ function applyTranslations() {
     setText("#monitor-output-label", t("monitorOutputLabel"));
     setText("#disasm-output-label", t("outputDisasm"));
     setText("#expert-disasm-output-label", t("outputDisasm"));
-    setText("#load-project", t("loadProject"));
+    setText("#load-project", t("openFile"));
     setText("#exit-app", t("exitApp"));
     exitAppButton?.setAttribute("aria-label", t("exitAppTip"));
     chooseViceButton?.setAttribute("title", t("openEmulator"));
@@ -4198,7 +4208,7 @@ function applyTranslations() {
     saveD64Button?.setAttribute("aria-label", t("saveD64"));
     saveCrtButton?.setAttribute("title", t("saveCrt"));
     saveCrtButton?.setAttribute("aria-label", t("saveCrt"));
-    loadProjectButton?.setAttribute("aria-label", t("loadProjectTip"));
+    loadProjectButton?.setAttribute("aria-label", t("openFileTip"));
     addSelectedButton?.setAttribute("title", t("addSelected"));
     addSelectedButton?.setAttribute("aria-label", t("addSelected"));
     loadSampleButton?.setAttribute("title", t("sampleBrowse"));
@@ -9200,16 +9210,10 @@ function _ubAcUpdate() {
   const pos = ubEditor.selectionStart; const before = ubEditor.value.slice(0, pos); const match = before.match(/[A-Za-z_][A-Za-z0-9_]*\$?$/);
   if (!match || match[0].length < 2) { _ubAcHide(); return; }
   const typed = match[0].toLowerCase();
-  // Several entries share a first word ("exit" / "exit sub"): the exact name wins.
-  const descriptions = new Map();
-  _UB_COMMAND_REFERENCE.forEach(([name,, desc]) => {
-    const key = name.split(" ")[0].toLowerCase();
-    if (!descriptions.has(key) || name === key) descriptions.set(key, _ubGetCommandDescription(name) || desc);
-  });
   const words = [...new Set([..._UB_KEYWORDS, ..._UB_TYPES, ..._UB_BASIC_TYPES, ..._UB_FUNCTIONS, "upic"])].filter(word => word.startsWith(typed) && word !== typed).sort().slice(0, 12);
   if (!words.length) { _ubAcHide(); return; }
   const el = _ubAcEl(); _ubAcActive = -1;
-  el.innerHTML = words.map(word => `<div class="expert-ac-item" data-value="${_ubEsc(word)}"><span class="expert-ac-item-kw">${_ubEsc(word)}</span><span class="expert-ac-item-desc">${_ubEsc(descriptions.get(word) || (_UB_FUNCTIONS.has(word) ? "function" : (_UB_TYPES.has(word) || _UB_BASIC_TYPES.has(word)) ? "type" : "keyword"))}</span></div>`).join("");
+  el.innerHTML = words.map(word => `<div class="expert-ac-item" data-value="${_ubEsc(word)}"><span class="expert-ac-item-kw">${_ubEsc(word)}</span><span class="expert-ac-item-desc">${_UB_FUNCTIONS.has(word) ? "function" : (_UB_TYPES.has(word) || _UB_BASIC_TYPES.has(word)) ? "type" : "keyword"}</span></div>`).join("");
   el.querySelectorAll(".expert-ac-item").forEach(item => item.addEventListener("mousedown", event => { event.preventDefault(); _ubAcActive = [...item.parentNode.children].indexOf(item); _ubAcCommit(); }));
   const rect = ubEditor.getBoundingClientRect();
   const editorStyle = getComputedStyle(ubEditor);
@@ -9222,9 +9226,9 @@ function _ubAcUpdate() {
   const bottomBoundary = Math.min(window.innerHeight - 8, rect.bottom - 8);
   const belowSpace = Math.max(32, bottomBoundary - lineBottom - 4);
   const aboveSpace = Math.max(32, lineTop - topBoundary - 4);
-  el.style.left = `${Math.min(rect.right - 300, rect.left + 60)}px`;
   el.style.maxHeight = "260px";
   el.hidden = false;
+  el.style.left = `${Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, rect.left + 60))}px`;
   const naturalHeight = el.offsetHeight;
   const openBelow = belowSpace >= Math.min(naturalHeight, 120) || belowSpace >= aboveSpace;
   const availableHeight = openBelow ? belowSpace : aboveSpace;
@@ -9532,6 +9536,11 @@ function _bmToggle(kind, line = _bmCaretLine(kind)) {
   _bmSet(kind, lines.includes(line) ? lines.filter(l => l !== line) : [...lines, line]);
 }
 
+async function _bmClearAll(kind) {
+  const n = _bmLines(kind).length;
+  if (n && await _showConfirm(tf("bmClearConfirm", { n }))) _bmSet(kind, []);
+}
+
 function _bmJump(kind, dir) {
   const lines = _bmLines(kind);
   if (!lines.length) return;
@@ -9620,7 +9629,7 @@ function setupBookmarks() {
     on("bm-toggle", () => { _bmToggle(kind); (kind === "ub" ? ubEditor : expertEditor)?.focus(); });
     on("bm-prev", () => _bmJump(kind, -1));
     on("bm-next", () => _bmJump(kind, 1));
-    on("bm-clear", () => _bmSet(kind, []));
+    on("bm-clear", () => _bmClearAll(kind));
   }
 }
 
@@ -10440,29 +10449,6 @@ function _ubRenderCommandReference() {
   const isBlock = /\n\s*(end|next|until|endtype|endw)\b/i.test(selected[1]);
   note.textContent = isBlock ? t("ubBlockCommandHint") : t("ubSingleCommandHint");
   detail.append(title, descriptionLabel, description, syntaxLabel, syntax, noteLabel, note);
-}
-
-async function _ubOpen(addToProject = false) {
-  let result;
-  try {
-    result = await window.electronAPI?.chooseUbFile?.(ubWorkingFolder);
-  } catch (error) {
-    _ubSetStatus(error?.message || String(error) || "Open failed", true);
-    return;
-  }
-  if (!result || result.canceled) return;
-  if (!result.ok) { _ubSetStatus(result.error || "Open failed", true); return; }
-  const tab = _ubCreateFileTab(result.filePath || "", result.content || "");
-  _studioRememberFile(result.filePath);
-  if (addToProject) {
-    if (!_ubProjectData) _ubProjectData = { name: "New UltimateBasic project", files: [], startupFile: null, _projPath: null };
-    _ubAddProjectFile(result.filePath || "");
-  }
-  _ubSetStatus(t("ubLoaded"));
-  _ubRefreshEditor();
-  renderTabBar();
-  _ubRenderProjectFiles();
-  ubEditor?.focus();
 }
 
 async function _ubSave(forceSaveAs = false) {
@@ -11628,23 +11614,6 @@ async function _importAsmFromPath(filePath, content, sourceName = "") {
   _historyResetCurrent();
 
   return name;
-}
-
-async function _expertLoadAsm() {
-  try {
-    const res = await window.electronAPI?.chooseAsmFile?.();
-    if (!res || res.canceled) return;
-    if (!res.ok) {
-      _expertSetStatus(t("vasmLoadError") + ": " + res.error, "error");
-      return;
-    }
-
-    const name = await _expertLoadAsmFromPath(res.filePath, res.content);
-    _studioRememberFile(res.filePath);
-    _expertSetStatus(t("vasmLoadedStatus") + ": " + name, "ok");
-  } catch (e) {
-    _expertSetStatus(t("vasmLoadError") + ": " + String(e), "error");
-  }
 }
 
 async function importAsmFile() {
@@ -17201,6 +17170,41 @@ function _projForeignNote(kind, path) {
 }
 
 // Opens a file of another language from a project tree in its own editor; false = not handled here.
+// One Open for every editor (toolbar, Menu, Ctrl+O, Start window): the file decides where it opens.
+async function _studioOpenFile() {
+  const tab = _getActiveTab();
+  const near = globalThis._oscActive?.() ? _osc.files[_osc.current]?.path : (tab?.ubFilePath || tab?.filePath);
+  const dir = String(near || "").replace(/[\\/][^\\/]*$/, "") || (ultimateBasicMode ? ubWorkingFolder : "");
+  const pick = await window.electronAPI?.oscarChooseFile?.(dir, false, "", "any");
+  if (!pick || pick.canceled || !pick.path) return false;
+  const ok = await _studioOpenPath(pick.path);
+  if (ok) _studioRememberFile(pick.path);
+  return ok;
+}
+
+async function _studioOpenPath(path) {
+  if (/\.proj$/i.test(path)) return _studioOpenProject(path);
+  if (/\.(vas|json|c64va)$/i.test(path)) {
+    const read = await window.electronAPI?.readTextFile?.(path);
+    let data = null;
+    try { data = JSON.parse(read?.content || ""); } catch (_) {}
+    if (data?.app !== "c64-visual-assembler" || !Array.isArray(data.program)) {
+      showViceToast?.(t("projectInvalid"), true);
+      return false;
+    }
+    if (globalThis._oscActive?.()) globalThis._oscLeave?.();
+    if (ultimateBasicMode) setUltimateBasicMode(false, { restoreAssemblerMode: false });
+    return _studioOpenProject(path);
+  }
+  const kind = _studioEditorOf(path);
+  if (kind) {
+    if (kind !== "c" && globalThis._oscActive?.()) globalThis._oscLeave?.();
+    return _studioOpenForeign(path, null);
+  }
+  if (_studioAssetEditor(path)) return _studioOpenAsset(path);
+  return _studioOpenText(path);
+}
+
 async function _studioOpenForeign(absPath, current) {
   const kind = _studioEditorOf(absPath);
   if (!kind || kind === current) return false;
@@ -17475,7 +17479,7 @@ async function _studioOpenRecentFile(item) {
     showViceToast?.(tf("cannotOpen", { error: read.error || item.path }), true);
     return false;
   }
-  const ok = await _studioOpenForeign(item.path, null);
+  const ok = await _studioOpenPath(item.path);
   if (ok) _studioRememberFile(item.path);
   return ok;
 }
@@ -18460,7 +18464,7 @@ async function _expertProjectOpenFile(fileEntry) {
     return;
   }
 
-  // Parse program blocks (same logic as loadProjectFromFile)
+  // Parse program blocks
   let loadedProgram = projectData.program.map(block => ({
     ...block,
     id: block.id || crypto.randomUUID()
@@ -24518,6 +24522,7 @@ function _studioShowStart() {
   document.getElementById("start-continue")?.addEventListener("click", close);
   document.getElementById("start-new")?.addEventListener("click", async () => { close(); await _openTemplateDialog(); });
   document.getElementById("start-open")?.addEventListener("click", async () => { close(); if (!await _studioOpenProject()) _studioShowStart(); });
+  document.getElementById("start-file")?.addEventListener("click", async () => { close(); if (!await _studioOpenFile()) _studioShowStart(); });
   document.getElementById("start-folder")?.addEventListener("click", async () => { close(); if (!await _studioOpenCFolder()) _studioShowStart(); });
   document.getElementById("start-show-on-launch")?.addEventListener("change", e => {
     localStorage.setItem("c64va-start-window", e.target.checked ? "on" : "off");
@@ -24525,11 +24530,12 @@ function _studioShowStart() {
   // at startup, once the splash and the welcome / news dialogs are gone: the Start window, or (turned
   // off) the project left open at the last exit, with its session
   const off = localStorage.getItem("c64va-start-window") === "off";
-  const started = Date.now();
   const wait = () => {
-    const busy = document.querySelector("dialog[open]") || document.getElementById("splash-screen");
+    // only a modal one: a floating window reopened from the last session (Number Converter,
+    // SID Player, memory map …) stays open and must not hold the Start window back
+    const busy = document.getElementById("splash-screen") || document.querySelector("dialog[open]:modal");
     if (!busy) { if (off) _studioContinueLast(); else _studioShowStart(); return; }
-    if (Date.now() - started < 120000) setTimeout(wait, 400);
+    setTimeout(wait, 400);
   };
   setTimeout(wait, 1800);
 }());
@@ -33856,39 +33862,6 @@ async function _applyProjectPayload(projectData, { sourceFilePath = "", keepFile
   }
 
   return true;
-}
-
-async function loadProjectFromFile() {
-  if (!window.electronAPI?.loadProject) {
-    if (emulatorStatus) {
-      emulatorStatus.textContent = t("projectLoadFailed");
-    }
-    return;
-  }
-
-  const result = await window.electronAPI.loadProject();
-  if (result?.canceled) {
-    return;
-  }
-
-  if (!result?.ok) {
-    if (emulatorStatus) {
-      emulatorStatus.textContent = result?.error || t("projectLoadFailed");
-    }
-    return;
-  }
-
-  const projectData = result?.project;
-  if (!projectData || projectData.app !== "c64-visual-assembler" || !Array.isArray(projectData.program)) {
-    if (emulatorStatus) {
-      emulatorStatus.textContent = t("projectInvalid");
-    }
-    return;
-  }
-  if (emulatorStatus) {
-    emulatorStatus.textContent = `${t("projectLoaded")}: ${result.filePath}`;
-  }
-  return _applyProjectPayload(projectData, { sourceFilePath: result.filePath || "" });
 }
 
 async function _getAsmExportHeader() {

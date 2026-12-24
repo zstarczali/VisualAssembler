@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.0.6">
-  <link rel="stylesheet" href="sid-editor.css?v=3.0.6">
+  <link rel="stylesheet" href="style.css?v=3.0.7">
+  <link rel="stylesheet" href="sid-editor.css?v=3.0.7">
 </head>
 
 <body>
@@ -63,7 +63,7 @@
                 <button id="menu-new-from-template" class="secondary menu-item-tooltip" type="button">New project…</button>
                 <button id="save-project" class="secondary menu-item-tooltip" type="button">Save program</button>
                 <button id="save-project-as" class="secondary menu-item-tooltip" type="button">Save Program As</button>
-                <button id="load-project" class="secondary menu-item-tooltip" type="button">Load program</button>
+                <button id="load-project" class="secondary menu-item-tooltip" type="button">Open file…</button>
                 <button id="set-working-folder" class="secondary menu-item-tooltip" type="button">Set working folder</button>
                 <button id="menu-open-project" class="secondary menu-item-tooltip" type="button">Open project</button>
                 <button id="menu-save-project" class="secondary menu-item-tooltip" type="button">Save project</button>
@@ -261,6 +261,10 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="15" height="15" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9v-13Z" stroke-linejoin="round"/><path d="M8 7v5M5.5 9.5h5" stroke-linecap="round"/></svg>
             <span id="new-btn-label">New</span>
             <svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="open-btn" class="main-tb-btn" type="button" aria-label="Open file (Ctrl+O)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="15" height="15" aria-hidden="true"><path d="M1.5 13V3.5h4.2L7.2 5h5.3v2.2M1.5 13l2.3-5.8h11L12.5 13h-11Z" stroke-linejoin="round"/></svg>
+            <span id="open-btn-label">Open</span>
           </button>
           <div class="main-tb-sep" aria-hidden="true"></div>
           <button id="tutorial-btn" class="main-tb-btn main-tb-icon-btn" type="button" aria-label="Tutorials">
@@ -669,7 +673,7 @@ PRINTABLE CHARACTERS
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" aria-hidden="true"><rect x="1" y="2" width="6" height="3" rx="1" fill="currentColor"/><rect x="1" y="7" width="6" height="3" rx="1" fill="currentColor" opacity="0.6"/><rect x="1" y="12" width="6" height="2" rx="1" fill="currentColor" opacity="0.3"/><path d="M10 5l4 3-4 3V5z" fill="currentColor"/></svg>
           </button>
           <div class="expert-toolbar-sep"></div>
-          <button id="expert-load-asm-btn" class="expert-hl-toggle" aria-label="Load .asm file" aria-pressed="false">
+          <button id="expert-load-asm-btn" class="expert-hl-toggle" aria-label="Open file (Ctrl+O)" aria-pressed="false">
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13" aria-hidden="true"><path d="M3 2H9L13 6V13C13 13.55 12.55 14 12 14H4C3.45 14 3 13.55 3 13V3C3 2.45 3.45 2 4 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 2V6H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><path d="M8 9L6 11L8 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
           </button>
           <button id="expert-save-asm-btn" class="expert-hl-toggle" aria-label="Save .asm file" aria-pressed="false">
@@ -834,7 +838,7 @@ PRINTABLE CHARACTERS
           <button id="ub-help-btn" class="expert-hl-toggle" type="button" aria-label="Command help" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.2"/><path d="M6.2 6.1A2 2 0 0 1 8.1 4.7c1.2 0 2.1.7 2.1 1.8 0 1.5-1.7 1.8-2.1 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="12" r=".8" fill="currentColor"/></svg></button>
           <button id="ub-manual-btn" class="expert-hl-toggle" type="button" aria-label="Ultimate Basic manual"><svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><path d="M2.5 3.2c2.2-.8 4-.4 5.5.8v9c-1.5-1.2-3.3-1.6-5.5-.8v-9ZM13.5 3.2c-2.2-.8-4-.4-5.5.8v9c1.5-1.2 3.3-1.6 5.5-.8v-9Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 5.5h1.5M5 8h1.5M9.5 5.5H11M9.5 8H11" stroke="var(--hl-number, currentColor)" stroke-width="1" stroke-linecap="round"/></svg></button>
           <div class="expert-toolbar-sep"></div>
-          <button id="ub-open-btn" class="expert-hl-toggle" type="button" aria-label="Load .ub file" title="Load .ub file"><svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><path d="M3 2H9L13 6V13C13 13.55 12.55 14 12 14H4C3.45 14 3 13.55 3 13V3C3 2.45 3.45 2 4 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 2V6H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><path d="M8 9L6 11L8 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+          <button id="ub-open-btn" class="expert-hl-toggle" type="button" aria-label="Open file (Ctrl+O)"><svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><path d="M3 2H9L13 6V13C13 13.55 12.55 14 12 14H4C3.45 14 3 13.55 3 13V3C3 2.45 3.45 2 4 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 2V6H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><path d="M8 9L6 11L8 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
           <button id="ub-save-btn" class="expert-hl-toggle" type="button" aria-label="Save .ub file" title="Save"><svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><path d="M3 2H9L13 6V13C13 13.55 12.55 14 12 14H4C3.45 14 3 13.55 3 13V3C3 2.45 3.45 2 4 2Z" stroke="currentColor" stroke-width="1.2"/><path d="M9 2V6H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><path d="M8 8L10 10L8 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10H5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
           <button id="ub-save-as-btn" class="expert-hl-toggle" type="button" aria-label="Save .ub as" title="Save .ub as"><svg viewBox="0 0 18 16" fill="none" width="15" height="13" aria-hidden="true"><path d="M2 2h9l2 2v10H2V2Z" stroke="currentColor" stroke-width="1.1"/><path d="M4 2v4h5V2M4 10h6" stroke="currentColor" stroke-width="1.1"/><path d="m13 9 3 3m0-3v3h-3" stroke="var(--hl-number, currentColor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="expert-toolbar-sep"></div>
@@ -1243,6 +1247,10 @@ PRINTABLE CHARACTERS
           <button id="start-open" class="start-action" type="button">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" width="26" height="26" aria-hidden="true"><path d="M1.5 4.5v8.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8L6.5 3h-4a1 1 0 0 0-1 1.5Z" stroke-linejoin="round"/><path d="M8 11.5v-4M6 9.5l2-2 2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span><strong id="start-open-label">Open a project</strong><small id="start-open-desc">A .proj file</small></span>
+          </button>
+          <button id="start-file" class="start-action" type="button">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" width="26" height="26" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9v-13Z" stroke-linejoin="round"/><path d="M6 7h4M6 9.5h4M6 12h2.5" stroke-linecap="round"/></svg>
+            <span><strong id="start-file-label">Open file…</strong><small id="start-file-desc">.asm, .ub, .c, .vas</small></span>
           </button>
           <button id="start-folder" class="start-action" type="button">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" width="26" height="26" aria-hidden="true"><path d="M1.5 4.5v8.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8L6.5 3h-4a1 1 0 0 0-1 1.5Z" stroke-linejoin="round"/><path d="M9.6 8.2a1.9 1.9 0 1 0 0 2.6" stroke-linecap="round"/></svg>
@@ -1998,7 +2006,25 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.0.6</p>
+      <p class="whats-new-version">v3.0.7</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>Open any file from any mode:</strong> the new <strong>Open</strong> button on the toolbar, <strong>Ctrl+O</strong> (Cmd+O on macOS), <strong>Menu → File → Open file…</strong> and <strong>Open file…</strong> in the Start window open every kind of file: assembly, UltimateBasic, C, block programs and projects. The file opens in the editor of its language, so a <code>.ub</code> file no longer needs UltimateBasic mode first. The Open button of each editor uses the same dialog, and a block program opens in a new tab instead of replacing the current one.
+        </li>
+        <li>
+          <strong>Start window:</strong> it appears at startup again when a floating window (Number Converter, SID Player, memory map …) was left open at the last exit.
+        </li>
+        <li>
+          <strong>Bookmarks:</strong> a bookmarked line has a bookmark ribbon in the gutter, and <strong>Clear all bookmarks</strong> asks before it deletes them, in the assembly, UltimateBasic and C editors.
+        </li>
+        <li>
+          <strong>Autocomplete:</strong> the list is no longer wider than the window: UltimateBasic shows only <code>keyword</code>, <code>function</code> or <code>type</code> beside a word (the full description is in the Command Menu), and long texts of the other editors are cut.
+        </li>
+        <li>
+          <strong>Open recent:</strong> a block program (<code>.vas</code>) in the list opens as blocks, not as assembly text.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.0.6</p>
       <ul class="whats-new-list">
         <li>
           <strong>UltimateBasic 1.8.0:</strong> variables declared in a <code>sub</code> / <code>fn</code> are local, and <code>global.a</code> reaches the program's <code>a</code>; struct variables (<code>var p: TEnemy</code>, <code>p = q</code> copies all fields); functions can return strings; <code>option integer</code> makes 16-bit numbers the default; <code>string * n</code>, <code>a[i] += 1</code>, <code>restore</code>, <code>swap</code>, <code>locate</code>, <code>on x goto</code>, <code>instr</code>, <code>ucase$</code>, <code>lcase$</code>, <code>hex$</code>, <code>inkey$</code>; most keywords can be names.
@@ -4976,14 +5002,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.0.6"></script>
-  <script src="i18n.js?v=3.0.6"></script>
-  <script src="tutorial-data.js?v=3.0.6"></script>
-  <script src="app.js?v=3.0.6"></script>
-  <script src="upic.js?v=3.0.6"></script>
-  <script src="oscar64.js?v=3.0.6"></script>
-  <script src="ai-agent.js?v=3.0.6"></script>
-  <script src="mcp-server.js?v=3.0.6"></script>
+  <script src="tauri-bridge.js?v=3.0.7"></script>
+  <script src="i18n.js?v=3.0.7"></script>
+  <script src="tutorial-data.js?v=3.0.7"></script>
+  <script src="app.js?v=3.0.7"></script>
+  <script src="upic.js?v=3.0.7"></script>
+  <script src="oscar64.js?v=3.0.7"></script>
+  <script src="ai-agent.js?v=3.0.7"></script>
+  <script src="mcp-server.js?v=3.0.7"></script>
 
 </body>
 

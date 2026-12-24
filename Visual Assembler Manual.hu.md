@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.6**
+**Verzió: 3.0.7**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.7 verzió újdonságai](#a-307-verzió-újdonságai)
 - [A 3.0.6 verzió újdonságai](#a-306-verzió-újdonságai)
 - [A 3.0.5 verzió újdonságai](#a-305-verzió-újdonságai)
 - [A 3.0.4 verzió újdonságai](#a-304-verzió-újdonságai)
@@ -188,6 +189,16 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.7 verzió újdonságai
+
+- **Bármely fájl megnyitása bármely módból** — az eszköztár új **Megnyitás** gombja, a **Ctrl+O** (macOS-en Cmd+O), a **Menü → Fájl → Fájl megnyitása…** és az Induló ablak **Fájl megnyitása…** pontja minden fájlt megnyit: assembly, UltimateBasic, C, blokk-program és projekt. A fájl a saját nyelvének szerkesztőjében nyílik, így egy `.ub` fájlhoz már nem kell előbb UltimateBasic módra váltani. A szerkesztők saját Megnyitás gombja is ezt az ablakot használja, a blokk-program pedig új fülön nyílik, nem az aktuálisat írja felül.
+- **Induló ablak** — induláskor akkor is megjelenik, ha az előző kilépéskor nyitva maradt egy lebegő ablak (Számrendszer-átváltó, SID Player, memóriatérkép …).
+- **Könyvjelzők** — a megjelölt sort könyvjelzőszalag jelzi a sorszámsávban, és az **Összes könyvjelző törlése** rákérdez a törlés előtt, az assembly, az UltimateBasic és a C szerkesztőben is.
+- **Kódkiegészítés** — a lista már nem lóg ki az ablakból: UltimateBasicben a szó mellett csak `keyword`, `function` vagy `type` áll (a teljes leírás a parancsmenüben van), a többi szerkesztő hosszú szövegei levágva jelennek meg.
+- **Legutóbbiak megnyitása** — a listából megnyitott blokk-program (`.vas`) blokkokként nyílik, nem assembly szövegként.
 
 ---
 
@@ -860,12 +871,13 @@ Induláskor megnyílik az **Induló ablak** (a **Menü → Induló ablak…** is
 - **Legutóbbiak megnyitása** — a nemrég megnyitott projektek a nyelvükkel. Kattintásra megnyílik, a × törli a listából.
 - **Új projekt létrehozása** — a sablon dialógus, lásd: [Projekt sablonok](#projekt-sablonok).
 - **Projekt megnyitása** — bármilyen nyelvű `.proj`: VMA, ACME, R65, UltimateBasic vagy Oscar64.
+- **Fájl megnyitása…** — egyetlen, bármilyen nyelvű fájl; a saját szerkesztőjében nyílik.
 - **C mappa megnyitása** — egy Oscar64 forrásmappa, build szkripttel is.
 - **Folytatás projekt nélkül** — bezárja az ablakot.
 
 Ha a **Megjelenítés induláskor** ki van kapcsolva, az ablak nem nyílik meg; helyette az a projekt nyílik meg újra, amely a bezáráskor nyitva volt.
 
-A **Menü → Fájl → Legutóbbiak megnyitása** ugyanezeket a projekteket mutatja, a **Fájlok** alatt pedig az egyenként megnyitott forrásfájlokat (Load .asm, Load .ub, Megnyitás C módban); a fájl a nyelvének szerkesztőjében nyílik. A **Lista törlése** mindkét listát üríti.
+A **Menü → Fájl → Legutóbbiak megnyitása** ugyanezeket a projekteket mutatja, a **Fájlok** alatt pedig az egyenként megnyitott forrásfájlokat (az eszköztár **Megnyitás** gombja, a **Menü → Fájl → Fájl megnyitása…** vagy a **Ctrl+O**; minden módban ugyanaz az ablak, `.asm`, `.ub`, `.c`, `.vas` és `.proj` fájlokhoz); a fájl a nyelvének szerkesztőjében nyílik. A **Lista törlése** mindkét listát üríti.
 
 ### Új, Eszközök és Verziókezelés menü
 
@@ -1013,14 +1025,14 @@ A sáv fölött a munka fázisai látszanak — *Előkészítés*, *Fordítás*,
 | **Zoom in / out** | A blokk-felület méretezése (minden blokk-elemre hat) |
 | **Program mentése** (`Menu → File`) | Az aktuális fül mentése: a blokkprogram `.json` fájlként, a forrásfájl (`.asm`, `.s`, `.inc` …) sima szövegként (a Ctrl+S ugyanezt teszi) |
 | **Program mentése másként** (`Menu → File`) | Ugyanez, minden alkalommal új fájl-dialógussal |
-| **Program betöltése** (`Menu → File`) | Korábban mentett program betöltése |
+| **Fájl megnyitása…** (`Menü → Fájl`, eszköztár **Megnyitás**, **Ctrl+O**) | Bármely forrást, blokk-programot vagy projektet a saját nyelvének szerkesztőjében nyit meg, minden módból |
 | **Induló ablak…** (`Menu`) | Legutóbbi projektek, új projekt, projekt vagy C mappa megnyitása — lásd: [Induló ablak](#induló-ablak) |
 | **Set working folder** | A fájlválasztók és mentés-dialógusok alapértelmezett mappájának kiválasztása. Az útvonal az app konfigjában tárolódik, és a menü-előnézetek az útvonal végét tartják láthatóan. |
 | **Új projekt…** (`Menu → File`, **Új → Sablonból…** vagy az Induló ablak) | Új `.proj` projekt létrehozása UltimateBasic, C, Visual Assembler vagy ACME sablonból, saját mappában — lásd: [Projekt sablonok](#projekt-sablonok) |
 | **Open Project** (`Menu → File`) | Bármilyen nyelvű `.proj` projekt megnyitása, minden forrásfájlja fülként megnyitva |
 | **Save Project** (`Menu → File`) | Az aktuális `.proj` projekt mentése (a projekt panelnek nyitva kell lennie) |
 | **Close Project** (`Menu → File`) | A jelenleg nyitott projekt és minden fájlfülének bezárása. Rákérdez a nem mentett változtatások mentésére. A projekt panel visszaáll üres állapotba. |
-| **Load .asm file** (Expert eszköztár) | `.asm` fájl megnyitása Expert módban, új fülön |
+| **Fájl megnyitása** (Expert, UltimateBasic és C eszköztár) | Ugyanaz az ablak; a fájl új fülön nyílik |
 | **Build PRG** (`Menu → Build`) | A lefordított bináris exportja `.prg` fájlként |
 | **Build D64** (`Menu → Build`) | A program és az extra fájlok `.d64` lemezképbe csomagolása — lásd: [Export to D64 dialógus](#export-to-d64-dialógus) |
 | **Build CRT** | A program exportja 64K Magic Desk (`.crt`, cartridge type 19) fájlként. Lásd a [10b. szakaszt](#10b-crt-export-magic-desk-64k-cartridge). |
@@ -1588,7 +1600,7 @@ Az Expert mód egy teljes értékű, közvetlen szöveges 6502 assembly szerkesz
 | Gomb | ID | Funkció |
 |--------|----|----------|
 | **Format** | `#expert-format-btn` | Forrás automatikus formázása (címkék a 0. oszlopba, 4 szóköz behúzás, 1 szóköz mnemonik/operandus közt) |
-| **Load .asm** | `#expert-load-asm-btn` | `.asm` fájl megnyitása — a tartalom egy **új fülbe** töltődik, a fájlnév a fül címkéje. Minden betöltött fájl önálló füllé válik saját program-blokkokkal és szerkesztő-állapottal. |
+| **Fájl megnyitása** | `#expert-load-asm-btn` | Bármilyen nyelvű fájl megnyitása a saját szerkesztőjében — a tartalom egy **új fülbe** töltődik, a fájlnév a fül címkéje. Minden betöltött fájl önálló füllé válik saját program-blokkokkal és szerkesztő-állapottal. |
 | **Save .asm** | `#expert-save-asm-btn` | A szerkesztő tartalmának mentése `.asm` fájlba (első mentéskor fájl-dialógus). Forrásfájlba mindig a szövege kerül: a Ctrl+S, a **Menü → Mentés** és az `.asm`, `.s`, `.inc`, `.a`, `.a65` vagy `.lib` nevet kapó mentés-dialógus sosem írja bele a VA JSON-t |
 | **Build Info** | `#expert-build-info-btn` | A Build Info dialógus megnyitása: fent kezdő- és végcím, méret, szegmensszám, alatta a szegmensek, a hibák (Kick projektben `fájl:sor`) és a `.print` kimenet, a címkék, konstansok és makrók oszlopokban |
 | **Autocomplete** | `#expert-autocomplete-btn` | Az expert autocomplete javaslatok be/ki. Kikapcsolva nem jelenik meg direktíva-, mnemonik- vagy címke-popup az expert szerkesztőben. |
@@ -1706,6 +1718,7 @@ A fül-sáv a szerkesztő fölött jelenik meg, ha egynél több fül van nyitva
 | **Fájlkiterjesztés** | A teljes fájlnév a kiterjesztéssel együtt (`.vas`, `.asm`, `.ub`, `.c` …) látszik |
 | **Nyelvjelvény** | **BLK**, **ASM**, **UB** vagy **C**: a szerkesztő, amelyben a fül nyílik |
 | **Ctrl+N** | Új, üres fület nyit (modális ablak alatt nem) |
+| **Ctrl+O** | Bármilyen nyelvű fájlt megnyit a saját szerkesztőjében |
 | **Jobbklikk menü** | Jobbklikk egy fülre (vagy üres fül-sáv területre): **New tab**, **Close tab**, **Close other tabs**, **Close tabs to the right**, **Close all tabs**. A csoportos bezárás dirty fülönként rákérdez, és megáll, ha megszakítod. A **Close all** mindig hagy egy üres fület. |
 
 > **Tipp:** A paletta-szinkron (`#expert-palette-sync-btn`) szinkronban tartja a paletta-kijelölést a kurzornál lévő mnemonikkal. Kapcsold ki, ha nem szeretnéd, hogy a paletta ugráljon szerkesztés közben.

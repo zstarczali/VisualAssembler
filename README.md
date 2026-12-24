@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.c64va.pro"><img src="https://img.shields.io/badge/website-c64va.pro-e05d44?style=flat" alt="Website"></a>
-  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.6-4c1" alt="Version"></a>
+  <a href="https://github.com/zstarczali/VisualAssembler/releases/latest"><img src="https://img.shields.io/badge/version-v3.0.7-4c1" alt="Version"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/zstarczali/VisualAssembler/build.yml?branch=main&label=build" alt="Build"></a>
   <a href="https://github.com/zstarczali/VisualAssembler/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <a href="https://www.c64va.pro/register/donate.php"><img src="https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate"></a>
@@ -30,9 +30,17 @@
 
 A Tauri 2-based desktop application for visually composing Commodore 64 6502 assembly programs using drag-and-drop blocks. Arrange mnemonics, macros, and labels in a program list and see the generated ASM and monitor output update in real time. Optionally run the program directly in VICE.
 
-**Current version: v3.0.6**
+**Current version: v3.0.7**
 
 Visual Assembler is free and open source (MIT for original project code; see [third-party licenses](THIRD_PARTY_NOTICES.md)): every feature — editors, builds, hardware runs, languages and themes — works without a registration or serial. At most once a day the app sends an anonymous startup ping (version, OS, UI language, launch count, a random install ID) for the usage statistics; no email, project or source code is sent.
+
+## What's New in v3.0.7
+
+- **Open any file from any mode** — the new **Open** button on the toolbar, **Ctrl+O** (Cmd+O on macOS), **Menu → File → Open file…** and **Open file…** in the Start window open every kind of file: assembly, UltimateBasic, C, block programs and projects. The file opens in the editor of its language, so a `.ub` file no longer needs UltimateBasic mode first. The Open button of each editor uses the same dialog, and a block program opens in a new tab instead of replacing the current one.
+- **Start window** — it appears at startup again when a floating window (Number Converter, SID Player, memory map …) was left open at the last exit.
+- **Bookmarks** — a bookmarked line has a bookmark ribbon in the gutter, and **Clear all bookmarks** asks before it deletes them, in the assembly, UltimateBasic and C editors.
+- **Autocomplete** — the list is no longer wider than the window: UltimateBasic shows only `keyword`, `function` or `type` beside a word (the full description is in the Command Menu), and long texts of the other editors are cut.
+- **Open recent** — a block program (`.vas`) in the list opens as blocks, not as assembly text.
 
 ## What's New in v3.0.6
 
