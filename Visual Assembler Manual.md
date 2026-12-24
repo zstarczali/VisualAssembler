@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.8**
+**Version 3.0.9**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.9 Highlights](#version-309-highlights)
 - [Version 3.0.8 Highlights](#version-308-highlights)
 - [Version 3.0.7 Highlights](#version-307-highlights)
 - [Version 3.0.6 Highlights](#version-306-highlights)
@@ -188,6 +189,14 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.9 Highlights
+
+- **Keyboard of the built-in C64** — SHIFT could stay down after a few keystrokes: when SHIFT was released before the key of a character such as `"`, the C64 kept seeing SHIFT, and pressing it again did not help. Every key is now released as it was pressed, also when the window loses the focus.
+- **Fast typing in the built-in C64** — a letter typed while the key of the `"` before it is still down is no longer shifted.
+- **macOS** — **Cmd+V** pastes into the built-in C64, and a key used together with Cmd no longer stays pressed.
 
 ---
 

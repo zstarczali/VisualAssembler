@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.0.8**
+**Verzió: 3.0.9**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.0.9 verzió újdonságai](#a-309-verzió-újdonságai)
 - [A 3.0.8 verzió újdonságai](#a-308-verzió-újdonságai)
 - [A 3.0.7 verzió újdonságai](#a-307-verzió-újdonságai)
 - [A 3.0.6 verzió újdonságai](#a-306-verzió-újdonságai)
@@ -190,6 +191,14 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.0.9 verzió újdonságai
+
+- **A beépített C64 billentyűzete** — néhány leütés után lenyomva maradhatott a SHIFT: ha a SHIFT előbb jött fel, mint egy olyan karakter billentyűje, mint a `"`, a C64 továbbra is lenyomott SHIFT-et látott, és az újbóli megnyomása sem segített. Most minden billentyű úgy enged fel, ahogy lenyomták, akkor is, ha az ablak elveszti a fókuszt.
+- **Gyors gépelés a beépített C64-ben** — a még lenyomott `"` billentyű mellett leütött következő betű már nem shiftelt.
+- **macOS** — a **Cmd+V** beilleszt a beépített C64-be, és a Cmd-del együtt használt billentyű nem marad lenyomva.
 
 ---
 
