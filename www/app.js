@@ -2228,8 +2228,10 @@ function initPalette() {
     }
   }, true);
   aboutCloseButton?.addEventListener("click", () => aboutDialog?.close());
+  _setupWhatsNewTabs();
   whatsNewButton?.addEventListener("click", () => {
     document.querySelector(".control-menu")?.removeAttribute("open");
+    whatsNewDialog?.querySelector(".hw-settings-tab")?.click();
     whatsNewDialog?.showModal();
   });
   whatsNewCloseButton?.addEventListener("click", () => whatsNewDialog?.close());
@@ -20600,7 +20602,7 @@ function _christmasThemeSync() {
 }
 
 function toggleTheme() {
-  const next = { light: "dark", dark: "oled", oled: "black", black: "commodore77", commodore77: "starlight", starlight: "beige", beige: "c64", c64: "ruby", ruby: "amethyst", amethyst: "phosphor", phosphor: "retro80", retro80: "retro8", retro8: "light" };
+  const next = { light: "dark", dark: "oled", oled: "black", black: "commodore77", commodore77: "starlight", starlight: "beige", beige: "c64", c64: "ruby", ruby: "amethyst", amethyst: "phosphor", phosphor: "retro80", retro80: "retro8", retro8: "norton", norton: "mac", mac: "light" };
   setTheme(next[document.documentElement.dataset.theme] || "dark");
 }
 
@@ -28432,6 +28434,59 @@ function setupD64ExportDialog() {
 }
 
 // ── Hardware Settings Dialog ──────────────────────────────────────────────────
+
+const _WHATS_NEW_MAX = 10;
+
+// az index.html verziófejléc + lista párjaiból verziónként egy fül: új kiadásnál elég a HTML-t bővíteni
+function _setupWhatsNewTabs() {
+  const heads = Array.from(whatsNewDialog?.querySelectorAll(".whats-new-version, .whats-new-previous") || []);
+  if (!heads.length) return;
+  heads.splice(_WHATS_NEW_MAX).forEach((head) => { head.nextElementSibling.remove(); head.remove(); });
+  const bar = document.createElement("div");
+  bar.className = "hw-settings-tabs";
+  bar.setAttribute("role", "tablist");
+  const body = document.createElement("div");
+  body.className = "whats-new-body";
+  const tabs = [];
+  const panels = [];
+  const select = (i) => {
+    tabs.forEach((tab, n) => {
+      tab.setAttribute("aria-selected", String(n === i));
+      tab.tabIndex = n === i ? 0 : -1;
+      panels[n].hidden = n !== i;
+    });
+    body.scrollTop = 0;
+  };
+  heads[0].before(bar, body);
+  heads.forEach((head, i) => {
+    const panel = head.nextElementSibling;
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = "whats-new-tab-" + i;
+    tab.className = "hw-settings-tab";
+    tab.textContent = head.textContent.trim();
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", "whats-new-panel-" + i);
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", (e) => {
+      const next = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const n = (next + tabs.length) % tabs.length;
+      select(n);
+      tabs[n].focus();
+    });
+    panel.id = "whats-new-panel-" + i;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    head.remove();
+    tabs.push(tab);
+    panels.push(panel);
+    bar.append(tab);
+    body.append(panel);
+  });
+  select(0);
+}
 
 function setupHardwareSettingsDialog() {
   const dialog = document.getElementById("hardware-settings-dialog");

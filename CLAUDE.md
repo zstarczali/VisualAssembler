@@ -55,6 +55,7 @@ programok vizuális, drag-and-drop szerkesztéséhez. Nincs UI framework — Van
 - **Fordítás:** minden új UI szöveghez `translations.hu` ÉS `translations.en` kulcs kötelező; `t(key)` / `tf(key, values)` segédfüggvények
 - **Mnemonik leírások:** magyar → `mnemonicLibrary[category][i].description`; angol → `mnemonicDescriptionsEn[mnemonic]`
 - **Verziónövelés** 7 helyen: `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `index.html` What's New, `README.md`, ez a fájl, copilot-instructions.md (a teljes listát lásd a 16. szakaszban)
+- **What's New ablak: mindig csak a 10 legújabb verzió látszik** (`#whats-new-dialog`, verziónként egy fül, `_setupWhatsNewTabs`, `_WHATS_NEW_MAX` = 10). Új verziónál az új szakasz kerül felülre (`.whats-new-version` + `<ul class="whats-new-list">`), az addigi legfelső fejléce `.whats-new-previous` lesz, a legrégebbi (11.) szakaszt töröld az `index.html`-ből
 - **TILOS szerkeszteni:** `va-product-site/ub-manual/` és `va-product-site/va-manual/` — ezeket Weblate fordítja/kezeli; verzióemeléskor és dokumentáció-frissítéskor is kihagyandók
 
 ### A felhasználó preferenciái

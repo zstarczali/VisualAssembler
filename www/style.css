@@ -739,6 +739,7 @@ a {
    again without touching its animation/blend logic. */
 html[data-theme="light"] .editor-mode-indicator,
 html[data-theme="beige"] .editor-mode-indicator,
+html[data-theme="mac"] .editor-mode-indicator,
 html[data-theme="starlight"] .editor-mode-indicator {
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   background: color-mix(in srgb, var(--accent) 82%, transparent);
@@ -750,6 +751,7 @@ html[data-theme="starlight"] .editor-mode-indicator {
 }
 html[data-theme="light"] .editor-mode-indicator::before,
 html[data-theme="beige"] .editor-mode-indicator::before,
+html[data-theme="mac"] .editor-mode-indicator::before,
 html[data-theme="starlight"] .editor-mode-indicator::before {
   background: linear-gradient(
     to bottom,
@@ -784,15 +786,18 @@ html[data-theme="starlight"] .editor-mode-indicator::before {
 
 html[data-theme="light"] .main-tb-run,
 html[data-theme="beige"] .main-tb-run,
+html[data-theme="mac"] .main-tb-run,
 html[data-theme="starlight"] .main-tb-run { color: #1a8a3f; }
 html[data-theme="light"] .main-tb-run:hover,
 html[data-theme="beige"] .main-tb-run:hover,
+html[data-theme="mac"] .main-tb-run:hover,
 html[data-theme="starlight"] .main-tb-run:hover {
   background: color-mix(in srgb, #1a8a3f 14%, transparent);
   color: #1a8a3f;
 }
 html[data-theme="light"] .main-toolbar .split-run-arrow,
 html[data-theme="beige"] .main-toolbar .split-run-arrow,
+html[data-theme="mac"] .main-toolbar .split-run-arrow,
 html[data-theme="starlight"] .main-toolbar .split-run-arrow {
   border-inline-start-color: color-mix(in srgb, #1a8a3f 35%, transparent);
 }
@@ -806,9 +811,11 @@ html[data-theme="starlight"] .main-toolbar .split-run-arrow {
 
 html[data-theme="light"] .main-tb-debug,
 html[data-theme="beige"] .main-tb-debug,
+html[data-theme="mac"] .main-tb-debug,
 html[data-theme="starlight"] .main-tb-debug { color: #b3251f; }
 html[data-theme="light"] .main-tb-debug:hover,
 html[data-theme="beige"] .main-tb-debug:hover,
+html[data-theme="mac"] .main-tb-debug:hover,
 html[data-theme="starlight"] .main-tb-debug:hover {
   background: color-mix(in srgb, #b3251f 14%, transparent);
   color: #b3251f;
@@ -6638,13 +6645,16 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
 [data-theme="light"] .about-dialog,
 [data-theme="starlight"] .about-dialog,
 [data-theme="beige"] .about-dialog,
+[data-theme="mac"] .about-dialog,
 [data-theme="light"] .customer-message-dialog,
 [data-theme="starlight"] .customer-message-dialog,
 [data-theme="beige"] .customer-message-dialog,
+[data-theme="mac"] .customer-message-dialog,
 [data-theme="light"] .splash-panel,
 [data-theme="starlight"] .splash-panel,
 [data-theme="beige"] .splash-panel,
-:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"]) :is(.whats-new-dialog, .update-dialog, .knowledge-base-dialog, .hardware-settings-dialog, .pal-ed-dialog, .compile-error-dialog, .app-confirm-dialog, .confirm-dialog, .build-info-dialog, .work-progress-dialog, .d64-export-dialog) {
+[data-theme="mac"] .splash-panel,
+:is([data-theme="light"], [data-theme="starlight"], [data-theme="beige"], [data-theme="mac"]) :is(.whats-new-dialog, .update-dialog, .knowledge-base-dialog, .hardware-settings-dialog, .pal-ed-dialog, .compile-error-dialog, .app-confirm-dialog, .confirm-dialog, .build-info-dialog, .work-progress-dialog, .d64-export-dialog) {
   border-color: color-mix(in srgb, var(--text) 45%, var(--panel));
 }
 
@@ -6880,6 +6890,16 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
   background: var(--surface-soft);
   border-radius: 4px;
   padding: 1px 4px;
+}
+
+.whats-new-body {
+  height: min(46vh, 380px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.whats-new-list[hidden] {
+  display: none;
 }
 
 #whats-new-close {
@@ -14506,3 +14526,337 @@ body.proj-width-dragging { cursor: col-resize; user-select: none; }
 .hg-upe-num { width: 64px; height: 26px; min-height: 0; padding: 3px 6px; }
 #upe-wrap.hg-upe-num { width: 64px; }
 #upe-palette { width: auto; }
+
+/* ── Classic Mac ─────────────────────────────────────────────────────────────
+   Mac OS 7 - 9 "Platinum": a dithered grey desktop, light grey windows with a
+   thin black frame and a hard shadow, striped title bars, rounded push buttons
+   with a ring around the default one and lavender highlights. */
+html[data-theme="mac"] {
+  color-scheme: light;
+  background-color: #a5a5a5;
+  --mac-stripes: repeating-linear-gradient(180deg, #ffffff 0 1px, #dddddd 1px 2px, #8c8c8c 2px 3px, #dddddd 3px 4px);
+  --hl-comment:   #6b6b6b;
+  --hl-directive: #8a2be2;
+  --hl-mnem:      #0033aa;
+  --hl-number:    #b03a00;
+  --hl-string:    #0a7a2f;
+  --hl-label:     #a0005a;
+  --hl-macro:     #006d77;
+  --hl-macro-param: #6b5500;
+  --expert-editor-bg: #ffffff;
+  --ub-editor-bg: #ffffff;
+  --ub-chrome-bg: #dddddd;
+  --ub-side-bg: #e6e6e6;
+  --ub-selection-bg: rgba(102, 102, 204, 0.30);
+  --cg-canvas-bg: #1c1c1c;
+  --bg: #dddddd;
+  --bg-accent: #cccccc;
+  --panel: #dddddd;
+  --panel-strong: #e6e6e6;
+  --panel-border: #8c8c8c;
+  --text: #000000;
+  --muted: #4a4a4a;
+  --primary: #4a4ab8;
+  --primary-deep: #333399;
+  --secondary: #2b2b2b;
+  --secondary-soft: rgba(0, 0, 0, 0.08);
+  --surface-soft: rgba(255, 255, 255, 0.45);
+  --control-bg: #e6e6e6;
+  --active-bg: #4a4ab8;
+  --active-fg: #ffffff;
+  --shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  --input-bg: #ffffff;
+  --output-bg: #ffffff;
+  --output-text: #000000;
+  --monitor-text: #000000;
+  --error: #b00020;
+  --accent: var(--primary);
+  --asm-mnemonic: #0033aa;
+  --asm-directive: #8a2be2;
+  --asm-macro: #006d77;
+  --asm-comment: #6b6b6b;
+  --asm-label: #a0005a;
+  --asm-number: #b03a00;
+  --asm-region: #0a7a2f;
+  --asm-operand: #6b5500;
+}
+html[data-theme="mac"] body,
+html[data-theme="mac"] .splash-screen {
+  background: repeating-conic-gradient(#9c9c9c 0 25%, #aeaeae 0 50%) 0 0 / 4px 4px;
+}
+html[data-theme="mac"] body {
+  font-family: Chicago, ChicagoFLF, Charcoal, Geneva, Verdana, "Lucida Grande", sans-serif;
+}
+html[data-theme="mac"],
+html[data-theme="mac"] * {
+  scrollbar-color: #9c9ce0 #eeeeee;
+}
+/* windows and menus: a thin black frame and a hard shadow */
+html[data-theme="mac"] .workspace > :is(.palette-panel, .program-panel, .output-panel, .expert-panel, .ub-panel),
+html[data-theme="mac"] :is(.main-toolbar, .ed-file-menu, .splash-panel) {
+  border: 1px solid #000000;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+html[data-theme="mac"] dialog:not(.w64-dialog--full) {
+  border: 1px solid #000000 !important;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #ffffff, 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+html[data-theme="mac"] dialog > div,
+html[data-theme="mac"] #sid-editor-dialog :is(.sid-card, .sid-hdr) {
+  border-radius: 0;
+}
+html[data-theme="mac"] dialog::backdrop {
+  background: rgba(60, 60, 60, 0.35);
+  backdrop-filter: none;
+}
+/* push buttons */
+html[data-theme="mac"] :is(.primary, .secondary),
+html[data-theme="mac"] #add-selected {
+  background: #dddddd;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 5px;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #9c9c9c;
+}
+html[data-theme="mac"] :is(.primary, #add-selected) {
+  font-weight: 700;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #9c9c9c, 0 0 0 1px #dddddd, 0 0 0 3px #000000;
+}
+html[data-theme="mac"] :is(.primary, .secondary, #add-selected):hover:not(:disabled) {
+  background: #ececec;
+  color: #000000;
+}
+html[data-theme="mac"] :is(.primary, .secondary, #add-selected):active:not(:disabled) {
+  background: #666666;
+  color: #ffffff;
+  transform: none;
+}
+html[data-theme="mac"] :is(input:is([type="text"], [type="search"], [type="number"], [type="password"], [type="url"], [type="email"], :not([type])), select) {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #000000;
+  box-shadow: inset 1px 1px #bbbbbb;
+}
+/* striped title bars; the texts lie on a plain patch */
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
+  background: var(--mac-stripes) !important;
+  border-bottom: 1px solid #000000;
+}
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) > :not(button, input, select, .ed-file) {
+  background-color: #dddddd;
+  padding-inline: 8px;
+}
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button {
+  background-color: #dddddd;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #9c9c9c;
+}
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) .ed-file-menu button { border: 0; box-shadow: none; }
+html[data-theme="mac"] .ed-file-menu button:hover:not(:disabled) {
+  background: #333399;
+  color: #ffffff;
+}
+html[data-theme="mac"] .monitor-output {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: none;
+}
+/* text that sits directly on the desktop */
+html[data-theme="mac"] :is(.eyebrow, .memory-strip-axis) { color: #000000; }
+html[data-theme="mac"] .theme-toggle-glyph { border-radius: 2px; }
+html[data-theme="mac"] .theme-toggle-glyph::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(180deg, #61bb46 0 17%, #fdb827 0 33%, #f5821f 0 50%, #e03a3e 0 67%, #963d97 0 83%, #009ddc 0);
+}
+.theme-option-dot[data-theme-opt="mac"] { background: repeating-linear-gradient(180deg, #ffffff 0 2px, #777777 2px 3px); border-color: #000000; }
+html[data-theme="mac"] .splash-panel .splash-loader-bar { background: #9c9ce0; }
+html[data-theme="mac"] ::selection { background: #b8b8f0; color: #000000; }
+html[data-theme="mac"] #sid-editor-dialog .sid-hdr .sid-master-vol-wrap { min-width: max-content; padding-inline: 8px 14px; }
+
+/* ── Norton Commander ────────────────────────────────────────────────────────
+   The DOS file manager in 80x25 text mode: blue panels in double cyan frames,
+   yellow highlights, a cyan menu bar and title bars, one DOS font, square
+   corners and hard black shadows. Colours are the 16 of the VGA text mode. */
+html[data-theme="norton"] {
+  color-scheme: dark;
+  background-color: #000000;
+  --nc-font: "Perfect DOS VGA 437", "Px437 IBM VGA 8x16", "Cascadia Mono", "Cascadia Code", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  --hl-comment:   #aaaaaa;
+  --hl-directive: #ff55ff;
+  --hl-mnem:      #ffffff;
+  --hl-number:    #55ff55;
+  --hl-string:    #ffff55;
+  --hl-label:     #55ffff;
+  --hl-macro:     #ff8888;
+  --hl-macro-param: #ffcc66;
+  --expert-editor-bg: #0000aa;
+  --ub-editor-bg: #0000aa;
+  --ub-chrome-bg: #0000aa;
+  --ub-side-bg: #0000aa;
+  --ub-selection-bg: rgba(0, 170, 170, 0.55);
+  --cg-canvas-bg: #000055;
+  --bg: #000080;
+  --bg-accent: #000066;
+  --panel-strong: #000099;
+  --text: #55ffff;
+  --muted: #00b8b8;
+  --primary: #ffff55;
+  --secondary: #55ffff;
+  --panel: #0000aa;
+  --panel-border: #00aaaa;
+  --primary-deep: #d6d600;
+  --secondary-soft: rgba(85, 255, 255, 0.14);
+  --surface-soft: rgba(85, 255, 255, 0.07);
+  --control-bg: #000088;
+  --active-bg: #00aaaa;
+  --active-fg: #000000;
+  --shadow: none;
+  --input-bg: #000066;
+  --output-bg: #0000aa;
+  --output-text: #55ffff;
+  --monitor-text: #aaaaaa;
+  --error: #ff8888;
+  --accent: var(--primary);
+  --asm-mnemonic: #ffffff;
+  --asm-directive: #ff55ff;
+  --asm-macro: #ff8888;
+  --asm-comment: #aaaaaa;
+  --asm-label: #55ffff;
+  --asm-number: #55ff55;
+  --asm-region: #ffff55;
+  --asm-operand: #ffcc66;
+}
+html[data-theme="norton"] body { background: #000000; }
+html[data-theme="norton"] :is(body, button, input, select) { font-family: var(--nc-font); }
+html[data-theme="norton"] :is(button, input, select, textarea, dialog, details, summary, pre, .panel, .secondary, .primary, .ed-file-menu):not([class*="knob"]):not(.theme-option-dot),
+html[data-theme="norton"] dialog > div,
+html[data-theme="norton"] #sid-editor-dialog :is(.sid-card, .sid-panel, .sid-hdr),
+html[data-theme="norton"] button:is(.sid-knob--midi, .sid-knob--learning) {
+  border-radius: 0 !important;
+}
+/* double frames */
+html[data-theme="norton"] .workspace > :is(.palette-panel, .program-panel, .output-panel, .expert-panel, .ub-panel),
+html[data-theme="norton"] .control-menu-panel,
+html[data-theme="norton"] .tools-panel {
+  border: 3px double #55ffff;
+  box-shadow: none;
+}
+html[data-theme="norton"] dialog:not(.w64-dialog--full) {
+  border: 3px double #55ffff !important;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.65);
+}
+html[data-theme="norton"] dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+}
+/* the cyan menu bar; the menus that open from it are blue again */
+html[data-theme="norton"] .main-toolbar {
+  background: #00aaaa;
+  color: #000000;
+  border-color: #00aaaa;
+  border-radius: 0;
+  box-shadow: none;
+  --text: #000000;
+  --muted: #002b2b;
+  --primary: #0000aa;
+  --secondary: #000000;
+  --panel: #aaaaaa;
+  --panel-border: #006666;
+  --control-bg: transparent;
+}
+html[data-theme="norton"] .main-toolbar :is(.control-menu-panel, .menu-recent-flyout, .run-mode-menu) {
+  --text: #55ffff;
+  --muted: #00b8b8;
+  --primary: #ffff55;
+  --secondary: #55ffff;
+  --panel: #0000aa;
+  --panel-border: #00aaaa;
+  --control-bg: #000088;
+  color: #55ffff;
+}
+html[data-theme="norton"] .main-toolbar :is(.main-tb-run, .main-tb-run:hover) { color: #003300; }
+html[data-theme="norton"] .main-toolbar :is(.main-tb-debug, .main-tb-debug:hover) { color: #660000; }
+html[data-theme="norton"] .main-toolbar :is(.main-tb-btn, .control-menu-trigger, .view-switch-btn):hover:not(:disabled) {
+  background: #000000;
+  color: #ffffff;
+}
+html[data-theme="norton"] .view-switch-btn[aria-pressed="true"] { background: #000000; color: #ffff55; }
+/* buttons: cyan bar on blue, the default one is filled */
+html[data-theme="norton"] :is(.primary, #add-selected) {
+  background: #00aaaa;
+  color: #000000;
+  border-color: #55ffff;
+  font-weight: 700;
+  box-shadow: none;
+}
+html[data-theme="norton"] .secondary { box-shadow: none; }
+html[data-theme="norton"] :is(.primary, .secondary, #add-selected):hover:not(:disabled) {
+  background: #ffff55;
+  color: #000000;
+}
+/* title bars */
+html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
+  background: #00aaaa !important;
+  color: #000000;
+  border-bottom-color: #55ffff;
+  --text: #000000;
+  --muted: #002b2b;
+  --primary: #000080;
+  --secondary: #000000;
+}
+html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) :is(button, input, select, .ed-file-menu) {
+  --text: #55ffff;
+  --muted: #00b8b8;
+  --primary: #ffff55;
+  --secondary: #55ffff;
+  --panel: #0000aa;
+  --panel-border: #00aaaa;
+}
+html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button {
+  background-color: #0000aa;
+  color: #55ffff;
+}
+html[data-theme="norton"] .template-hdr { padding-left: 8px; }
+html[data-theme="norton"] .ed-file-menu button:hover:not(:disabled) {
+  background: #00aaaa;
+  color: #000000;
+}
+/* the DOS prompt */
+html[data-theme="norton"] .monitor-output {
+  background: #000000 !important;
+  color: #aaaaaa !important;
+  border-color: #00aaaa !important;
+  box-shadow: none;
+}
+html[data-theme="norton"] .eyebrow { color: #ffff55; }
+html[data-theme="norton"] .theme-toggle-glyph { border-radius: 0; }
+html[data-theme="norton"] .theme-toggle-glyph::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(90deg, #0000aa 0 42%, #55ffff 42% 58%, #0000aa 58%);
+}
+.theme-option-dot[data-theme-opt="norton"] { background: linear-gradient(180deg, #00aaaa 0 30%, #0000aa 30%); border-color: #ffff55; }
+html[data-theme="norton"] .splash-panel .splash-loader-bar { background: #ffff55; }
+html[data-theme="norton"] ::selection { background: #00aaaa; color: #000000; }
+html[data-theme="norton"] .asm-block:has(.bp-toggle.bp-active) {
+  background: rgba(170, 0, 0, 0.55) !important;
+  border-color: #ff5555 !important;
+}
+html[data-theme="norton"] .expert-err-line { background: rgba(170, 0, 0, 0.55); }
+html[data-theme="norton"] .expert-hl mark.hl-find-match { background: rgba(255, 255, 85, 0.30); }
+html[data-theme="norton"] .expert-hl mark.hl-find-current {
+  background: rgba(255, 255, 85, 0.75);
+  color: #000000;
+  outline-color: #ffff55;
+}
+html[data-theme="norton"] .asm-output .asm-line-highlight { background: rgba(0, 170, 170, 0.55); }
+/* the DOS font is wide: the ten version tabs stay in one row */
+html[data-theme="norton"] .whats-new-dialog .hw-settings-tab { padding-inline: 9px; }
