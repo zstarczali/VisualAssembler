@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.0.6**
+**Version 3.0.7**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.0.7 Highlights](#version-307-highlights)
 - [Version 3.0.6 Highlights](#version-306-highlights)
 - [Version 3.0.5 Highlights](#version-305-highlights)
 - [Version 3.0.4 Highlights](#version-304-highlights)
@@ -186,6 +187,16 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.0.7 Highlights
+
+- **Open any file from any mode** — the new **Open** button on the toolbar, **Ctrl+O** (Cmd+O on macOS), **Menu → File → Open file…** and **Open file…** in the Start window open every kind of file: assembly, UltimateBasic, C, block programs and projects. The file opens in the editor of its language, so a `.ub` file no longer needs UltimateBasic mode first. The Open button of each editor uses the same dialog, and a block program opens in a new tab instead of replacing the current one.
+- **Start window** — it appears at startup again when a floating window (Number Converter, SID Player, memory map …) was left open at the last exit.
+- **Bookmarks** — a bookmarked line has a bookmark ribbon in the gutter, and **Clear all bookmarks** asks before it deletes them, in the assembly, UltimateBasic and C editors.
+- **Autocomplete** — the list is no longer wider than the window: UltimateBasic shows only `keyword`, `function` or `type` beside a word (the full description is in the Command Menu), and long texts of the other editors are cut.
+- **Open recent** — a block program (`.vas`) in the list opens as blocks, not as assembly text.
 
 ---
 
@@ -868,10 +879,11 @@ At startup the **Start window** opens (also **Menu → Start window…**):
 - **Open recent** — the projects you opened lately, with their language. Click one to open it; the × removes it from the list.
 - **Create a new project** — the template dialog, see [Project templates](#project-templates).
 - **Open a project** — a `.proj` of any language: VMA, ACME, R65, UltimateBasic or Oscar64.
+- **Open file…** — a single file of any language; it opens in its own editor.
 - **Open a C folder** — an Oscar64 source folder, also one with a build script.
 - **Continue without a project** — closes the window.
 
-**Menu → File → Open recent** lists the same projects and, under **Files**, the source files you opened one by one (Load .asm, Load .ub, Open in C mode); a file opens in the editor of its language. **Clear recent** empties both lists.
+**Menu → File → Open recent** lists the same projects and, under **Files**, the source files you opened one by one (**Open** on the toolbar, **Menu → File → Open file…** or **Ctrl+O**; the same dialog in every mode, for `.asm`, `.ub`, `.c`, `.vas` and `.proj`); a file opens in the editor of its language. **Clear recent** empties both lists.
 
 With **Show at startup** switched off the window does not open; the app reopens the project that was open when you closed it instead.
 
@@ -1021,14 +1033,14 @@ Above the bar the phases of the work are listed — *Prepare*, *Compile*, *Analy
 | **Zoom in / out** | Scale the block UI (affects all block elements) |
 | **Save program** (`Menu → File`) | Save the current tab: a block program as a `.json` file, a source file (`.asm`, `.s`, `.inc` …) as plain text (Ctrl+S does the same) |
 | **Save Program As** (`Menu → File`) | The same, with a new file dialog every time |
-| **Load program** (`Menu → File`) | Load a previously saved program |
+| **Open file…** (`Menu → File`, toolbar **Open**, **Ctrl+O**) | Opens any source, block program or project in the editor of its language, from every mode |
 | **Start window…** (`Menu`) | Recent projects, new project, open a project or a C folder — see [Start window](#start-window) |
 | **Set working folder** | Choose the default folder used by file pickers and save dialogs. The path is stored in the app config, and menu previews keep the end of the path visible. |
 | **New project…** (`Menu → File`, **New → From template…** or the Start window) | Create a new `.proj` project from an UltimateBasic, C, Visual Assembler or ACME template in its own folder — see [Project templates](#project-templates) |
 | **Open Project** (`Menu → File`) | Open a `.proj` project of any language and open all its source files as tabs |
 | **Save Project** (`Menu → File`) | Save the current `.proj` project (project panel must be open) |
 | **Close Project** (`Menu → File`) | Close the currently open project and all its file tabs. Prompts to save unsaved changes. The project panel resets to its empty state. |
-| **Load .asm file** (Expert toolbar) | Opens a `.asm` file in Expert mode in a new tab |
+| **Open file** (Expert, UltimateBasic and C toolbar) | The same dialog; the file opens in a new tab |
 | **Build PRG** (`Menu → Build`) | Export the compiled binary as a `.prg` file |
 | **Build D64** (`Menu → Build`) | Package the program and extra files into a `.d64` disk image — see [Export to D64 dialog](#export-to-d64-dialog) |
 | **Build CRT** | Export the program as a 64K Magic Desk (`.crt`, cartridge type 19) file. See [Section 10b](#10b-crt-export-magic-desk-64k-cartridge). |
@@ -1596,7 +1608,7 @@ Expert Mode is a full-featured direct-text 6502 assembly editor that lives along
 | Button | ID | Function |
 |--------|----|----------|
 | **Format** | `#expert-format-btn` | Auto-format source (labels to col 0, 4-space indent, 1-space mnemonic/operand) |
-| **Load .asm** | `#expert-load-asm-btn` | Open a `.asm` file — the content is loaded into a **new tab** with the filename as the tab label. Each loaded file becomes an independent tab with its own program blocks and editor state. |
+| **Open file** | `#expert-load-asm-btn` | Open a file of any language in its own editor — the content is loaded into a **new tab** with the filename as the tab label. Each loaded file becomes an independent tab with its own program blocks and editor state. |
 | **Save .asm** | `#expert-save-asm-btn` | Save editor content to a `.asm` file (file dialog on first save). A source file always gets its text: Ctrl+S, **Menu → Save**, and a Save dialog given an `.asm`, `.s`, `.inc`, `.a`, `.a65` or `.lib` name never write the VA JSON into it |
 | **Build Info** | `#expert-build-info-btn` | Open the Build Info dialog: origin, end, size and segment count on top, then the segments, errors (`file:line` in a Kick project) and `.print` output, and the labels, constants and macros in columns |
 | **Autocomplete** | `#expert-autocomplete-btn` | Toggle expert autocomplete suggestions on/off. When disabled, no directive, mnemonic, or label popup appears in the expert editor. |
@@ -1721,6 +1733,7 @@ The tab bar appears above the editor when there is more than one tab open.
 | **File extension** | The full filename including extension (`.vas`, `.asm`, `.ub`, `.c` …) is shown |
 | **Language badge** | **BLK**, **ASM**, **UB** or **C**: the editor the tab opens in |
 | **Ctrl+N** | Opens a new, empty tab (not while a modal dialog is open) |
+| **Ctrl+O** | Opens a file of any language in its own editor |
 | **Right-click menu** | Right-click a tab (or empty tab-bar space) for: **New tab**, **Close tab**, **Close other tabs**, **Close tabs to the right**, **Close all tabs**. Batch-close operations prompt per dirty tab and stop if you cancel. **Close all** always keeps one empty tab. |
 
 > **Tip:** Palette sync (`#expert-palette-sync-btn`) keeps the palette selection in sync with the mnemonic at the cursor. Disable it when you prefer not to have the palette jump around as you edit.

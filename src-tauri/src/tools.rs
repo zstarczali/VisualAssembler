@@ -405,10 +405,25 @@ pub async fn oscar_choose_file(app: AppHandle, initial_dir: Option<String>, save
     dialog = if kind.as_deref() == Some("script") {
         // build.sh / make.bat / makefile (the last has no extension)
         dialog.add_filter("Build script", &["sh", "bat", "cmd", "mk"]).add_filter("All files", &["*"])
+    } else if kind.as_deref() == Some("any") {
+        // the Studio's common Open: the extension decides the editor
+        dialog
+            .add_filter("All sources", &["asm", "s", "a65", "inc", "ub", "c", "h", "vas", "json", "c64va", "proj"])
+            .add_filter("Assembly", &["asm", "s", "a65", "inc"])
+            .add_filter("UltimateBasic", &["ub"])
+            .add_filter("C (Oscar64)", &["c", "h"])
+            .add_filter("Block program", &["vas", "json", "c64va"])
+            .add_filter("Project", &["proj"])
+            .add_filter("All files", &["*"])
     } else {
         dialog.add_filter("C", &["c", "h", "cpp", "hpp", "s", "asm", "inc"])
     };
-    if let Some(dir) = initial_dir.filter(|d| Path::new(d).is_dir()) {
+    let working = if kind.as_deref() == Some("any") {
+        crate::get_working_folder_path(&crate::read_config(&app)).map(|p| p.to_string_lossy().into_owned())
+    } else {
+        None
+    };
+    if let Some(dir) = initial_dir.filter(|d| Path::new(d).is_dir()).or(working) {
         dialog = dialog.set_directory(dir);
     }
     if let Some(name) = default_name.filter(|n| !n.is_empty()) {

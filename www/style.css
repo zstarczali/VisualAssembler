@@ -4088,7 +4088,6 @@ body.ub-mode .workspace { grid-template-columns: 1fr; gap: 14px; }
 .source-line-number.bp-toggle { position: relative; color: color-mix(in srgb, var(--text) 68%, var(--panel-strong)) !important; font-size: inherit !important; font-weight: 400; }
 .source-line-number.bp-toggle.bp-active { color: color-mix(in srgb, var(--text) 68%, var(--panel-strong)) !important; font-weight: 700; }
 .source-line-number.bp-toggle.bp-active::before { content: ""; position: absolute; left: 2px; top: 50%; width: 7px; height: 7px; border-radius: 50%; transform: translateY(-50%); background: #ff4444; box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.22); }
-.source-line-number.bp-toggle.bm-active { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset -3px 0 0 var(--accent); }
 .source-line-number.ub-execution-gutter-line::after { content: ""; position: absolute; right: 3px; top: 50%; width: 0; height: 0; transform: translateY(-50%); border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: 5px solid var(--accent); }
 .ub-minimap { position: absolute; top: 0; right: 0; width: 88px; height: 100%; z-index: 4; box-sizing: border-box; border-left: 1px solid var(--panel-border); background: var(--expert-editor-bg); cursor: pointer; user-select: none; }
 .ub-find-bar { z-index: 20; }
@@ -5265,6 +5264,10 @@ html[data-theme="commodore77"] .expert-hl mark.hl-find-current {
 .expert-line-numbers-inner .source-line-number:hover { color: var(--text); }
 .expert-line-numbers-inner .source-line-number.bp-toggle.bp-active { color: color-mix(in srgb, var(--text) 68%, var(--panel-strong)) !important; }
 .expert-line-numbers-inner .source-line-number.bp-toggle.bp-active::before { content: ""; position: absolute; left: 2px; top: 50%; width: 7px; height: 7px; border-radius: 50%; transform: translateY(-50%); background: #ff4444; box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.22); }
+/* bookmark: a ribbon in the breakpoint dot's place; a line with both has the dot on the ribbon */
+.source-line-number.bp-toggle.bm-active::before { content: ""; position: absolute; left: 1px; top: 50%; width: 9px; height: 13px; transform: translateY(-50%); background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.source-line-number.bp-toggle.bm-active.bp-active::before,
+.expert-line-numbers-inner .source-line-number.bp-toggle.bm-active.bp-active::before { left: 1px; width: 9px; height: 13px; border-radius: 0; box-shadow: none; background: radial-gradient(circle at 50% 38%, #ff4444 0 2.5px, #fff 3px 3.5px, transparent 4px), var(--accent); }
 
 /* When line numbers shown: shift editor + hl overlay right */
 .expert-editor-wrap.expert-show-ln .expert-hl,
@@ -7072,7 +7075,10 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
   border-radius: 3px;
   box-shadow: 0 8px 28px color-mix(in srgb, black 22%, transparent);
   padding: 5px;
+  box-sizing: border-box;
+  width: max-content;
   min-width: 200px;
+  max-width: min(560px, calc(100vw - 16px));
   max-height: 260px;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -7099,11 +7105,15 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
   color: var(--accent);
 }
 .expert-ac-item-kw {
+  flex: none;
   font-weight: 600;
   color: var(--accent);
 }
 .expert-ac-item.active .expert-ac-item-kw { color: inherit; }
 .expert-ac-item-desc {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 0.74rem;
   opacity: 0.6;
   font-family: inherit;

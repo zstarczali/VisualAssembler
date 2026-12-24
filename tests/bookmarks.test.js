@@ -86,3 +86,42 @@ test("next / previous wrap around and bookmarks persist per file", () => {
   again.store.set("c64va-bookmarks", store.get("c64va-bookmarks"));
   assert.deepEqual(again.lines(), [2, 7]);
 });
+
+test("clearing all bookmarks asks first, and only when there are any", async () => {
+  const { context, edit, lines } = loadBookmarks();
+  let asked = 0, answer = false;
+  context.tf = (key, { n }) => `${key}:${n}`;
+  context._showConfirm = async (msg) => { asked++; assert.equal(msg, "bmClearConfirm:2"); return answer; };
+  edit(doc(10));
+  await context._bmClearAll("expert");
+  assert.equal(asked, 0);
+  context._bmSet("expert", [2, 7]);
+  await context._bmClearAll("expert");
+  assert.deepEqual(lines(), [2, 7]);
+  answer = true;
+  await context._bmClearAll("expert");
+  assert.deepEqual(lines(), []);
+});
+
+test("a floating window left open does not hold the Start window back", () => {
+  const start = appJs.indexOf("(function _initStartWindow()");
+  const end = appJs.indexOf("}());", start) + 5;
+  assert.ok(start > 0 && end > start);
+  let shown = 0, modal = true;
+  const timers = [];
+  vm.runInNewContext(appJs.slice(start, end), {
+    localStorage: { getItem: () => null, setItem: () => {} },
+    document: {
+      getElementById: (id) => (id === "start-dialog" ? { close() {} } : null),
+      // a non-modal dialog is open all the time, a modal one only at first
+      querySelector: (sel) => (sel.includes(":modal") ? (modal ? {} : null) : {}),
+    },
+    setTimeout: (fn) => timers.push(fn),
+    _studioShowStart: () => { shown++; }, _studioContinueLast: () => {},
+  });
+  timers.shift()();
+  assert.equal(shown, 0);
+  modal = false;
+  timers.shift()();
+  assert.equal(shown, 1);
+});
