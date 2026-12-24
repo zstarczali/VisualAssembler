@@ -200,6 +200,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 - **Új témák** — **Norton Commander** (a DOS-os fájlkezelő szöveges módja: kék panelek dupla világoskék kerettel, sárga kiemelés), **Classic Mac** (Mac OS 7–9: csíkos címsorok, vékony fekete keretek), **Windows 11 Light** és **Windows 11 Dark** (lekerekített kártyák, egyetlen kék kiemelőszín). Mind a négy a **Menü → Nézet** alatt választható.
 - **Újdonságok ablak** — minden verzió külön fülön van, így az ablak kicsi marad; a tíz legújabb verzió látszik.
 - **Vegyél nekem egy kávét** — a menü Adomány pontja új nevet és csésze ikont kapott.
+- **Egy projekt sprite-fájljai** — a projektfában kattintott, C64-es sprite-okat tartalmazó `.bin` a Sprite szerkesztőben nyílik meg, hires vagy multicolor módban; eddig az UPIC szerkesztőben nyílt. Egy `.bin` jobb klikkes menüjéből a két szerkesztő bármelyikében megnyitható.
 
 ---
 
@@ -886,7 +887,7 @@ Az assembly (VMA, ACME vagy R65), a blokkprogram, az UltimateBasic és a C (Osca
 
 - **Egy fülsáv.** Minden nyitott fájl egy fül, bármilyen nyelvű. A fülön kis jelvény mutatja a nyelvet: **BLK** (blokkprogram), **ASM** (assembly forrás), **UB** (UltimateBasic) vagy **C**. A fülre kattintva a nyelvének szerkesztője jelenik meg.
 - **Blokkok | Forrás.** Assembly fülön a felső sáv kapcsolója választja a nézetet: a blokk-szerkesztőt vagy a szöveges szerkesztőt (Expert mód). UltimateBasic és C fülön rejtett, ACME és R65 mellett csak a **Forrás** választható.
-- **Minden fájl a saját szerkesztőjében nyílik.** A `.ub` az UltimateBasic, a `.c` / `.h` a C, az `.asm` az assembly szerkesztőben, akkor is, ha egy másik nyelv projektfájából nyitod meg.
+- **Minden fájl a saját szerkesztőjében nyílik.** A `.ub` az UltimateBasic, a `.c` / `.h` a C, az `.asm` az assembly szerkesztőben, akkor is, ha egy másik nyelv projektfájából nyitod meg. A `.bin` szerkesztőjét a tartalma és a neve dönti el: a karakterkészlet a karakterszerkesztőben, a C64-es sprite-ok a Sprite szerkesztőben (a fájl vagy a mappája neve sprite / spr, és egész, 64 bájtos sprite-okból áll), minden más az UPIC szerkesztőben nyílik; jobb klikkel te is kiválaszthatod a Sprite vagy az UPIC szerkesztőt.
 - **Egy projekt egy nyelvű.** Lásd: [Projekt munkamenet (.proj.user)](#projekt-munkamenet-projuser).
 - **A projektpanel** minden nézetben ugyanolyan széles: a jobb szélén lévő fogantyúval húzható (200–560 px, dupla kattintás visszaállítja). A szélesség megmarad.
 - **A Blokk mód súgósora** indításonként egyszer, az ablak alján jelenik meg, és két perc után eltűnik.

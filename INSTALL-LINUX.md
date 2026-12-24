@@ -1,7 +1,7 @@
 # Linux Installation Guide (Ubuntu / Debian)
 Version 3.1.0
 
-3.1.0: four new themes - Norton Commander, Classic Mac, Windows 11 Light and Windows 11 Dark; the What's New window has a tab for each version; the Donation menu item is now called Buy me a coffee.
+3.1.0: four new themes - Norton Commander, Classic Mac, Windows 11 Light and Windows 11 Dark; the What's New window has a tab for each version; the Donation menu item is now called Buy me a coffee; sprite .bin files of a project open in the Sprite Editor, not in the UPIC Editor.
 3.0.9: fixes - the keyboard of the built-in C64: SHIFT stayed down after a character such as " when SHIFT was released before the key, and only shifted characters came after that; Cmd+V pastes into the built-in C64 on macOS.
 3.0.8: fixes - a file or sample opened while a .ub tab was active stayed hidden behind the UltimateBasic editor; an assembly file opened from the block view showed an empty or an earlier text; loading a sample could put the sample's program into the tab that was open before it.
 3.0.7: one Open for every file (toolbar Open, Ctrl+O, Menu - File - Open file, Start window): assembly, UltimateBasic, C, block programs and projects open in their own editor from any mode; bookmarks are shown as a ribbon and Clear all bookmarks asks first; fixes - the Start window did not appear when a floating window was left open, the autocomplete list was wider than the window, a .vas program from Open recent opened as assembly text.

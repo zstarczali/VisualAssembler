@@ -56,3 +56,50 @@ test("a load address in front of a charset is dropped, a first character is not"
   ]`);
   assert.deepEqual([...r], [511, 2048, 511, 2048]);
 });
+
+// C64 sprites open in the sprite editor; UPIC pixels, also called spr0.bin, in the UPIC editor.
+const sprites = (n, last = () => 0) => Array.from({ length: n * 64 }, (_, i) => (i % 64 === 63 ? last(i >> 6) : (i * 37 + 11) & 255));
+const pixels = (n) => Array.from({ length: n * 64 }, (_, i) => 0x77 + ((i * 7) & 0x88));
+
+test("a sprite .bin is told by its name or folder and its 64th bytes", () => {
+  app.files = {
+    plain: sprites(8), coloured: sprites(8, (k) => 0x80 | k), loadAddress: [0x00, 0x20, ...sprites(2)],
+    upic: pixels(140), odd: sprites(2).slice(0, 100)
+  };
+  const is = (path, key) => app.run(`_studioIsSpriteBin(${JSON.stringify(path)}, Uint8Array.from(files.${key}))`);
+  assert.equal(is("C:/g/gen/sprites.bin", "plain"), true);
+  assert.equal(is("C:\\g\\gen\\credit_sprites.bin", "plain"), true);
+  assert.equal(is("C:/g/sprs.bin", "coloured"), true);
+  assert.equal(is("C:/g/spr_hero.bin", "loadAddress"), true);
+  assert.equal(is("C:/g/sprites/hero.bin", "plain"), true);
+  assert.equal(is("C:/g/gen/spr0.bin", "upic"), false);
+  assert.equal(is("C:/g/sprites.bin", "odd"), false);
+  assert.equal(is("C:/g/music.bin", "plain"), false);
+  assert.equal(is("C:/g/spring.bin", "plain"), false);
+});
+
+const openBin = (bytes, path, { as = "", tables = [] } = {}) => app.run(`(async () => {
+  const log = [];
+  window.electronAPI = { readBinFile: async () => ({ ok: true, bytes: ${JSON.stringify(bytes)} }) };
+  document = { getElementById: (id) => (id === "sprite-editor-btn" ? { click() { log.push("sprite editor"); } } : null) };
+  globalThis._upicTableMaps = async () => ${JSON.stringify(tables)};
+  globalThis._upeOpen = async (p, b) => log.push("upic " + b.length);
+  _spOpenBin = (b) => log.push("sprites " + b.length);
+  await _studioOpenAsset(${JSON.stringify(path)}, ${JSON.stringify(as)});
+  return log;
+})()`);
+
+test("sprites open in the sprite editor, UPIC sheets in the UPIC editor, the menu can choose the other", async () => {
+  assert.deepEqual([...await openBin(sprites(4), "C:/g/sprites.bin")], ["sprite editor", "sprites 256"]);
+  assert.deepEqual([...await openBin([0, 32, ...sprites(4)], "C:/g/sprites.bin")], ["sprite editor", "sprites 256"]);
+  assert.deepEqual([...await openBin(pixels(140), "C:/g/spr0.bin")], ["upic 8960"]);
+  assert.deepEqual([...await openBin(sprites(4), "C:/g/spr0.bin", { tables: [{ match: true }] })], ["upic 256"]);
+  assert.deepEqual([...await openBin(sprites(4), "C:/g/sprites.bin", { as: "raw" })], ["upic 256"]);
+  assert.deepEqual([...await openBin(sprites(4), "C:/g/hero.bin", { as: "sprite" })], ["sprite editor", "sprites 256"]);
+});
+
+test("a sprite file without colour bytes: hires or multicolor from its pixels", () => {
+  const fill = (v) => JSON.stringify(Array.from({ length: 64 }, (_, i) => (i % 64 === 63 ? 0 : v)));
+  const r = app.run(`[_spGuessMulti(${fill(0xaa)}), _spGuessMulti(${fill(0x55)}), _spGuessMulti(${fill(0xff)}), _spGuessMulti(${fill(0)})]`);
+  assert.deepEqual([...r], [true, true, false, false]);
+});

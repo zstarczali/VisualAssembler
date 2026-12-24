@@ -1467,6 +1467,7 @@ function _oscTreeMenu(e, entry) {
   const items = [];
   if (entry && !entry.dir) {
     if (_OSC_TEXT_FILE.test(entry.name)) items.push({ label: t("oscOpen"), run: () => _oscOpenPath(entry.path) });
+    items.push(...(globalThis._studioBinMenuItems?.(entry.path) || []).map((it) => ({ label: it.label, run: it.run })));
     items.push({ label: t("projOpenSystem"), run: () => _projOpenInSystem(entry.path) });
     if (/\.(c|cpp)$/i.test(entry.name)) items.push({ label: t("oscSetStartup"), run: () => _oscSetStartup(entry) });
     if (_OSC_SCRIPT_NAMES.test(entry.name) || /\.(sh|bat|cmd|mk)$/i.test(entry.name)) items.push({ label: t("oscImportScript"), run: () => _oscImportBuildScript(entry.path) });
