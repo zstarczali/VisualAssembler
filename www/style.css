@@ -14687,6 +14687,10 @@ html[data-theme="mac"] .theme-toggle-glyph::after {
 }
 .theme-option-dot[data-theme-opt="mac"] { background: repeating-linear-gradient(180deg, #ffffff 0 2px, #777777 2px 3px); border-color: #000000; }
 html[data-theme="mac"] .splash-panel .splash-loader-bar { background: #9c9ce0; }
+/* own I-beam: the system one could stay invisible over the white editors */
+html[data-theme="mac"] :is(textarea, input:is([type="text"], [type="search"], [type="number"], [type="password"], [type="url"], [type="email"], :not([type]))):not(:disabled) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20' fill='none'%3E%3Cpath d='M4 2.5h2.5L8 4l1.5-1.5H12M8 4v12M4 17.5h2.5L8 16l1.5 1.5H12' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M4 2.5h2.5L8 4l1.5-1.5H12M8 4v12M4 17.5h2.5L8 16l1.5 1.5H12' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 8 10, text;
+}
 html[data-theme="mac"] ::selection { background: #b8b8f0; color: #000000; }
 html[data-theme="mac"] #sid-editor-dialog .sid-hdr .sid-master-vol-wrap { min-width: max-content; padding-inline: 8px 14px; }
 
