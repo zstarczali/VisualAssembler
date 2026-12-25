@@ -1,6 +1,7 @@
 # macOS Installation Guide
-Version 3.1.0
+Version 3.1.1
 
+3.1.1: fixes - the mouse pointer could be invisible over the text fields and code editors in the Classic Mac theme; the title bar of the C64 Character ROM window follows the Norton Commander, Classic Mac and Windows 11 themes; new VMA and Ultimate Basic logos in the About window.
 3.1.0: four new themes - Norton Commander, Classic Mac, Windows 11 Light and Windows 11 Dark; the What's New window has a tab for each version; the Donation menu item is now called Buy me a coffee; sprite .bin files of a project open in the Sprite Editor, not in the UPIC Editor.
 3.0.9: fixes - the keyboard of the built-in C64: SHIFT stayed down after a character such as " when SHIFT was released before the key, and only shifted characters came after that; Cmd+V pastes into the built-in C64 on macOS.
 3.0.8: fixes - a file or sample opened while a .ub tab was active stayed hidden behind the UltimateBasic editor; an assembly file opened from the block view showed an empty or an earlier text; loading a sample could put the sample's program into the tab that was open before it.
@@ -169,7 +170,7 @@ Both `sfx sys` (Run/Build with Exomizer toggle) and `mem` mode (per-file EXO in 
 
 ---
 
-**Version:** 3.1.0 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
+**Version:** 3.1.1 | **Support:** https://zstarczali.itch.io/visual-assembler-commodore-64
 
 ## Building from source: macOS app icon
 

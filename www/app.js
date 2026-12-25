@@ -77,54 +77,54 @@ const addressingModes = {
 // every user, or set `enabled` to false to disable it completely.
 const CUSTOMER_MESSAGE = {
   enabled: true,
-  id: "va-310",
+  id: "va-311",
   url: "https://www.c64va.pro/docs.html",
   hu: {
-    eyebrow: "Újdonság a 3.1.0-ban",
+    eyebrow: "Újdonság a 3.1.1-ban",
     title: "Üdvözöl a Visual Assembler",
-    body: `<ul><li><strong>Négy új téma</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (Menü → Nézet).</li><li><strong>Újdonságok ablak</strong>: minden verzió külön fülön.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Beépített C64</strong>: néhány leütés után (például <code>"</code>) lenyomva maradhatott a SHIFT; most minden billentyű rendben felenged.</li></ul>`,
+    body: `<ul><li><strong>Classic Mac téma</strong>: az egérmutató látható marad a szövegmezők és a kódszerkesztők fölött.</li><li><strong>C64 karakter-ROM ablak</strong>: a címsora követi a Norton, Classic Mac és Windows 11 témákat.</li><li><strong>Névjegy</strong>: új VMA és Ultimate Basic logó.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Négy új téma</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (Menü → Nézet).</li><li><strong>Újdonságok ablak</strong>: minden verzió külön fülön.</li></ul>`,
     dismiss: "Ne jelenjen meg többé",
     close: "Bezárás"
   },
   en: {
-    eyebrow: "New in 3.1.0",
+    eyebrow: "New in 3.1.1",
     title: "Welcome to Visual Assembler",
-    body: `<ul><li><strong>Four new themes</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (Menu → View).</li><li><strong>What's New window</strong>: a tab for each version.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Built-in C64</strong>: SHIFT could stay down after a few keystrokes (such as <code>"</code>); every key is released properly now.</li></ul>`,
+    body: `<ul><li><strong>Classic Mac theme</strong>: the mouse pointer stays visible over the text fields and code editors.</li><li><strong>C64 Character ROM window</strong>: its title bar follows the Norton, Classic Mac and Windows 11 themes.</li><li><strong>About</strong>: new VMA and Ultimate Basic logos.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Four new themes</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (Menu → View).</li><li><strong>What's New window</strong>: a tab for each version.</li></ul>`,
     dismiss: "Don't show again",
     close: "Close"
   },
   es: {
-    eyebrow: "Novedad en la 3.1.0",
+    eyebrow: "Novedad en la 3.1.1",
     title: "Bienvenido a Visual Assembler",
-    body: `<ul><li><strong>Cuatro temas nuevos</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (menú principal).</li><li><strong>Ventana de novedades</strong>: una pestaña para cada versión.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>C64 integrado</strong>: SHIFT podía quedarse pulsada tras unas pocas teclas (por ejemplo <code>"</code>); ahora todas las teclas se sueltan correctamente.</li></ul>`,
+    body: `<ul><li><strong>Tema Classic Mac</strong>: el puntero del ratón sigue visible sobre los campos de texto y los editores de código.</li><li><strong>Ventana de la ROM de caracteres del C64</strong>: su barra de título sigue los temas Norton, Classic Mac y Windows 11.</li><li><strong>Acerca de</strong>: nuevos logotipos de VMA y Ultimate Basic.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Cuatro temas nuevos</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (menú principal).</li><li><strong>Ventana de novedades</strong>: una pestaña para cada versión.</li></ul>`,
     dismiss: "No volver a mostrar",
     close: "Cerrar"
   },
   de: {
-    eyebrow: "Neu in 3.1.0",
+    eyebrow: "Neu in 3.1.1",
     title: "Willkommen bei Visual Assembler",
-    body: `<ul><li><strong>Vier neue Themes</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (im Hauptmenü).</li><li><strong>Neuigkeiten-Fenster</strong>: ein Tab für jede Version.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Eingebauter C64</strong>: SHIFT konnte nach wenigen Tastendrücken (etwa <code>"</code>) gedrückt bleiben; jetzt wird jede Taste richtig losgelassen.</li></ul>`,
+    body: `<ul><li><strong>Theme Classic Mac</strong>: Der Mauszeiger bleibt über Textfeldern und Code-Editoren sichtbar.</li><li><strong>Fenster des C64-Zeichen-ROMs</strong>: Die Titelleiste folgt den Themes Norton, Classic Mac und Windows 11.</li><li><strong>Info-Fenster</strong>: neue Logos von VMA und Ultimate Basic.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Vier neue Themes</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (im Hauptmenü).</li><li><strong>Neuigkeiten-Fenster</strong>: ein Tab für jede Version.</li></ul>`,
     dismiss: "Nicht mehr anzeigen",
     close: "Schließen"
   },
   nl: {
-    eyebrow: "Nieuw in 3.1.0",
+    eyebrow: "Nieuw in 3.1.1",
     title: "Welkom bij Visual Assembler",
-    body: `<ul><li><strong>Vier nieuwe thema's</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (in het hoofdmenu).</li><li><strong>Venster met nieuws</strong>: een tabblad voor elke versie.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Ingebouwde C64</strong>: SHIFT kon na een paar aanslagen (zoals <code>"</code>) ingedrukt blijven; nu wordt elke toets goed losgelaten.</li></ul>`,
+    body: `<ul><li><strong>Thema Classic Mac</strong>: de muisaanwijzer blijft zichtbaar boven tekstvelden en code-editors.</li><li><strong>Venster van de C64-karakter-ROM</strong>: de titelbalk volgt de thema's Norton, Classic Mac en Windows 11.</li><li><strong>Info-venster</strong>: nieuwe logo's van VMA en Ultimate Basic.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Vier nieuwe thema's</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (in het hoofdmenu).</li><li><strong>Venster met nieuws</strong>: een tabblad voor elke versie.</li></ul>`,
     dismiss: "Niet meer weergeven",
     close: "Sluiten"
   },
   pl: {
-    eyebrow: "Nowość w 3.1.0",
+    eyebrow: "Nowość w 3.1.1",
     title: "Witamy w Visual Assembler",
-    body: `<ul><li><strong>Cztery nowe motywy</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (w menu głównym).</li><li><strong>Okno nowości</strong>: osobna karta dla każdej wersji.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>Wbudowany C64</strong>: po kilku naciśnięciach (na przykład <code>"</code>) SHIFT mógł pozostać wciśnięty; teraz każdy klawisz jest prawidłowo zwalniany.</li></ul>`,
+    body: `<ul><li><strong>Motyw Classic Mac</strong>: wskaźnik myszy pozostaje widoczny nad polami tekstowymi i edytorami kodu.</li><li><strong>Okno pamięci ROM znaków C64</strong>: pasek tytułu jest zgodny z motywami Norton, Classic Mac i Windows 11.</li><li><strong>O programie</strong>: nowe logo VMA i Ultimate Basic.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Cztery nowe motywy</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (w menu głównym).</li><li><strong>Okno nowości</strong>: osobna karta dla każdej wersji.</li></ul>`,
     dismiss: "Nie pokazuj ponownie",
     close: "Zamknij"
   },
   it: {
-    eyebrow: "Novità nella 3.1.0",
+    eyebrow: "Novità nella 3.1.1",
     title: "Benvenuto in Visual Assembler",
-    body: `<ul><li><strong>Quattro nuovi temi</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (nel menu principale).</li><li><strong>Finestra delle novità</strong>: una scheda per ogni versione.</li></ul><p class="customer-message-version">3.0.9</p><ul><li><strong>C64 integrato</strong>: SHIFT poteva restare premuto dopo pochi tasti (per esempio <code>"</code>); ora ogni tasto viene rilasciato correttamente.</li></ul>`,
+    body: `<ul><li><strong>Tema Classic Mac</strong>: il puntatore del mouse resta visibile sopra i campi di testo e gli editor di codice.</li><li><strong>Finestra della ROM dei caratteri del C64</strong>: la barra del titolo segue i temi Norton, Classic Mac e Windows 11.</li><li><strong>Informazioni</strong>: nuovi loghi di VMA e Ultimate Basic.</li></ul><p class="customer-message-version">3.1.0</p><ul><li><strong>Quattro nuovi temi</strong>: <strong>Norton Commander</strong>, <strong>Classic Mac</strong>, <strong>Windows 11 Light</strong>, <strong>Windows 11 Dark</strong> (nel menu principale).</li><li><strong>Finestra delle novità</strong>: una scheda per ogni versione.</li></ul>`,
     dismiss: "Non mostrare più",
     close: "Chiudi"
   }

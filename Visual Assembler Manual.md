@@ -1,6 +1,6 @@
 # C64 Visual Assembler — User Manual
 
-**Version 3.1.0**
+**Version 3.1.1**
 
 A visual, block-based 6502 assembler for the Commodore 64. Build programs by dragging and dropping instruction blocks, and see the generated assembly and machine code in real time.
 
@@ -8,6 +8,7 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
 
 ## Table of Contents
 
+- [Version 3.1.1 Highlights](#version-311-highlights)
 - [Version 3.1.0 Highlights](#version-310-highlights)
 - [Version 3.0.9 Highlights](#version-309-highlights)
 - [Version 3.0.8 Highlights](#version-308-highlights)
@@ -190,6 +191,14 @@ A visual, block-based 6502 assembler for the Commodore 64. Build programs by dra
   - [Curve Editor](#curve-editor)
   - [Table Generator](#table-generator)
   - [Number Converter](#number-converter)
+
+---
+
+## Version 3.1.1 Highlights
+
+- **Classic Mac theme** — the mouse pointer stays visible over the text fields and the code editors; over a white editor the text cursor of the system could be invisible.
+- **C64 Character ROM window** — its title bar looks like that of the other windows in the Norton Commander, Classic Mac and Windows 11 themes.
+- **About window** — the new VMA and Ultimate Basic logos.
 
 ---
 
