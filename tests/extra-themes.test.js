@@ -22,3 +22,13 @@ for (const theme of ["ruby", "amethyst", "phosphor", "retro80", "retro8", "norto
     assert.ok(app.includes(`${theme}: "`), `${theme}: not in the toggleTheme cycle`);
   });
 }
+
+test("every dialog title bar is in the title bar rules of the Norton, Mac and Windows 11 themes", () => {
+  const headers = [...html.matchAll(/<dialog\b[^>]*>\s*<div\b[^>]*>\s*<div class="([a-z0-9 -]*(?:-hdr|play-header)\b[^"]*)"/g)].map(m => m[1].split(" "));
+  assert.ok(headers.length > 15, `only ${headers.length} title bars found`);
+  const lists = [...css.matchAll(/dialog > div > :is\((\.ai-hdr[^)]*)\)/g)].map(m => m[1].split(/,\s*/));
+  assert.ok(lists.length >= 8);
+  for (const list of lists) for (const classes of headers) {
+    assert.ok(classes.some(c => list.includes(`.${c}`)), `${classes.join(" ")} is not a themed title bar`);
+  }
+});

@@ -6774,11 +6774,11 @@ mark.vcd-word { color: inherit; border-radius: 2px; }
   overflow-wrap: anywhere;
 }
 
-.about-ub-banner {
-  width: 96px;
-  height: 96px;
+.about-compiler-logo {
+  width: 100%;
+  max-width: 220px;
+  height: 72px;
   object-fit: contain;
-  border-radius: 6px;
 }
 
 .about-desc {
@@ -8350,7 +8350,7 @@ html[data-theme="commodore77"] .splash-image {
   text-transform: uppercase;
   color: var(--text);
   white-space: nowrap;
-  flex: 1;
+  margin-right: auto;
 }
 .c64-chrrom-tabs {
   display: flex;
@@ -14650,22 +14650,22 @@ html[data-theme="mac"] :is(input:is([type="text"], [type="search"], [type="numbe
   box-shadow: inset 1px 1px #bbbbbb;
 }
 /* striped title bars; the texts lie on a plain patch */
-html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
   background: var(--mac-stripes) !important;
   border-bottom: 1px solid #000000;
 }
-html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) > :not(button, input, select, .ed-file) {
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) > :not(button, input, select, .ed-file) {
   background-color: #dddddd;
   padding-inline: 8px;
 }
-html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button {
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button {
   background-color: #dddddd;
   color: #000000;
   border: 1px solid #000000;
   border-radius: 0;
   box-shadow: inset 1px 1px #ffffff, inset -1px -1px #9c9c9c;
 }
-html[data-theme="mac"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) .ed-file-menu button { border: 0; box-shadow: none; }
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) .ed-file-menu button { border: 0; box-shadow: none; }
 html[data-theme="mac"] .ed-file-menu button:hover:not(:disabled) {
   background: #333399;
   color: #ffffff;
@@ -14687,6 +14687,10 @@ html[data-theme="mac"] .theme-toggle-glyph::after {
 }
 .theme-option-dot[data-theme-opt="mac"] { background: repeating-linear-gradient(180deg, #ffffff 0 2px, #777777 2px 3px); border-color: #000000; }
 html[data-theme="mac"] .splash-panel .splash-loader-bar { background: #9c9ce0; }
+/* own I-beam: the system one could stay invisible over the white editors */
+html[data-theme="mac"] :is(textarea, input:is([type="text"], [type="search"], [type="number"], [type="password"], [type="url"], [type="email"], :not([type]))):not(:disabled) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20' fill='none'%3E%3Cpath d='M4 2.5h2.5L8 4l1.5-1.5H12M8 4v12M4 17.5h2.5L8 16l1.5 1.5H12' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M4 2.5h2.5L8 4l1.5-1.5H12M8 4v12M4 17.5h2.5L8 16l1.5 1.5H12' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 8 10, text;
+}
 html[data-theme="mac"] ::selection { background: #b8b8f0; color: #000000; }
 html[data-theme="mac"] #sid-editor-dialog .sid-hdr .sid-master-vol-wrap { min-width: max-content; padding-inline: 8px 14px; }
 
@@ -14812,7 +14816,7 @@ html[data-theme="norton"] :is(.primary, .secondary, #add-selected):hover:not(:di
   color: #000000;
 }
 /* title bars */
-html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
+html[data-theme="norton"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
   background: #00aaaa !important;
   color: #000000;
   border-bottom-color: #55ffff;
@@ -14821,7 +14825,7 @@ html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr,
   --primary: #000080;
   --secondary: #000000;
 }
-html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) :is(button, input, select, .ed-file-menu) {
+html[data-theme="norton"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) :is(button, input, select, .ed-file-menu) {
   --text: #55ffff;
   --muted: #00b8b8;
   --primary: #ffff55;
@@ -14829,7 +14833,7 @@ html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr,
   --panel: #0000aa;
   --panel-border: #00aaaa;
 }
-html[data-theme="norton"] dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button {
+html[data-theme="norton"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button {
   background-color: #0000aa;
   color: #55ffff;
 }
@@ -15028,7 +15032,7 @@ html:is([data-theme="win11"], [data-theme="win11dark"]) :is(input:is([type="text
   box-shadow: inset 0 -1px 0 var(--primary);
 }
 /* title bars */
-html:is([data-theme="win11"], [data-theme="win11dark"]) dialog > div > :is(.ai-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
+html:is([data-theme="win11"], [data-theme="win11dark"]) dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) {
   background: var(--panel-strong) !important;
   border-bottom: 1px solid var(--panel-border);
 }
