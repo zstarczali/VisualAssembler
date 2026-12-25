@@ -14,8 +14,8 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=3.1.0">
-  <link rel="stylesheet" href="sid-editor.css?v=3.1.0">
+  <link rel="stylesheet" href="style.css?v=3.1.1">
+  <link rel="stylesheet" href="sid-editor.css?v=3.1.1">
 </head>
 
 <body>
@@ -2022,7 +2022,19 @@ PRINTABLE CHARACTERS
   <dialog id="whats-new-dialog" class="whats-new-dialog">
     <div class="whats-new-card">
       <h2 class="whats-new-title">What's New</h2>
-      <p class="whats-new-version">v3.1.0</p>
+      <p class="whats-new-version">v3.1.1</p>
+      <ul class="whats-new-list">
+        <li>
+          <strong>Classic Mac theme:</strong> the mouse pointer stays visible over the text fields and the code editors; over a white editor the text cursor of the system could be invisible.
+        </li>
+        <li>
+          <strong>C64 Character ROM window:</strong> its title bar looks like that of the other windows in the Norton Commander, Classic Mac and Windows 11 themes.
+        </li>
+        <li>
+          <strong>About window:</strong> the new VMA and Ultimate Basic logos.
+        </li>
+      </ul>
+      <p class="whats-new-previous">v3.1.0</p>
       <ul class="whats-new-list">
         <li>
           <strong>New themes:</strong> <strong>Norton Commander</strong> (the DOS file manager in text mode: blue panels in double cyan frames, yellow highlights), <strong>Classic Mac</strong> (Mac OS 7 to 9: striped title bars, thin black frames), <strong>Windows 11 Light</strong> and <strong>Windows 11 Dark</strong> (rounded cards, one blue accent). All four are in <strong>Menu → View</strong>.
@@ -2152,24 +2164,6 @@ PRINTABLE CHARACTERS
         </li>
         <li>
           <strong>VMA 2.8.0:</strong> the runtime <code>.if</code> / <code>.while</code> / <code>.repeat</code> of different included files no longer get mixed up; before, a program with them in more than one file could stop with "branch too far", or branch into the wrong file.
-        </li>
-      </ul>
-      <p class="whats-new-previous">v3.0.1</p>
-      <ul class="whats-new-list">
-        <li>
-          <strong>MCP server:</strong> Claude Code, Claude Desktop and other AI programs can work in the running VA: they read and edit the open project, build it, run it in the built-in C64 and see the screen. You approve every file change in VA. Off by default: Settings → AI → <strong>MCP server</strong>, with the text to copy into the client.
-        </li>
-        <li>
-          <strong>UPIC with software sprites:</strong> new sample <strong>UPIC + software sprites</strong> (Hardware samples): dozens of balls move over a UPIC picture at full frame rate on the C64 Ultimate, drawn with compiled sprites; <code>+</code> / <code>-</code> changes their number.
-        </li>
-        <li>
-          <strong>UPIC in UltimateBasic:</strong> the UPIC export of the Hi-Res Editor writes a <code>.upic</code> picture and a <code>.ub</code> program with the <code>upic load</code> / <code>on</code> / <code>show</code> / <code>off</code> commands of UltimateBasic 1.7.0; they have highlighting, completion and a command reference.
-        </li>
-        <li>
-          <strong>AI assistant, open files:</strong> on Windows a file changed by the assistant was saved, but its open tab kept the old text, and Build compiled that. The tab now follows, and new files get into the project with a relative path.
-        </li>
-        <li>
-          <strong>C template:</strong> the <strong>UPIC picture (Ultimate)</strong> template no longer flickers on an NTSC machine; NTSC shows the top 237 of the 256 lines, PAL all of them. A project made from the template earlier keeps the old code: create it again.
         </li>
       </ul>
       <button id="whats-new-close" class="primary" type="button">OK</button>
@@ -5030,14 +5024,14 @@ PRINTABLE CHARACTERS
     </div>
   </div>
 
-  <script src="tauri-bridge.js?v=3.1.0"></script>
-  <script src="i18n.js?v=3.1.0"></script>
-  <script src="tutorial-data.js?v=3.1.0"></script>
-  <script src="app.js?v=3.1.0"></script>
-  <script src="upic.js?v=3.1.0"></script>
-  <script src="oscar64.js?v=3.1.0"></script>
-  <script src="ai-agent.js?v=3.1.0"></script>
-  <script src="mcp-server.js?v=3.1.0"></script>
+  <script src="tauri-bridge.js?v=3.1.1"></script>
+  <script src="i18n.js?v=3.1.1"></script>
+  <script src="tutorial-data.js?v=3.1.1"></script>
+  <script src="app.js?v=3.1.1"></script>
+  <script src="upic.js?v=3.1.1"></script>
+  <script src="oscar64.js?v=3.1.1"></script>
+  <script src="ai-agent.js?v=3.1.1"></script>
+  <script src="mcp-server.js?v=3.1.1"></script>
 
 </body>
 
