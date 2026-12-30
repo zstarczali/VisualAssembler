@@ -14249,6 +14249,12 @@ body.oscar-mode.ub-mode .workspace { grid-template-columns: 1fr; gap: 14px; }
 
 /* Studio start window (Visual Studio style): recent projects left, actions right */
 .start-dialog { width: min(860px, 94vw); }
+.start-card { padding: 0; gap: 0; }
+.start-hdr { padding: 8px 12px; border-bottom: 1px solid var(--panel-border); background: var(--panel-strong); }
+.start-title { margin: 0; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); white-space: nowrap; }
+.start-xbtn { margin-left: auto; background: none; border: none; color: var(--secondary); font-size: 1.3rem; line-height: 1; width: 28px; height: 28px; min-height: 0; padding: 0; cursor: pointer; }
+.start-xbtn:hover { color: var(--text); }
+.start-card > .template-footer { padding: 0 18px 14px; }
 .start-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding: 16px 18px; min-height: 340px; }
 .start-col-title { margin: 0 0 10px; font-size: .95rem; font-weight: 600; }
 .start-recent { display: grid; gap: 2px; align-content: start; max-height: 52vh; overflow: auto; }
