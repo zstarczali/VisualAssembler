@@ -1,6 +1,6 @@
 # C64 Visual Assembler — Felhasználói kézikönyv
 
-**Verzió: 3.1.1**
+**Verzió: 3.1.2**
 
 Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasításblokkok fogd-és-vidd módszerrel történő elrendezésével építed fel, a generált assembly és gépi kód pedig valós időben frissül.
 
@@ -10,6 +10,7 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
 
 ## Tartalomjegyzék
 
+- [A 3.1.2 verzió újdonságai](#a-312-verzió-újdonságai)
 - [A 3.1.1 verzió újdonságai](#a-311-verzió-újdonságai)
 - [A 3.1.0 verzió újdonságai](#a-310-verzió-újdonságai)
 - [A 3.0.9 verzió újdonságai](#a-309-verzió-újdonságai)
@@ -193,6 +194,13 @@ Vizuális, blokk-alapú 6502 assembler a Commodore 64-hez. A programot utasítá
   - [Curve Editor](#curve-editor)
   - [Táblagenerátor](#táblagenerátor)
   - [Számrendszer-átváltó](#számrendszer-átváltó)
+
+---
+
+## A 3.1.2 verzió újdonságai
+
+- **Induló ablak** — a többi ablakéhoz hasonló, keskeny címsor kisebb × gombbal; a Classic Mac témában csíkos.
+- **Classic Mac téma** — a címsorokban a × bezáró gomb a kerete közepén ül; eddig fölötte több hely volt, mint alatta.
 
 ---
 
