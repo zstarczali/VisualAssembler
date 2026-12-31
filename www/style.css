@@ -14672,6 +14672,14 @@ html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce
   box-shadow: inset 1px 1px #ffffff, inset -1px -1px #9c9c9c;
 }
 html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) .ed-file-menu button { border: 0; box-shadow: none; }
+/* the × glyph sits at a different height in every font: draw it, so it stays centred on every OS */
+html[data-theme="mac"] dialog > div > :is(.ai-hdr, .c64-chrrom-hdr, .cc-hdr, .ce-hdr, .cg-hdr, .dbe-hdr, .de-hdr, .hg-hdr, .me-hdr, .nc-hdr, .project-snapshot-hdr, .ps-hdr, .se-hdr, .sid-hdr, .sid-trk-float-hdr, .sid-vkbd-hdr, .support-hdr, .te-hdr, .template-hdr, .websid-play-header) button[class*="xbtn"]:not(:has(svg)) {
+  color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M1 1l8 8M9 1l-8 8%27 stroke=%27%23000%27 stroke-width=%271.4%27/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+}
 html[data-theme="mac"] .ed-file-menu button:hover:not(:disabled) {
   background: #333399;
   color: #ffffff;
